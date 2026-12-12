@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b></p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.10.0-beta.1"><strong>Télécharger la bêta</strong></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.1/Waters-Edition-Setup-v0.10.0-beta.1.html"><strong>Télécharger l’assistant Windows</strong></a>　✦　<a href="INSTALL.md#français">Guide d’installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six aventuriers, douze vocations
 
@@ -13,7 +13,9 @@ Et si tu pouvais explorer les douze vocations en une seule aventure ? Dans **Wat
 <p align="center"><img src="media/fr-battle.png" width="31%" alt="Les six combattants face aux squelettes"> <img src="media/fr-shop.png" width="31%" alt="Miniatures des équipements en boutique"> <img src="media/fr-shirt.png" width="31%" alt="Défense des six membres avant achat à la VPC"></p>
 <p align="center"><em>Le combat à six　·　Les armes en boutique　·　La boutique de Vanda</em></p>
 
-> **Bêta v0.10.0-beta.1 · Build 64** pour ta propre copie européenne de Dragon Quest IX (YDQP, révision 0). Français et anglais. Configuration testée sous Windows avec **DeSmuME 0.9.13 x64 et 8 Mio**. [Vérifier sa version et installer le patch](INSTALL.md#français).
+> **Bêta v0.10.0-beta.1 · Build 64 · Windows x64**
+>
+> Ouvre [l’assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.1/Waters-Edition-Setup-v0.10.0-beta.1.html) dans Chrome ou Edge. Choisis ta ROM européenne d’origine au format `.nds` (YDQP, rév. 0) et le [ZIP officiel de DeSmuME](https://github.com/TASEmulators/desmume/releases/download/release_0_9_13/desmume-0.9.13-win64.zip). L’assistant applique le patch sur une copie et configure les 8 Mio sur ton PC. [Les trois étapes et l’installation manuelle](INSTALL.md#français).
 
 ## Du jeu d’origine à Water’s Edition
 

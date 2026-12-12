@@ -4,7 +4,7 @@
 
 <p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a></p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.10.0-beta.1"><strong>Download the beta</strong></a>　✦　<a href="INSTALL.md#english">Setup</a>　✦　<a href="VOCATIONS-EN.md">Vocations and spells</a>　✦　<a href="CHANGELOG.md#english">Changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.1/Waters-Edition-Setup-v0.10.0-beta.1.html"><strong>Download Windows setup</strong></a>　✦　<a href="INSTALL.md#english">Install guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations and spells</a>　✦　<a href="CHANGELOG.md#english">Changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six adventurers, twelve vocations
 
@@ -13,7 +13,9 @@ Lead a party of six and explore all twelve vocations in a single playthrough. In
 <p align="center"><img src="media/en-battle.png" width="31%" alt="Six members in the battle command menu"> <img src="media/en-shop.png" width="31%" alt="Weapon icons in a shop"> <img src="media/en-shirt.png" width="31%" alt="Six defence comparisons before buying a shirt"></p>
 <p align="center"><em>Six in battle　·　Equipment thumbnails　·　Sellma’s shop</em></p>
 
-> **Beta v0.10.0-beta.1 · Build 64** for your own European copy of Dragon Quest IX (YDQP, revision 0). English and French. Tested on Windows with **DeSmuME 0.9.13 x64 and 8 MiB**. [Check your version and install the patch](INSTALL.md#english).
+> **Beta v0.10.0-beta.1 · Build 64 · Windows x64**
+>
+> Open the [setup assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.1/Waters-Edition-Setup-v0.10.0-beta.1.html) in Chrome or Edge. Choose your original European DQIX `.nds` (YDQP, rev 0) and the [official DeSmuME ZIP](https://github.com/TASEmulators/desmume/releases/download/release_0_9_13/desmume-0.9.13-win64.zip). The assistant patches a copy and sets up 8 MiB locally. [Three steps and manual setup](INSTALL.md#english).
 
 ## How does it compare?
 
