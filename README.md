@@ -35,22 +35,24 @@ Et si tu pouvais explorer les douze vocations en une seule aventure ? Dans **Wat
 
 ## Quel rôle pour chaque vocation ?
 
-Le Gladiateur conserve ses **500 de Force**. Pour rivaliser avec lui, le Ranger mise sur son Adresse, le Mage sur ses sorts et la Sommité sur le Charme et la magie. Le tableau montre les caractéristiques naturelles au **niveau 99**, avant l’équipement, les graines et les bonus des arbres.
+Un boss vient de blesser toute l’équipe et de renforcer sa défense. Le **Prêtre** remet le groupe sur pied avec *Multisoin*, le **Sage** dissipe les bonus du boss avec *Perturbonde* et le **Mage** prépare sa prochaine attaque avec *Psychocanalisation*. Si tout le monde va bien au tour suivant, le Prêtre et le Sage peuvent eux aussi passer à l’offensive.
 
-| Vocation | Original → Water’s Edition | Style de jeu |
+Ton héros garde les sorts et les compétences qu’il a appris. Sa vocation détermine ses points forts. La dernière colonne compare les caractéristiques naturelles au **niveau 99**, avant les bonus d’équipement, de graines et de compétences.
+
+| Vocation | Style de jeu | Original → Water’s Edition |
 | --- | --- | --- |
-| Guerrier | PM 86 → **170** | Tenir la première ligne |
-| Prêtre | Puissance magique 0 → **270** | Alterner entre soins et foudre |
-| Mage | Puissance magique 400 → **440**<br>PM 364 → **400** | Frapper le groupe avec Fournaise |
-| Artiste martial | PM 38 → **130** | Miser sur la vitesse et les griffes |
-| Voleur | Adresse 402 → **460**<br>PM 132 → **200** | Voler et combattre à distance |
-| Troubadour | Charme 245 → **300**<br>Puissance magique 161 → **230**<br>PM 179 → **270** | Associer Charme et magie du vent |
-| Gladiateur | PM 41 → **140** | Garder l’avantage en Force (500) |
-| Armagicien | Puissance magique 282 → **320**<br>PM 226 → **260** | Combiner magie et mêlée |
-| Paladin | Puissance magique 0 → **270**<br>PM 175 → **215** | Protéger l’équipe avec 600 PV |
-| Sage | Puissance magique 237 → **300**<br>Soins magiques 208 → **300** | Soigner et lancer Météore |
-| Sommité | Charme 300 → **370**<br>Puissance magique 77 → **270**<br>PM 220 → **300** | Renforcer Soirée disco par le Charme |
-| Ranger | Adresse 500 → **520** | Tirer à l’arc avec une Adresse élevée |
+| Mage | **N° 1 en magie offensive pure.** Le Mage peut amplifier sa puissance avec *Psychocanalisation*, puis embraser tous les ennemis avec *Fournaise*. | Puissance magique 400 → **440**<br>PM 364 → **400** |
+| Sage | **Hybride offensif et défensif.** Avec 500 PM, le Sage peut enchaîner *Multisoin* et *Météore* selon les besoins du groupe. Ses soins magiques renforcent aussi les dégâts de *Météore*. | Puissance magique 237 → **300**<br>Soins magiques 208 → **300** |
+| Prêtre | **Le meilleur soigneur du jeu.** Ses 400 en soins magiques renforcent aussi ses nouveaux sorts de foudre. Quand l’équipe est en pleine forme, le Prêtre peut frapper tous les ennemis avec *Mégaéclair*. | Puissance magique 0 → **270** |
+| Gladiateur | **La référence en dégâts physiques.** Avec 500 de Force, le Gladiateur excelle contre les boss. Si ses alliés le protègent, il peut sacrifier une partie de sa défense pour augmenter son attaque avec *Coup double*. | PM 41 → **140** |
+| Artiste martial | **Le plus rapide des douze.** Avec 500 d’Agilité, l’Artiste martial peut tenter d’effrayer un groupe avec *Cri de guerre* avant qu’il n’agisse. Son Agilité renforce aussi *Main de dieu*, une technique de griffes. | PM 38 → **130** |
+| Guerrier | **Défenseur de première ligne.** Le Guerrier attire un ennemi avec *Sifflet*, puis utilise *Brise-casque* à la hache pour réduire sa défense. Tous les attaquants physiques en profitent. | PM 86 → **170** |
+| Paladin | **Protecteur du groupe.** Avec 600 PV, le Paladin peut encaisser les coups à la place de ses alliés grâce à *Abnégation*. Une fois le danger passé, il peut céder des PM au soigneur. | Puissance magique 0 → **270**<br>PM 175 → **215** |
+| Armagicien | **Spécialiste des faiblesses élémentaires.** Face à un boss sensible au feu, l’Armagicien peut renforcer les attaques du Gladiateur avec *Pyroforce*. Face à plusieurs groupes, il peut lancer *Supercrame*. | Puissance magique 282 → **320**<br>PM 226 → **260** |
+| Voleur | **Chasseur de butin.** Le Voleur profite de sa vitesse pour tenter *Fauche* à 0 PM avant que ses alliés n’abattent la cible. Une fois l’objet en poche, il peut finir le combat à l’arc. | Adresse 402 → **460**<br>PM 132 → **200** |
+| Ranger | **Archer spécialiste des dégâts de zone.** Le Ranger possède la meilleure Adresse du jeu (520). Avec *Tir de lumière*, il transforme cet avantage en dégâts sur tous les ennemis. | Adresse 500 → **520** |
+| Troubadour | **Contrôle et magie du vent.** Le Troubadour peut distraire un groupe avec *One-man-show*. Il garde ses PM grâce à *Solo d’enfer* sur une cible et réserve *Ultratornade* aux combats contre une foule. | Charme 245 → **300**<br>Puissance magique 161 → **230**<br>PM 179 → **270** |
+| Sommité | **Le Charme comme arme.** La Sommité augmente son Charme avec *Relooking*, puis frappe tous les ennemis avec *Soirée disco*. La danse combine 70 % du Charme et 30 % de la puissance magique. | Charme 300 → **370**<br>Puissance magique 77 → **270**<br>PM 220 → **300** |
 
 **Exemple de binôme.** Fais apprendre les techniques de hache à ton Guerrier, puis passe Armagicien. Tu peux toujours équiper la hache et utiliser les techniques apprises. Pour continuer à investir dans cet arbre, repasse Guerrier. Aucun personnage n’est limité à son binôme.
 

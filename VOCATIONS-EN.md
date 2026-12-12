@@ -11,7 +11,7 @@ Both members of a pair share equipment permissions. Each vocation offers the fou
 1. **Warrior and Armamentalist.** Learn axes as a Warrior and wands as an Armamentalist. Both vocations can equip both weapons.
 2. **Thief and Ranger.** Invest in bows once for both. Deftness powers Shining Shot.
 3. **Martial Artist and Gladiator.** Keep your claws when trading speed for Strength.
-4. **Mage and Sage.** Invest in wands and shields, then switch between offensive magic and healing.
+4. **Mage and Sage.** Choose Mage for the highest Magical Might. Switch to Sage if you want to alternate between damage and healing from one turn to the next. Both share wands and shields.
 5. **Priest and Paladin.** Learn spells as a Priest before switching to Paladin for protection and healing.
 6. **Minstrel and Luminary.** Develop Charm and Magical Might for performance skills.
 
@@ -83,19 +83,21 @@ With 500 Charm and 300 Magical Might, Disco Stew uses a score of **440**. Shinin
 
 ## Base stats at level 99
 
-| Vocation | Original → Water’s Edition | Playstyle |
+**One spell, two vocations.** Learn *Meteor* as a Sage and you can also cast it as a Mage. The spell uses Magical Might plus half of Magical Mending. Before bonuses, that gives the Sage **450** (300 + 150) and the Mage **440** (440 + 0). These values feed into the damage formula. *Inferno* uses Magical Might alone, giving the Mage the edge.
+
+| Vocation | Playstyle | Original → Water’s Edition |
 | --- | --- | --- |
-| Warrior | MP 86 → **170** | Sustain frontline defence |
-| Priest | Magical Might 0 → **270** | Heal or cast lightning |
-| Mage | Magical Might 400 → **440**<br>MP 364 → **400** | Hit the whole field with Inferno |
-| Martial Artist | MP 38 → **130** | Power claw skills with speed |
-| Thief | Deftness 402 → **460**<br>MP 132 → **200** | Steal and deal ranged damage |
-| Minstrel | Charm 245 → **300**<br>Magical Might 161 → **230**<br>MP 179 → **270** | Mix Charm and wind magic |
-| Gladiator | MP 41 → **140** | Lead in raw Strength (500) |
-| Armamentalist | Magical Might 282 → **320**<br>MP 226 → **260** | Combine magic with melee |
-| Paladin | Magical Might 0 → **270**<br>MP 175 → **215** | Protect the party with 600 HP |
-| Sage | Magical Might 237 → **300**<br>Magical Mending 208 → **300** | Heal and cast Meteor |
-| Luminary | Charm 300 → **370**<br>Magical Might 77 → **270**<br>MP 220 → **300** | Power Disco Stew with Charm |
-| Ranger | Deftness 500 → **520** | Build a bow specialist |
+| Mage | **The strongest offensive caster.** The Mage can boost Magical Might with *Channel Anger*, then set every enemy ablaze with *Inferno*. | Magical Might 400 → **440**<br>MP 364 → **400** |
+| Sage | **A balance of offence and defence.** With 500 MP, the Sage can cover for the Priest with a party heal, then switch to *Meteor*. Magical Mending also boosts the spell’s damage. | Magical Might 237 → **300**<br>Magical Mending 208 → **300** |
+| Priest | **The best healer in the game.** The Priest’s 400 Magical Mending also powers the new lightning spells. When the party is healthy, *Kazap* hits every enemy. | Magical Might 0 → **270** |
+| Gladiator | **The physical powerhouse.** With 500 Strength, the Gladiator excels against bosses. When allies can cover for you, use *Double Up* to trade defence for even more attack. | MP 41 → **140** |
+| Martial Artist | **The fastest of the twelve.** With 500 Agility, the Martial Artist can use *War Cry* to try to stop a group before it acts. Agility also boosts the claw skill *Hand of God*. | MP 38 → **130** |
+| Warrior | **Frontline defender.** The Warrior draws an enemy’s attention with *Whistle*, then uses the axe skill *Helm Splitter* to lower its defence for every physical attacker in the party. | MP 86 → **170** |
+| Paladin | **Party protector.** With 600 HP, the Paladin can take hits for the whole party with *Forbearance*. Once the danger passes, the Paladin can share MP with the healer. | Magical Might 0 → **270**<br>MP 175 → **215** |
+| Armamentalist | **Elemental specialist.** Against a boss weak to fire, the Armamentalist can give the Gladiator’s attacks a fiery edge with *Fire Fource*. Against several groups, *Sizzle* hits them all. | Magical Might 282 → **320**<br>MP 226 → **260** |
+| Thief | **Treasure hunter.** The Thief’s speed helps you use *Half-Inch* for 0 MP before the party finishes off your target. Once you have the item, switch to bow attacks. | Deftness 402 → **460**<br>MP 132 → **200** |
+| Ranger | **An archer who excels against crowds.** The Ranger has the highest Deftness in the game (520). *Shining Shot* turns that advantage into damage against every enemy. | Deftness 500 → **520** |
+| Minstrel | **Crowd control and wind magic.** The Minstrel can distract a group with *Pratfall*, save MP with *Hot Lick* against one foe or sweep the field with *Kaswooshle*. | Charm 245 → **300**<br>Magical Might 161 → **230**<br>MP 179 → **270** |
+| Luminary | **Charm as a weapon.** The Luminary raises Charm with *Extreme Makeover*, then strikes every enemy with *Disco Stew*. The dance uses a blend of 70% Charm and 30% Magical Might. | Charm 300 → **370**<br>Magical Might 77 → **270**<br>MP 220 → **300** |
 
 These figures compare the original European game with build 64, before equipment, seeds and skill bonuses. Each vocation levels independently.

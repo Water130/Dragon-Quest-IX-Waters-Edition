@@ -35,22 +35,24 @@ Explore every vocation in one playthrough. In **Water’s Edition**, each member
 
 ## A role for every vocation
 
-The Gladiator keeps **500 Strength**. The Ranger relies on Deftness, the Mage on spells and the Luminary on Charm and magic. These are **level 99** base stats before equipment, seeds and skill bonuses.
+A boss has just wounded the entire party and raised its defence. The **Priest** patches everyone up with *Multiheal*, the **Sage** strips the boss’s buffs with *Disruptive Wave* and the **Mage** powers up the next spell with *Channel Anger*. If everyone is healthy next turn, the Priest and Sage can join the attack.
 
-| Vocation | Original → Water’s Edition | Playstyle |
+Your character keeps learned spells and abilities when changing vocation. The active vocation determines where they excel. The last column compares **level 99** base stats before equipment, seeds and skill bonuses.
+
+| Vocation | Playstyle | Original → Water’s Edition |
 | --- | --- | --- |
-| Warrior | MP 86 → **170** | Sustain frontline defence |
-| Priest | Magical Might 0 → **270** | Heal or cast lightning |
-| Mage | Magical Might 400 → **440**<br>MP 364 → **400** | Hit the whole field with Inferno |
-| Martial Artist | MP 38 → **130** | Power claw skills with speed |
-| Thief | Deftness 402 → **460**<br>MP 132 → **200** | Steal and deal ranged damage |
-| Minstrel | Charm 245 → **300**<br>Magical Might 161 → **230**<br>MP 179 → **270** | Mix Charm and wind magic |
-| Gladiator | MP 41 → **140** | Lead in raw Strength (500) |
-| Armamentalist | Magical Might 282 → **320**<br>MP 226 → **260** | Combine magic with melee |
-| Paladin | Magical Might 0 → **270**<br>MP 175 → **215** | Protect the party with 600 HP |
-| Sage | Magical Might 237 → **300**<br>Magical Mending 208 → **300** | Heal and cast Meteor |
-| Luminary | Charm 300 → **370**<br>Magical Might 77 → **270**<br>MP 220 → **300** | Power Disco Stew with Charm |
-| Ranger | Deftness 500 → **520** | Build a bow specialist |
+| Mage | **The strongest offensive caster.** The Mage can boost Magical Might with *Channel Anger*, then set every enemy ablaze with *Inferno*. | Magical Might 400 → **440**<br>MP 364 → **400** |
+| Sage | **A balance of offence and defence.** With 500 MP, the Sage can cover for the Priest with a party heal, then switch to *Meteor*. Magical Mending also boosts the spell’s damage. | Magical Might 237 → **300**<br>Magical Mending 208 → **300** |
+| Priest | **The best healer in the game.** The Priest’s 400 Magical Mending also powers the new lightning spells. When the party is healthy, *Kazap* hits every enemy. | Magical Might 0 → **270** |
+| Gladiator | **The physical powerhouse.** With 500 Strength, the Gladiator excels against bosses. When allies can cover for you, use *Double Up* to trade defence for even more attack. | MP 41 → **140** |
+| Martial Artist | **The fastest of the twelve.** With 500 Agility, the Martial Artist can use *War Cry* to try to stop a group before it acts. Agility also boosts the claw skill *Hand of God*. | MP 38 → **130** |
+| Warrior | **Frontline defender.** The Warrior draws an enemy’s attention with *Whistle*, then uses the axe skill *Helm Splitter* to lower its defence for every physical attacker in the party. | MP 86 → **170** |
+| Paladin | **Party protector.** With 600 HP, the Paladin can take hits for the whole party with *Forbearance*. Once the danger passes, the Paladin can share MP with the healer. | Magical Might 0 → **270**<br>MP 175 → **215** |
+| Armamentalist | **Elemental specialist.** Against a boss weak to fire, the Armamentalist can give the Gladiator’s attacks a fiery edge with *Fire Fource*. Against several groups, *Sizzle* hits them all. | Magical Might 282 → **320**<br>MP 226 → **260** |
+| Thief | **Treasure hunter.** The Thief’s speed helps you use *Half-Inch* for 0 MP before the party finishes off your target. Once you have the item, switch to bow attacks. | Deftness 402 → **460**<br>MP 132 → **200** |
+| Ranger | **An archer who excels against crowds.** The Ranger has the highest Deftness in the game (520). *Shining Shot* turns that advantage into damage against every enemy. | Deftness 500 → **520** |
+| Minstrel | **Crowd control and wind magic.** The Minstrel can distract a group with *Pratfall*, save MP with *Hot Lick* against one foe or sweep the field with *Kaswooshle*. | Charm 245 → **300**<br>Magical Might 161 → **230**<br>MP 179 → **270** |
+| Luminary | **Charm as a weapon.** The Luminary raises Charm with *Extreme Makeover*, then strikes every enemy with *Disco Stew*. The dance uses a blend of 70% Charm and 30% Magical Might. | Charm 300 → **370**<br>Magical Might 77 → **270**<br>MP 220 → **300** |
 
 **Try a pair.** Learn axe techniques as a Warrior, then switch to Armamentalist. You can still equip the axe and use those techniques. Switch back to Warrior to invest more points in the axe tree. You can explore other vocations on the same character at any time.
 
