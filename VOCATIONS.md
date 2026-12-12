@@ -1,4 +1,4 @@
-[← Présentation](README.md)　·　[English](VOCATIONS-EN.md)　·　[Installation](INSTALL.md#français)
+[← Présentation](FRANCAIS.md)　·　[English](VOCATIONS-EN.md)　·　[Installation](INSTALL.md#français)
 
 # Composer une équipe de six
 

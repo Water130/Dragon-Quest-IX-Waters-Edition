@@ -1,6 +1,6 @@
 # Water's Edition · v0.10.0-beta.1
 
-[Guide / Setup](README.md) · **Build 64** · Depuis / Since `v0.9-beta` (build 56)
+[English](README.md)　·　[Français](FRANCAIS.md) · **Build 64** · Depuis / Since `v0.9-beta` (build 56)
 
 ## Français
 

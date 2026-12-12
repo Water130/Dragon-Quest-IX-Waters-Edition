@@ -1,6 +1,6 @@
 # Installation · Setup
 
-[Français](README.md)　·　[English](ENGLISH.md)　·　[Patch](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.10.0-beta.1)
+[English](README.md)　·　[Français](FRANCAIS.md)　·　[Patch](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.10.0-beta.1)
 
 ## Français
 

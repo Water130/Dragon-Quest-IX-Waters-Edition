@@ -1,4 +1,4 @@
-[← Overview](ENGLISH.md)　·　[Français](VOCATIONS.md)　·　[Setup](INSTALL.md#english)
+[← Overview](README.md)　·　[Français](VOCATIONS.md)　·　[Setup](INSTALL.md#english)
 
 # Building a party of six
 
