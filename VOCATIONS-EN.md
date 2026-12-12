@@ -62,6 +62,8 @@ These formulas give the stat used by the damage curve. Resistances, tension and 
 
 With 500 Charm and 300 Magical Might, Disco Stew uses a score of **440**. Shining Shot scales from 150 to 680 base damage between 300 and 950 Deftness.
 
+**One spell, two vocations.** Learn *Meteor* as a Sage and you can also cast it as a Mage. The spell uses Magical Might plus half of Magical Mending. Before bonuses, that gives the Sage **450** (300 + 150) and the Mage **440** (440 + 0). These values feed into the damage formula. *Inferno* uses Magical Might alone, giving the Mage the edge.
+
 ## Ten additional spells
 
 | Spell | Vocation | Level | MP |
@@ -83,21 +85,21 @@ With 500 Charm and 300 Magical Might, Disco Stew uses a score of **440**. Shinin
 
 ## Base stats at level 99
 
-**One spell, two vocations.** Learn *Meteor* as a Sage and you can also cast it as a Mage. The spell uses Magical Might plus half of Magical Mending. Before bonuses, that gives the Sage **450** (300 + 150) and the Mage **440** (440 + 0). These values feed into the damage formula. *Inferno* uses Magical Might alone, giving the Mage the edge.
+Your active vocation determines your character’s strengths. Two vocations can share the same abilities and still fill different roles in the party.
 
 | Vocation | Playstyle | Original → Water’s Edition |
 | --- | --- | --- |
-| Mage | **The strongest offensive caster.** The Mage can boost Magical Might with *Channel Anger*, then set every enemy ablaze with *Inferno*. | Magical Might 400 → **440**<br>MP 364 → **400** |
-| Sage | **A balance of offence and defence.** With 500 MP, the Sage can cover for the Priest with a party heal, then switch to *Meteor*. Magical Mending also boosts the spell’s damage. | Magical Might 237 → **300**<br>Magical Mending 208 → **300** |
-| Priest | **The best healer in the game.** The Priest’s 400 Magical Mending also powers the new lightning spells. When the party is healthy, *Kazap* hits every enemy. | Magical Might 0 → **270** |
-| Gladiator | **The physical powerhouse.** With 500 Strength, the Gladiator excels against bosses. When allies can cover for you, use *Double Up* to trade defence for even more attack. | MP 41 → **140** |
-| Martial Artist | **The fastest of the twelve.** With 500 Agility, the Martial Artist can use *War Cry* to try to stop a group before it acts. Agility also boosts the claw skill *Hand of God*. | MP 38 → **130** |
-| Warrior | **Frontline defender.** The Warrior draws an enemy’s attention with *Whistle*, then uses the axe skill *Helm Splitter* to lower its defence for every physical attacker in the party. | MP 86 → **170** |
-| Paladin | **Party protector.** With 600 HP, the Paladin can take hits for the whole party with *Forbearance*. Once the danger passes, the Paladin can share MP with the healer. | Magical Might 0 → **270**<br>MP 175 → **215** |
-| Armamentalist | **Elemental specialist.** Against a boss weak to fire, the Armamentalist can give the Gladiator’s attacks a fiery edge with *Fire Fource*. Against several groups, *Sizzle* hits them all. | Magical Might 282 → **320**<br>MP 226 → **260** |
-| Thief | **Treasure hunter.** The Thief’s speed helps you use *Half-Inch* for 0 MP before the party finishes off your target. Once you have the item, switch to bow attacks. | Deftness 402 → **460**<br>MP 132 → **200** |
-| Ranger | **An archer who excels against crowds.** The Ranger has the highest Deftness in the game (520). *Shining Shot* turns that advantage into damage against every enemy. | Deftness 500 → **520** |
-| Minstrel | **Crowd control and wind magic.** The Minstrel can distract a group with *Pratfall*, save MP with *Hot Lick* against one foe or sweep the field with *Kaswooshle*. | Charm 245 → **300**<br>Magical Might 161 → **230**<br>MP 179 → **270** |
-| Luminary | **Charm as a weapon.** The Luminary raises Charm with *Extreme Makeover*, then strikes every enemy with *Disco Stew*. The dance uses a blend of 70% Charm and 30% Magical Might. | Charm 300 → **370**<br>Magical Might 77 → **270**<br>MP 220 → **300** |
+| Mage | **Top offensive caster.** The Mage still has the highest Magical Might in the game. A larger MP pool keeps the damage coming through long boss fights. | Magical Might 400 → **440**<br>MP 364 → **400** |
+| Sage | **Offence and defence in equal measure.** The Sage now has equal Magical Might and Magical Mending at level 99. Depending on what the party needs, the Sage can back up the Mage or take over healing from the Priest. | Magical Might 237 → **300**<br>Magical Mending 208 → **300** |
+| Priest | **The best healer in the game.** The Priest still leads in Magical Mending. That same stat now powers lightning magic, so a healing build can also deal damage when the party is healthy. | Magical Might 0 → **270** |
+| Gladiator | **The benchmark for physical DPS.** The Gladiator still leads in Strength. Extra MP lets this heavy hitter keep using powerful techniques in longer fights. | MP 41 → **140** |
+| Martial Artist | **Fast physical DPS.** The Martial Artist remains the fastest of the twelve. Agility helps this fighter act early in the turn and now adds damage to several techniques. | MP 38 → **130** |
+| Warrior | **Frontline fighter.** The Warrior combines high Strength with the best Resilience in the game. Nearly twice as much MP makes it easier to keep protecting allies and dealing damage in long fights. | MP 86 → **170** |
+| Paladin | **Party protector.** The Paladin still has the most HP to absorb hits for allies. Higher Magical Might also makes offensive spells learned in other vocations more effective. | Magical Might 0 → **270**<br>MP 175 → **215** |
+| Armamentalist | **Offensive support.** The Armamentalist helps physical attackers exploit elemental weaknesses. Higher Magical Might also makes this vocation a stronger attacker in its own right. | Magical Might 282 → **320**<br>MP 226 → **260** |
+| Thief | **Loot specialist.** Higher Deftness improves the Thief’s chances of stealing and boosts ranged damage. The Thief stays useful even after securing the loot. | Deftness 402 → **460**<br>MP 132 → **200** |
+| Ranger | **Ranged DPS.** The Ranger has the highest Deftness in the game. With more damage now scaling off that stat, the Ranger is a strong alternative to the Gladiator, especially against groups. | Deftness 500 → **520** |
+| Minstrel | **Versatile support.** The Minstrel can heal allies and disrupt enemies. Higher Charm and Magical Might make attacking more rewarding whenever the party needs less support. | Charm 245 → **300**<br>Magical Might 161 → **230**<br>MP 179 → **270** |
+| Luminary | **Area damage specialist.** The Luminary now draws on both Charm and Magical Might to deal damage. This makes the vocation particularly strong against groups while leaving room for backup healing. | Charm 300 → **370**<br>Magical Might 77 → **270**<br>MP 220 → **300** |
 
 These figures compare the original European game with build 64, before equipment, seeds and skill bonuses. Each vocation levels independently.

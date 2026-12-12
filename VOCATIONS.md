@@ -62,6 +62,8 @@ Ces formules donnent la caractéristique utilisée par la courbe de dégâts. Le
 
 Avec 500 de Charme et 300 de puissance magique, Soirée disco utilise une valeur de **440**. Pour Tir de lumière, la base progresse de 150 à 680 entre 300 et 950 d’Adresse.
 
+**Un même sort, deux façons de le jouer.** Après avoir appris *Météore* comme Sage, tu peux aussi le lancer comme Mage. Le sort utilise la puissance magique et la moitié des soins magiques. Avant bonus, le Sage atteint donc **450** (300 + 150) et le Mage **440** (440 + 0). Ces valeurs servent au calcul des dégâts. Pour *Fournaise*, seule la puissance magique compte, ce qui donne l’avantage au Mage.
+
 ## Dix sorts supplémentaires
 
 | Sort | Vocation | Niveau | PM |
@@ -83,21 +85,21 @@ Avec 500 de Charme et 300 de puissance magique, Soirée disco utilise une valeur
 
 ## Caractéristiques de base au niveau 99
 
-**Un même sort, deux façons de le jouer.** Après avoir appris *Météore* comme Sage, tu peux aussi le lancer comme Mage. Le sort utilise la puissance magique et la moitié des soins magiques. Avant bonus, le Sage atteint donc **450** (300 + 150) et le Mage **440** (440 + 0). Ces valeurs servent au calcul des dégâts. Pour *Fournaise*, seule la puissance magique compte, ce qui donne l’avantage au Mage.
+La vocation active détermine les points forts de ton personnage. Même avec des compétences communes, deux vocations peuvent remplir des rôles différents dans l’équipe.
 
 | Vocation | Style de jeu | Original → Water’s Edition |
 | --- | --- | --- |
-| Mage | **N° 1 en magie offensive pure.** Le Mage peut amplifier sa puissance avec *Psychocanalisation*, puis embraser tous les ennemis avec *Fournaise*. | Puissance magique 400 → **440**<br>PM 364 → **400** |
-| Sage | **Hybride offensif et défensif.** Avec 500 PM, le Sage peut enchaîner *Multisoin* et *Météore* selon les besoins du groupe. Ses soins magiques renforcent aussi les dégâts de *Météore*. | Puissance magique 237 → **300**<br>Soins magiques 208 → **300** |
-| Prêtre | **Le meilleur soigneur du jeu.** Ses 400 en soins magiques renforcent aussi ses nouveaux sorts de foudre. Quand l’équipe est en pleine forme, le Prêtre peut frapper tous les ennemis avec *Mégaéclair*. | Puissance magique 0 → **270** |
-| Gladiateur | **La référence en dégâts physiques.** Avec 500 de Force, le Gladiateur excelle contre les boss. Si ses alliés le protègent, il peut sacrifier une partie de sa défense pour augmenter son attaque avec *Coup double*. | PM 41 → **140** |
-| Artiste martial | **Le plus rapide des douze.** Avec 500 d’Agilité, l’Artiste martial peut tenter d’effrayer un groupe avec *Cri de guerre* avant qu’il n’agisse. Son Agilité renforce aussi *Main de dieu*, une technique de griffes. | PM 38 → **130** |
-| Guerrier | **Défenseur de première ligne.** Le Guerrier attire un ennemi avec *Sifflet*, puis utilise *Brise-casque* à la hache pour réduire sa défense. Tous les attaquants physiques en profitent. | PM 86 → **170** |
-| Paladin | **Protecteur du groupe.** Avec 600 PV, le Paladin peut encaisser les coups à la place de ses alliés grâce à *Abnégation*. Une fois le danger passé, il peut céder des PM au soigneur. | Puissance magique 0 → **270**<br>PM 175 → **215** |
-| Armagicien | **Spécialiste des faiblesses élémentaires.** Face à un boss sensible au feu, l’Armagicien peut renforcer les attaques du Gladiateur avec *Pyroforce*. Face à plusieurs groupes, il peut lancer *Supercrame*. | Puissance magique 282 → **320**<br>PM 226 → **260** |
-| Voleur | **Chasseur de butin.** Le Voleur profite de sa vitesse pour tenter *Fauche* à 0 PM avant que ses alliés n’abattent la cible. Une fois l’objet en poche, il peut finir le combat à l’arc. | Adresse 402 → **460**<br>PM 132 → **200** |
-| Ranger | **Archer spécialiste des dégâts de zone.** Le Ranger possède la meilleure Adresse du jeu (520). Avec *Tir de lumière*, il transforme cet avantage en dégâts sur tous les ennemis. | Adresse 500 → **520** |
-| Troubadour | **Contrôle et magie du vent.** Le Troubadour peut distraire un groupe avec *One-man-show*. Il garde ses PM grâce à *Solo d’enfer* sur une cible et réserve *Ultratornade* aux combats contre une foule. | Charme 245 → **300**<br>Puissance magique 161 → **230**<br>PM 179 → **270** |
-| Sommité | **Le Charme comme arme.** La Sommité augmente son Charme avec *Relooking*, puis frappe tous les ennemis avec *Soirée disco*. La danse combine 70 % du Charme et 30 % de la puissance magique. | Charme 300 → **370**<br>Puissance magique 77 → **270**<br>PM 220 → **300** |
+| Mage | **N° 1 en magie offensive.** Le Mage conserve la meilleure puissance magique du jeu. Sa réserve de PM accrue lui permet de tenir ce rôle plus longtemps face aux boss. | Puissance magique 400 → **440**<br>PM 364 → **400** |
+| Sage | **Hybride offensif et défensif.** En fin de jeu, le Sage a autant de puissance magique que de soins magiques. Il peut épauler le Mage ou prendre le relais du Prêtre d’un tour à l’autre. | Puissance magique 237 → **300**<br>Soins magiques 208 → **300** |
+| Prêtre | **Meilleur soigneur du jeu.** Les soins magiques du Prêtre renforcent aussi sa magie de foudre. Il peut désormais infliger de sérieux dégâts sans sacrifier sa spécialité. | Puissance magique 0 → **270** |
+| Gladiateur | **La référence du DPS physique.** Le Gladiateur garde la Force la plus élevée du jeu. Ses PM supplémentaires lui permettent d’enchaîner ses techniques les plus coûteuses dans les combats prolongés. | PM 41 → **140** |
+| Artiste martial | **DPS physique rapide.** L’Artiste martial garde l’avantage en vitesse. Son Agilité lui permet souvent d’agir en premier et renforce désormais certaines de ses attaques. | PM 38 → **130** |
+| Guerrier | **Combattant de première ligne.** Le Guerrier combine une Force élevée et la meilleure Vitalité du jeu. Avec presque le double de PM, il alterne plus longtemps entre protection et attaque. | PM 86 → **170** |
+| Paladin | **Protecteur de l’équipe.** Avec la plus grande réserve de PV du jeu, le Paladin encaisse les coups pour ses alliés. Sa magie renforcée valorise aussi les sorts offensifs hérités des autres vocations. | Puissance magique 0 → **270**<br>PM 175 → **215** |
+| Armagicien | **Soutien offensif.** L’Armagicien aide ses alliés à exploiter les faiblesses élémentaires. Sa magie renforcée lui permet aussi de contribuer davantage aux dégâts du groupe. | Puissance magique 282 → **320**<br>PM 226 → **260** |
+| Voleur | **Spécialiste du butin.** Le Voleur gagne en Adresse, ce qui améliore ses chances de vol et les dégâts de certaines attaques à distance. Il reste utile une fois le butin en poche. | Adresse 402 → **460**<br>PM 132 → **200** |
+| Ranger | **DPS à distance.** Le Ranger possède la meilleure Adresse du jeu. Ses attaques en profitent davantage, ce qui en fait une alternative solide au Gladiateur, surtout contre les groupes. | Adresse 500 → **520** |
+| Troubadour | **Soutien polyvalent.** Le Troubadour peut soigner ses alliés et gêner les ennemis. Grâce aux gains de Charme et de puissance magique, il contribue davantage aux dégâts entre deux tours de soutien. | Charme 245 → **300**<br>Puissance magique 161 → **230**<br>PM 179 → **270** |
+| Sommité | **Spécialiste des dégâts de zone.** La Sommité tire désormais sa puissance offensive de son Charme et de sa magie. Elle excelle contre les groupes et peut aussi assurer les soins d’appoint. | Charme 300 → **370**<br>Puissance magique 77 → **270**<br>PM 220 → **300** |
 
 Ces valeurs comparent la version européenne d’origine et la build 64, avant bonus d’équipement, de graines et de compétences. Les niveaux des vocations restent indépendants.
