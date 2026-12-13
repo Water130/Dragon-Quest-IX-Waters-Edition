@@ -1,10 +1,19 @@
-# Water's Edition · v0.10.0-beta.1
+# Water's Edition · v0.10.0-beta.4
 
-[English](README.md)　·　[Français](FRANCAIS.md) · **Build 64** · Depuis / Since `v0.9-beta` (build 56)
+[English](README.md)　·　[Français](FRANCAIS.md) · **Build 69** · Depuis / Since `v0.10.0-beta.1` (build 64)
 
 ## Français
 
-Cette version regroupe les builds 57 à 64. Applique une seule fois le nouveau patch à ta copie européenne d’origine.
+Les builds 65 à 69 sont incluses. Applique une seule fois le nouveau patch à ta copie européenne d’origine.
+
+| Build | Changements |
+| --- | --- |
+| 69 | Les parchemins disparaissent une fois toutes les recettes du livre apprises, y compris sur une partie existante. Corrections des déplacements en combat et des gains d’EXP. L’assistant propose melonDS 1.1 en mode **très expérimental**. DeSmuME reste recommandé. |
+| 68 | Le R rouge de la quête 001 apparaît après sa première réussite. Les dix sorts ajoutés ont une icône. Les mains nues se distinguent de l’Artiste martial. Les places 5 et 6 et les invités comptent dans les enchaînements, plafonnés à ×2. |
+| 67 | Le journal affiche les six personnages. Les PV s’affichent lors des dégâts dans les marais. Ajout d’icônes aux sorts et aptitudes de vocation. |
+| 65–66 | Mention Water’s Edition sur l’écran titre et affichage deux fois plus rapide des dialogues à vitesse normale. |
+
+### Historique · builds 57 à 64
 
 | Build | Changements |
 | --- | --- |
@@ -20,7 +29,16 @@ Cette version regroupe les builds 57 à 64. Applique une seule fois le nouveau p
 
 ## English
 
-This release combines builds 57 through 64. Apply the new patch once to your original European dump.
+This release combines builds 65 through 69. Apply the new patch once to your original European dump.
+
+| Build | Changes |
+| --- | --- |
+| 69 | Bookshelf scrolls disappear once every recipe in the book is known, including on existing saves. Fixed battle movement and EXP rewards. Setup adds **highly experimental** melonDS 1.1 support. DeSmuME remains recommended. |
+| 68 | Quest 001 shows a red R after its first clear. All ten custom spells have icons. Fisticuffs and Martial Artist have distinct symbols. Party slots 5 and 6 and story guests count toward combos. The multiplier caps at ×2. |
+| 67 | The adventure log shows all six members. HP is visible when taking marsh damage. Spells and vocation skills gain icons. |
+| 65–66 | The title screen shows Water’s Edition. Normal dialogue text appears twice as fast. |
+
+### Previous builds · 57 to 64
 
 | Build | Changes |
 | --- | --- |

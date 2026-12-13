@@ -4,7 +4,7 @@
 
 <p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a></p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.1/Waters-Edition-Setup-v0.10.0-beta.1.html"><strong>Download Windows setup</strong></a>　✦　<a href="INSTALL.md#english">Install guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations and spells</a>　✦　<a href="CHANGELOG.md#english">Changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.4/Waters-Edition-Setup-v0.10.0-beta.4.html"><strong>Download Windows setup</strong></a>　✦　<a href="INSTALL.md#english">Install guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations and spells</a>　✦　<a href="CHANGELOG.md#english">Changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six adventurers, twelve vocations
 
@@ -13,9 +13,14 @@ Lead a party of six and explore all twelve vocations in a single playthrough. In
 <p align="center"><img src="media/en-battle.png" width="31%" alt="Six members in the battle command menu"> <img src="media/en-shop.png" width="31%" alt="Weapon icons in a shop"> <img src="media/en-shirt.png" width="31%" alt="Six defence comparisons before buying a shirt"></p>
 <p align="center"><em>Six in battle　·　Equipment thumbnails　·　Sellma’s shop</em></p>
 
-> **Beta v0.10.0-beta.1 · Build 64 · Windows x64**
->
-> Open the [setup assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.1/Waters-Edition-Setup-v0.10.0-beta.1.html) in Chrome or Edge. Choose your original European DQIX `.nds` (YDQP, rev 0) and the [official DeSmuME ZIP](https://github.com/TASEmulators/desmume/releases/download/release_0_9_13/desmume-0.9.13-win64.zip). The assistant patches a copy and sets up 8 MiB locally. [Three steps and manual setup](INSTALL.md#english).
+> **Beta v0.10.0-beta.4 · Build 69 · Windows x64**
+
+**[Windows setup](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.4/Waters-Edition-Setup-v0.10.0-beta.4.html) · DeSmuME 0.9.13 recommended.** Open the HTML file in Chrome or Edge. Supply your original European DQIX dump (`.nds`, YDQP, rev 0) and the official emulator ZIP linked in the assistant. It patches a local copy and sets up 8 MiB. [Installation guide](INSTALL.md#english).
+
+> [!WARNING]
+> **melonDS 1.1 is highly experimental.** Test it with a new game or a spare copy of your save. Freezes and lost progress are possible. The assistant adapts a separate copy of melonDS for this mod. [Read the limitations](INSTALL.md#melonds-en).
+
+**New in build 69.** The scroll above a bookshelf disappears once you know every recipe in the book. Battle fixes cover movement and EXP rewards. [All changes since build 64](CHANGELOG.md#english).
 
 ## How does it compare?
 
@@ -76,13 +81,13 @@ Larger parties can encounter more monsters at once. With five adventurers, an ar
 2. **Take the elevator** left of the counter. Each of the 23 special guests has an individual goal and an alternative reputation threshold. All become available by 1,000 points. Their gift requirements still apply.
 3. **Talk to Sellma**, decline Wi-Fi and accept offline shopping. Six offers rotate every 20 wins. At 1,000 reputation all 512 items can appear in the rotation.
 
-The **64 extra quests** retain their prerequisites. A red R appears next to the blue exclamation mark when a completed quest is available again. A scroll marks shelves with recipes. A sparkle marks loot in pots, barrels and wardrobes.
+The **64 extra quests** retain their prerequisites. A red R appears next to the blue exclamation mark when a completed quest is available again. A scroll marks books that still have a recipe to teach you. A sparkle marks loot in pots, barrels and wardrobes.
 
 ## Before you start
 
 Keep an independent backup of your original save. **The original game cannot directly load the extended six-member save.** After updating, choose *Continue* on the title screen. Avoid old emulator states.
 
-Targeted tests in English and French covered menus, battles and purchases for the sixth party member. A full story and grotto playthrough is still pending. [Report an issue](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) with the location, vocation, party size and steps to reproduce it. Keep ROMs and saves private.
+Targeted DeSmuME tests in English and French covered menus, battles and purchases for the sixth party member. A full story and grotto playthrough is still pending. [Report an issue](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) with the location, vocation, party size and steps to reproduce it. Keep ROMs and saves private.
 
 ---
 

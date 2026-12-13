@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b></p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.1/Waters-Edition-Setup-v0.10.0-beta.1.html"><strong>Télécharger l’assistant Windows</strong></a>　✦　<a href="INSTALL.md#français">Guide d’installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.4/Waters-Edition-Setup-v0.10.0-beta.4.html"><strong>Télécharger l’assistant Windows</strong></a>　✦　<a href="INSTALL.md#français">Guide d’installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six aventuriers, douze vocations
 
@@ -13,9 +13,14 @@ Et si tu pouvais explorer les douze vocations en une seule aventure ? Dans **Wat
 <p align="center"><img src="media/fr-battle.png" width="31%" alt="Les six combattants face aux squelettes"> <img src="media/fr-shop.png" width="31%" alt="Miniatures des équipements en boutique"> <img src="media/fr-shirt.png" width="31%" alt="Défense des six membres avant achat à la VPC"></p>
 <p align="center"><em>Le combat à six　·　Les armes en boutique　·　La boutique de Vanda</em></p>
 
-> **Bêta v0.10.0-beta.1 · Build 64 · Windows x64**
->
-> Ouvre [l’assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.1/Waters-Edition-Setup-v0.10.0-beta.1.html) dans Chrome ou Edge. Choisis ta ROM européenne d’origine au format `.nds` (YDQP, rév. 0) et le [ZIP officiel de DeSmuME](https://github.com/TASEmulators/desmume/releases/download/release_0_9_13/desmume-0.9.13-win64.zip). L’assistant applique le patch sur une copie et configure les 8 Mio sur ton PC. [Les trois étapes et l’installation manuelle](INSTALL.md#français).
+> **Bêta v0.10.0-beta.4 · Build 69 · Windows x64**
+
+**[Installation Windows](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.4/Waters-Edition-Setup-v0.10.0-beta.4.html) · DeSmuME 0.9.13 recommandé.** Ouvre le fichier HTML dans Chrome ou Edge. Fournis ta copie européenne d’origine de DQIX (`.nds`, YDQP, rév. 0) et le ZIP officiel proposé. L’assistant prépare une copie locale du jeu et configure les 8 Mio. [Guide d’installation](INSTALL.md#français).
+
+> [!WARNING]
+> **melonDS 1.1 est très expérimental.** Réserve cette option aux tests, avec une nouvelle partie ou une copie de ta sauvegarde. Des blocages et des pertes de progression restent possibles. L’assistant adapte une copie de melonDS pour ce mod. [Précautions et limites](INSTALL.md#melonds-fr).
+
+**Nouveautés de la build 69.** Le parchemin d’une bibliothèque disparaît quand tu connais toutes les recettes du livre. Les correctifs de combat concernent les déplacements et la distribution d’EXP. [Tous les changements depuis la build 64](CHANGELOG.md#français).
 
 ## Du jeu d’origine à Water’s Edition
 
@@ -76,13 +81,13 @@ Chérubelle et ses environs gardent leur difficulté d’origine. Dès la régio
 2. **Prends l’ascenseur** à gauche du comptoir pour voir les invités spéciaux. Chacun des 23 invités possède un objectif et un seuil de réputation alternatif. À 1 000 points, tous sont accessibles. Les conditions de leurs cadeaux restent en vigueur.
 3. **Parle à Vanda**, refuse le Wi-Fi et accepte la vente hors ligne. Ses six offres changent toutes les 20 victoires. À 1 000 points, les 512 références peuvent entrer dans la rotation.
 
-Les **64 quêtes additionnelles** conservent leurs prérequis. Le point d’exclamation bleu reçoit un petit R rouge quand une quête terminée redevient disponible. Un parchemin signale les étagères de recettes et une étincelle indique le butin encore présent dans les pots, tonneaux et armoires.
+Les **64 quêtes additionnelles** conservent leurs prérequis. Le point d’exclamation bleu reçoit un petit R rouge quand une quête terminée redevient disponible. Un parchemin signale les livres qui contiennent encore une recette à apprendre et une étincelle indique le butin encore présent dans les pots, tonneaux et armoires.
 
 ## Avant de partir
 
 Garde une copie séparée de ta sauvegarde d’origine. **Une sauvegarde étendue à six ne se recharge pas directement dans le jeu d’origine.** Après une mise à jour, choisis *Continuer* depuis le titre. Évite les anciens états instantanés.
 
-Les tests ciblés couvrent notamment les menus, les combats et l’achat pour le sixième membre en français et en anglais. La campagne et les antres restent à vérifier intégralement. [Décrire un problème](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) en indiquant la zone, la vocation, le nombre de membres et les étapes. Garde tes sauvegardes et ta ROM en privé.
+Sur DeSmuME, les tests ciblés couvrent notamment les menus, les combats et l’achat pour le sixième membre en français et en anglais. La campagne et les antres restent à vérifier intégralement. [Décrire un problème](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) en indiquant la zone, la vocation, le nombre de membres et les étapes. Garde tes sauvegardes et ta ROM en privé.
 
 ---
 
