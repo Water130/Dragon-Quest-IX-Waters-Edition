@@ -2,93 +2,93 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a></p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.0">v0.11.0 · Build 126</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.4/Waters-Edition-Setup-v0.10.0-beta.4.html"><strong>Download Windows setup</strong></a>　✦　<a href="INSTALL.md#english">Install guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations and spells</a>　✦　<a href="CHANGELOG.md#english">Changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-Setup-v0.11.0.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
-# Six adventurers, twelve vocations
+# Six heroes. Twelve vocations.
 
-Lead a party of six and explore all twelve vocations in a single playthrough. In **Water’s Edition**, each adventurer keeps their spells and skills when changing vocations. All six can fight, earn experience and try on equipment in shops. Story guests can still join you without taking up a party slot.
+Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. Pair a Priest with a Sage to heal two allies with one spell and call down meteors on the next turn. **Water’s Edition** lets you bring all twelve vocations into the same battle, with room for story guests alongside your six heroes.
 
-<p align="center"><img src="media/en-battle.png" width="31%" alt="Six members in the battle command menu"> <img src="media/en-shop.png" width="31%" alt="Weapon icons in a shop"> <img src="media/en-shirt.png" width="31%" alt="Six defence comparisons before buying a shirt"></p>
-<p align="center"><em>Six in battle　·　Equipment thumbnails　·　Sellma’s shop</em></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
+<p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-> **Beta v0.10.0-beta.4 · Build 69 · Windows x64**
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-Setup-v0.11.0.html)** · Open the downloaded HTML file in Chrome or Edge. Supply your own unmodified European DQIX game (YDQP, revision 0) and the official emulator ZIP. The [assistant](INSTALL.md#english) prepares a separate 8 MiB setup for **DeSmuME 0.9.13** or **melonDS 1.1**.
 
-**[Windows setup](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.4/Waters-Edition-Setup-v0.10.0-beta.4.html) · DeSmuME 0.9.13 recommended.** Open the HTML file in Chrome or Edge. Supply your original European DQIX dump (`.nds`, YDQP, rev 0) and the official emulator ZIP linked in the assistant. It patches a local copy and sets up 8 MiB. [Installation guide](INSTALL.md#english).
+**Coming from build 69?** Back up your in-game save, use the original game file for the update and choose *Continue*. Keep old emulator states out of the new installation. [Read the full build 70–126 changelog →](CHANGELOG.md#english)
 
-> [!WARNING]
-> **melonDS 1.1 is highly experimental.** Test it with a new game or a spare copy of your save. Freezes and lost progress are possible. The assistant adapts a separate copy of melonDS for this mod. [Read the limitations](INSTALL.md#melonds-en).
+## Two vocations, one character
 
-**New in build 69.** The scroll above a bookshelf disappears once you know every recipe in the book. Battle fixes cover movement and EXP rewards. [All changes since build 64](CHANGELOG.md#english).
+<p align="center"><img src="media/en-journal.png" width="31%" alt="Adventure Log showing both levels for each of the six heroes"> <img src="media/en-pair.png" width="31%" alt="Warrior and Paladin in the vocation menu"> <img src="media/en-mage.png" width="31%" alt="Mage attributes and wand bonus"></p>
+<p align="center"><em>Check both levels in the log　·　Swap roles　·　Find your favoured weapon</em></p>
 
-## How does it compare?
+Choose a secondary with **Jack’s Knack** or at **Alltrades Abbey** once Jack returns. Both vocations grant their equipment options and passives. When a coup de grâce is ready, you have **two moves and one shared charge**.
 
-| Original · 4 members | Water’s Edition · 6 members |
+- **Warrior / Paladin** draws attacks, takes less physical damage and protects the whole party against area spells and breath attacks.
+- **Martial Artist / Gladiator** can counter after a dodge and cuts through an enemy’s Defence on single-target attacks.
+- **Thief / Ranger** can steal both items at once, then switch to a bow for accurate ranged damage.
+- **Mage / Armamentalist** combines the highest Magical Might with a physical damage bonus based on that stat.
+- **Priest / Sage** keeps the strongest healing, shares half a single-target heal with a wounded ally and resists spell seals and confusion.
+- **Minstrel / Luminary** extends buffs and uses Charm both to deal damage and to make enemies lose turns.
+
+You can mix the pairs freely. **Weapon bonuses stack.** Try a Mage/Sage with a wand for +10% to attacks and offensive spells. Healing stays unchanged.
+
+[Compare all twelve passives, weapon trees, extra equipment, spells and level 99 stats →](VOCATIONS-EN.md)
+
+## Two levels after one battle
+
+<p align="center"><img src="media/en-battle.png" width="31%" alt="All six heroes in combat"> <img src="media/en-growth.png" width="31%" alt="Green and blue EXP bars for each hero"> <img src="media/en-level.png" width="31%" alt="Stat gains when the secondary Paladin levels up"></p>
+<p align="center"><em>Command all six　·　Earn EXP in both vocations　·　See the stats you actually gain</em></p>
+
+Your primary keeps **100% of its EXP**. The secondary earns another **50%** and adds **25% of its natural stats** at its own level. Green and blue bars show every level crossed. Each vocation earns **450 skill points** by level 99. Press **L/R** to switch trees between vocations. A level 10 vocation can put 28 points into one tree and a level 50 vocation can reach 100. Reset a single tree for free to try another build.
+
+Learned spells carry over. The ten added spells include **Kazap**, **Meteor Shower** and **Meteor**. The battle menu sorts attacks before debuffs, healing and buffs. Seven abilities fit on each page, with coloured icons for their origin.
+
+> **Spell tip for build 126** · Make the teaching vocation primary before reaching Sage 46 and 72, Mage 66 or Priest 68. Four spells require those primary level-ups. [See the marked spells →](VOCATIONS-EN.md#spells)
+
+## What changes from the original?
+
+| Original game | Water’s Edition |
 | :---: | :---: |
-| <img src="media/en-original-menu.png" width="300" alt="Four party panels in the original"> | <img src="media/en-entry.png" width="300" alt="Six panels and color vocation icons"> |
-| Four panels on the upper screen | Six panels showing HP, MP and vocation |
-| <img src="media/en-original-bag.png" width="300" alt="Names and quantities in the original bag"> | <img src="media/en-bag.png" width="300" alt="The same items with thumbnails"> |
-| Names and quantities | Small illustrations beside item names |
+| <img src="media/en-original-menu.png" width="300" alt="Original four-member menu"> | <img src="media/en-entry.png" width="300" alt="Six character panels with two levels each"> |
+| Four adventurers, one active vocation each | Six adventurers, two active vocations each |
+| <img src="media/en-original-bag.png" width="300" alt="Original item list"> | <img src="media/en-bag.png" width="300" alt="Items with illustrations"> |
+| Item names and quantities | Illustrated items and equipment |
 
-*In-game captures. The original game uses a four-member test copy. The two versions resume in different locations.*
+*In-game captures from separate test saves. The trailer includes staged battles and footage from earlier builds.*
 
 | | Original | Water’s Edition |
 | --- | --- | --- |
-| Changing vocation | Spells tied to the active vocation | Learned spells carry over |
-| Skill points per vocation | 154 at level 65, 200 at level 99 | First points at level 2, 300 by level 65 |
-| Experience | Standard EXP | +50% on individual battle EXP, animated gauges and original fanfare |
-| Loot and stealing | Half-Inch capped at 50% | Eligible drop, Half-Inch and automatic steal rolls doubled. Half-Inch cap raised to 100% |
-| Inn and DQVC | Local encounters and online services | Reputation, visitors and rotating offline stock |
-| Alchemy | Return to the inn | Open Misc. → Alchemy once unlocked at the inn |
+| Skills | 200 points per vocation at 99 | 450 per vocation, 900 per pair |
+| Spells | Tied to the current vocation | Keep learned spells when switching |
+| Battle EXP | Standard share | Double the individual reward, about triple for metal slimes |
+| Half-Inch | 50% cap | Separate chances for both slots, up to 100% each |
+| Inn and shopping | Local encounters and Wi-Fi | Solo reputation, visitors and a permanent offline catalogue |
+| Alchemy | Return to the inn | Open the Krak Pot in the field once unlocked |
 
-## A role for every vocation
+### Battles and loot
 
-The Gladiator still sets the standard for physical damage, but you now have more ways to build your party. The Ranger uses Deftness for ranged DPS, the Martial Artist turns Agility into fast, powerful attacks and the Luminary draws on Charm to take on groups.
+Angel Falls and its region keep their original difficulty. From **Stornway** onward the boost persists through dungeons, grottoes and reloads. Regular enemies gain 50% HP. Bosses get **2.5× HP, 2× Attack and Defence and 1.5× spell power**. Metal slimes keep their original HP. [Full multipliers](CHANGELOG.md#enemy-balance)
 
-The last column compares **level 99** base stats before equipment, seeds and skill bonuses.
+**Half-Inch** rolls separately for common and rare items. Miss one and you can try again for that item. Each eligible defeated regular enemy still gets a drop roll, even if you stole both items. Base chances for drops, Half-Inch and the Thief’s scroll are doubled. The bestiary helps you find the new regional alchemy materials.
 
-| Vocation | Playstyle | Original → Water’s Edition |
-| --- | --- | --- |
-| Mage | **Top offensive caster.** The Mage still has the highest Magical Might in the game. A larger MP pool keeps the damage coming through long boss fights. | Magical Might 400 → **440**<br>MP 364 → **400** |
-| Sage | **Offence and defence in equal measure.** The Sage now has equal Magical Might and Magical Mending at level 99. Depending on what the party needs, the Sage can back up the Mage or take over healing from the Priest. | Magical Might 237 → **300**<br>Magical Mending 208 → **300** |
-| Priest | **The best healer in the game.** The Priest still leads in Magical Mending. That same stat now powers lightning magic, so a healing build can also deal damage when the party is healthy. | Magical Might 0 → **270** |
-| Gladiator | **The benchmark for physical DPS.** The Gladiator still leads in Strength. Extra MP lets this heavy hitter keep using powerful techniques in longer fights. | MP 41 → **140** |
-| Martial Artist | **Fast physical DPS.** The Martial Artist remains the fastest of the twelve. Agility helps this fighter act early in the turn and now adds damage to several techniques. | MP 38 → **130** |
-| Warrior | **Frontline fighter.** The Warrior combines high Strength with the best Resilience in the game. Nearly twice as much MP makes it easier to keep protecting allies and dealing damage in long fights. | MP 86 → **170** |
-| Paladin | **Party protector.** The Paladin still has the most HP to absorb hits for allies. Higher Magical Might also makes offensive spells learned in other vocations more effective. | Magical Might 0 → **270**<br>MP 175 → **215** |
-| Armamentalist | **Offensive support.** The Armamentalist helps physical attackers exploit elemental weaknesses. Higher Magical Might also makes this vocation a stronger attacker in its own right. | Magical Might 282 → **320**<br>MP 226 → **260** |
-| Thief | **Loot specialist.** Higher Deftness improves the Thief’s chances of stealing and boosts ranged damage. The Thief stays useful even after securing the loot. | Deftness 402 → **460**<br>MP 132 → **200** |
-| Ranger | **Ranged DPS.** The Ranger has the highest Deftness in the game. With more damage now scaling off that stat, the Ranger is a strong alternative to the Gladiator, especially against groups. | Deftness 500 → **520** |
-| Minstrel | **Versatile support.** The Minstrel can heal allies and disrupt enemies. Higher Charm and Magical Might make attacking more rewarding whenever the party needs less support. | Charm 245 → **300**<br>Magical Might 161 → **230**<br>MP 179 → **270** |
-| Luminary | **Area damage specialist.** The Luminary now draws on both Charm and Magical Might to deal damage. This makes the vocation particularly strong against groups while leaving room for backup healing. | Charm 300 → **370**<br>Magical Might 77 → **270**<br>MP 220 → **300** |
+## Discover the old online content solo
 
-**Build your own pairs.** Characters keep the spells and abilities they learn when they change vocation. Pick the active vocation that fills the gap in your party.
+<p align="center"><img src="media/en-map.png" width="31%" alt="World map showing quests by area"> <img src="media/en-reputation.png" width="31%" alt="Reputation badge, visitors and VIPs"> <img src="media/en-vpc.png" width="31%" alt="Six equipment comparisons in the offline DQVC catalogue"></p>
+<p align="center"><em>Find side quests　·　Grow your inn　·　Compare gear before buying</em></p>
 
-[See all six pairs, skill trees before and after, twelve zero-MP signatures, damage formulas and ten spells →](VOCATIONS-EN.md)
+1. **Check the map.** Track available, accepted and turn-in quests in places you’ve visited. A red **R** marks a repeatable quest after the first completion. The **64 extra quests** retain their story requirements.
+2. **Highlight Misc. → Profile Settings.** Existing progress counts towards reputation. Talk to travellers for treasure maps without recruiting them. Take the lift left of the inn counter to meet the **23 special guests** as they unlock.
+3. **Talk to Sellma.** Decline Wi-Fi, then accept offline shopping. Unlock **512 items over 12 ranks** and keep everything you unlock in the catalogue. Use X/Y for categories and L/R for pages. From rank 11, prices drop by 10%.
 
-## Encounters for a larger party
+Look for scrolls on bookshelves with new recipes and sparkles on containers with loot. Save on the road and use **Misc. → Alchemy** after unlocking the Krak Pot. Monsters leave the party alone while you craft.
 
-Angel Falls and the surrounding area keep their original difficulty. From the Stornway region onward, enemies have **50% more HP** and **20% more attack, defence and agility**. Enemies with limited MP also gain 20% more MP. The base damage and healing of enemy spells increase by 20%. These changes depend on the region and apply even to smaller parties.
+## Compatibility
 
-Larger parties can encounter more monsters at once. With five adventurers, an area can have one extra enemy per encounter, up to six in total. With six adventurers, it can have two extra enemies, up to seven. Boss encounters keep their original group sizes.
+Build 126 fixes a battle formation refresh that could leave the last two heroes out of the fight. We reproduced the problem and verified the fix on both emulators. The guided **melonDS 1.1 Water 8 MiB** run covered **56 maps, 61 visits and 122 menu cycles** with six heroes and a guest, using software rendering with JIT off. Some story sequences and generated grottoes remain untested.
 
-## The Quester’s Rest in solo play
-
-<p align="center"><img src="media/en-inn.png" width="31%" alt="Visitors in the lounge"> <img src="media/en-reputation.png" width="31%" alt="Inn reputation in Misc."> <img src="media/en-vpc.png" width="31%" alt="Offline DQVC catalogue"></p>
-
-1. **Check reputation** by highlighting *Misc. → Profile Settings*. Existing progress counts. One traveller arrives every 15 points. You can talk to them for treasure maps without recruiting them.
-2. **Take the elevator** left of the counter. Each of the 23 special guests has an individual goal and an alternative reputation threshold. All become available by 1,000 points. Their gift requirements still apply.
-3. **Talk to Sellma**, decline Wi-Fi and accept offline shopping. Six offers rotate every 20 wins. At 1,000 reputation all 512 items can appear in the rotation.
-
-The **64 extra quests** retain their prerequisites. A red R appears next to the blue exclamation mark when a completed quest is available again. A scroll marks books that still have a recipe to teach you. A sparkle marks loot in pots, barrels and wardrobes.
-
-## Before you start
-
-Keep an independent backup of your original save. **The original game cannot directly load the extended six-member save.** After updating, choose *Continue* on the title screen. Avoid old emulator states.
-
-Targeted DeSmuME tests in English and French covered menus, battles and purchases for the sixth party member. A full story and grotto playthrough is still pending. [Report an issue](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) with the location, vocation, party size and steps to reproduce it. Keep ROMs and saves private.
+[Setup and file checks](INSTALL.md#english) · [Report an issue](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Keep game files and saves private.
 
 ---
 
-An unofficial fan project by **Water**, unaffiliated with Square Enix, Level-5 or Nintendo. Bring your own game and emulator. [Credits and file verification](INSTALL.md).
+An unofficial fan project by **Water**, unaffiliated with Square Enix, Level-5 or Nintendo. [Credits](INSTALL.md)

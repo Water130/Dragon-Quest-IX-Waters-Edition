@@ -2,93 +2,93 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b></p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.0">v0.11.0 · Build 126</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.4/Waters-Edition-Setup-v0.10.0-beta.4.html"><strong>Télécharger l’assistant Windows</strong></a>　✦　<a href="INSTALL.md#français">Guide d’installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-Setup-v0.11.0.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
-# Six aventuriers, douze vocations
+# Six héros, douze vocations
 
-Et si tu pouvais explorer les douze vocations en une seule aventure ? Dans **Water’s Edition**, chacun de tes six héros peut explorer deux vocations complémentaires et conserver ce qu’il a appris. Le sixième membre peut choisir sa cible, acheter son équipement et recevoir ses points d’expérience comme le premier. Les invités du scénario gardent leur place à part.
+Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dégâts à l’épée. Avec un Prêtre/Sage, soigne deux alliés d’un seul sort puis fais pleuvoir les météorites au tour suivant. Dans **Water’s Edition**, les douze vocations peuvent participer au même combat. Les invités de l’histoire gardent leur place aux côtés de tes six héros.
 
-<p align="center"><img src="media/fr-battle.png" width="31%" alt="Les six combattants face aux squelettes"> <img src="media/fr-shop.png" width="31%" alt="Miniatures des équipements en boutique"> <img src="media/fr-shirt.png" width="31%" alt="Défense des six membres avant achat à la VPC"></p>
-<p align="center"><em>Le combat à six　·　Les armes en boutique　·　La boutique de Vanda</em></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
+<p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-> **Bêta v0.10.0-beta.4 · Build 69 · Windows x64**
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-Setup-v0.11.0.html)** · Ouvre le fichier HTML dans Chrome ou Edge. Fournis ta copie européenne d’origine de DQIX (YDQP, révision 0) et le ZIP officiel de l’émulateur. [L’assistant](INSTALL.md#français) prépare une installation séparée de **DeSmuME 0.9.13** ou de **melonDS 1.1** avec 8 Mio.
 
-**[Installation Windows](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.10.0-beta.4/Waters-Edition-Setup-v0.10.0-beta.4.html) · DeSmuME 0.9.13 recommandé.** Ouvre le fichier HTML dans Chrome ou Edge. Fournis ta copie européenne d’origine de DQIX (`.nds`, YDQP, rév. 0) et le ZIP officiel proposé. L’assistant prépare une copie locale du jeu et configure les 8 Mio. [Guide d’installation](INSTALL.md#français).
+**Tu viens de la v69 ?** Fais une copie de ton journal, applique la mise à jour au jeu d’origine et choisis *Continuer*. Évite de recharger un ancien état instantané de l’émulateur. [Voir tous les changements de la v70 à la v126 →](CHANGELOG.md#français)
 
-> [!WARNING]
-> **melonDS 1.1 est très expérimental.** Réserve cette option aux tests, avec une nouvelle partie ou une copie de ta sauvegarde. Des blocages et des pertes de progression restent possibles. L’assistant adapte une copie de melonDS pour ce mod. [Précautions et limites](INSTALL.md#melonds-fr).
+## Deux vocations par personnage
 
-**Nouveautés de la build 69.** Le parchemin d’une bibliothèque disparaît quand tu connais toutes les recettes du livre. Les correctifs de combat concernent les déplacements et la distribution d’EXP. [Tous les changements depuis la build 64](CHANGELOG.md#français).
+<p align="center"><img src="media/fr-journal.png" width="31%" alt="Journal avec les deux niveaux des six héros"> <img src="media/fr-pair.png" width="31%" alt="Guerrier et Paladin dans le menu Reconversion"> <img src="media/fr-mage.png" width="31%" alt="Caractéristiques du Mage et bonus à la baguette"></p>
+<p align="center"><em>Consulte les deux niveaux　·　Permute les vocations　·　Choisis ton arme de prédilection</em></p>
 
-## Du jeu d’origine à Water’s Edition
+Choisis ta secondaire avec **Reconversion** ou à **l’Abbaye des Vocations** après le retour du père Blaise. Tu bénéficies des équipements et des passifs des deux vocations. Lorsque le coup de grâce est prêt, tu choisis entre **deux techniques pour une seule charge**.
 
-| Jeu d’origine · 4 membres | Water’s Edition · 6 membres |
+- **Guerrier / Paladin** attire les attaques, encaisse mieux les dégâts physiques et protège le groupe des sorts de zone et des souffles.
+- **Artiste martial / Gladiateur** peut riposter après une esquive et ignore une partie de la défense adverse quand il frappe une cible.
+- **Voleur / Ranger** peut dérober deux objets d’un coup, puis passer à l’arc pour frapper à distance avec précision.
+- **Mage / Armagicien** associe la meilleure puissance magique du jeu à un bonus de dégâts physiques calculé sur cette caractéristique.
+- **Prêtre / Sage** reste le meilleur soigneur, partage la moitié d’un soin monocible avec un allié blessé et résiste à l’antimagie et à la confusion.
+- **Troubadour / Sommité** prolonge les améliorations du groupe et utilise son charme pour infliger des dégâts ou faire perdre un tour aux ennemis.
+
+Les associations sont libres. **Les bonus d’armes se cumulent.** Un Mage/Sage équipé d’une baguette gagne 10 % de dégâts sur ses attaques et ses sorts offensifs. Les soins restent inchangés.
+
+[Comparer les douze passifs, les arbres, les armes supplémentaires, les sorts et les stats au niveau 99 →](VOCATIONS.md)
+
+## Deux vocations qui progressent ensemble
+
+<p align="center"><img src="media/fr-battle.png" width="31%" alt="Les six héros en combat"> <img src="media/fr-growth.png" width="31%" alt="Barres d’EXP verte et bleue de chaque héros"> <img src="media/fr-level.png" width="31%" alt="Gains réels quand le Paladin secondaire monte de niveau"></p>
+<p align="center"><em>Commande les six héros　·　Gagne de l’EXP dans les deux vocations　·　Vérifie les gains réels</em></p>
+
+La principale garde **100 % de son EXP**. La secondaire en reçoit **50 % en plus** et apporte **25 % de ses caractéristiques naturelles** à son niveau actuel. Les barres verte et bleue montrent chaque niveau franchi. Chaque vocation gagne **450 points de compétence** au niveau 99. Utilise **L/R** pour passer d’une vocation à l’autre. Tu peux consacrer 28 points à un arbre au niveau 10, puis 100 au niveau 50. Pour essayer une autre spécialisation, réinitialise gratuitement un arbre au choix.
+
+Les sorts appris restent disponibles après une reconversion. **Mégaéclair**, **Pluie de météorites** et **Météore** figurent parmi les dix sorts ajoutés. En combat, les sorts offensifs précèdent les malus, les soins puis les améliorations. Le menu des aptitudes affiche sept techniques par page avec leurs icônes en couleur.
+
+> **À savoir en v126** · Pour apprendre quatre sorts, passe la vocation concernée en principale avant les niveaux 46 et 72 du Sage, 66 du Mage et 68 du Prêtre. [Voir les sorts marqués d’une croix →](VOCATIONS.md#sorts)
+
+## Que change le mod par rapport au jeu d’origine ?
+
+| Jeu d’origine | Water’s Edition |
 | :---: | :---: |
-| <img src="media/fr-original-menu.png" width="300" alt="Quatre fiches dans le menu d’origine"> | <img src="media/fr-entry.png" width="300" alt="Six fiches avec les icônes de vocation colorées"> |
-| Quatre fiches sur l’écran supérieur | Six fiches, avec les PV, les PM et la vocation |
-| <img src="media/fr-original-bag.png" width="300" alt="Sac d’origine avec les noms et quantités"> | <img src="media/fr-bag.png" width="300" alt="Les mêmes objets avec leurs miniatures"> |
-| Noms et quantités | Une miniature à gauche de chaque nom illustré |
+| <img src="media/fr-original-menu.png" width="300" alt="Menu original à quatre"> | <img src="media/fr-entry.png" width="300" alt="Six fiches avec deux niveaux chacune"> |
+| Quatre aventuriers, une vocation active par personne | Six aventuriers, deux vocations actives par personne |
+| <img src="media/fr-original-bag.png" width="300" alt="Sac d’origine"> | <img src="media/fr-bag.png" width="300" alt="Sac illustré"> |
+| Noms et quantités | Objets et équipements illustrés |
 
-*Captures en jeu. La comparaison utilise une copie de test ramenée à quatre membres pour la version d’origine. Le lieu de reprise diffère entre les deux versions.*
+*Captures en jeu sur des sauvegardes de test distinctes. La bande-annonce comprend des combats préparés pour le tournage et des séquences de versions précédentes.*
 
 | | Jeu d’origine | Water’s Edition |
 | --- | --- | --- |
-| Changement de vocation | Les sorts dépendent de la vocation active | Les sorts appris suivent le personnage |
-| Points de compétence par vocation | 154 au niveau 65, 200 au niveau 99 | Premiers gains au niveau 2, 300 au niveau 65 |
-| Progression en combat | EXP habituelle | +50 % sur l’EXP individuelle, jauges animées et fanfare originale |
-| Butin et vol | Fauche plafonnée à 50 % | Jets admissibles doublés pour le butin, Fauche et le vol automatique. Plafond de Fauche à 100 % |
-| Auberge et VPC | Rencontres et services en ligne | Réputation, voyageurs et catalogue tournant en solo |
-| Alchimie | Retour à l’auberge | Raccourci dans Divers après la rencontre avec Al Embic |
+| Compétences | 200 points par vocation au niveau 99 | 450 par vocation, 900 par duo |
+| Sorts | Liés à la vocation active | Conservés après un changement de vocation |
+| EXP de combat | Part habituelle | Gain individuel doublé, environ triplé sur les gluants de métal |
+| Fauche | Plafond de 50 % | Deux essais indépendants, jusqu’à 100 % chacun |
+| Auberge et boutique | Rencontres locales et Wi-Fi | Réputation, voyageurs et catalogue permanent en solo |
+| Alchimie | Retour à l’auberge | Accès depuis le menu une fois l’Alchimarmite débloquée |
 
-## Quel rôle pour chaque vocation ?
+### Combats et butin
 
-Le Gladiateur reste la référence pour les dégâts physiques, mais tu as désormais plusieurs façons de bâtir ton équipe. Le Ranger peut miser sur son Adresse pour tenir le rôle de DPS à distance, l’Artiste martial sur son Agilité pour frapper vite et fort, et la Sommité sur son Charme pour affronter les groupes.
+Chérubelle et sa région gardent leur difficulté d’origine. À partir d’**Ablithia**, le renforcement s’applique aussi dans les donjons, les antres et après rechargement. Les ennemis ordinaires gagnent 50 % de PV. Les boss passent à **×2,5 en PV, ×2 en attaque et défense et ×1,5 pour les sorts**. Les gluants de métal gardent leurs PV d’origine. [Tous les multiplicateurs](CHANGELOG.md#équilibrage-des-ennemis)
 
-La dernière colonne compare les caractéristiques naturelles au **niveau 99**, avant les bonus d’équipement, de graines et de compétences.
+**Fauche** tente séparément l’objet commun et l’objet rare. Si l’un des deux t’échappe, tu peux réessayer pour celui-ci. Chaque ennemi ordinaire vaincu qui peut lâcher du butin conserve son propre tirage, même si tu as volé les deux objets. Les chances de base du butin, de Fauche et du parchemin du Voleur sont doublées. Le bestiaire t’aide à trouver les nouveaux matériaux d’alchimie de chaque région.
 
-| Vocation | Style de jeu | Original → Water’s Edition |
-| --- | --- | --- |
-| Mage | **N° 1 en magie offensive.** Le Mage conserve la meilleure puissance magique du jeu. Sa réserve de PM accrue lui permet de tenir ce rôle plus longtemps face aux boss. | Puissance magique 400 → **440**<br>PM 364 → **400** |
-| Sage | **Hybride offensif et défensif.** En fin de jeu, le Sage a autant de puissance magique que de soins magiques. Il peut épauler le Mage ou prendre le relais du Prêtre d’un tour à l’autre. | Puissance magique 237 → **300**<br>Soins magiques 208 → **300** |
-| Prêtre | **Meilleur soigneur du jeu.** Les soins magiques du Prêtre renforcent aussi sa magie de foudre. Il peut désormais infliger de sérieux dégâts sans sacrifier sa spécialité. | Puissance magique 0 → **270** |
-| Gladiateur | **La référence du DPS physique.** Le Gladiateur garde la Force la plus élevée du jeu. Ses PM supplémentaires lui permettent d’enchaîner ses techniques les plus coûteuses dans les combats prolongés. | PM 41 → **140** |
-| Artiste martial | **DPS physique rapide.** L’Artiste martial garde l’avantage en vitesse. Son Agilité lui permet souvent d’agir en premier et renforce désormais certaines de ses attaques. | PM 38 → **130** |
-| Guerrier | **Combattant de première ligne.** Le Guerrier combine une Force élevée et la meilleure Vitalité du jeu. Avec presque le double de PM, il alterne plus longtemps entre protection et attaque. | PM 86 → **170** |
-| Paladin | **Protecteur de l’équipe.** Avec la plus grande réserve de PV du jeu, le Paladin encaisse les coups pour ses alliés. Sa magie renforcée valorise aussi les sorts offensifs hérités des autres vocations. | Puissance magique 0 → **270**<br>PM 175 → **215** |
-| Armagicien | **Soutien offensif.** L’Armagicien aide ses alliés à exploiter les faiblesses élémentaires. Sa magie renforcée lui permet aussi de contribuer davantage aux dégâts du groupe. | Puissance magique 282 → **320**<br>PM 226 → **260** |
-| Voleur | **Spécialiste du butin.** Le Voleur gagne en Adresse, ce qui améliore ses chances de vol et les dégâts de certaines attaques à distance. Il reste utile une fois le butin en poche. | Adresse 402 → **460**<br>PM 132 → **200** |
-| Ranger | **DPS à distance.** Le Ranger possède la meilleure Adresse du jeu. Ses attaques en profitent davantage, ce qui en fait une alternative solide au Gladiateur, surtout contre les groupes. | Adresse 500 → **520** |
-| Troubadour | **Soutien polyvalent.** Le Troubadour peut soigner ses alliés et gêner les ennemis. Grâce aux gains de Charme et de puissance magique, il contribue davantage aux dégâts entre deux tours de soutien. | Charme 245 → **300**<br>Puissance magique 161 → **230**<br>PM 179 → **270** |
-| Sommité | **Spécialiste des dégâts de zone.** La Sommité tire désormais sa puissance offensive de son Charme et de sa magie. Elle excelle contre les groupes et peut aussi assurer les soins d’appoint. | Charme 300 → **370**<br>Puissance magique 77 → **270**<br>PM 220 → **300** |
+## Retrouve le contenu en ligne en jouant seul
 
-**Compose tes propres binômes.** Chaque personnage conserve les sorts et les compétences appris en changeant de vocation. Tu peux donc choisir sa vocation active selon le rôle qui manque à ton équipe.
+<p align="center"><img src="media/fr-map.png" width="31%" alt="Carte du monde avec les quêtes par zone"> <img src="media/fr-reputation.png" width="31%" alt="Insigne de réputation, voyageurs et invités"> <img src="media/fr-vpc.png" width="31%" alt="Comparaisons des six défenses dans la VPC hors ligne"></p>
+<p align="center"><em>Repère les quêtes　·　Fais grandir l’auberge　·　Compare les équipements avant l’achat</em></p>
 
-[Voir les six binômes, les arbres avant/après, les douze signatures gratuites, les formules et les dix sorts →](VOCATIONS.md)
+1. **Consulte la carte.** Retrouve les quêtes disponibles, acceptées et prêtes à rendre dans les lieux visités. Un **R rouge** signale les quêtes répétables après leur première réussite. Les **64 quêtes additionnelles** conservent leurs prérequis.
+2. **Place le curseur sur Divers → Paramètres de profil.** Ta progression compte déjà dans ta réputation. Parle aux voyageurs pour obtenir des cartes au trésor sans les recruter. Prends l’ascenseur à gauche du comptoir pour rencontrer les **23 invités spéciaux** au fil de leur déblocage.
+3. **Parle à Vanda.** Refuse le Wi-Fi et accepte la vente hors ligne. Les **512 articles répartis sur 12 rangs** restent au catalogue une fois débloqués. Utilise X/Y pour les catégories et L/R pour les pages. Dès le rang 11, tu profites de 10 % de réduction.
 
-## Des rencontres adaptées au groupe
+Un parchemin signale les bibliothèques qui ont encore des recettes à t’apprendre. Un scintillement attire ton attention sur les contenants à fouiller. Sauvegarde en chemin et ouvre l’Alchimarmite depuis le menu après son déblocage. Les monstres te laissent tranquille pendant la fabrication.
 
-Chérubelle et ses environs gardent leur difficulté d’origine. Dès la région d’Ablithia, les ennemis gagnent **50 % de PV** et **20 % en attaque, défense, agilité et PM finis**. La base fixe de leurs sorts et soins augmente aussi de 20 %. Ces bonus dépendent de la région, même avec une petite équipe.
+## Compatibilité
 
-À cinq ou six, les rencontres ordinaires peuvent aussi comporter davantage de monstres. Le plafond de zone augmente de un ou deux, dans la limite de six ou sept ennemis respectivement. Cette règle de densité ne s’applique pas aux boss.
+La v126 corrige un recalcul de formation qui pouvait exclure les deux derniers héros du combat. Le problème a été reproduit et le correctif vérifié sur les deux émulateurs. Le parcours guidé sous **melonDS 1.1 Water 8 Mio** couvre **56 cartes, 61 visites et 122 ouvertures et fermetures du menu** à six avec un invité, en rendu logiciel et JIT désactivé. Certaines séquences de l’histoire et les antres générés restent à tester.
 
-## L’auberge en solo
-
-<p align="center"><img src="media/fr-inn.png" width="31%" alt="Voyageurs à l’auberge"> <img src="media/fr-reputation.png" width="31%" alt="Panneau de réputation dans Divers"> <img src="media/fr-vpc.png" width="31%" alt="Catalogue hors ligne de la VPC"></p>
-
-1. **Consulte ta réputation** en plaçant le curseur sur *Divers → Paramètres de profil*. Ta progression existante compte. Un voyageur arrive tous les 15 points, sans recrutement. Parle-lui pour savoir s’il apporte une carte au trésor.
-2. **Prends l’ascenseur** à gauche du comptoir pour voir les invités spéciaux. Chacun des 23 invités possède un objectif et un seuil de réputation alternatif. À 1 000 points, tous sont accessibles. Les conditions de leurs cadeaux restent en vigueur.
-3. **Parle à Vanda**, refuse le Wi-Fi et accepte la vente hors ligne. Ses six offres changent toutes les 20 victoires. À 1 000 points, les 512 références peuvent entrer dans la rotation.
-
-Les **64 quêtes additionnelles** conservent leurs prérequis. Le point d’exclamation bleu reçoit un petit R rouge quand une quête terminée redevient disponible. Un parchemin signale les livres qui contiennent encore une recette à apprendre et une étincelle indique le butin encore présent dans les pots, tonneaux et armoires.
-
-## Avant de partir
-
-Garde une copie séparée de ta sauvegarde d’origine. **Une sauvegarde étendue à six ne se recharge pas directement dans le jeu d’origine.** Après une mise à jour, choisis *Continuer* depuis le titre. Évite les anciens états instantanés.
-
-Sur DeSmuME, les tests ciblés couvrent notamment les menus, les combats et l’achat pour le sixième membre en français et en anglais. La campagne et les antres restent à vérifier intégralement. [Décrire un problème](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) en indiquant la zone, la vocation, le nombre de membres et les étapes. Garde tes sauvegardes et ta ROM en privé.
+[Installation et vérification des fichiers](INSTALL.md#français) · [Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Garde ta ROM et tes sauvegardes en privé.
 
 ---
 
-Projet de fans non officiel de **Water**, sans affiliation avec Square Enix, Level-5 ou Nintendo. Le dépôt distribue un patch. Le jeu et l’émulateur sont à fournir séparément. [Crédits et vérification des fichiers](INSTALL.md).
+Projet de fans non officiel de **Water**, sans affiliation avec Square Enix, Level-5 ou Nintendo. [Crédits](INSTALL.md)

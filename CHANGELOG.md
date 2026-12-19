@@ -1,14 +1,137 @@
-# Water's Edition · v0.10.0-beta.4
+# Water’s Edition · v0.11.0
 
-[English](README.md)　·　[Français](FRANCAIS.md) · **Build 69** · Depuis / Since `v0.10.0-beta.1` (build 64)
+[English](#english) · [Français](#français) · **Build 126** · Builds 70–126
+
+## English
+
+[Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
+
+**Six characters can now train all twelve vocations together.** Each member can level two jobs at once, use both passives and choose between two coups de grâce. The offline DQVC keeps items unlocked as your reputation grows.
+
+**Updating from build 69** · Apply the new patch once to your unmodified European game. Back up your in-game save and load it from the title screen. Old emulator states may restore code from a previous build.
+
+**Four spells need a primary level-up in build 126.** Make the teaching vocation primary before reaching Sage 46 for Meteor Shower, Mage 66 for Inferno, Priest 68 for Emerald Gale and Sage 72 for Meteor. After learning them you can cast them in any vocation. [Full spell list](VOCATIONS-EN.md#spells)
+
+### Compatibility
+
+**melonDS 1.1 Water for Windows x64** is supported with the **8 MiB** profile, software rendering and JIT disabled. A guided run on this profile covered 61 visits across 56 maps and 122 menu cycles. Checks also included DeSmuME. This coverage leaves some story sequences, quest combinations and generated grottoes untested.
+
+### Changes since v0.10.0-beta.4
+
+| Build | Changes |
+| --- | --- |
+| 125–126 | Battle formation updates preserve the fifth and sixth slots. Dismissing a member and inviting them back at the inn now preserves the party order after saving and reloading. Fixed a stall with a sleeping guest, story guest names, party card borders and white squares in the Observatory sky. |
+| 123–124 | Reputation and EXP bars now use separate memory. Vocation icons return after closing the world map. Added bounds checks for inn visitors and palette transfers, plus repairs for previously generated visitors. |
+| 118–122 | Reputation gets a gold gauge and twelve badges. The offline DQVC unlocks **512 permanent listings** across twelve ranks, with 10% off from rank 11. Use **X/Y** to filter categories and **L/R** to turn pages. Prices, gold and quantities remain visible when buying gear. |
+| 116–117 | Markers for the 184 side quests check story progress, prerequisites, NPC availability, levels and skills. The world map groups quests by visited location. Bookshelves offer recipes earlier or later to match progression, and rereading teaches missing recipes. Fixed visitor colours and party palettes after leaving menus. |
+| 115 | Fixed a battle stall when monsters call for help or transform. Targets in slots 5 and 6 show their names. The bestiary reflects updated loot and base EXP. Several recipes are available earlier. |
+| 112–114 | Enemy scaling now persists in dungeons, grottoes and reloaded saves. Bosses hit harder. Individual battle EXP rises to **×2**. Metal slimes keep their original HP and grant **50% more base EXP**. Added 103 regional alchemy material drops and fixed palette issues in the Observatory and Starflight Express. |
+| 107–111 | Adventure log icons load earlier. Battle and alchemy transitions are faster, and black rectangles no longer cover the alchemy screen. Both EXP bars show each level crossed, the vocation icon, starting level and gain. Psyche Up and Egg On cost 0 MP. |
+| 105–106 | One charge lets you choose either vocation’s coup de grâce. The command turns blue when ready. Ability pages show up to seven entries. Updated Luminary, Woosh and Egg On icons. Monsters ignore the party during alchemy. Fixed church revival display and reduced regular monster HP. |
+| 99–104 | Ranger, Sage and Luminary skills show their correct icons. Whipping Boy, Blockenspiel and Pincushion gain priority. The battle log identifies Martial Artist counters. The Priest’s shared heal names the second recipient and displays their recovered HP in the animated bubble. |
+| 96–98 | Zam and Zap spells scale with Magical Might. Learning levels, costs and damage have changed. Mage takes over Sizz at level 10 and Sizzle at 34 from Armamentalist. Crackle gains more power as Magical Might rises. Previously learned spells stay learned. |
+| 93–95 | Both vocations grant equipment and manual access. Secondary level-ups show the character’s actual stat gains. The adventure log shows both vocations and levels. Offensive spells come first, followed by debuffs, healing and buffs. Zam gets a purple icon and Luminary a gold star. |
+| 87–92 | Use **L/R** to switch vocation pages before spending points. Each tree’s limit follows the displayed level, from 28 points at level 10 to 100 at level 50. A message explains the limit. Updated icons, cards and descriptions show both jobs and weapon affinities. |
+| 82–86 | Each vocation earns **450 skill points** from level 2 through 99. Jack’s Knack and Alltrades Abbey let you swap roles, set a secondary and refund one tree for free. Priest, Sage and Mage gain Strength. Enemy scaling begins at Stornway. |
+| 79–81 | Each character can pair two vocations. The primary keeps full EXP. The secondary earns an extra 50% and adds 25% of its natural stats. Both passives apply. Each vocation teaches three weapons, each weapon has three teachers, and matching +5% affinities stack. Armamentalist reaches 385 Strength at level 99. |
+| 76–78 | Thief gains Agility and Ranger gains Strength. Half-Inch tries both items in one action. Each eligible regular monster defeated keeps its drop roll even after a theft. Fixed poison and party card colours. |
+| 72–75 | Updated MP growth for all twelve vocations and the Minstrel’s and Luminary’s stats. Minstrel and Luminary teach wind spells. Fixed the Divine Dagger’s appearance, treasure map titles, all six names in dialogue, KO display, church windows and the alchemy fade. |
+| 70–71 | Hot Lick and Disco Stew now use 110% of Charm. Autograph, Have a Ball and Gold Rush keep their build 69 formulas. |
+
+### Enemy balance
+
+The stronger enemies start in the Stornway region. The opening, Angel Falls, its surrounding region and the Hexagon retain their original stats, even on a return visit. Grottoes use their own maps and get the boost wherever the entrance lies.
+
+| Enemy | HP | Attack | Defence | Spell base | Agility | Finite MP |
+| --- | --- | --- | --- | --- | --- | --- |
+| Regular | ×1.50 | ×1.40 | ×1.25 | ×1.40 | ×1.30 | ×1.20 |
+| Boss | ×2.50 | ×2 | ×2 | ×1.50 | ×1.30 | ×1.20 |
+
+Multipliers apply to the original values before rounding and variation. The eleven metal slime entries keep their original HP. Their extra base EXP and the individual combat multiplier yield roughly **×3 EXP** for the same party split.
+
+<details>
+<summary>Archive · v0.10.0-beta.4 and earlier · builds 57–69</summary>
+
+This archive describes earlier releases. See the current compatibility notes and permanent catalogue above.
+
+| Build | Changes |
+| --- | --- |
+| 69 | Bookshelf scrolls disappear once every recipe in the book is known, including on existing saves. Fixed battle movement and EXP rewards. The installer added a melonDS 1.1 option. |
+| 68 | Quest 001 shows a red R after its first clear. All ten custom spells have icons. Fisticuffs and Martial Artist have distinct symbols. Party slots 5 and 6 and story guests count toward combos. The multiplier caps at ×2. |
+| 67 | The adventure log shows all six members. HP is visible when taking marsh damage. Spells and vocation skills gain icons. |
+| 65–66 | The title screen shows Water’s Edition. Normal dialogue text appears twice as fast. |
+
+### Previous builds · 57 to 64
+
+| Build | Changes |
+| --- | --- |
+| 64 | Color thumbnails before item names in inventories, battles, shops and DQVC lists. Unavailable skills stay gray. |
+| 63 | Holy water and Vanish now affect all six members at the cost of one bottle or a single cast. |
+| 62 | A sparkle marks uncollected loot in pots, barrels and wardrobes. Two original cues play during EXP gain and level-ups. |
+| 61 | The first active ability in each vocation tree costs 0 MP once learned. Gold costs still apply. Companions must learn Jack’s Knack. |
+| 59–60 | The DQVC preview and post-purchase equipment prompt support all six members. |
+| 58 | Reputation counts existing progress. A visitor arrives every 15 points without recruitment. The DQVC refreshes every 20 wins. |
+| 57 | Solo access to extra quests, offline DQVC and an Alchemy shortcut. Recipe markers and a red R for previously completed quests that can be repeated. Eligible drop and steal rolls doubled. The Half-Inch cap rose to 100%. |
+
+**Testing.** The patch reproduced build 64 byte for byte. French and English menu tests included buying an item and equipping it on the sixth party member. Individual quests, guests and endgame scenarios still need wider testing.
+
+</details>
 
 ## Français
 
-Les builds 65 à 69 sont incluses. Applique une seule fois le nouveau patch à ta copie européenne d’origine.
+[Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
+
+**Six personnages peuvent désormais progresser ensemble dans les douze vocations.** Chacun peut monter deux vocations à la fois, profiter de leurs deux passifs et choisir entre deux coups de grâce. Les articles débloqués à la VPC hors ligne restent disponibles à mesure que ta réputation augmente.
+
+**Mise à jour depuis la version 69** · Applique le nouveau patch une seule fois à ta copie européenne d’origine. Fais une copie de ta sauvegarde en jeu et charge-la depuis l’écran titre. Un ancien état instantané de l’émulateur peut rétablir le code d’une version précédente.
+
+**Quatre sorts nécessitent une montée de niveau en principale dans la version 126.** Passe la vocation concernée en principale avant d’atteindre le niveau 46 du Sage pour Pluie de météorites, 66 du Mage pour Fournaise, 68 du Prêtre pour Vent émeraude et 72 du Sage pour Météore. Une fois appris, ils restent utilisables dans toutes les vocations. [Liste complète des sorts](VOCATIONS.md#sorts)
+
+### Compatibilité
+
+**melonDS 1.1 Water pour Windows x64** est pris en charge avec le profil **8 Mio**, le rendu logiciel et le JIT désactivé. Un parcours guidé sur ce profil a couvert 61 visites sur 56 cartes et 122 cycles d’ouverture et de fermeture du menu. Les vérifications ont aussi porté sur DeSmuME. Certaines séquences du scénario, combinaisons de quêtes et variantes d’antres restent à tester.
+
+### Nouveautés depuis la v0.10.0-beta.4
+
+| Version | Changements |
+| --- | --- |
+| 125–126 | Les combats conservent les cinquième et sixième places lors d’une mise à jour de la formation. L’ordre de l’équipe survit au départ et au retour d’un compagnon chez Tulipe, puis au rechargement. Correction d’un blocage avec un invité endormi, du nom des invités, des bordures des fiches et des nuages blancs de l’Observatoire. |
+| 123–124 | La réputation et les barres d’EXP utilisent des zones mémoire séparées. Les icônes de vocation reviennent après la carte du monde. Correction des visiteurs générés à l’auberge et contrôle des limites de mémoire lors des transferts de couleurs. |
+| 118–122 | La réputation gagne une jauge dorée et douze insignes. La VPC ouvre progressivement un catalogue permanent de **512 articles** sur douze rangs, avec 10 % de réduction dès le rang 11. Utilise **X/Y** pour filtrer les catégories et **L/R** pour tourner les pages. Prix, or et quantités restent lisibles lors des achats. |
+| 116–117 | Les marqueurs des 184 quêtes annexes tiennent compte du scénario, des prérequis, de la présence du PNJ et des conditions de niveau ou de compétence. La carte du monde regroupe les quêtes des lieux visités. Les bibliothèques proposent les recettes au bon moment et une relecture enseigne les recettes manquantes. Correction des couleurs des voyageurs et du groupe après les menus. |
+| 115 | Correction d’un blocage lors des renforts et transformations de monstres. Le combat affiche la cible aux places 5 et 6. Le bestiaire reprend les nouveaux butins et les valeurs d’EXP de base. Des recettes sont disponibles plus tôt. |
+| 112–114 | Le renforcement des ennemis persiste en donjon, dans les antres et après rechargement. Les boss frappent plus fort. L’EXP individuelle de combat passe à **×2**. Les gluants métalliques gardent leurs PV d’origine et rapportent **50 % d’EXP de base en plus**. Ajout de 103 butins régionaux d’alchimie et corrections de couleurs à l’Observatoire et dans l’Orion Express. |
+| 107–111 | Les icônes du journal apparaissent plus tôt. Les transitions du combat et de l’Alchimarmite sont plus rapides. Les rectangles noirs à l’ouverture disparaissent. Les deux barres d’EXP montrent chaque niveau franchi, l’icône, le niveau de départ et le gain. Tension et Accompagnement coûtent 0 PM. |
+| 105–106 | Un seul déclenchement permet de choisir l’un des deux coups de grâce. La commande disponible apparaît en bleu. Les aptitudes affichent jusqu’à sept entrées par page. Icônes revues pour la Sommité, Tornade et Accompagnement. Les monstres ignorent le groupe pendant l’alchimie. Correction de la résurrection à l’église et réduction des PV des ennemis ordinaires. |
+| 99–104 | Les aptitudes du Ranger, du Sage et de la Sommité affichent la bonne icône. Bouclier humain, Contre-offensive et Hérixe gagnent en priorité. Le journal signale la riposte de l’Artiste martial. Le soin partagé du Prêtre affiche son second bénéficiaire et le montant rendu dans le nuage animé. |
+| 96–98 | Les familles Élec et Éclair utilisent la magie offensive. Leurs niveaux, coûts et dégâts sont revus. Le Mage remplace l’Armagicien pour Crame au niveau 10 et Supercrame au niveau 34. Superglace gagne en puissance face à Crame. Les sorts déjà appris restent acquis. |
+| 93–95 | Les deux vocations donnent leurs droits d’équipement et leurs manuels. Les gains de la secondaire apparaissent sur la fiche de statistiques du personnage. Le journal indique les deux vocations et leurs niveaux. Les sorts offensifs précèdent les malus, les soins et les bonus. Élec devient violet et l’étoile de la Sommité dorée. |
+| 87–92 | **L/R** change de page de vocation avant la répartition des points. Le plafond de chaque arbre suit le niveau affiché, de 28 points au niveau 10 à 100 au niveau 50. Un message signale la limite. Les icônes, fiches et descriptions précisent les deux vocations et les affinités. |
+| 82–86 | Chaque vocation rapporte **450 points de compétence** du niveau 2 au niveau 99. Reconversion et l’Abbaye permettent de permuter les vocations, de choisir la secondaire et de réinitialiser gratuitement un arbre. Le Prêtre, le Sage et le Mage gagnent en force. Le renforcement des ennemis commence à Ablithia. |
+| 79–81 | Chaque membre peut associer deux vocations. La principale garde toute son EXP. La secondaire en reçoit la moitié en supplément et apporte 25 % de ses statistiques naturelles. Les deux passifs sont actifs. Trois arbres d’armes par vocation, trois vocations par arme et affinités cumulables de +5 %. L’Armagicien atteint 385 de force au niveau 99. |
+| 76–78 | Le Voleur gagne en agilité et le Ranger en force. Fauche tente les deux objets en une action. Chaque monstre ordinaire éligible vaincu garde son tirage de butin même après un vol. Correction des couleurs du poison et des fiches du groupe. |
+| 72–75 | Les courbes de PM des douze vocations et les statistiques du Troubadour et de la Sommité évoluent. Le Troubadour et la Sommité enseignent les sorts de vent. Corrections de la Dague divine, des cartes au trésor, des six noms en dialogue, du statut KO, des fenêtres de l’église et du fondu d’alchimie. |
+| 70–71 | Solo d’enfer et Soirée disco utilisent désormais 110 % du charme. Autographe, Roi de la jongle et Ruée vers l’or conservent leurs formules de la version 69. |
+
+### Équilibrage des ennemis
+
+Le renforcement commence dans la région d’Ablithia. L’introduction, Chérubelle, sa région et l’Hexatère conservent leurs valeurs d’origine, même en y retournant. Les antres ont leurs propres cartes et reçoivent le bonus quelle que soit la zone de leur entrée.
+
+| Ennemi | PV | Attaque | Défense | Base des sorts | Agilité | PM limités |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ordinaire | ×1,50 | ×1,40 | ×1,25 | ×1,40 | ×1,30 | ×1,20 |
+| Boss | ×2,50 | ×2 | ×2 | ×1,50 | ×1,30 | ×1,20 |
+
+Ces multiplicateurs s’appliquent aux valeurs d’origine avant les arrondis et variations. Les onze fiches de gluants métalliques conservent leurs PV d’origine. Leur bonus d’EXP de base et le multiplicateur individuel de combat donnent environ **×3 d’EXP** à partage identique.
+
+<details>
+<summary>Archives · v0.10.0-beta.4 et versions antérieures · versions 57 à 69</summary>
+
+Ces archives décrivent les anciennes versions. La compatibilité actuelle et le catalogue permanent sont présentés plus haut.
 
 | Build | Changements |
 | --- | --- |
-| 69 | Les parchemins disparaissent une fois toutes les recettes du livre apprises, y compris sur une partie existante. Corrections des déplacements en combat et des gains d’EXP. L’assistant propose melonDS 1.1 en mode **très expérimental**. DeSmuME reste recommandé. |
+| 69 | Les parchemins disparaissent une fois toutes les recettes du livre apprises, y compris sur une partie existante. Corrections des déplacements en combat et des gains d’EXP. Ajout de l’option melonDS 1.1 dans l’assistant. |
 | 68 | Le R rouge de la quête 001 apparaît après sa première réussite. Les dix sorts ajoutés ont une icône. Les mains nues se distinguent de l’Artiste martial. Les places 5 et 6 et les invités comptent dans les enchaînements, plafonnés à ×2. |
 | 67 | Le journal affiche les six personnages. Les PV s’affichent lors des dégâts dans les marais. Ajout d’icônes aux sorts et aptitudes de vocation. |
 | 65–66 | Mention Water’s Edition sur l’écran titre et affichage deux fois plus rapide des dialogues à vitesse normale. |
@@ -27,27 +150,4 @@ Les builds 65 à 69 sont incluses. Applique une seule fois le nouveau patch à t
 
 **Vérifications.** Le patch a reproduit la build 64 octet pour octet. Les essais de menus en français et en anglais incluent un achat suivi de l’équipement du sixième membre. Les quêtes, invités et situations de fin de jeu n’ont pas tous été testés individuellement.
 
-## English
-
-This release combines builds 65 through 69. Apply the new patch once to your original European dump.
-
-| Build | Changes |
-| --- | --- |
-| 69 | Bookshelf scrolls disappear once every recipe in the book is known, including on existing saves. Fixed battle movement and EXP rewards. Setup adds **highly experimental** melonDS 1.1 support. DeSmuME remains recommended. |
-| 68 | Quest 001 shows a red R after its first clear. All ten custom spells have icons. Fisticuffs and Martial Artist have distinct symbols. Party slots 5 and 6 and story guests count toward combos. The multiplier caps at ×2. |
-| 67 | The adventure log shows all six members. HP is visible when taking marsh damage. Spells and vocation skills gain icons. |
-| 65–66 | The title screen shows Water’s Edition. Normal dialogue text appears twice as fast. |
-
-### Previous builds · 57 to 64
-
-| Build | Changes |
-| --- | --- |
-| 64 | Color thumbnails before item names in inventories, battles, shops and DQVC lists. Unavailable skills stay gray. |
-| 63 | Holy water and Vanish now affect all six members at the cost of one bottle or a single cast. |
-| 62 | A sparkle marks uncollected loot in pots, barrels and wardrobes. Two original cues play during EXP gain and level-ups. |
-| 61 | The first active ability in each vocation tree costs 0 MP once learned. Gold costs still apply. Companions must learn Jack’s Knack. |
-| 59–60 | The DQVC preview and post-purchase equipment prompt support all six members. |
-| 58 | Reputation counts existing progress. A visitor arrives every 15 points without recruitment. The DQVC refreshes every 20 wins. |
-| 57 | Solo access to extra quests, offline DQVC and an Alchemy shortcut. Recipe markers and a red R for previously completed quests that can be repeated. Eligible drop and steal rolls doubled. The Half-Inch cap rose to 100%. |
-
-**Testing.** The patch reproduced build 64 byte for byte. French and English menu tests included buying an item and equipping it on the sixth party member. Individual quests, guests and endgame scenarios still need wider testing.
+</details>
