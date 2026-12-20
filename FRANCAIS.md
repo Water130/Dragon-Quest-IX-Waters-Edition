@@ -19,6 +19,16 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 
 **Tu as déjà une partie en cours ?** Fais une copie de ton journal, lance l’assistant avec ton jeu européen d’origine, puis choisis *Continuer* à l’écran titre. Évite les anciens états instantanés de l’émulateur. [Voir tous les changements de la v70 à la v127 →](CHANGELOG.md#français)
 
+## Guides de jeu
+
+| Tu veux… | Guide |
+| --- | --- |
+| Trouver un matériau ou cibler un objet rare | [58 matériaux et 96 monstres](BUTIN.md) · [EXP des gluants de métal](BUTIN.md#metal) |
+| Fabriquer un équipement | [327 recettes, ingrédients et lieux de lecture](RECETTES.md) |
+| Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
+| Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
+| Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
+
 ## Deux vocations par personnage
 
 <p align="center"><img src="media/fr-journal.png" width="31%" alt="Journal avec les deux niveaux des six héros"> <img src="media/fr-pair.png" width="31%" alt="Guerrier et Paladin dans le menu Reconversion"> <img src="media/fr-mage.png" width="31%" alt="Caractéristiques du Mage et bonus à la baguette"></p>
@@ -72,7 +82,7 @@ Les sorts appris restent disponibles après une reconversion. **Mégaéclair**, 
 
 Chérubelle et sa région gardent leur difficulté d’origine. À partir d’**Ablithia**, le renforcement s’applique aussi dans les donjons, les antres et après rechargement. Les ennemis ordinaires gagnent 50 % de PV. Les boss passent à **×2,5 en PV, ×2 en attaque et défense et ×1,5 pour les sorts**. Les gluants de métal gardent leurs PV d’origine. [Tous les multiplicateurs](CHANGELOG.md#équilibrage-des-ennemis)
 
-**Fauche** tente séparément l’objet commun et l’objet rare. Si l’un des deux t’échappe, tu peux réessayer pour celui-ci. Chaque ennemi ordinaire vaincu qui peut lâcher du butin conserve son propre tirage, même si tu as volé les deux objets. Les chances de base du butin, de Fauche et du parchemin du Voleur sont doublées. Le bestiaire t’aide à trouver les nouveaux matériaux d’alchimie de chaque région.
+**Fauche** tente séparément l’objet commun et l’objet rare. Si l’un des deux t’échappe, tu peux réessayer pour celui-ci. Chaque ennemi ordinaire vaincu qui peut lâcher du butin conserve son propre tirage, même si tu as volé les deux objets. Les chances de base du butin, de Fauche et du parchemin du Voleur sont doublées. Le **champigoule** peut par exemple lâcher une **russule jolie** à la place de l’herbe médicinale. [Voir les deux objets de chaque monstre modifié et leurs chances de butin →](BUTIN.md#monstres)
 
 ## Retrouve le contenu en ligne en jouant seul
 

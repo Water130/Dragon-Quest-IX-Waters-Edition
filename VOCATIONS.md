@@ -1,5 +1,7 @@
 [← Accueil](FRANCAIS.md) · [English](VOCATIONS-EN.md) · [Installation](INSTALL.md#français) · [Nouveautés](CHANGELOG.md#français)
 
+[Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
+
 # Les douze vocations · Water’s Edition
 
 **v0.11.1 · Build 127**

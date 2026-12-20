@@ -1,5 +1,7 @@
 [← Overview](README.md) · [Français](VOCATIONS.md) · [Setup](INSTALL.md#english) · [Release notes](CHANGELOG.md#english)
 
+[Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
 # The twelve vocations · Water’s Edition
 
 **v0.11.1 · Build 127**

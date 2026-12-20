@@ -19,6 +19,16 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 
 **Updating an existing save?** Back it up, run the assistant with your original European game, then choose *Continue* from the title screen. Avoid old emulator save states. [Read the full build 70–127 changelog →](CHANGELOG.md#english)
 
+## Player guides
+
+| Looking for… | Guide |
+| --- | --- |
+| A material or rare drop | [58 materials and 96 monsters](LOOT.md) · [Metal slime EXP](LOOT.md#metal) |
+| Something to craft | [327 recipes, ingredients and bookshelf locations](RECIPES.md) |
+| Sellma’s stock | [512 items, ranks and prices](DQVC.md#catalogue) |
+| Inn upgrades | [Reputation points](DQVC.md#rep) · [All 23 special guests](DQVC.md#vip) |
+| A vocation pairing | [Weapons, passives, skills, spells and stats](VOCATIONS-EN.md) |
+
 ## Two vocations, one character
 
 <p align="center"><img src="media/en-journal.png" width="31%" alt="Adventure Log showing both levels for each of the six heroes"> <img src="media/en-pair.png" width="31%" alt="Warrior and Paladin in the vocation menu"> <img src="media/en-mage.png" width="31%" alt="Mage attributes and wand bonus"></p>
@@ -72,7 +82,7 @@ Learned spells carry over. The ten added spells include **Kazap**, **Meteor Show
 
 Angel Falls and its region keep their original difficulty. From **Stornway** onward the boost persists through dungeons, grottoes and reloads. Regular enemies gain 50% HP. Bosses get **2.5× HP, 2× Attack and Defence and 1.5× spell power**. Metal slimes keep their original HP. [Full multipliers](CHANGELOG.md#enemy-balance)
 
-**Half-Inch** rolls separately for common and rare items. Miss one and you can try again for that item. Each eligible defeated regular enemy still gets a drop roll, even if you stole both items. Base chances for drops, Half-Inch and the Thief’s scroll are doubled. The bestiary helps you find the new regional alchemy materials.
+**Half-Inch** rolls separately for common and rare items. Miss one and you can try again for that item. Each eligible defeated regular enemy still gets a drop roll, even if you stole both items. Base chances for drops, Half-Inch and the Thief’s scroll are doubled. A **funghoul** can now drop a **belle cap** instead of a medicinal herb. [See both items and drop rates for every updated monster →](LOOT.md#monstres)
 
 ## Discover the old online content solo
 

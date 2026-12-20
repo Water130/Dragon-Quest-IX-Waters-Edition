@@ -6,6 +6,8 @@
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
+[Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
 ### Build 127 · Vocation fixes
 
 - **Secondary magic bonuses** now go to the right stats. A level 99 Mage in the secondary slot contributes 110 Magical Might. Existing saves use the corrected values on load.
@@ -89,6 +91,8 @@ This archive describes earlier releases. See the current compatibility notes and
 ## Français
 
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
+
+[Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
 ### Version 127 · Correctifs des vocations
 
