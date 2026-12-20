@@ -2,9 +2,9 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.0">v0.11.0 · Build 126</a>　·　Windows x64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.1">v0.11.1 · Build 127</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-Setup-v0.11.0.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.1/Waters-Edition-Setup-v0.11.1.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six heroes. Twelve vocations.
 
@@ -13,9 +13,11 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-Setup-v0.11.0.html)** · Open the downloaded HTML file in Chrome or Edge. Supply your own unmodified European DQIX game (YDQP, revision 0) and the official emulator ZIP. The [assistant](INSTALL.md#english) prepares a separate 8 MiB setup for **DeSmuME 0.9.13** or **melonDS 1.1**.
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.1/Waters-Edition-Setup-v0.11.1.html)** · Open the downloaded HTML file in Chrome or Edge. Supply your own unmodified European DQIX game (YDQP, revision 0) and the official emulator ZIP. The [assistant](INSTALL.md#english) prepares a separate 8 MiB setup for **DeSmuME 0.9.13** or **melonDS 1.1**.
 
-**Coming from build 69?** Back up your in-game save, use the original game file for the update and choose *Continue*. Keep old emulator states out of the new installation. [Read the full build 70–126 changelog →](CHANGELOG.md#english)
+**New in build 127** · Your secondary vocation now adds Magical Might and Magical Mending to the correct stats. Swap vocations with Jack’s Knack and switch back without losing HP or MP to rounding.
+
+**Updating an existing save?** Back it up, run the assistant with your original European game, then choose *Continue* from the title screen. Avoid old emulator save states. [Read the full build 70–127 changelog →](CHANGELOG.md#english)
 
 ## Two vocations, one character
 
@@ -44,7 +46,7 @@ Your primary keeps **100% of its EXP**. The secondary earns another **50%** and 
 
 Learned spells carry over. The ten added spells include **Kazap**, **Meteor Shower** and **Meteor**. The battle menu sorts attacks before debuffs, healing and buffs. Seven abilities fit on each page, with coloured icons for their origin.
 
-> **Spell tip for build 126** · Make the teaching vocation primary before reaching Sage 46 and 72, Mage 66 or Priest 68. Four spells require those primary level-ups. [See the marked spells →](VOCATIONS-EN.md#spells)
+> **Spell tip for build 127** · Make the teaching vocation primary before reaching Sage 46 and 72, Mage 66 or Priest 68. Four spells require those primary level-ups. [See the marked spells →](VOCATIONS-EN.md#spells)
 
 ## What changes from the original?
 
@@ -85,7 +87,7 @@ Look for scrolls on bookshelves with new recipes and sparkles on containers with
 
 ## Compatibility
 
-Build 126 fixes a battle formation refresh that could leave the last two heroes out of the fight. We reproduced the problem and verified the fix on both emulators. The guided **melonDS 1.1 Water 8 MiB** run covered **56 maps, 61 visits and 122 menu cycles** with six heroes and a guest, using software rendering with JIT off. Some story sequences and generated grottoes remain untested.
+Build 126 fixed a battle formation refresh that could leave the last two heroes out of the fight. We reproduced the problem and verified the fix on both emulators. An earlier guided **melonDS 1.1 Water 8 MiB** run covered **56 maps, 61 visits and 122 menu cycles** with six heroes and a guest, using software rendering with JIT off. Some story sequences and generated grottoes remain untested.
 
 [Setup and file checks](INSTALL.md#english) · [Report an issue](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Keep game files and saves private.
 

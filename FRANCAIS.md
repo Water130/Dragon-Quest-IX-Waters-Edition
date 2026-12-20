@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.0">v0.11.0 · Build 126</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.1">v0.11.1 · Build 127</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-Setup-v0.11.0.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.1/Waters-Edition-Setup-v0.11.1.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,9 +13,11 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-Setup-v0.11.0.html)** · Ouvre le fichier HTML dans Chrome ou Edge. Fournis ta copie européenne d’origine de DQIX (YDQP, révision 0) et le ZIP officiel de l’émulateur. [L’assistant](INSTALL.md#français) prépare une installation séparée de **DeSmuME 0.9.13** ou de **melonDS 1.1** avec 8 Mio.
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.1/Waters-Edition-Setup-v0.11.1.html)** · Ouvre le fichier HTML dans Chrome ou Edge. Fournis ta copie européenne d’origine de DQIX (YDQP, révision 0) et le ZIP officiel de l’émulateur. [L’assistant](INSTALL.md#français) prépare une installation séparée de **DeSmuME 0.9.13** ou de **melonDS 1.1** avec 8 Mio.
 
-**Tu viens de la v69 ?** Fais une copie de ton journal, applique la mise à jour au jeu d’origine et choisis *Continuer*. Évite de recharger un ancien état instantané de l’émulateur. [Voir tous les changements de la v70 à la v126 →](CHANGELOG.md#français)
+**Nouveautés de la v127** · La vocation secondaire ajoute désormais les bons bonus à la puissance magique et aux soins magiques. Avec Reconversion, tu peux permuter tes vocations puis revenir à la première sans perdre de PV ni de PM à cause des arrondis.
+
+**Tu as déjà une partie en cours ?** Fais une copie de ton journal, lance l’assistant avec ton jeu européen d’origine, puis choisis *Continuer* à l’écran titre. Évite les anciens états instantanés de l’émulateur. [Voir tous les changements de la v70 à la v127 →](CHANGELOG.md#français)
 
 ## Deux vocations par personnage
 
@@ -44,7 +46,7 @@ La principale garde **100 % de son EXP**. La secondaire en reçoit **50 % en plu
 
 Les sorts appris restent disponibles après une reconversion. **Mégaéclair**, **Pluie de météorites** et **Météore** figurent parmi les dix sorts ajoutés. En combat, les sorts offensifs précèdent les malus, les soins puis les améliorations. Le menu des aptitudes affiche sept techniques par page avec leurs icônes en couleur.
 
-> **À savoir en v126** · Pour apprendre quatre sorts, passe la vocation concernée en principale avant les niveaux 46 et 72 du Sage, 66 du Mage et 68 du Prêtre. [Voir les sorts marqués d’une croix →](VOCATIONS.md#sorts)
+> **À savoir en v127** · Pour apprendre quatre sorts, passe la vocation concernée en principale avant les niveaux 46 et 72 du Sage, 66 du Mage et 68 du Prêtre. [Voir les sorts marqués d’une croix →](VOCATIONS.md#sorts)
 
 ## Que change le mod par rapport au jeu d’origine ?
 
@@ -85,7 +87,7 @@ Un parchemin signale les bibliothèques qui ont encore des recettes à t’appre
 
 ## Compatibilité
 
-La v126 corrige un recalcul de formation qui pouvait exclure les deux derniers héros du combat. Le problème a été reproduit et le correctif vérifié sur les deux émulateurs. Le parcours guidé sous **melonDS 1.1 Water 8 Mio** couvre **56 cartes, 61 visites et 122 ouvertures et fermetures du menu** à six avec un invité, en rendu logiciel et JIT désactivé. Certaines séquences de l’histoire et les antres générés restent à tester.
+La v126 a corrigé un recalcul de formation qui pouvait exclure les deux derniers héros du combat. Le problème a été reproduit et le correctif vérifié sur les deux émulateurs. Le parcours guidé réalisé précédemment sous **melonDS 1.1 Water 8 Mio** a couvert **56 cartes, 61 visites et 122 ouvertures et fermetures du menu** à six avec un invité, en rendu logiciel et JIT désactivé. Certaines séquences de l’histoire et les antres générés restent à tester.
 
 [Installation et vérification des fichiers](INSTALL.md#français) · [Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Garde ta ROM et tes sauvegardes en privé.
 

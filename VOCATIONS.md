@@ -2,7 +2,7 @@
 
 # Les douze vocations · Water’s Edition
 
-**v0.11.0 · Build 126**
+**v0.11.1 · Build 127**
 
 [Duos](#duos) · [Passifs](#passifs) · [Armes](#armes) · [Compétences](#compétences) · [Sorts](#sorts) · [Statistiques](#statistiques)
 
@@ -17,6 +17,8 @@ Dans **Sorts et aptitudes → Reconversion**, choisis le personnage, puis **Chan
 - **Vocation principale** permet aussi de permuter les rôles en choisissant la secondaire actuelle.
 - **Vocation secondaire** permet d’en choisir une ou de la retirer en la sélectionnant à nouveau.
 - **Réinitialiser une vocation** rend gratuitement les points d’un arbre choisi avec **← / →**. Un arbre commun est réinitialisé pour toutes les vocations du personnage. Retire d’abord les équipements qui dépendent de sa maîtrise. La réserve ne peut pas dépasser 2 600 points. Les sorts et les aptitudes des parchemins restent acquis.
+
+**Que deviennent les PV et les PM lors d’une permutation ?** Reconversion conserve la proportion restante de chaque jauge. En test, un Guerrier à 87/96 PV et 22/45 PM est passé à 52/57 PV et 13/26 PM en Paladin. En redevenant Guerrier, il a retrouvé ses 87 PV et 22 PM, même après avoir sauvegardé et rechargé sa partie. Les dégâts reçus et les PM dépensés restent pris en compte.
 
 ### Six idées pour jouer les douze vocations
 
@@ -151,7 +153,7 @@ Solo d’enfer atteint sa base maximale de 250 à 655 de charme. Soirée disco a
 
 ## Sorts
 
-Un sort appris reste disponible quand tu changes de vocation. Chaque vocation enseigne ses sorts à son propre niveau. Pour **les quatre sorts marqués †**, place la vocation indiquée en **principale avant le passage de niveau**. Dans la version 126, leur apprentissage ne se déclenche pas en secondaire.
+Un sort appris reste disponible quand tu changes de vocation. Chaque vocation enseigne ses sorts à son propre niveau. Pour **les quatre sorts marqués †**, place la vocation indiquée en **principale avant le passage de niveau**. Dans la version 127, leur apprentissage ne se déclenche pas en secondaire.
 
 ### Les dix sorts ajoutés
 

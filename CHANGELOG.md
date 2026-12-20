@@ -1,16 +1,24 @@
-# Water’s Edition · v0.11.0
+# Water’s Edition · v0.11.1
 
-[English](#english) · [Français](#français) · **Build 126** · Builds 70–126
+[English](#english) · [Français](#français) · **Build 127** · Builds 70–127
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
+### Build 127 · Vocation fixes
+
+- **Secondary magic bonuses** now go to the right stats. A level 99 Mage in the secondary slot contributes 110 Magical Might. Existing saves use the corrected values on load.
+- **Jack’s Knack** keeps the precise HP and MP proportions when you change either vocation. Switching back no longer costs points through repeated rounding. This works across saves. Points already lost in older versions stay spent.
+- **Checks** covered all 1,188 vocation and level combinations, a six-member battle and level-ups in DeSmuME, and a journal saved in DeSmuME and reloaded in melonDS.
+
+### Dual vocations
+
 **Six characters can now train all twelve vocations together.** Each member can level two jobs at once, use both passives and choose between two coups de grâce. The offline DQVC keeps items unlocked as your reputation grows.
 
-**Updating from build 69** · Apply the new patch once to your unmodified European game. Back up your in-game save and load it from the title screen. Old emulator states may restore code from a previous build.
+**Updating from an earlier build** · Apply the new patch once to your unmodified European game. Back up your in-game save and load it from the title screen. Old emulator states may restore code from a previous build.
 
-**Four spells need a primary level-up in build 126.** Make the teaching vocation primary before reaching Sage 46 for Meteor Shower, Mage 66 for Inferno, Priest 68 for Emerald Gale and Sage 72 for Meteor. After learning them you can cast them in any vocation. [Full spell list](VOCATIONS-EN.md#spells)
+**Four spells need a primary level-up in build 127.** Make the teaching vocation primary before reaching Sage 46 for Meteor Shower, Mage 66 for Inferno, Priest 68 for Emerald Gale and Sage 72 for Meteor. After learning them you can cast them in any vocation. [Full spell list](VOCATIONS-EN.md#spells)
 
 ### Compatibility
 
@@ -20,6 +28,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 127 | Fixed secondary magic bonuses and HP/MP rounding on vocation changes. |
 | 125–126 | Battle formation updates preserve the fifth and sixth slots. Dismissing a member and inviting them back at the inn now preserves the party order after saving and reloading. Fixed a stall with a sleeping guest, story guest names, party card borders and white squares in the Observatory sky. |
 | 123–124 | Reputation and EXP bars now use separate memory. Vocation icons return after closing the world map. Added bounds checks for inn visitors and palette transfers, plus repairs for previously generated visitors. |
 | 118–122 | Reputation gets a gold gauge and twelve badges. The offline DQVC unlocks **512 permanent listings** across twelve ranks, with 10% off from rank 11. Use **X/Y** to filter categories and **L/R** to turn pages. Prices, gold and quantities remain visible when buying gear. |
@@ -81,11 +90,19 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
 
+### Version 127 · Correctifs des vocations
+
+- La **vocation secondaire** attribue désormais les bons bonus à la puissance magique et aux soins magiques. Un Mage de niveau 99 en secondaire apporte désormais 110 points de puissance magique. Le jeu recalcule les bonus dès le chargement d’un journal existant.
+- **Reconversion** conserve la proportion exacte de PV et de PM lors d’un changement de principale ou de secondaire. Les allers-retours ne coûtent plus de points à cause des arrondis, même après une sauvegarde. Les pertes des anciennes versions restent à récupérer en jeu.
+- Les **tests** ont couvert les 1 188 combinaisons de vocation et de niveau, un combat à six avec montées de niveau sous DeSmuME et la reprise du journal de DeSmuME sous melonDS.
+
+### Doubles vocations
+
 **Six personnages peuvent désormais progresser ensemble dans les douze vocations.** Chacun peut monter deux vocations à la fois, profiter de leurs deux passifs et choisir entre deux coups de grâce. Les articles débloqués à la VPC hors ligne restent disponibles à mesure que ta réputation augmente.
 
-**Mise à jour depuis la version 69** · Applique le nouveau patch une seule fois à ta copie européenne d’origine. Fais une copie de ta sauvegarde en jeu et charge-la depuis l’écran titre. Un ancien état instantané de l’émulateur peut rétablir le code d’une version précédente.
+**Mise à jour depuis une version précédente** · Applique le nouveau patch une seule fois à ta copie européenne d’origine. Fais une copie de ta sauvegarde en jeu et charge-la depuis l’écran titre. Un ancien état instantané de l’émulateur peut rétablir le code d’une version précédente.
 
-**Quatre sorts nécessitent une montée de niveau en principale dans la version 126.** Passe la vocation concernée en principale avant d’atteindre le niveau 46 du Sage pour Pluie de météorites, 66 du Mage pour Fournaise, 68 du Prêtre pour Vent émeraude et 72 du Sage pour Météore. Une fois appris, ils restent utilisables dans toutes les vocations. [Liste complète des sorts](VOCATIONS.md#sorts)
+**Quatre sorts nécessitent une montée de niveau en principale dans la version 127.** Passe la vocation concernée en principale avant d’atteindre le niveau 46 du Sage pour Pluie de météorites, 66 du Mage pour Fournaise, 68 du Prêtre pour Vent émeraude et 72 du Sage pour Météore. Une fois appris, ils restent utilisables dans toutes les vocations. [Liste complète des sorts](VOCATIONS.md#sorts)
 
 ### Compatibilité
 
@@ -95,6 +112,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 127 | Correction des bonus magiques de la secondaire et des arrondis de PV et PM lors des changements de vocation. |
 | 125–126 | Les combats conservent les cinquième et sixième places lors d’une mise à jour de la formation. L’ordre de l’équipe survit au départ et au retour d’un compagnon chez Tulipe, puis au rechargement. Correction d’un blocage avec un invité endormi, du nom des invités, des bordures des fiches et des nuages blancs de l’Observatoire. |
 | 123–124 | La réputation et les barres d’EXP utilisent des zones mémoire séparées. Les icônes de vocation reviennent après la carte du monde. Correction des visiteurs générés à l’auberge et contrôle des limites de mémoire lors des transferts de couleurs. |
 | 118–122 | La réputation gagne une jauge dorée et douze insignes. La VPC ouvre progressivement un catalogue permanent de **512 articles** sur douze rangs, avec 10 % de réduction dès le rang 11. Utilise **X/Y** pour filtrer les catégories et **L/R** pour tourner les pages. Prix, or et quantités restent lisibles lors des achats. |

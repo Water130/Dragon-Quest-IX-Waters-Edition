@@ -2,7 +2,7 @@
 
 # The twelve vocations · Water’s Edition
 
-**v0.11.0 · Build 126**
+**v0.11.1 · Build 127**
 
 [Pairs](#pairs) · [Passives](#passives) · [Weapons](#weapons) · [Skills](#skills) · [Spells](#spells) · [Stats](#stats)
 
@@ -17,6 +17,8 @@ Use **Jack’s Knack** and select a character, then **Change vocation**. Jack of
 - **Primary vocation** lets you swap roles by choosing the current secondary.
 - **Secondary vocation** lets you assign one or select it again to remove it.
 - **Reset a vocation** refunds a single tree for free. Choose it with **← / →**. A shared tree resets for all of that character’s vocations. Unequip any gear that depends on its mastery first. The reserve cannot exceed 2,600 points. Spells and scroll abilities stay learned.
+
+**What happens to HP and MP when you swap?** Jack’s Knack keeps the fraction remaining in each pool. In one test, a Warrior with 87/96 HP and 22/45 MP became a Paladin with 52/57 HP and 13/26 MP. Switching back restored 87 HP and 22 MP, even after saving and reloading. Damage taken and MP spent still count.
 
 ### Six pairs that cover all twelve vocations
 
@@ -151,7 +153,7 @@ Hot Lick reaches its maximum base damage of 250 at 655 Charm. Disco Stew reaches
 
 ## Spells
 
-Learned spells carry over when you change vocation. Each vocation teaches spells at its own level. For the **four spells marked †**, make the listed vocation **primary before reaching the required level**. In build 126, levelling it as a secondary does not trigger those four spells.
+Learned spells carry over when you change vocation. Each vocation teaches spells at its own level. For the **four spells marked †**, make the listed vocation **primary before reaching the required level**. In build 127, levelling it as a secondary does not trigger those four spells.
 
 ### Ten additional spells
 
