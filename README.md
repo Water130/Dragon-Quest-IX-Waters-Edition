@@ -2,9 +2,9 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.2">v0.11.2 · Build 128</a>　·　Windows x64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.3">v0.11.3 · Build 128</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.2/Waters-Edition-Setup-v0.11.2.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.3/Waters-Edition-Setup-v0.11.3.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six heroes. Twelve vocations.
 
@@ -13,11 +13,13 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.2/Waters-Edition-Setup-v0.11.2.html)** · Open the downloaded HTML file in Chrome or Edge. Supply your own unmodified European DQIX game (YDQP, revision 0) and the official emulator ZIP. The [assistant](INSTALL.md#english) prepares a separate 8 MiB setup for **DeSmuME 0.9.13** or **melonDS 1.1**.
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.3/Waters-Edition-Setup-v0.11.3.html)** · Open the downloaded HTML file in Chrome or Edge. Choose **EN** and your emulator. Drop **both ZIPs** onto the page together, one containing your original European DQIX game (YDQP, revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
+
+**Already playing build 128?** Keep playing. Version 0.11.3 updates the installer only. For a fresh install, extract the ZIP the assistant creates and launch `Water.nds` with the included 8 MiB emulator.
 
 **New in build 128** · Both vocations can teach their full spell lists. Four spells that previously required a primary level-up now work in the secondary slot too. Five skills return to their original MP costs. [See the updated costs](VOCATIONS-EN.md#skills)
 
-**Updating an existing save?** Back it up, run the assistant with your original European game, then choose *Continue* from the title screen. Avoid old emulator save states. [Read the full build 70–128 changelog →](CHANGELOG.md#english)
+**Upgrading from an earlier build?** Back it up, run the assistant with your original European game, then choose *Continue* from the title screen. Avoid old emulator save states. [Read the full build 70–128 changelog →](CHANGELOG.md#english)
 
 ## Player guides
 

@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.2">v0.11.2 · Build 128</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.3">v0.11.3 · Build 128</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.2/Waters-Edition-Setup-v0.11.2.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.3/Waters-Edition-Setup-v0.11.3.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,11 +13,13 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.2/Waters-Edition-Setup-v0.11.2.html)** · Ouvre le fichier HTML dans Chrome ou Edge. Fournis ta copie européenne d’origine de DQIX (YDQP, révision 0) et le ZIP officiel de l’émulateur. [L’assistant](INSTALL.md#français) prépare une installation séparée de **DeSmuME 0.9.13** ou de **melonDS 1.1** avec 8 Mio.
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.3/Waters-Edition-Setup-v0.11.3.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+
+**Tu joues déjà à la version 128 ?** Tu peux continuer ta partie. La v0.11.3 met uniquement l’assistant à jour. Pour une nouvelle installation, extrais le ZIP créé par l’assistant et ouvre `Water.nds` avec l’émulateur 8 Mio fourni dans ce dossier.
 
 **Nouveautés de la v128** · Chaque vocation enseigne tous ses sorts, même en secondaire. Les quatre sorts qui demandaient une montée de niveau en principale sont désormais accessibles dans les deux emplacements. Cinq aptitudes retrouvent leur coût d’origine en PM. [Voir les coûts](VOCATIONS.md#compétences)
 
-**Tu as déjà une partie en cours ?** Fais une copie de ton journal, lance l’assistant avec ton jeu européen d’origine, puis choisis *Continuer* à l’écran titre. Évite les anciens états instantanés de l’émulateur. [Voir tous les changements de la v70 à la v128 →](CHANGELOG.md#français)
+**Tu joues à une version antérieure à la 128 ?** Fais une copie de ton journal, lance l’assistant avec ton jeu européen d’origine, puis choisis *Continuer* à l’écran titre. Évite les anciens états instantanés de l’émulateur. [Voir tous les changements de la v70 à la v128 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 

@@ -1,4 +1,4 @@
-# Water’s Edition · v0.11.2
+# Water’s Edition · v0.11.3
 
 [English](#english) · [Français](#français) · **Build 128** · Builds 70–128
 
@@ -7,6 +7,12 @@
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.3 · ZIP support in the setup assistant
+
+- Choose an original European `.nds` or a ZIP containing a single `.nds`. Drop the game ZIP and official emulator ZIP together or select them separately.
+- The assistant explains how to recover if it cannot read the archive. It still checks the full game file before applying the patch.
+- The game stays on **build 128**. Existing players can keep their installation and saves. [Setup guide](INSTALL.md#english)
 
 ### Build 128 · Secondary spells and MP costs
 
@@ -97,6 +103,12 @@ This archive describes earlier releases. See the current compatibility notes and
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
+
+### v0.11.3 · Prise en charge des ZIP dans l’assistant
+
+- Choisis le jeu européen d’origine au format `.nds` ou un ZIP contenant un seul `.nds`. Tu peux déposer le ZIP du jeu et celui de l’émulateur officiel ensemble ou les sélectionner séparément.
+- Si l’archive est illisible, l’assistant explique comment procéder. Il vérifie toujours le jeu complet avant d’appliquer le patch.
+- Le jeu reste en **version 128**. Tu peux conserver ton installation et tes sauvegardes. [Guide d’installation](INSTALL.md#français)
 
 ### Version 128 · Sorts en secondaire et coûts en PM
 

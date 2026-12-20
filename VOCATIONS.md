@@ -4,7 +4,7 @@
 
 # Les douze vocations · Water’s Edition
 
-**v0.11.2 · Build 128**
+**v0.11.3 · Build 128**
 
 [Duos](#duos) · [Passifs](#passifs) · [Armes](#armes) · [Compétences](#compétences) · [Sorts](#sorts) · [Statistiques](#statistiques)
 
