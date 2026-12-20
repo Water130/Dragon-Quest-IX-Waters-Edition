@@ -2,9 +2,9 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.1">v0.11.1 · Build 127</a>　·　Windows x64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.2">v0.11.2 · Build 128</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.1/Waters-Edition-Setup-v0.11.1.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.2/Waters-Edition-Setup-v0.11.2.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six heroes. Twelve vocations.
 
@@ -13,11 +13,11 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.1/Waters-Edition-Setup-v0.11.1.html)** · Open the downloaded HTML file in Chrome or Edge. Supply your own unmodified European DQIX game (YDQP, revision 0) and the official emulator ZIP. The [assistant](INSTALL.md#english) prepares a separate 8 MiB setup for **DeSmuME 0.9.13** or **melonDS 1.1**.
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.2/Waters-Edition-Setup-v0.11.2.html)** · Open the downloaded HTML file in Chrome or Edge. Supply your own unmodified European DQIX game (YDQP, revision 0) and the official emulator ZIP. The [assistant](INSTALL.md#english) prepares a separate 8 MiB setup for **DeSmuME 0.9.13** or **melonDS 1.1**.
 
-**New in build 127** · Your secondary vocation now adds Magical Might and Magical Mending to the correct stats. Swap vocations with Jack’s Knack and switch back without losing HP or MP to rounding.
+**New in build 128** · Both vocations can teach their full spell lists. Four spells that previously required a primary level-up now work in the secondary slot too. Five skills return to their original MP costs. [See the updated costs](VOCATIONS-EN.md#skills)
 
-**Updating an existing save?** Back it up, run the assistant with your original European game, then choose *Continue* from the title screen. Avoid old emulator save states. [Read the full build 70–127 changelog →](CHANGELOG.md#english)
+**Updating an existing save?** Back it up, run the assistant with your original European game, then choose *Continue* from the title screen. Avoid old emulator save states. [Read the full build 70–128 changelog →](CHANGELOG.md#english)
 
 ## Player guides
 
@@ -56,7 +56,7 @@ Your primary keeps **100% of its EXP**. The secondary earns another **50%** and 
 
 Learned spells carry over. The ten added spells include **Kazap**, **Meteor Shower** and **Meteor**. The battle menu sorts attacks before debuffs, healing and buffs. Seven abilities fit on each page, with coloured icons for their origin.
 
-> **Spell tip for build 127** · Make the teaching vocation primary before reaching Sage 46 and 72, Mage 66 or Priest 68. Four spells require those primary level-ups. [See the marked spells →](VOCATIONS-EN.md#spells)
+> **Returning players** · If you missed a spell, equip its vocation as your secondary. The game checks levels you have already reached. [All spells by vocation →](VOCATIONS-EN.md#spells)
 
 ## What changes from the original?
 
@@ -89,8 +89,12 @@ Angel Falls and its region keep their original difficulty. From **Stornway** onw
 <p align="center"><img src="media/en-map.png" width="31%" alt="World map showing quests by area"> <img src="media/en-reputation.png" width="31%" alt="Reputation badge, visitors and VIPs"> <img src="media/en-vpc.png" width="31%" alt="Six equipment comparisons in the offline DQVC catalogue"></p>
 <p align="center"><em>Find side quests　·　Grow your inn　·　Compare gear before buying</em></p>
 
+**Reputation** tracks your solo progress using the records in your adventure log, including on an existing save. It brings travellers to the inn, unlocks special guests and adds items to Sellma’s shop.
+
+Completing a quest earns **3 points**. Recording a new monster species and adding a recipe earn **1 point each**. Together, they can take you from 100 to **105 points** and unlock DQVC rank 2. [See how points and ranks work →](DQVC.md#rep)
+
 1. **Check the map.** Track available, accepted and turn-in quests in places you’ve visited. A red **R** marks a repeatable quest after the first completion. The **64 extra quests** retain their story requirements.
-2. **Highlight Misc. → Profile Settings.** Existing progress counts towards reputation. Talk to travellers for treasure maps without recruiting them. Take the lift left of the inn counter to meet the **23 special guests** as they unlock.
+2. **Highlight Misc. → Profile Settings.** Check your score and progress towards the next rank here. Talk to travellers for treasure maps without recruiting them. Take the lift left of the inn counter to meet the **23 special guests** as they unlock.
 3. **Talk to Sellma.** Decline Wi-Fi, then accept offline shopping. Unlock **512 items over 12 ranks** and keep everything you unlock in the catalogue. Use X/Y for categories and L/R for pages. From rank 11, prices drop by 10%.
 
 Look for scrolls on bookshelves with new recipes and sparkles on containers with loot. Save on the road and use **Misc. → Alchemy** after unlocking the Krak Pot. Monsters leave the party alone while you craft.

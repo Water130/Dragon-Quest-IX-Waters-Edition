@@ -629,6 +629,10 @@ Le tableau compte les nouveautés par catégorie et le total cumulé. Clique sur
 
 ## Comment monter en réputation ?
 
+La réputation transforme ta progression en solo en visites à l’auberge, en invitations et en nouveaux articles chez Vanda. Les visites font grandir l’auberge sur **6 rangs**. Le catalogue de la VPC suit ses propres seuils sur **12 rangs**. Un invité peut aussi venir plus tôt si tu remplis sa [condition personnelle](#vip).
+
+**Exemple** · À 105 points, ta réputation représente sept visites. C’est le premier agrandissement de l’auberge et le [rang 2 de la VPC](#rank2), avec 44 articles au catalogue. À 450 points, l’auberge atteint son sixième et dernier rang. La VPC continue de s’enrichir jusqu’à 3 000 points.
+
 Place le curseur sur **Divers → Paramètres de profil** pour voir ton score. Le jeu le recalcule à partir des compteurs de ta sauvegarde. Les personnages de la réserve comptent aussi pour les vocations.
 
 | Progression | Points |

@@ -1,12 +1,17 @@
-# Water’s Edition · v0.11.1
+# Water’s Edition · v0.11.2
 
-[English](#english) · [Français](#français) · **Build 127** · Builds 70–127
+[English](#english) · [Français](#français) · **Build 128** · Builds 70–128
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### Build 128 · Secondary spells and MP costs
+
+- A Sage secondary learns Meteor Shower at level 46 and Meteor at 72. A Mage secondary learns Inferno at 66, and a Priest secondary learns Emerald Gale at 68. Equip the relevant vocation as a secondary to catch up on a previous save. Learned spells carry over.
+- Wizard Ward costs 5 MP, Fire Fource 4, Hot Lick and Soothe Sayer 2 each, and Clap Trap 1. Half-Inch and Jack’s Knack remain free. Autograph still costs gold.
 
 ### Build 127 · Vocation fixes
 
@@ -20,8 +25,6 @@
 
 **Updating from an earlier build** · Apply the new patch once to your unmodified European game. Back up your in-game save and load it from the title screen. Old emulator states may restore code from a previous build.
 
-**Four spells need a primary level-up in build 127.** Make the teaching vocation primary before reaching Sage 46 for Meteor Shower, Mage 66 for Inferno, Priest 68 for Emerald Gale and Sage 72 for Meteor. After learning them you can cast them in any vocation. [Full spell list](VOCATIONS-EN.md#spells)
-
 ### Compatibility
 
 **melonDS 1.1 Water for Windows x64** is supported with the **8 MiB** profile, software rendering and JIT disabled. A guided run on this profile covered 61 visits across 56 maps and 122 menu cycles. Checks also included DeSmuME. This coverage leaves some story sequences, quest combinations and generated grottoes untested.
@@ -30,6 +33,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 128 | Both vocations teach their full spell lists. Five skills return to their original MP costs. |
 | 127 | Fixed secondary magic bonuses and HP/MP rounding on vocation changes. |
 | 125–126 | Battle formation updates preserve the fifth and sixth slots. Dismissing a member and inviting them back at the inn now preserves the party order after saving and reloading. Fixed a stall with a sleeping guest, story guest names, party card borders and white squares in the Observatory sky. |
 | 123–124 | Reputation and EXP bars now use separate memory. Vocation icons return after closing the world map. Added bounds checks for inn visitors and palette transfers, plus repairs for previously generated visitors. |
@@ -79,7 +83,7 @@ This archive describes earlier releases. See the current compatibility notes and
 | 64 | Color thumbnails before item names in inventories, battles, shops and DQVC lists. Unavailable skills stay gray. |
 | 63 | Holy water and Vanish now affect all six members at the cost of one bottle or a single cast. |
 | 62 | A sparkle marks uncollected loot in pots, barrels and wardrobes. Two original cues play during EXP gain and level-ups. |
-| 61 | The first active ability in each vocation tree costs 0 MP once learned. Gold costs still apply. Companions must learn Jack’s Knack. |
+| 61 | From builds 61 to 127 the first active skill in each unique tree cost 0 MP. Gold costs still apply. Companions must learn Jack’s Knack. |
 | 59–60 | The DQVC preview and post-purchase equipment prompt support all six members. |
 | 58 | Reputation counts existing progress. A visitor arrives every 15 points without recruitment. The DQVC refreshes every 20 wins. |
 | 57 | Solo access to extra quests, offline DQVC and an Alchemy shortcut. Recipe markers and a red R for previously completed quests that can be repeated. Eligible drop and steal rolls doubled. The Half-Inch cap rose to 100%. |
@@ -94,6 +98,11 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### Version 128 · Sorts en secondaire et coûts en PM
+
+- En secondaire, le Sage apprend Pluie de météorites au niveau 46 et Météore au niveau 72, le Mage apprend Fournaise au niveau 66 et le Prêtre apprend Vent émeraude au niveau 68. Équipe la vocation concernée en secondaire pour rattraper les sorts manqués. Les sorts acquis restent disponibles.
+- Antisort coûte 5 PM, Pyroforce 4, Solo d’enfer et Mot juste 2 chacun, Grosse claque 1. Fauche et Reconversion restent gratuites. Autographe conserve son coût en or.
+
 ### Version 127 · Correctifs des vocations
 
 - La **vocation secondaire** attribue désormais les bons bonus à la puissance magique et aux soins magiques. Un Mage de niveau 99 en secondaire apporte désormais 110 points de puissance magique. Le jeu recalcule les bonus dès le chargement d’un journal existant.
@@ -106,8 +115,6 @@ This archive describes earlier releases. See the current compatibility notes and
 
 **Mise à jour depuis une version précédente** · Applique le nouveau patch une seule fois à ta copie européenne d’origine. Fais une copie de ta sauvegarde en jeu et charge-la depuis l’écran titre. Un ancien état instantané de l’émulateur peut rétablir le code d’une version précédente.
 
-**Quatre sorts nécessitent une montée de niveau en principale dans la version 127.** Passe la vocation concernée en principale avant d’atteindre le niveau 46 du Sage pour Pluie de météorites, 66 du Mage pour Fournaise, 68 du Prêtre pour Vent émeraude et 72 du Sage pour Météore. Une fois appris, ils restent utilisables dans toutes les vocations. [Liste complète des sorts](VOCATIONS.md#sorts)
-
 ### Compatibilité
 
 **melonDS 1.1 Water pour Windows x64** est pris en charge avec le profil **8 Mio**, le rendu logiciel et le JIT désactivé. Un parcours guidé sur ce profil a couvert 61 visites sur 56 cartes et 122 cycles d’ouverture et de fermeture du menu. Les vérifications ont aussi porté sur DeSmuME. Certaines séquences du scénario, combinaisons de quêtes et variantes d’antres restent à tester.
@@ -116,6 +123,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 128 | Apprentissage complet des sorts en secondaire et retour des coûts en PM. |
 | 127 | Correction des bonus magiques de la secondaire et des arrondis de PV et PM lors des changements de vocation. |
 | 125–126 | Les combats conservent les cinquième et sixième places lors d’une mise à jour de la formation. L’ordre de l’équipe survit au départ et au retour d’un compagnon chez Tulipe, puis au rechargement. Correction d’un blocage avec un invité endormi, du nom des invités, des bordures des fiches et des nuages blancs de l’Observatoire. |
 | 123–124 | La réputation et les barres d’EXP utilisent des zones mémoire séparées. Les icônes de vocation reviennent après la carte du monde. Correction des visiteurs générés à l’auberge et contrôle des limites de mémoire lors des transferts de couleurs. |
@@ -165,7 +173,7 @@ Ces archives décrivent les anciennes versions. La compatibilité actuelle et le
 | 64 | Miniatures colorées à gauche des noms dans les inventaires, en combat, en boutique et à la VPC. Les aptitudes indisponibles restent grises. |
 | 63 | L’Eau sacrée et Invisibilité s’appliquent aux six personnages. Une seule fiole ou une seule dépense de PM suffit. |
 | 62 | Une étincelle signale le butin restant dans les pots, tonneaux et armoires. Deux compositions originales accompagnent l’EXP et les montées de niveau. |
-| 61 | La première aptitude active de chaque arbre de vocation coûte 0 PM après apprentissage. Autographe coûte toujours de l’or. Les compagnons doivent apprendre Reconversion. |
+| 61 | De la v61 à la v127, la première aptitude active de chaque arbre de vocation coûtait 0 PM. Autographe coûte toujours de l’or. Les compagnons doivent apprendre Reconversion. |
 | 59–60 | Les six membres figurent dans les comparaisons de la VPC et le choix du porteur après achat. |
 | 58 | La réputation tient compte de la progression existante. Un voyageur arrive tous les 15 points sans devoir être recruté. La VPC renouvelle son stock toutes les 20 victoires. |
 | 57 | Ajout des quêtes additionnelles en solo, de la VPC hors ligne et du raccourci Alchimarmite. Les recettes ont leur repère et un R rouge identifie les quêtes de nouveau disponibles après réussite. Les jets admissibles de butin et de vol doublent et le plafond de Fauche passe à 100 %. |

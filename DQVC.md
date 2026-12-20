@@ -629,6 +629,10 @@ The table counts new items by category and shows the running total. Select a ran
 
 ## How to raise reputation
 
+Reputation turns your solo progress into inn visits, guest invitations and new stock at Sellma’s shop. Visits expand the inn through **6 ranks**. The DQVC has its own **12 ranks**. You can also meet a special guest early by fulfilling their [individual requirement](#vip).
+
+**Example** · At 105 points, your reputation counts for seven visits. That unlocks the first inn expansion and [DQVC rank 2](#rank2), with 44 items on sale. At 450 points, the inn reaches its sixth and final rank. The shop keeps gaining stock up to 3,000 points.
+
 Highlight **Misc. → Profile Settings** to check your score. The game recalculates it from your save. Vocation milestones count for reserve characters too.
 
 | Milestone | Points |

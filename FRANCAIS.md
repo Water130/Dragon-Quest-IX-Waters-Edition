@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.1">v0.11.1 · Build 127</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.2">v0.11.2 · Build 128</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.1/Waters-Edition-Setup-v0.11.1.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.2/Waters-Edition-Setup-v0.11.2.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,11 +13,11 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.1/Waters-Edition-Setup-v0.11.1.html)** · Ouvre le fichier HTML dans Chrome ou Edge. Fournis ta copie européenne d’origine de DQIX (YDQP, révision 0) et le ZIP officiel de l’émulateur. [L’assistant](INSTALL.md#français) prépare une installation séparée de **DeSmuME 0.9.13** ou de **melonDS 1.1** avec 8 Mio.
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.2/Waters-Edition-Setup-v0.11.2.html)** · Ouvre le fichier HTML dans Chrome ou Edge. Fournis ta copie européenne d’origine de DQIX (YDQP, révision 0) et le ZIP officiel de l’émulateur. [L’assistant](INSTALL.md#français) prépare une installation séparée de **DeSmuME 0.9.13** ou de **melonDS 1.1** avec 8 Mio.
 
-**Nouveautés de la v127** · La vocation secondaire ajoute désormais les bons bonus à la puissance magique et aux soins magiques. Avec Reconversion, tu peux permuter tes vocations puis revenir à la première sans perdre de PV ni de PM à cause des arrondis.
+**Nouveautés de la v128** · Chaque vocation enseigne tous ses sorts, même en secondaire. Les quatre sorts qui demandaient une montée de niveau en principale sont désormais accessibles dans les deux emplacements. Cinq aptitudes retrouvent leur coût d’origine en PM. [Voir les coûts](VOCATIONS.md#compétences)
 
-**Tu as déjà une partie en cours ?** Fais une copie de ton journal, lance l’assistant avec ton jeu européen d’origine, puis choisis *Continuer* à l’écran titre. Évite les anciens états instantanés de l’émulateur. [Voir tous les changements de la v70 à la v127 →](CHANGELOG.md#français)
+**Tu as déjà une partie en cours ?** Fais une copie de ton journal, lance l’assistant avec ton jeu européen d’origine, puis choisis *Continuer* à l’écran titre. Évite les anciens états instantanés de l’émulateur. [Voir tous les changements de la v70 à la v128 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -56,7 +56,7 @@ La principale garde **100 % de son EXP**. La secondaire en reçoit **50 % en plu
 
 Les sorts appris restent disponibles après une reconversion. **Mégaéclair**, **Pluie de météorites** et **Météore** figurent parmi les dix sorts ajoutés. En combat, les sorts offensifs précèdent les malus, les soins puis les améliorations. Le menu des aptitudes affiche sept techniques par page avec leurs icônes en couleur.
 
-> **À savoir en v127** · Pour apprendre quatre sorts, passe la vocation concernée en principale avant les niveaux 46 et 72 du Sage, 66 du Mage et 68 du Prêtre. [Voir les sorts marqués d’une croix →](VOCATIONS.md#sorts)
+> **Sur une ancienne partie** · S’il te manque un sort, équipe la vocation qui l’enseigne en secondaire. Le jeu tient compte des niveaux déjà atteints. [Tous les sorts par vocation →](VOCATIONS.md#sorts)
 
 ## Que change le mod par rapport au jeu d’origine ?
 
@@ -89,8 +89,12 @@ Chérubelle et sa région gardent leur difficulté d’origine. À partir d’**
 <p align="center"><img src="media/fr-map.png" width="31%" alt="Carte du monde avec les quêtes par zone"> <img src="media/fr-reputation.png" width="31%" alt="Insigne de réputation, voyageurs et invités"> <img src="media/fr-vpc.png" width="31%" alt="Comparaisons des six défenses dans la VPC hors ligne"></p>
 <p align="center"><em>Repère les quêtes　·　Fais grandir l’auberge　·　Compare les équipements avant l’achat</em></p>
 
+**La réputation** mesure ta progression en solo à partir de ton journal, y compris sur une ancienne partie. Elle attire des voyageurs à l’auberge, donne accès aux invités spéciaux et débloque des articles chez Vanda.
+
+Une quête terminée rapporte **3 points**, une nouvelle espèce au bestiaire **1 point** et une recette enregistrée **1 point**. Avec ces trois découvertes, tu peux passer de 100 à **105 points** et ouvrir le rang 2 de la VPC. [Voir le calcul et les paliers →](VPC.md#rep)
+
 1. **Consulte la carte.** Retrouve les quêtes disponibles, acceptées et prêtes à rendre dans les lieux visités. Un **R rouge** signale les quêtes répétables après leur première réussite. Les **64 quêtes additionnelles** conservent leurs prérequis.
-2. **Place le curseur sur Divers → Paramètres de profil.** Ta progression compte déjà dans ta réputation. Parle aux voyageurs pour obtenir des cartes au trésor sans les recruter. Prends l’ascenseur à gauche du comptoir pour rencontrer les **23 invités spéciaux** au fil de leur déblocage.
+2. **Place le curseur sur Divers → Paramètres de profil.** Tu y verras ton score et ta progression vers le rang suivant. Parle aux voyageurs pour obtenir des cartes au trésor sans les recruter. Prends l’ascenseur à gauche du comptoir pour rencontrer les **23 invités spéciaux** au fil de leur déblocage.
 3. **Parle à Vanda.** Refuse le Wi-Fi et accepte la vente hors ligne. Les **512 articles répartis sur 12 rangs** restent au catalogue une fois débloqués. Utilise X/Y pour les catégories et L/R pour les pages. Dès le rang 11, tu profites de 10 % de réduction.
 
 Un parchemin signale les bibliothèques qui ont encore des recettes à t’apprendre. Un scintillement attire ton attention sur les contenants à fouiller. Sauvegarde en chemin et ouvre l’Alchimarmite depuis le menu après son déblocage. Les monstres te laissent tranquille pendant la fabrication.

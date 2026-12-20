@@ -4,7 +4,7 @@
 
 # The twelve vocations · Water’s Edition
 
-**v0.11.1 · Build 127**
+**v0.11.2 · Build 128**
 
 [Pairs](#pairs) · [Passives](#passives) · [Weapons](#weapons) · [Skills](#skills) · [Spells](#spells) · [Stats](#stats)
 
@@ -105,22 +105,22 @@ Each affinity adds **5% damage** to attacks and techniques with the matching wea
 
 ## Skills
 
-Each of the twelve weapon families is taught by three vocations. Each vocation adds Shield or Fisticuffs and a unique tree to its three weapons. The first active skill in each unique tree costs **0 MP** once learned, even after changing vocation. Autograph still costs gold. Psyche Up and Egg On also cost 0 MP.
+Each of the twelve weapon families is taught by three vocations. Each vocation adds Shield or Fisticuffs and a unique tree to its three weapons. Original MP costs apply again. Half-Inch and Jack’s Knack remain free. Autograph still costs gold. Psyche Up and Egg On remain at 0 MP.
 
-| Vocation | Fourth tree | Unique tree | 0 MP signature | SP |
-| --- | --- | --- | --- | --- |
-| Warrior | Shield | Courage | Whipping Boy | 8 |
-| Paladin | Shield | Virtue | Pincushion | 4 |
-| Thief | Fisticuffs | Acquisitiveness | Half-Inch | 10 |
-| Ranger | Fisticuffs | Ruggedness | Soothe Sayer | 4 |
-| Martial Artist | Fisticuffs | Focus | War Cry | 4 |
-| Gladiator | Fisticuffs | Guts | Clap Trap | 10 |
-| Mage | Shield | Spellcraft | Wizard Ward | 8 |
-| Armamentalist | Shield | Force | Fire Fource | 4 |
-| Priest | Shield | Faith | Divination | 8 |
-| Sage | Shield | Enlightenment | Jack’s Knack | 10 |
-| Minstrel | Shield | Litheness | Hot Lick | 4 |
-| Luminary | Shield | Je Ne Sais Quoi | Autograph | 10 |
+| Vocation | Fourth tree | Unique tree | First active skill | SP | MP |
+| --- | --- | --- | --- | --- | --- |
+| Warrior | Shield | Courage | Whipping Boy | 8 | 0 |
+| Paladin | Shield | Virtue | Pincushion | 4 | 0 |
+| Thief | Fisticuffs | Acquisitiveness | Half-Inch | 10 | 0 |
+| Ranger | Fisticuffs | Ruggedness | Soothe Sayer | 4 | 2 |
+| Martial Artist | Fisticuffs | Focus | War Cry | 4 | 0 |
+| Gladiator | Fisticuffs | Guts | Clap Trap | 10 | 1 |
+| Mage | Shield | Spellcraft | Wizard Ward | 8 | 5 |
+| Armamentalist | Shield | Force | Fire Fource | 4 | 4 |
+| Priest | Shield | Faith | Divination | 8 | 0 |
+| Sage | Shield | Enlightenment | Jack’s Knack | 10 | 0 |
+| Minstrel | Shield | Litheness | Hot Lick | 4 | 2 |
+| Luminary | Shield | Je Ne Sais Quoi | Autograph | 10 | 0 |
 
 ### Points earned and spending limits
 
@@ -155,7 +155,7 @@ Hot Lick reaches its maximum base damage of 250 at 655 Charm. Disco Stew reaches
 
 ## Spells
 
-Learned spells carry over when you change vocation. Each vocation teaches spells at its own level. For the **four spells marked †**, make the listed vocation **primary before reaching the required level**. In build 127, levelling it as a secondary does not trigger those four spells.
+Learned spells carry over when you change vocation. Each vocation teaches spells at its own level. The primary and secondary slots use the same level requirements. On older saves, equip the teaching vocation as your secondary to catch up on spells you missed.
 
 ### Ten additional spells
 
@@ -164,12 +164,12 @@ Learned spells carry over when you change vocation. Each vocation teaches spells
 | Zap | Priest 8 | One enemy | 5 | Magical Might |
 | Zapple | Priest 30 | One group | 14 | Magical Might |
 | Kazap | Priest 55 | All enemies | 32 | Magical Might |
-| Emerald Gale † | Priest 68 | All enemies | 40 | Higher of Might and Mending + ½ the lower |
+| Emerald Gale | Priest 68 | All enemies | 40 | Higher of Might and Mending + ½ the lower |
 | Sizz | Mage 10 | One group | 6 | Magical Might |
 | Sizzle | Mage 34 | All enemies | 16 | Magical Might |
-| Inferno † | Mage 66 | All enemies | 38 | Magical Might |
-| Meteor Shower † | Sage 46 | All enemies | 26 | Magical Might + ½ Magical Mending |
-| Meteor † | Sage 72 | All enemies | 44 | Magical Might + ½ Magical Mending |
+| Inferno | Mage 66 | All enemies | 38 | Magical Might |
+| Meteor Shower | Sage 46 | All enemies | 26 | Magical Might + ½ Magical Mending |
+| Meteor | Sage 72 | All enemies | 44 | Magical Might + ½ Magical Mending |
 | Kaswooshle | Luminary 64 | All enemies | 38 | Magical Might + ½ Magical Mending |
 
 The two English spells named **Kaswooshle** have different costs. Minstrel learns the 36 MP version at 54 and Luminary at 58. Only Luminary learns the new 38 MP version at 64. Ranger no longer teaches the Woosh line.
@@ -186,10 +186,10 @@ Each entry gives the **level**, spell and base MP cost in parentheses. “All”
 | Ranger | **3** Safe Passage (2) · **4** Squelch (2) · **7** Evac (3) · **10** Heal (2) · **12** Insulate (4) · **16** Tingle (2) · **18** Cock-a-doodle-doo (2) · **22** Midheal (4) · **24** Zing (8) · **26** Insulatle (8) · **34** Moreheal (8) |
 | Martial Artist | No level-up spells |
 | Gladiator | No level-up spells |
-| Mage | **1** Frizz (2) · **4** Acceleratle (4) · **6** Crack (3) · **7** Sap (4) · **8** Evac (3) · **10** Sizz (6) · **11** Bang (5) · **13** Safe Passage (2) · **16** Crackle (8) · **19** Fuddle (5) · **21** Bounce (4) · **25** Kasap (8) · **28** Boom (10) · **30** Frizzle (6) · **33** Oomph (8) · **34** Sizzle (16) · **40** Kacrack (20) · **42** Blunt (8) · **47** Kaboom (24) · **53** Kafrizz (18) · **64** Kafrizzle (34) · **66** Inferno † (38) · **68** Kacrackle (36) |
+| Mage | **1** Frizz (2) · **4** Acceleratle (4) · **6** Crack (3) · **7** Sap (4) · **8** Evac (3) · **10** Sizz (6) · **11** Bang (5) · **13** Safe Passage (2) · **16** Crackle (8) · **19** Fuddle (5) · **21** Bounce (4) · **25** Kasap (8) · **28** Boom (10) · **30** Frizzle (6) · **33** Oomph (8) · **34** Sizzle (16) · **40** Kacrack (20) · **42** Blunt (8) · **47** Kaboom (24) · **53** Kafrizz (18) · **64** Kafrizzle (34) · **66** Inferno (38) · **68** Kacrackle (36) |
 | Armamentalist | **2** Dazzle (5) · **5** Sap (4) · **8** Snooze (3) · **10** Decelerate (3) · **12** Acceleratle (4) · **14** Fizzle (3) · **16** Kasap (8) · **20** Fuddle (5) · **24** Deceleratle (5) · **28** Kasnooze (8) · **31** Kafuddle (10) · **39** Oomph (8) |
-| Priest | **1** Heal (2) · **3** Squelch (2) · **6** Snooze (3) · **8** Buff (3) · **8** Zap (5) · **11** Cock-a-doodle-doo (2) · **14** Insulate (4) · **16** Midheal (4) · **18** Zing (8) · **20** Whack (5) · **22** Tingle (2) · **30** Zapple (14) · **31** Moreheal (8) · **34** Thwack (10) · **38** Multiheal (16) · **43** Insulatle (8) · **47** Fullheal (24) · **55** Kathwack (20) · **55** Kazap (32) · **65** Omniheal (128) · **68** Emerald Gale † (40) |
-| Sage | **2** Heal (2) · **2** Zam (3) · **5** Squelch (2) · **5** Evac (3) · **8** Bang (5) · **13** Divine Intervention (4) · **15** Zammle (7) · **16** Midheal (4) · **20** Zing (8) · **24** Multiheal (16) · **27** Boom (10) · **30** Kabuff (6) · **33** Moreheal (8) · **38** Magic Barrier (6) · **43** Kazam (20) · **45** Kazing (15) · **46** Meteor Shower † (26) · **48** Kaboom (24) · **66** Kaboomle (38) · **70** Kazammle (34) · **72** Meteor † (44) · **78** Magic Burst (All) |
+| Priest | **1** Heal (2) · **3** Squelch (2) · **6** Snooze (3) · **8** Buff (3) · **8** Zap (5) · **11** Cock-a-doodle-doo (2) · **14** Insulate (4) · **16** Midheal (4) · **18** Zing (8) · **20** Whack (5) · **22** Tingle (2) · **30** Zapple (14) · **31** Moreheal (8) · **34** Thwack (10) · **38** Multiheal (16) · **43** Insulatle (8) · **47** Fullheal (24) · **55** Kathwack (20) · **55** Kazap (32) · **65** Omniheal (128) · **68** Emerald Gale (40) |
+| Sage | **2** Heal (2) · **2** Zam (3) · **5** Squelch (2) · **5** Evac (3) · **8** Bang (5) · **13** Divine Intervention (4) · **15** Zammle (7) · **16** Midheal (4) · **20** Zing (8) · **24** Multiheal (16) · **27** Boom (10) · **30** Kabuff (6) · **33** Moreheal (8) · **38** Magic Barrier (6) · **43** Kazam (20) · **45** Kazing (15) · **46** Meteor Shower (26) · **48** Kaboom (24) · **66** Kaboomle (38) · **70** Kazammle (34) · **72** Meteor (44) · **78** Magic Burst (All) |
 | Minstrel | **3** Heal (2) · **8** Crack (3) · **10** Evac (3) · **12** Woosh (3) · **16** Crackle (8) · **21** Midheal (4) · **24** Zing (8) · **30** Swoosh (8) · **36** Kaswoosh (22) · **54** Kaswooshle (36) |
 | Luminary | **4** Heal (2) · **11** Woosh (3) · **18** Bounce (4) · **23** Midheal (4) · **36** Swoosh (8) · **45** Kaswoosh (22) · **58** Kaswooshle (36) · **64** Kaswooshle (38) |
 

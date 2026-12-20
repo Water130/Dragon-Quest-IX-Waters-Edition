@@ -4,7 +4,7 @@
 
 # Les douze vocations · Water’s Edition
 
-**v0.11.1 · Build 127**
+**v0.11.2 · Build 128**
 
 [Duos](#duos) · [Passifs](#passifs) · [Armes](#armes) · [Compétences](#compétences) · [Sorts](#sorts) · [Statistiques](#statistiques)
 
@@ -105,22 +105,22 @@ Chaque affinité ajoute **5 % de dégâts** aux attaques et techniques de l’ar
 
 ## Compétences
 
-Chaque famille d’armes figure dans les arbres de trois vocations. À ses trois armes, chaque vocation ajoute le bouclier ou les mains nues et un arbre unique. Sa première aptitude active coûte **0 PM** une fois apprise, même après un changement de vocation. Autographe coûte toujours de l’or. Tension et Accompagnement coûtent aussi 0 PM.
+Chaque famille d’armes figure dans les arbres de trois vocations. À ses trois armes, chaque vocation ajoute le bouclier ou les mains nues et un arbre unique. Les coûts d’origine s’appliquent à nouveau. Fauche et Reconversion restent gratuites. Autographe demande de l’or. Tension et Accompagnement restent à 0 PM.
 
-| Vocation | 4ᵉ arbre | Arbre unique | Signature à 0 PM | Points |
-| --- | --- | --- | --- | --- |
-| Guerrier | Bouclier | Courage | Bouclier humain | 8 |
-| Paladin | Bouclier | Vertu | Hérixe | 4 |
-| Voleur | Mains nues | Coup de main | Fauche | 10 |
-| Ranger | Mains nues | Robustesse | Mot juste | 4 |
-| Artiste martial | Mains nues | Concentration | Cri de guerre | 4 |
-| Gladiateur | Mains nues | Cran | Grosse claque | 10 |
-| Mage | Bouclier | Sorcellerie | Antisort | 8 |
-| Armagicien | Bouclier | Puissance | Pyroforce | 4 |
-| Prêtre | Bouclier | Foi | Divination | 8 |
-| Sage | Bouclier | Instruction | Reconversion | 10 |
-| Troubadour | Bouclier | Dextérité | Solo d’enfer | 4 |
-| Sommité | Bouclier | Quelque chose en plus | Autographe | 10 |
+| Vocation | 4ᵉ arbre | Arbre unique | Première aptitude | Points | PM |
+| --- | --- | --- | --- | --- | --- |
+| Guerrier | Bouclier | Courage | Bouclier humain | 8 | 0 |
+| Paladin | Bouclier | Vertu | Hérixe | 4 | 0 |
+| Voleur | Mains nues | Coup de main | Fauche | 10 | 0 |
+| Ranger | Mains nues | Robustesse | Mot juste | 4 | 2 |
+| Artiste martial | Mains nues | Concentration | Cri de guerre | 4 | 0 |
+| Gladiateur | Mains nues | Cran | Grosse claque | 10 | 1 |
+| Mage | Bouclier | Sorcellerie | Antisort | 8 | 5 |
+| Armagicien | Bouclier | Puissance | Pyroforce | 4 | 4 |
+| Prêtre | Bouclier | Foi | Divination | 8 | 0 |
+| Sage | Bouclier | Instruction | Reconversion | 10 | 0 |
+| Troubadour | Bouclier | Dextérité | Solo d’enfer | 4 | 2 |
+| Sommité | Bouclier | Quelque chose en plus | Autographe | 10 | 0 |
 
 ### Points disponibles et plafond
 
@@ -155,7 +155,7 @@ Solo d’enfer atteint sa base maximale de 250 à 655 de charme. Soirée disco a
 
 ## Sorts
 
-Un sort appris reste disponible quand tu changes de vocation. Chaque vocation enseigne ses sorts à son propre niveau. Pour **les quatre sorts marqués †**, place la vocation indiquée en **principale avant le passage de niveau**. Dans la version 127, leur apprentissage ne se déclenche pas en secondaire.
+Un sort appris reste disponible quand tu changes de vocation. Chaque vocation enseigne ses sorts à son propre niveau. La principale et la secondaire utilisent les mêmes seuils. Si le niveau requis a déjà été dépassé sur une ancienne partie, équipe la vocation en secondaire pour récupérer les sorts manquants.
 
 ### Les dix sorts ajoutés
 
@@ -164,12 +164,12 @@ Un sort appris reste disponible quand tu changes de vocation. Chaque vocation en
 | Éclair | Prêtre 8 | Un ennemi | 5 | Magie offensive |
 | Superéclair | Prêtre 30 | Un groupe | 14 | Magie offensive |
 | Mégaéclair | Prêtre 55 | Tous | 32 | Magie offensive |
-| Vent émeraude † | Prêtre 68 | Tous | 40 | La plus haute des deux magies + ½ de l’autre |
+| Vent émeraude | Prêtre 68 | Tous | 40 | La plus haute des deux magies + ½ de l’autre |
 | Crame | Mage 10 | Un groupe | 6 | Magie offensive |
 | Supercrame | Mage 34 | Tous | 16 | Magie offensive |
-| Fournaise † | Mage 66 | Tous | 38 | Magie offensive |
-| Pluie de météorites † | Sage 46 | Tous | 26 | Magie offensive + ½ soins magiques |
-| Météore † | Sage 72 | Tous | 44 | Magie offensive + ½ soins magiques |
+| Fournaise | Mage 66 | Tous | 38 | Magie offensive |
+| Pluie de météorites | Sage 46 | Tous | 26 | Magie offensive + ½ soins magiques |
+| Météore | Sage 72 | Tous | 44 | Magie offensive + ½ soins magiques |
 | Ultratornade | Sommité 64 | Tous | 38 | Magie offensive + ½ soins magiques |
 
 En anglais, Gigatornade et Ultratornade s’appellent toutes deux **Kaswooshle**. Le Troubadour apprend Gigatornade au niveau 54 et la Sommité au niveau 58 pour 36 PM. Seule la Sommité apprend Ultratornade au niveau 64 pour 38 PM. Le Ranger n’enseigne plus la famille Tornade.
@@ -186,10 +186,10 @@ Chaque entrée indique le **niveau** suivi du sort et du coût de base en PM ent
 | Ranger | **3** Passage sûr (2) · **4** Antipoison (2) · **7** Évac’ (3) · **10** Premiers secours (2) · **12** Isolation (4) · **16** Stimulation (2) · **18** Cocorico (2) · **22** Soins partiels (4) · **24** Rappel (8) · **26** Superisolation (8) · **34** Soins avancés (8) |
 | Artiste martial | Aucun sort par niveau |
 | Gladiateur | Aucun sort par niveau |
-| Mage | **1** Flamme (2) · **4** Superaccéléro (4) · **6** Glace (3) · **7** Altération (4) · **8** Évac’ (3) · **10** Crame (6) · **11** Bang (5) · **13** Passage sûr (2) · **16** Superglace (8) · **19** Confusion (5) · **21** Réflexion (4) · **25** Mégaltération (8) · **28** Superbang (10) · **30** Superflamme (6) · **33** Décuplo (8) · **34** Supercrame (16) · **40** Mégaglace (20) · **42** Ramollo (8) · **47** Mégabang (24) · **53** Mégaflamme (18) · **64** Gigaflamme (34) · **66** Fournaise † (38) · **68** Gigaglace (36) |
+| Mage | **1** Flamme (2) · **4** Superaccéléro (4) · **6** Glace (3) · **7** Altération (4) · **8** Évac’ (3) · **10** Crame (6) · **11** Bang (5) · **13** Passage sûr (2) · **16** Superglace (8) · **19** Confusion (5) · **21** Réflexion (4) · **25** Mégaltération (8) · **28** Superbang (10) · **30** Superflamme (6) · **33** Décuplo (8) · **34** Supercrame (16) · **40** Mégaglace (20) · **42** Ramollo (8) · **47** Mégabang (24) · **53** Mégaflamme (18) · **64** Gigaflamme (34) · **66** Fournaise (38) · **68** Gigaglace (36) |
 | Armagicien | **2** Illusion (5) · **5** Altération (4) · **8** Torpeur (3) · **10** Décéléro (3) · **12** Superaccéléro (4) · **14** Antimagie (3) · **16** Mégaltération (8) · **20** Confusion (5) · **24** Superdécéléro (5) · **28** Mégatorpeur (8) · **31** Superconfusion (10) · **39** Décuplo (8) |
-| Prêtre | **1** Premiers secours (2) · **3** Antipoison (2) · **6** Torpeur (3) · **8** Protection (3) · **8** Éclair (5) · **11** Cocorico (2) · **14** Isolation (4) · **16** Soins partiels (4) · **18** Rappel (8) · **20** Kill (5) · **22** Stimulation (2) · **30** Superéclair (14) · **31** Soins avancés (8) · **34** Superkill (10) · **38** Multisoin (16) · **43** Superisolation (8) · **47** Soins complets (24) · **55** Mégakill (20) · **55** Mégaéclair (32) · **65** Omnisoin (128) · **68** Vent émeraude † (40) |
-| Sage | **2** Premiers secours (2) · **2** Élec (3) · **5** Antipoison (2) · **5** Évac’ (3) · **8** Bang (5) · **13** Intervention divine (4) · **15** Superélec (7) · **16** Soins partiels (4) · **20** Rappel (8) · **24** Multisoin (16) · **27** Superbang (10) · **30** Mégaprotection (6) · **33** Soins avancés (8) · **38** Barrière magique (6) · **43** Mégaélec (20) · **45** Résurrection (15) · **46** Pluie de météorites † (26) · **48** Mégabang (24) · **66** Gigabang (38) · **70** Gigaélec (34) · **72** Météore † (44) · **78** Explosion magique (Tous) |
+| Prêtre | **1** Premiers secours (2) · **3** Antipoison (2) · **6** Torpeur (3) · **8** Protection (3) · **8** Éclair (5) · **11** Cocorico (2) · **14** Isolation (4) · **16** Soins partiels (4) · **18** Rappel (8) · **20** Kill (5) · **22** Stimulation (2) · **30** Superéclair (14) · **31** Soins avancés (8) · **34** Superkill (10) · **38** Multisoin (16) · **43** Superisolation (8) · **47** Soins complets (24) · **55** Mégakill (20) · **55** Mégaéclair (32) · **65** Omnisoin (128) · **68** Vent émeraude (40) |
+| Sage | **2** Premiers secours (2) · **2** Élec (3) · **5** Antipoison (2) · **5** Évac’ (3) · **8** Bang (5) · **13** Intervention divine (4) · **15** Superélec (7) · **16** Soins partiels (4) · **20** Rappel (8) · **24** Multisoin (16) · **27** Superbang (10) · **30** Mégaprotection (6) · **33** Soins avancés (8) · **38** Barrière magique (6) · **43** Mégaélec (20) · **45** Résurrection (15) · **46** Pluie de météorites (26) · **48** Mégabang (24) · **66** Gigabang (38) · **70** Gigaélec (34) · **72** Météore (44) · **78** Explosion magique (Tous) |
 | Troubadour | **3** Premiers secours (2) · **8** Glace (3) · **10** Évac’ (3) · **12** Tornade (3) · **16** Superglace (8) · **21** Soins partiels (4) · **24** Rappel (8) · **30** Supertornade (8) · **36** Mégatornade (22) · **54** Gigatornade (36) |
 | Sommité | **4** Premiers secours (2) · **11** Tornade (3) · **18** Réflexion (4) · **23** Soins partiels (4) · **36** Supertornade (8) · **45** Mégatornade (22) · **58** Gigatornade (36) · **64** Ultratornade (38) |
 
