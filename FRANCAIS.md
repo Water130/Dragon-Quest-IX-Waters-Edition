@@ -30,6 +30,7 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
+| Monétiser des vidéos et des directs | [Autorisation pour les créateurs](LICENSE.md#vidéos-et-diffusions-en-direct) |
 | Publier une version modifiée | [Autorisation et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage
@@ -102,9 +103,11 @@ Une quête terminée rapporte **3 points**, une nouvelle espèce au bestiaire **
 
 Un parchemin signale les bibliothèques qui ont encore des recettes à t’apprendre. Un scintillement attire ton attention sur les contenants à fouiller. Sauvegarde en chemin et ouvre l’Alchimarmite depuis le menu après son déblocage. Les monstres te laissent tranquille pendant la fabrication.
 
-## Créer ta propre version
+## Vidéos, directs et versions modifiées
 
-**Toute utilisation commerciale de Water’s Edition et de ses versions dérivées est interdite.** Tu peux modifier le mod et publier gratuitement ta version à condition de créditer **Water** comme créateur du mod d’origine. Partage ton patch et garde la ROM du jeu en privé. [Autorisation et exemple de crédit](LICENSE.md#français)
+Water t’autorise à montrer ses contributions dans tes [vidéos et directs monétisés](LICENSE.md#vidéos-et-diffusions-en-direct) sur le mod ou une version dérivée. L’autorisation couvre les publicités, les dons et les abonnements à ta chaîne. Elle ne couvre ni les droits des tiers ni les autres usages commerciaux.
+
+Tu peux modifier Water’s Edition et publier gratuitement ta version à condition de créditer **Water** comme créateur du mod d’origine. Partage ton patch et garde la ROM du jeu en privé. [Autorisation et exemple de crédit](LICENSE.md#français)
 
 ## Compatibilité
 
