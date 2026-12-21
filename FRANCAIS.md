@@ -30,6 +30,7 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
+| Publier une version modifiée | [Autorisation et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage
 
@@ -100,6 +101,10 @@ Une quête terminée rapporte **3 points**, une nouvelle espèce au bestiaire **
 3. **Parle à Vanda.** Refuse le Wi-Fi et accepte la vente hors ligne. Les **512 articles répartis sur 12 rangs** restent au catalogue une fois débloqués. Utilise X/Y pour les catégories et L/R pour les pages. Dès le rang 11, tu profites de 10 % de réduction.
 
 Un parchemin signale les bibliothèques qui ont encore des recettes à t’apprendre. Un scintillement attire ton attention sur les contenants à fouiller. Sauvegarde en chemin et ouvre l’Alchimarmite depuis le menu après son déblocage. Les monstres te laissent tranquille pendant la fabrication.
+
+## Créer ta propre version
+
+Tu peux modifier Water’s Edition et publier ta propre version à condition de créditer **Water** pour le mod d’origine. Partage ton patch et garde la ROM du jeu en privé. [Autorisation et exemple de crédit](LICENSE.md#français)
 
 ## Compatibilité
 

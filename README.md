@@ -30,6 +30,7 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 | Sellma’s stock | [512 items, ranks and prices](DQVC.md#catalogue) |
 | Inn upgrades | [Reputation points](DQVC.md#rep) · [All 23 special guests](DQVC.md#vip) |
 | A vocation pairing | [Weapons, passives, skills, spells and stats](VOCATIONS-EN.md) |
+| Publishing a modified version | [Permission and credit example](LICENSE.md#english) |
 
 ## Two vocations, one character
 
@@ -100,6 +101,10 @@ Completing a quest earns **3 points**. Recording a new monster species and addin
 3. **Talk to Sellma.** Decline Wi-Fi, then accept offline shopping. Unlock **512 items over 12 ranks** and keep everything you unlock in the catalogue. Use X/Y for categories and L/R for pages. From rank 11, prices drop by 10%.
 
 Look for scrolls on bookshelves with new recipes and sparkles on containers with loot. Save on the road and use **Misc. → Alchemy** after unlocking the Krak Pot. Monsters leave the party alone while you craft.
+
+## Making your own version
+
+You can modify Water’s Edition and publish your own version as long as you credit **Water** for the original mod. Share your patch and keep the game ROM private. [Permission and sample credit](LICENSE.md#english)
 
 ## Compatibility
 

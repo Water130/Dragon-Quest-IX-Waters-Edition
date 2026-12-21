@@ -29,7 +29,7 @@ Choose either column. Both use the same game patch and **8 MiB** of emulated RAM
 
 **melonDS** · The assistant sets up a separate Water 8 MiB copy. Keep its `portable` directory, DS mode, software renderer and JIT off. A standard 4 MiB setup cannot run the full mod. The adapter is independent of the melonDS team.
 
-**Keep your originals.** The original game cannot directly load the six-member extension. Share the assistant link only. The ZIP you create contains your game and any save you imported.
+**Keep your originals.** The original game cannot directly load the six-member extension. Keep the ZIP the assistant creates private. It contains your game and any save you imported. To recommend Water’s Edition, share the [project link](README.md). To publish your own modified patch, see [permission and credit](LICENSE.md#english).
 
 <details><summary>Manual DeSmuME installation with xdelta</summary>
 
@@ -66,7 +66,7 @@ Les deux émulateurs utilisent le même patch et **8 Mio** de mémoire émulée.
 
 **melonDS** · L’assistant prépare une copie distincte de melonDS Water 8 Mio. Conserve son dossier `portable`, le mode DS, le rendu logiciel et le JIT désactivé. Les 4 Mio de la configuration standard ne suffisent pas pour l’ensemble du mod. Cette adaptation est indépendante de l’équipe de melonDS.
 
-**Garde tes originaux.** Le jeu d’origine ne sait pas lire directement l’extension pour six personnages. Partage uniquement le lien de l’assistant. Le ZIP créé contient ton jeu et, si tu l’as ajoutée, ta sauvegarde.
+**Garde tes originaux.** Le jeu d’origine ne sait pas lire directement l’extension pour six personnages. Garde le ZIP créé par l’assistant en privé. Il contient ton jeu et, si tu l’as ajoutée, ta sauvegarde. Pour faire découvrir Water’s Edition, partage le [lien du projet](FRANCAIS.md). Pour publier ton propre patch modifié, consulte [l’autorisation et l’exemple de crédit](LICENSE.md#français).
 
 <details><summary>Installation manuelle de DeSmuME avec xdelta</summary>
 
