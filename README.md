@@ -2,9 +2,9 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.3">v0.11.3 · Build 128</a>　·　Windows x64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.4">v0.11.4 · Build 129</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.3/Waters-Edition-Setup-v0.11.3.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.4/Waters-Edition-Setup-v0.11.4.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six heroes. Twelve vocations.
 
@@ -13,24 +13,25 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.3/Waters-Edition-Setup-v0.11.3.html)** · Open the downloaded HTML file in Chrome or Edge. Choose **EN** and your emulator. Drop **both ZIPs** onto the page together, one containing your original European DQIX game (YDQP, revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.4/Waters-Edition-Setup-v0.11.4.html)** · Open the downloaded HTML file in Chrome or Edge. Choose **EN** and your emulator. Drop **both ZIPs** onto the page together, one containing your original European DQIX game (YDQP, revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
 
-**Already playing build 128?** Keep playing. Version 0.11.3 updates the installer only. For a fresh install, extract the ZIP the assistant creates and launch `Water.nds` with the included 8 MiB emulator.
+**New in Build 129 · Dynamic difficulty.** Travel light or bring all six. From Stornway onward, enemies adapt to your party size at the start of each battle. [See the four tiers](#battles-and-loot)
 
-**New in build 128** · Both vocations can teach their full spell lists. Four spells that previously required a primary level-up now work in the secondary slot too. Five skills return to their original MP costs. [See the updated costs](VOCATIONS-EN.md#skills)
+**Already playing?** Save in game, close the emulator and back up your save. Run the assistant with your original European game, import a copy of the save and extract the new ZIP into a separate folder. Open `Water.nds` and choose *Continue*. Avoid old emulator save states.
 
-**Upgrading from an earlier build?** Back it up, run the assistant with your original European game, then choose *Continue* from the title screen. Avoid old emulator save states. [Read the full build 70–128 changelog →](CHANGELOG.md#english)
+[Read the full Build 70–129 changelog →](CHANGELOG.md#english)
 
 ## Player guides
 
 | Looking for… | Guide |
 | --- | --- |
+| Choosing a party size | [Difficulty tiers, enemy stats and exceptions](CHANGELOG.md#enemy-balance) |
 | A material or rare drop | [58 materials and 96 monsters](LOOT.md) · [Metal slime EXP](LOOT.md#metal) |
 | Something to craft | [327 recipes, ingredients and bookshelf locations](RECIPES.md) |
 | Sellma’s stock | [512 items, ranks and prices](DQVC.md#catalogue) |
 | Inn upgrades | [Reputation points](DQVC.md#rep) · [All 23 special guests](DQVC.md#vip) |
 | A vocation pairing | [Weapons, passives, skills, spells and stats](VOCATIONS-EN.md) |
-| Editing the mod | [Build 128 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
+| Editing the mod | [Build 129 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
 | Making a video, livestream or modified version | [Terms and sample credit](LICENSE.md#english) |
 
 ## Two vocations, one character
@@ -84,7 +85,16 @@ Learned spells carry over. The ten added spells include **Kazap**, **Meteor Show
 
 ### Battles and loot
 
-Angel Falls and its region keep their original difficulty. From **Stornway** onward the boost persists through dungeons, grottoes and reloads. Regular enemies gain 50% HP. Bosses get **2.5× HP, 2× Attack and Defence and 1.5× spell power**. Metal slimes keep their original HP. [Full multipliers](CHANGELOG.md#enemy-balance)
+The hero and permanent allies in battle count, even when knocked out. Story guests are excluded. A new lineup takes effect in the next fight.
+
+| Party size | Share of boost | Regular enemy HP | Boss HP | Boss Attack and Defence |
+| --- | ---: | ---: | ---: | ---: |
+| 1–3 | 0% | +0% | +0% | +0% |
+| 4 | 15% | +7.5% | +22.5% | +15% |
+| 5 | 50% | +25% | +75% | +50% |
+| 6 | 100% | +50% | +150% | +100% |
+
+Against four party members, a 1,000 HP boss has **1,225 HP** before variation. The 15% applies to the extra HP from Build 128. A full party of six keeps the Build 128 challenge. Angel Falls, its region and the Hexagon keep their original difficulty. Metal slimes always keep their original HP. [All multipliers and exceptions](CHANGELOG.md#enemy-balance)
 
 **Half-Inch** rolls separately for common and rare items. Miss one and you can try again for that item. Each eligible defeated regular enemy still gets a drop roll, even if you stole both items. Base chances for drops, Half-Inch and the Thief’s scroll are doubled. A **funghoul** can now drop a **belle cap** instead of a medicinal herb. [See both items and drop rates for every updated monster →](LOOT.md#monstres)
 

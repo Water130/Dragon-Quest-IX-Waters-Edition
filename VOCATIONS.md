@@ -4,7 +4,9 @@
 
 # Les douze vocations · Water’s Edition
 
-**v0.11.3 · Build 128**
+**v0.11.4 · Build 129**
+
+Une double vocation compte pour **un seul personnage**. Seuls les membres permanents qui participent au combat déterminent le [palier de difficulté](CHANGELOG.md#équilibrage-des-ennemis). Les invités sont exclus.
 
 [Duos](#duos) · [Passifs](#passifs) · [Armes](#armes) · [Compétences](#compétences) · [Sorts](#sorts) · [Statistiques](#statistiques)
 

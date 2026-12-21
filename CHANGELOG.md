@@ -1,6 +1,6 @@
-# Water’s Edition · v0.11.3
+# Water’s Edition · v0.11.4
 
-[English](#english) · [Français](#français) · **Build 128** · Builds 70–128
+[English](#english) · [Français](#français) · **Build 129** · Builds 70–129
 
 ## English
 
@@ -8,11 +8,17 @@
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
 
+### v0.11.4 · Build 129 · Dynamic difficulty
+
+- Enemy stats now depend on how many permanent members enter battle. [Tiers and examples](#enemy-balance)
+- The save format stays compatible. Update from your original game and resume from the in-game journal. [Setup guide](INSTALL.md#english)
+- Guided checks on DeSmuME and melonDS covered 56 maps and 15 late-game quest locations. The latter used a test save with the ending unlocked artificially. A full post-game playthrough remains unverified.
+
 ### v0.11.3 · ZIP support in the setup assistant
 
 - Choose an original European `.nds` or a ZIP containing a single `.nds`. Drop the game ZIP and official emulator ZIP together or select them separately.
 - The assistant explains how to recover if it cannot read the archive. It still checks the full game file before applying the patch.
-- The game stays on **build 128**. Existing players can keep their installation and saves. [Setup guide](INSTALL.md#english)
+- This installer-only release kept **Build 128**. [Setup guide](INSTALL.md#english)
 
 ### Build 128 · Secondary spells and MP costs
 
@@ -39,6 +45,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 129 | Enemy stats now scale with party size. A full party of six retains Build 128 difficulty. |
 | 128 | Both vocations teach their full spell lists. Five skills return to their original MP costs. |
 | 127 | Fixed secondary magic bonuses and HP/MP rounding on vocation changes. |
 | 125–126 | Battle formation updates preserve the fifth and sixth slots. Dismissing a member and inviting them back at the inn now preserves the party order after saving and reloading. Fixed a stall with a sleeping guest, story guest names, party card borders and white squares in the Observatory sky. |
@@ -61,14 +68,27 @@
 
 ### Enemy balance
 
-The stronger enemies start in the Stornway region. The opening, Angel Falls, its surrounding region and the Hexagon retain their original stats, even on a return visit. Grottoes use their own maps and get the boost wherever the entrance lies.
+**Difficulty adjusts to your party at the start of each battle.** In affected areas, enemies use their original stats against one to three party members. Four members get 15% of the Build 128 boost, five get 50%, and six get 100%. Scaling is automatic.
 
-| Enemy | HP | Attack | Defence | Spell base | Agility | Finite MP |
-| --- | --- | --- | --- | --- | --- | --- |
-| Regular | ×1.50 | ×1.40 | ×1.25 | ×1.40 | ×1.30 | ×1.20 |
-| Boss | ×2.50 | ×2 | ×2 | ×1.50 | ×1.30 | ×1.20 |
+- The game counts the hero and permanent party members taking part in the fight, including fallen allies. Story guests are excluded. Four permanent members plus a guest still use the four-member tier.
+- A knockout or revival leaves the tier in place. Summoned enemies and transformed bosses use that same tier. Change your lineup and the next battle uses the new party size.
+- Scaling starts in the Stornway region and applies in dungeons and after reloading. The opening, Angel Falls, its surrounding region and the Hexagon keep their original values, even on return visits. Grottoes use their own maps wherever the entrance lies.
 
-Multipliers apply to the original values before rounding and variation. The eleven metal slime entries keep their original HP. Their extra base EXP and the individual combat multiplier yield roughly **×3 EXP** for the same party split.
+**Take a boss with 1,000 HP.** The full boost adds 1,500 HP. A party of four gets 15% of that extra 1,500, or 225 HP. That gives the boss **1,225 HP against four members**, **1,750 against five** and **2,500 against six**, before the usual HP variation.
+
+| Party size | Enemy | HP | Attack | Defence | Spell base | Agility | Finite MP |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1–3 | All | ×1 | ×1 | ×1 | ×1 | ×1 | ×1 |
+| 4 | Regular | ×1.075 | ×1.06 | ×1.0375 | ×1.06 | ×1.045 | ×1.03 |
+| 4 | Boss | ×1.225 | ×1.15 | ×1.15 | ×1.075 | ×1.045 | ×1.03 |
+| 5 | Regular | ×1.25 | ×1.2 | ×1.125 | ×1.2 | ×1.15 | ×1.1 |
+| 5 | Boss | ×1.75 | ×1.5 | ×1.5 | ×1.25 | ×1.15 | ×1.1 |
+| 6 | Regular | ×1.5 | ×1.4 | ×1.25 | ×1.4 | ×1.3 | ×1.2 |
+| 6 | Boss | ×2.5 | ×2 | ×2 | ×1.5 | ×1.3 | ×1.2 |
+
+Multipliers apply to the original values. Stats are rounded once and the game’s caps still apply. The spell column scales base damage for eligible spells. Final damage also depends on the target. Unlimited MP stays unlimited.
+
+**All eleven metal slime entries keep their original HP.** The new tiers leave loot rates and EXP multipliers unchanged. Metal slimes still give roughly **3× EXP** for the same party split, counting their higher base EXP and the individual battle multiplier.
 
 <details>
 <summary>Archive · v0.10.0-beta.4 and earlier · builds 57–69</summary>
@@ -104,11 +124,17 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.4 · Version 129 · Difficulté dynamique
+
+- Les statistiques des ennemis dépendent désormais du nombre de membres permanents au début du combat. [Paliers et exemples](#équilibrage-des-ennemis)
+- Le format des sauvegardes reste compatible. Installe la mise à jour à partir du jeu d’origine et reprends ta partie depuis le journal. [Guide d’installation](INSTALL.md#français)
+- Sur DeSmuME et melonDS, les essais guidés ont couvert 56 cartes et 15 lieux de quêtes de fin de jeu. Ces derniers utilisaient une fin débloquée artificiellement. Le scénario après le générique reste à vérifier de bout en bout.
+
 ### v0.11.3 · Prise en charge des ZIP dans l’assistant
 
 - Choisis le jeu européen d’origine au format `.nds` ou un ZIP contenant un seul `.nds`. Tu peux déposer le ZIP du jeu et celui de l’émulateur officiel ensemble ou les sélectionner séparément.
 - Si l’archive est illisible, l’assistant explique comment procéder. Il vérifie toujours le jeu complet avant d’appliquer le patch.
-- Le jeu reste en **version 128**. Tu peux conserver ton installation et tes sauvegardes. [Guide d’installation](INSTALL.md#français)
+- Cette mise à jour de l’assistant conservait la **version 128**. [Guide d’installation](INSTALL.md#français)
 
 ### Version 128 · Sorts en secondaire et coûts en PM
 
@@ -135,6 +161,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 129 | Les statistiques des ennemis évoluent avec l’effectif. À six, la difficulté de la v128 est conservée. |
 | 128 | Apprentissage complet des sorts en secondaire et retour des coûts en PM. |
 | 127 | Correction des bonus magiques de la secondaire et des arrondis de PV et PM lors des changements de vocation. |
 | 125–126 | Les combats conservent les cinquième et sixième places lors d’une mise à jour de la formation. L’ordre de l’équipe survit au départ et au retour d’un compagnon chez Tulipe, puis au rechargement. Correction d’un blocage avec un invité endormi, du nom des invités, des bordures des fiches et des nuages blancs de l’Observatoire. |
@@ -157,14 +184,27 @@ This archive describes earlier releases. See the current compatibility notes and
 
 ### Équilibrage des ennemis
 
-Le renforcement commence dans la région d’Ablithia. L’introduction, Chérubelle, sa région et l’Hexatère conservent leurs valeurs d’origine, même en y retournant. Les antres ont leurs propres cartes et reçoivent le bonus quelle que soit la zone de leur entrée.
+**La difficulté s’adapte à ton groupe au début de chaque combat.** Dans les zones concernées, les ennemis gardent leurs statistiques d’origine face à un groupe d’un à trois personnages. Les ennemis reçoivent 15 % du renforcement de la v128 à quatre, 50 % à cinq et 100 % à six. Aucune option à activer.
 
-| Ennemi | PV | Attaque | Défense | Base des sorts | Agilité | PM limités |
-| --- | --- | --- | --- | --- | --- | --- |
-| Ordinaire | ×1,50 | ×1,40 | ×1,25 | ×1,40 | ×1,30 | ×1,20 |
-| Boss | ×2,50 | ×2 | ×2 | ×1,50 | ×1,30 | ×1,20 |
+- Le jeu compte le héros et les équipiers permanents qui participent au combat, même K.O. Les invités du scénario sont exclus. Un groupe de quatre accompagné d’un invité reste donc au palier de quatre.
+- Si un personnage tombe ou revient à la vie, le palier reste le même. Les ennemis invoqués et les transformations gardent aussi ce palier. Une modification du groupe prend effet au combat suivant.
+- Le renforcement commence dans la région d’Ablithia et reste actif dans les donjons et après rechargement. L’introduction, Chérubelle, sa région et l’Hexatère conservent leurs valeurs d’origine, même au retour. Chaque antre utilise sa propre carte, quel que soit l’emplacement de son entrée.
 
-Ces multiplicateurs s’appliquent aux valeurs d’origine avant les arrondis et variations. Les onze fiches de gluants métalliques conservent leurs PV d’origine. Leur bonus d’EXP de base et le multiplicateur individuel de combat donnent environ **×3 d’EXP** à partage identique.
+**Exemple pour un boss de 1 000 PV.** À six, le bonus complet ajoute 1 500 PV. À quatre, 15 % de ces 1 500 PV donnent 225 PV supplémentaires. Le boss passe donc à **1 225 PV à quatre**, **1 750 à cinq** et **2 500 à six**, avant la variation habituelle des PV.
+
+| Effectif | Ennemi | PV | Attaque | Défense | Base des sorts | Agilité | PM limités |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 à 3 | Tous | ×1 | ×1 | ×1 | ×1 | ×1 | ×1 |
+| 4 | Ordinaire | ×1,075 | ×1,06 | ×1,0375 | ×1,06 | ×1,045 | ×1,03 |
+| 4 | Boss | ×1,225 | ×1,15 | ×1,15 | ×1,075 | ×1,045 | ×1,03 |
+| 5 | Ordinaire | ×1,25 | ×1,2 | ×1,125 | ×1,2 | ×1,15 | ×1,1 |
+| 5 | Boss | ×1,75 | ×1,5 | ×1,5 | ×1,25 | ×1,15 | ×1,1 |
+| 6 | Ordinaire | ×1,5 | ×1,4 | ×1,25 | ×1,4 | ×1,3 | ×1,2 |
+| 6 | Boss | ×2,5 | ×2 | ×2 | ×1,5 | ×1,3 | ×1,2 |
+
+Le tableau donne les multiplicateurs appliqués aux valeurs d’origine. Le jeu arrondit les caractéristiques une fois et respecte les plafonds du moteur. La colonne « Base des sorts » indique le multiplicateur des dégâts de base pour les sorts qui bénéficient du bonus. Les dégâts finaux dépendent aussi de la cible. Les PM illimités restent illimités.
+
+**Les onze fiches de gluants métalliques gardent leurs PV d’origine.** Ces paliers ne modifient ni les taux de butin ni les multiplicateurs d’EXP. À partage identique, le bonus de base des gluants métalliques et le multiplicateur individuel de combat donnent toujours environ **×3 d’EXP**.
 
 <details>
 <summary>Archives · v0.10.0-beta.4 et versions antérieures · versions 57 à 69</summary>

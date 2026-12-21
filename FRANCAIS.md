@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.3">v0.11.3 · Build 128</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.4">v0.11.4 · Build 129</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.3/Waters-Edition-Setup-v0.11.3.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.4/Waters-Edition-Setup-v0.11.4.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,24 +13,25 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.3/Waters-Edition-Setup-v0.11.3.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.4/Waters-Edition-Setup-v0.11.4.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
-**Tu joues déjà à la version 128 ?** Tu peux continuer ta partie. La v0.11.3 met uniquement l’assistant à jour. Pour une nouvelle installation, extrais le ZIP créé par l’assistant et ouvre `Water.nds` avec l’émulateur 8 Mio fourni dans ce dossier.
+**Nouveauté de la v129 · Difficulté dynamique.** Voyage en petit comité ou fais équipe à six. À partir d’Ablithia, les ennemis s’adaptent à ton effectif à chaque combat. [Voir les quatre paliers](#combats-et-butin)
 
-**Nouveautés de la v128** · Chaque vocation enseigne tous ses sorts, même en secondaire. Les quatre sorts qui demandaient une montée de niveau en principale sont désormais accessibles dans les deux emplacements. Cinq aptitudes retrouvent leur coût d’origine en PM. [Voir les coûts](VOCATIONS.md#compétences)
+**Tu as déjà une partie en cours ?** Sauvegarde en jeu, ferme l’émulateur et conserve une copie du journal. Relance l’assistant avec ton jeu européen d’origine, importe la copie de ta sauvegarde et extrais le nouveau ZIP dans un dossier séparé. Lance `Water.nds` et choisis *Continuer*. Évite les anciens états instantanés de l’émulateur.
 
-**Tu joues à une version antérieure à la 128 ?** Fais une copie de ton journal, lance l’assistant avec ton jeu européen d’origine, puis choisis *Continuer* à l’écran titre. Évite les anciens états instantanés de l’émulateur. [Voir tous les changements de la v70 à la v128 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v129 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
 | Tu veux… | Guide |
 | --- | --- |
+| Adapter la difficulté à ton groupe | [Paliers, statistiques des ennemis et exceptions](CHANGELOG.md#équilibrage-des-ennemis) |
 | Trouver un matériau ou cibler un objet rare | [58 matériaux et 96 monstres](BUTIN.md) · [EXP des gluants de métal](BUTIN.md#metal) |
 | Fabriquer un équipement | [327 recettes, ingrédients et lieux de lecture](RECETTES.md) |
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 128](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 129](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage
@@ -84,7 +85,16 @@ Les sorts appris restent disponibles après une reconversion. **Mégaéclair**, 
 
 ### Combats et butin
 
-Chérubelle et sa région gardent leur difficulté d’origine. À partir d’**Ablithia**, le renforcement s’applique aussi dans les donjons, les antres et après rechargement. Les ennemis ordinaires gagnent 50 % de PV. Les boss passent à **×2,5 en PV, ×2 en attaque et défense et ×1,5 pour les sorts**. Les gluants de métal gardent leurs PV d’origine. [Tous les multiplicateurs](CHANGELOG.md#équilibrage-des-ennemis)
+Le héros et ses équipiers permanents engagés dans le combat comptent, même K.O. Les invités du scénario sont exclus. Un changement de groupe s’applique au prochain combat.
+
+| Effectif | Part du bonus | PV des ennemis ordinaires | PV des boss | Attaque et défense des boss |
+| --- | ---: | ---: | ---: | ---: |
+| 1 à 3 | 0 % | +0 % | +0 % | +0 % |
+| 4 | 15 % | +7,5 % | +22,5 % | +15 % |
+| 5 | 50 % | +25 % | +75 % | +50 % |
+| 6 | 100 % | +50 % | +150 % | +100 % |
+
+À quatre, un boss de 1 000 PV passe à **1 225 PV** avant variation. Les 15 % portent sur les PV supplémentaires de la v128. À six, tu retrouves toute la difficulté de la v128. Chérubelle, sa région et l’Hexatère gardent leurs valeurs d’origine. Les gluants métalliques conservent toujours leurs PV d’origine. [Toutes les statistiques et les exceptions](CHANGELOG.md#équilibrage-des-ennemis)
 
 **Fauche** tente séparément l’objet commun et l’objet rare. Si l’un des deux t’échappe, tu peux réessayer pour celui-ci. Chaque ennemi ordinaire vaincu qui peut lâcher du butin conserve son propre tirage, même si tu as volé les deux objets. Les chances de base du butin, de Fauche et du parchemin du Voleur sont doublées. Le **champigoule** peut par exemple lâcher une **russule jolie** à la place de l’herbe médicinale. [Voir les deux objets de chaque monstre modifié et leurs chances de butin →](BUTIN.md#monstres)
 

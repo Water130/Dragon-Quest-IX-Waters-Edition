@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127/128 edits."""
+"""Water’s Edition • native ARM modules and Build 127–129 edits."""
 from pathlib import Path
 import struct
 import subprocess
@@ -275,3 +275,169 @@ def edits128(source, original):
         assert fetch(f,pos,len(old)+len(more)+3)==old+bytes(len(more)+3)
         changes.append((pos+len(old),len(more),more))
     return sorted(changes)
+
+# Build 129. These constants describe the existing Build 126 encounter hooks.
+# Each row contains HP, finite MP, Attack, Defence, Agility and base spell
+# power as percentages of the original values at full strength.
+GATE112=0x023d2000
+REGION112=0x027b3600
+RATE_HP112=0x027b3740
+ORDINARY112=[150,120,140,125,130,140]
+BOSS112=[250,120,200,200,130,150]
+PARTY=0x023d6aa4
+TIER=GATE112+4
+TABLE=GATE112+0x28
+STATS=0x027b6ea4
+FORM=0x027b6974
+FACTOR=0x027b6a4c
+WEIGHTS=[0,0,0,15,50,100]
+
+# Six pairs of indices in order: ordinary 4/5/6, boss 4/5/6.
+# The least common denominator is 400 (4-member DEF is exactly 415/400).
+def rates():
+    rows=[]
+    for baseline in (ORDINARY112,BOSS112):
+        for weight in WEIGHTS[3:]:
+            row=[]
+            for v in baseline:
+                q,r=divmod((v-100)*weight,25)
+                assert r==0
+                row.append(400+q)
+            rows.append(row)
+    return rows
+
+RATES=rates()
+
+def bodies():
+    # ENROLL clears this word on every encounter and counts bits 0..5 only.
+    # An absent/invalid count or a restricted encounter defaults to vanilla.
+    # Stay in the previous 104-byte regional stub. The live gate is untouched.
+    tier=asm(f"""
+        ldr r0,={PARTY}
+        ldrb r0,[r0]
+        sub r0,r0,#3
+        cmp r0,#3
+        movhi r0,#0
+        bx lr
+        .ltorg
+    """,TIER)
+    yield TIER,TABLE,tier
+    yield TABLE,GATE112+104,b''.join(struct.pack('<5H',*r[:5]) for r in RATES)
+
+    # Init and clone set five halfwords. A transformation gets only rolled
+    # HP/MP here; leave the v115 RNG fix and the form's rebind path in place.
+    yield FORM,0x027b69fc,asm(f"""
+        add r0,r4,#0x188
+        add r1,r6,#0x2c
+        mov r2,#4
+        bl {STATS+4}
+        b 0x027b69fc
+    """,FORM)
+    # HP exception helper in the v112 payload returns 100 for the eleven
+    # protected records only. Use its result as a predicate. All EU packed
+    # magic attributes are zero (verified below); never modify their flags.
+    # Exact half-up rounding once: floor((x*rate+200)/400). The reciprocal
+    # is exact here for all 16-bit inputs and rates <= 1000.
+    yield STATS,0x027b6fb4,asm(f"""
+        mov r2,#10
+        push {{r4-r8,lr}}
+        mov r4,r0
+        mov r5,r1
+        mov r6,r2
+        bl {TIER}
+        cmp r0,#0
+        popeq {{r4-r8,pc}}
+        sub r1,r0,#1
+        ldrb r0,[r5,#-5]
+        tst r0,#16
+        addne r1,r1,#3
+        add r1,r1,r1,lsl #2
+        ldr r7,={TABLE}
+        add r7,r7,r1,lsl #1
+        sub r2,r5,#0x2c
+        bl {RATE_HP112}
+        cmp r3,#100
+        moveq r5,#2
+        movne r5,#0
+        ldr r8,={(2**40+399)//400}
+      next:
+        ldrh r0,[r4,r5]
+        cmp r5,#2
+        bne scale
+        cmp r0,#255
+        bhs skip
+      scale:
+        ldrh r1,[r7,r5]
+        mul r2,r0,r1
+        add r2,r2,#200
+        umull r0,r1,r2,r8
+        lsr r0,r1,#8
+        ldr r3,=65535
+        cmp r5,#2
+        moveq r3,#254
+        cmp r5,#8
+        ldreq r3,=999
+        cmp r0,r3
+        movhi r0,r3
+        strh r0,[r4,r5]
+      skip:
+        add r5,r5,#2
+        cmp r5,r6
+        blo next
+        pop {{r4-r8,pc}}
+        .ltorg
+    """,STATS)
+
+    # Keep the existing spell eligibility and source lookup. Apply the
+    # interpolated coefficient only to the same fixed-base magic as v128.
+    floats=0x027b6ac4-24
+    yield FACTOR,floats,asm(f"""
+        push {{r4-r6,lr}}
+        mov r4,r0
+        bl {GATE112}
+        cmp r0,#0
+        blne {TIER}
+        cmp r0,#0
+        moveq r0,#0x3f800000
+        popeq {{r4-r6,pc}}
+        sub r5,r0,#1
+        bl 0x0200f398
+        cmp r0,#0
+        beq ordinary
+        mov r1,r4
+        bl 0x0200fe78
+        cmp r0,#0
+        ldrne r0,[r0,#0x148]
+        cmpne r0,#0
+        ldrbne r1,[r0,#0x27]
+        tstne r1,#16
+        addne r5,r5,#3
+      ordinary:
+        ldr r1,={floats}
+        ldr r0,[r1,r5,lsl #2]
+        pop {{r4-r6,pc}}
+        .ltorg
+    """,FACTOR)
+    yield floats,0x027b6ac4,struct.pack('<6f',*(r[5]/400 for r in RATES))
+
+def edits129(source):
+    # The source image has already passed through edits127 and edits128.
+    assert len(WEIGHTS)==6 and WEIGHTS[:3]==[0,0,0]
+    assert all(type(v) is int and 0<=v<=100 for v in WEIGHTS)
+    assert len(RATES)==6 and all(len(r)==6 and all(400<=n<=1000 for n in r) for r in RATES)
+    with source.open('rb') as f:
+        reader=Reader(f)
+        def original_at(va,size):
+            return fetch(f,reader.locate(va,size),size)
+        table=reader.getFileByName('data/prm/mon_btldata.nat')
+        entries=[table[i:i+132] for i in range(4,len(table)-131,132)]
+        assert len(entries)==438 and all(U(r,0x68)&0x3fffffff==0 for r in entries)
+        assert original_at(GATE112,104)==asm(f'b {REGION112}',GATE112).ljust(104,bytes(1))
+        assert original_at(0x23dad6c,8)==struct.pack('<2I',PARTY,PARTY)
+        changes=[]
+        for start,end,code in bodies():
+            size=end-start
+            assert 0<len(code)<=size
+            changes.append((reader.locate(start,size),size,code.ljust(size,bytes(1))))
+    assert len(changes)==6
+    return changes
