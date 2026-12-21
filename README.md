@@ -104,7 +104,7 @@ Look for scrolls on bookshelves with new recipes and sparkles on containers with
 
 ## Making your own version
 
-You can modify Water’s Edition and publish your own version as long as you credit **Water** for the original mod. Share your patch and keep the game ROM private. [Permission and sample credit](LICENSE.md#english)
+**All commercial use of Water’s Edition and its derivatives is prohibited.** You can modify the mod and share your version for free if you credit **Water** as the original creator. Share your patch and keep the game ROM private. [Permission and sample credit](LICENSE.md#english)
 
 ## Compatibility
 

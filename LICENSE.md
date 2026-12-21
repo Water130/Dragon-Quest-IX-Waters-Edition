@@ -4,9 +4,11 @@
 
 ## English
 
-I’m Water, the creator of Water’s Edition. I give anyone permission to use, copy and modify my original contributions to this mod and to publish and distribute their own modified versions, provided they **credit Water as the creator of the original mod**. You don’t need to ask me separately.
+**All commercial use of Water’s Edition and any derivative version is prohibited, even with credit.** This includes selling the mod or a modified patch, charging for access or including either in a paid bundle.
 
-A credit on your download page, in your README or in your mod’s credits is enough. Here’s one way to write it.
+I’m Water, the creator of Water’s Edition. For non-commercial purposes only, you may use, copy and modify my original contributions to the mod. You may publish and distribute your modified version free of charge if you **credit Water as the creator of the original mod**. You don’t need to ask me separately if you meet these conditions.
+
+You can credit me on your download page, in your README or in your mod’s credits. Here’s one way to write it.
 
 > Based on [Dragon Quest IX · Water’s Edition](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition) by **Water**.
 
@@ -14,9 +16,11 @@ This permission covers only the work I have the right to license. The Dragon Que
 
 ## Français
 
-Je suis Water, le créateur de Water’s Edition. J’autorise toute personne à utiliser, copier et modifier mes contributions originales à ce mod, puis à publier et distribuer sa propre version modifiée, à condition de **créditer Water comme créateur du mod d’origine**. Tu n’as pas besoin de me demander d’autorisation individuelle.
+**Toute utilisation commerciale de Water’s Edition et de ses versions dérivées est interdite, même si Water est crédité.** Cela inclut la vente du mod ou d’un patch modifié, l’accès payant et l’inclusion dans une offre payante.
 
-Une mention sur la page de téléchargement, dans le README ou dans les crédits de ton mod suffit. Tu peux reprendre cette formulation.
+Je suis Water, le créateur de Water’s Edition. Je t’autorise à utiliser, copier et modifier mes contributions originales au mod uniquement à des fins non commerciales. Tu peux publier et distribuer gratuitement ta version modifiée à condition de **créditer Water comme créateur du mod d’origine**. Si tu respectes ces conditions, tu n’as pas besoin de me demander d’autorisation individuelle.
+
+Tu peux me créditer sur la page de téléchargement, dans le README ou dans les crédits de ton mod. Tu peux reprendre cette formulation.
 
 > Cette version s’appuie sur le mod [Dragon Quest IX · Water’s Edition](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition) de **Water**.
 

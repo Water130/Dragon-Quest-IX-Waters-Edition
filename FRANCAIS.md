@@ -104,7 +104,7 @@ Un parchemin signale les bibliothèques qui ont encore des recettes à t’appre
 
 ## Créer ta propre version
 
-Tu peux modifier Water’s Edition et publier ta propre version à condition de créditer **Water** pour le mod d’origine. Partage ton patch et garde la ROM du jeu en privé. [Autorisation et exemple de crédit](LICENSE.md#français)
+**Toute utilisation commerciale de Water’s Edition et de ses versions dérivées est interdite.** Tu peux modifier le mod et publier gratuitement ta version à condition de créditer **Water** comme créateur du mod d’origine. Partage ton patch et garde la ROM du jeu en privé. [Autorisation et exemple de crédit](LICENSE.md#français)
 
 ## Compatibilité
 
