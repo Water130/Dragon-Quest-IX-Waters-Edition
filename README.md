@@ -30,8 +30,7 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 | Sellma’s stock | [512 items, ranks and prices](DQVC.md#catalogue) |
 | Inn upgrades | [Reputation points](DQVC.md#rep) · [All 23 special guests](DQVC.md#vip) |
 | A vocation pairing | [Weapons, passives, skills, spells and stats](VOCATIONS-EN.md) |
-| Monetizing videos and livestreams | [Creator permissions](LICENSE.md#videos-and-livestreams) |
-| Publishing a modified version | [Permission and credit example](LICENSE.md#english) |
+| Making a video, livestream or modified version | [Terms and sample credit](LICENSE.md#english) |
 
 ## Two vocations, one character
 
@@ -105,9 +104,7 @@ Look for scrolls on bookshelves with new recipes and sparkles on containers with
 
 ## Videos, livestreams and modified versions
 
-Water allows you to show his contributions in [monetized videos and livestreams](LICENSE.md#videos-and-livestreams), including those featuring a derivative. This permission covers ads, donations and channel subscriptions. It does not cover third-party rights or other commercial uses.
-
-You can modify Water’s Edition and share your version for free if you credit **Water** as the original creator. Share your patch and keep the game ROM private. [Permission and sample credit](LICENSE.md#english)
+You can modify Water’s Edition and share your patch for free if you credit **Water**. Monetizing your videos and livestreams is the only commercial use Water allows. [Full terms](LICENSE.md#english)
 
 ## Compatibility
 
