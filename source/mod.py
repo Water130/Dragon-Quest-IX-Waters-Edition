@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–129 edits."""
+"""Water’s Edition • native ARM modules and Build 127–130 edits."""
 from pathlib import Path
 import struct
 import subprocess
@@ -440,4 +440,33 @@ def edits129(source):
             assert 0<len(code)<=size
             changes.append((reader.locate(start,size),size,code.ljust(size,bytes(1))))
     assert len(changes)==6
+    return changes
+
+
+# Battle guests (actor 206) have no monster record: the index at +2 is -1.
+# The block and evasion rolls send every actor outside 0..3, 233 and 234 down
+# the monster path, where the lookup for -1 returns null and is then read.
+# Keep the player test and leave the roll with 0 when there is no record.
+GUESTS=[
+    (0x023d2250,0x0215615c,'r3-r7'),  # block
+    (0x023d2270,0x021562b4,'r4-r8'),  # evasion
+]
+
+def edits130(source):
+    # The source image has already passed through edits127 to edits129.
+    changes=[]
+    with source.open('rb') as f:
+        reader=Reader(f)
+        for at,site,saved in GUESTS:
+            old=asm(f"""push {{ip}}; mov ip,r6
+                cmp ip,#233; cmpne ip,#234; moveq ip,#0
+                cmp ip,#3; pop {{ip}}; b {site+4}""",at)
+            # r6 is the target ID and r4 its actor. Both callers push {saved,lr}.
+            new=asm(f"""cmp r6,#233; cmpne r6,#234; cmpne r6,#3; ble {site+4}
+                ldrsh r0,[r4,#2]; adds r0,r0,#1
+                popeq {{{saved},pc}}; b {site+4}""",at)
+            assert len(old)==len(new)==32
+            pos=reader.locate(at,32)
+            assert fetch(f,pos,32)==old,hex(at)
+            changes.append((pos,32,new))
     return changes
