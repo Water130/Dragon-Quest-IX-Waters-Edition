@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–131 edits."""
+"""Water’s Edition • native ARM modules and Build 127–132 edits."""
 from pathlib import Path
 import struct
 import subprocess
@@ -503,3 +503,75 @@ def edits131(source):
     blob=codeCompression.compress(bytes(code))
     assert len(blob)==len(packed)
     return [(start,len(blob),blob)]
+
+
+# A group spell that meets Bounce queues one result per target. The original
+# queue stops at five, and its fifth record overlaps the effect settings at
+# scene+0x6f78. The scene still waits for every target, so a sixth ally left
+# the battle waiting forever, and an overwritten record could crash it. The
+# list of allies that reflected had four slots with its own count right after.
+# Both now live in unused resident memory, with room for eight targets.
+QUEUE132=0x027cbc00    # 8 records of 28 bytes
+MIRRORS132=0x027cbd00  # 8 actor IDs, -1 when empty
+
+def edits132(source):
+    hi=QUEUE132&0xfffc0000
+    queue,mirrors=QUEUE132-hi,MIRRORS132-hi
+    base=0x021d8a40
+    changes=[]
+    with source.open('rb') as f:
+        start,end=Reader(f).spans[25]
+        assert end-start==0x171a0  # overlay 25 is stored uncompressed
+        def put(at,before,after):
+            old,new=asm(before,at),asm(after,at)
+            new+=asm('nop',at)*((len(old)-len(new))//4)
+            assert len(old)==len(new) and fetch(f,start+at-base,len(old))==old,hex(at)
+            changes.append((start+at-base,len(new),new))
+        # Clear all eight IDs before each action.
+        put(0x021dcda0,'add r0,r4,#0xba',f'mov r0,#{hi}')
+        put(0x021dcdb0,'add r0,r0,#0x6f00',f'add r0,r0,#{mirrors}')
+        put(0x021dcdb8,'mov r2,#8','mov r2,#16')
+        # Add a record. The delay field starts from the previous record.
+        put(0x021dcdf8,'cmp r3,#5','cmp r3,#8')
+        put(0x021dce00,'add r0,r4,#0x308; add r2,r0,#0x6c00',
+            f'mov r0,#{hi}; add r2,r0,#{queue}')
+        put(0x021dce14,"""add r2,r4,#0x6000; ldrb r3,[r2,#0xf00]
+            mov r1,#0x1c; mov ip,#0
+            mla r0,r3,r1,r4; add r0,r0,#0x6f00; strh ip,[r0,#0x20]
+            ldrb r3,[r2,#0xf00]
+            mla r0,r3,r1,r4; add r0,r0,#0x6f00; strh ip,[r0,#0x22]
+            ldrb r3,[r2,#0xf00]; cmp r3,#0; beq 0x021dce68
+            sub r2,r3,#1; mla r0,r2,r1,r4; mla r1,r3,r1,r4
+            add r0,r0,#0x6f00; ldrh r2,[r0,#0x20]
+            add r0,r1,#0x6f00; strh r2,[r0,#0x22]
+            add r0,r4,#0x6000; ldrb r1,[r0,#0xf00]
+            add r1,r1,#1; strb r1,[r0,#0xf00]; pop {r4,pc}""",f"""
+            add r2,r4,#0x6000; ldrb r3,[r2,#0xf00]
+            mov r1,#0x1c; mov r0,#{hi}; add r0,r0,#{queue}
+            mla r0,r3,r1,r0; mov ip,#0; strh ip,[r0,#0x18]
+            cmp r3,#0; ldrhne ip,[r0,#-4]; strh ip,[r0,#0x1a]
+            add r3,r3,#1; strb r3,[r2,#0xf00]; pop {{r4,pc}}
+            mov r0,#{hi}; add r0,r0,#{mirrors}; mov r2,#8
+            ldrsh r3,[r0],#2; cmp r3,r1; bxeq lr
+            cmp r3,#0; strhlt r1,[r0,#-2]; bxlt lr
+            subs r2,r2,#1; bne 0x021dce58; bx lr""")
+        # Everything that reads the records.
+        put(0x021de14c,'add r1,sl,#0x308',f'mov r1,#{hi}')
+        put(0x021de154,'add r5,r1,#0x6c00',f'add r5,r1,#{queue}')
+        for at,dest in ((0x021de1b0,'r2'),(0x021deb28,'r0')):
+            put(at,'add r0,sl,#0x308',f'mov r0,#{hi}')
+            put(at+(4 if dest=='r2' else 8),f'add {dest},r0,#0x6c00',f'add {dest},r0,#{queue}')
+        put(0x021deb54,'add r1,sl,sb; add r1,r1,#0x6000; ldr r1,[r1,#0xf14]',
+            'ldr r1,[sp,#0x10]; add r1,r1,sb; ldr r1,[r1,#0xc]')
+        put(0x021deb74,'add r0,sl,sb; add r0,r0,#0x6000','ldr r0,[sp,#0x10]; add r0,r0,sb')
+        put(0x021deba4,'str r1,[r0,#0xf0c]','str r1,[r0,#4]')
+        # Remember who reflected, then restore each of them afterwards.
+        put(0x021ebee8,'bl 0x021634c8','bl 0x021dce4c')
+        put(0x021deca0,'b 0x021decd4',f'mov r7,#{hi}')
+        for at in (0x021deca4,0x021decc4):
+            put(at,'add r0,sl,r5,lsl #1; add r0,r0,#0x6f00',
+                f'add r0,r7,r5,lsl #1; add r0,r0,#{mirrors}')
+        put(0x021decac,'ldrsh r1,[r0,#0xba]','ldrsh r1,[r0]')
+        put(0x021deccc,'strh r6,[r0,#0xba]','strh r6,[r0]')
+        put(0x021decd4,'cmp r5,#4','cmp r5,#8')
+    return sorted(changes)

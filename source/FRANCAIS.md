@@ -2,9 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 131, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.4 distribue la version 129. Le script la vérifie avant de passer à la version 131.
+Ce dossier contient le code du mod. **Pour reconstruire la version 132, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.4 distribue la version 129. Le script la vérifie avant de passer à la version 132.
 
-Le script recompile quatre modules ARM pour les doubles vocations, le combat, les affinités d’armes, les barres d’EXP et la conservation des PV et PM. Il applique les changements des versions 127 et 128, dont les courbes de progression, le coût des aptitudes et l’apprentissage des sorts. La version 129 ajoute ensuite la difficulté dynamique. La version 130 corrige un blocage quand un monstre frappe un invité. La version 131 permet aux cinquième et sixième alliés d’utiliser toutes les tactiques sans bloquer le tour. Le patch 126 fournit les changements antérieurs, dont le groupe à six et les cartes. Le [code historique](history/README.md) explique ces changements. Les fichiers de ce sous-dossier ne sont pas exécutés par la compilation actuelle.
+Le script recompile quatre modules ARM pour les doubles vocations, le combat, les affinités d’armes, les barres d’EXP et la conservation des PV et PM. Il applique les changements des versions 127 et 128, dont les courbes de progression, le coût des aptitudes et l’apprentissage des sorts. La version 129 ajoute ensuite la difficulté dynamique. La version 130 corrige un blocage quand un monstre frappe un invité. La version 131 permet aux cinquième et sixième alliés d’utiliser toutes les tactiques sans bloquer le tour. La version 132 corrige un blocage ou un plantage quand un sort de groupe touche un groupe à six dont un membre utilise Réflexion. Le patch 126 fournit les changements antérieurs, dont le groupe à six et les cartes. Le [code historique](history/README.md) explique ces changements. Les fichiers de ce sous-dossier ne sont pas exécutés par la compilation actuelle.
 
 ## Reproduire la version publiée
 
@@ -26,9 +26,11 @@ py -3.12 -m venv ../../work/venv
 | Jeu en version 129 | `cb46efdd8df4cc66e914101937a70bed1a8068fec10de6bfd9642895b7d46d66` |
 | Jeu en version 130 | `53d0919dc049f104e8e01e7a0587dc93abbfeecce9885e41f3b6adb7b4c1a159` |
 | Jeu en version 131 | `aa7ee1cb2d1c32e3835b7b2384f9c490899451444b9ca1df1aaf3c752ec2f47b` |
+| Jeu en version 132 | `32c90e58647a636a63c94bbb877349196d7c85ffa1442291ad5d500f3eeb23b6` |
 | Patch v0.11.4 publié | `76f460def32873acb9052d9e6673dc726b9ce5418e0efca27eb92f12cf9527c4` |
 | Patch de la version 130 | `33837c54bf475bb93da939664e559dbee20cc1b400c8a07816319de7e4de22ca` |
 | Patch de la version 131 | `c1aed7e83bcbffa18e765d9cac156d0eefd5ae2bb1663ab2684f93fa2b91795e` |
+| Patch de la version 132 | `92f981a32a411c71a54be80f072e5d03807b878b7fd42980f4fc71b0ef265dc2` |
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
@@ -48,7 +50,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les cinq empreintes attendues des versions 127, 128, 129, 130 et 131. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les six empreintes attendues des versions 127, 128, 129, 130, 131 et 132. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds
