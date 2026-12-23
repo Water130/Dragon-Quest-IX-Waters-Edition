@@ -24,6 +24,7 @@ BUILD127 = "64ff362eb3e2f9b0430d0a72d7f083572e433203005850b5629ca66f7544ae29"
 BUILD128 = "06b237e017dba47bbc1c891cf1a0df05cf8ebb19ce39f169c88b006386d8d731"
 BUILD129 = "cb46efdd8df4cc66e914101937a70bed1a8068fec10de6bfd9642895b7d46d66"
 BUILD130 = "53d0919dc049f104e8e01e7a0587dc93abbfeecce9885e41f3b6adb7b4c1a159"
+BUILD131 = "aa7ee1cb2d1c32e3835b7b2384f9c490899451444b9ca1df1aaf3c752ec2f47b"
 
 
 def check(path, expected=None):
@@ -88,6 +89,8 @@ def run(args):
         print("129", check(image, None if args.custom else BUILD129))
         apply(image, mod.edits130(image))
         print("130", check(image, None if args.custom else BUILD130))
+        apply(image, mod.edits131(image))
+        print("131", check(image, None if args.custom else BUILD131))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -118,7 +121,7 @@ if __name__ == "__main__":
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/131 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

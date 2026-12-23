@@ -2,9 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 130, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 129 as v0.11.4. The script checks that build on the way to 130.
+This folder contains the mod’s own code. **To reproduce Build 131, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 129 as v0.11.4. The script checks that build on the way to 131.
 
-The build recompiles four ARM units for dual vocations, combat, weapon affinities, the EXP display and HP/MP retention. It reapplies the changes from 127 and 128, including growth records, MP costs and spell learning. Build 129 then adds dynamic difficulty. Build 130 fixes a freeze when a monster hits a story guest. The 126 patch supplies earlier work such as the six-member engine and maps. The [historical sources](history/README.md) explain those changes. Editing that folder alone has no effect on a build.
+The build recompiles four ARM units for dual vocations, combat, weapon affinities, the EXP display and HP/MP retention. It reapplies the changes from 127 and 128, including growth records, MP costs and spell learning. Build 129 then adds dynamic difficulty. Build 130 fixes a freeze when a monster hits a story guest. Build 131 lets a fifth or sixth ally use any tactic without stopping the round. The 126 patch supplies earlier work such as the six-member engine and maps. The [historical sources](history/README.md) explain those changes. Editing that folder alone has no effect on a build.
 
 ## Reproduce the release
 
@@ -25,8 +25,10 @@ py -3.12 -m venv ../../work/venv
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
 | Build 129 game | `cb46efdd8df4cc66e914101937a70bed1a8068fec10de6bfd9642895b7d46d66` |
 | Build 130 game | `53d0919dc049f104e8e01e7a0587dc93abbfeecce9885e41f3b6adb7b4c1a159` |
+| Build 131 game | `aa7ee1cb2d1c32e3835b7b2384f9c490899451444b9ca1df1aaf3c752ec2f47b` |
 | Published v0.11.4 patch | `76f460def32873acb9052d9e6673dc726b9ce5418e0efca27eb92f12cf9527c4` |
 | Build 130 patch | `33837c54bf475bb93da939664e559dbee20cc1b400c8a07816319de7e4de22ca` |
+| Build 131 patch | `c1aed7e83bcbffa18e765d9cac156d0eefd5ae2bb1663ab2684f93fa2b91795e` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -46,7 +48,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the four expected output hashes for 127, 128, 129 and 130. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the five expected output hashes for 127, 128, 129, 130 and 131. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

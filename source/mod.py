@@ -1,10 +1,11 @@
-"""Water’s Edition • native ARM modules and Build 127–130 edits."""
+"""Water’s Edition • native ARM modules and Build 127–131 edits."""
 from pathlib import Path
 import struct
 import subprocess
 
 from keystone import Ks, KS_ARCH_ARM, KS_MODE_ARM
 import ndspy.code
+from ndspy import codeCompression
 
 from formats import LANGS, SIG, Reader, fetch, parts, rows, tagged, u32 as U
 
@@ -470,3 +471,35 @@ def edits130(source):
             assert fetch(f,pos,32)==old,hex(at)
             changes.append((pos,32,new))
     return changes
+
+
+# The loops that mark computer-controlled allies as ready still walked the
+# native four-slot party list, so a fifth or sixth ally on any tactic but
+# Follow Orders left the round waiting forever. SIDE holds all six IDs, with
+# the count at +6. The formation writer fills both lists together.
+SIDE=0x023dbf00
+READY=[  # Loop setup, loop load, list register, count register, ID register
+    (0x02175638,0x02175658,'r6','r7','sb'),
+    (0x021756c8,0x021756e8,'r8','sb','r6'),
+]
+
+def edits131(source):
+    # Overlay 0 is compressed. These instructions keep its stored size.
+    with source.open('rb') as f:
+        start,end=Reader(f).spans[0]
+        packed=fetch(f,start,end-start)
+    code=bytearray(codeCompression.decompress(packed))
+    def put(at,before,after):
+        old,new=asm(before,at),asm(after,at)
+        pos=at-0x021536e0
+        assert len(old)==len(new) and code[pos:pos+len(old)]==old,hex(at)
+        code[pos:pos+len(new)]=new
+    for setup,load,party,count,actor in READY:
+        put(setup,f'bl 0x02010838; mov {party},r0; ldrb {count},[{party},#0xf7c]',
+            f'mov r0,#{SIDE&0xfff00000}; add {party},r0,#{SIDE&0xff000}; '
+            f'ldrb {count},[{party},#{(SIDE&0xfff)+6}]')
+        # The two instructions before this one already add the index and #0xf00.
+        put(load,f'ldrsb {actor},[r0,#0x78]',f'ldrb {actor},[r0]')
+    blob=codeCompression.compress(bytes(code))
+    assert len(blob)==len(packed)
+    return [(start,len(blob),blob)]
