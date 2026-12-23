@@ -1,10 +1,11 @@
-"""Water’s Edition • native ARM modules and Build 127–129 edits."""
+"""Water’s Edition • native ARM modules and Build 127–130 edits."""
 from pathlib import Path
 import struct
 import subprocess
 
 from keystone import Ks, KS_ARCH_ARM, KS_MODE_ARM
 import ndspy.code
+import ndspy.rom
 
 from formats import LANGS, SIG, Reader, fetch, parts, rows, tagged, u32 as U
 
@@ -441,3 +442,441 @@ def edits129(source):
             changes.append((reader.locate(start,size),size,code.ljust(size,bytes(1))))
     assert len(changes)==6
     return changes
+
+# Build 130 (v0.11.5). Public bugfix rollup (DeSmuME + melonDS 1.1 8 MiB):
+#  - Story guest (actor 206) NULL monster-table guard in ov000 block/evasion
+#    rolls (Issue #3 / PR #5 by simplysanatori).
+#  - 16-entry Bounce & Cover queues/actor lists in autoload[7] + ov000 bounds
+#    checks + 12 ov024/ov025 ally-ID checks (Issue #4).
+#  - Field Tactics cursor hook for cells 18..20 (Issue #6a).
+#  - ov017 VRAM descriptor ID check for reordered allies 233/234 (Issue #6b).
+#  - 9 legacy 4-member battle Tactics/order loops in ov000 via SIDE (Issue #6c).
+BOUNCE_QUEUE130  = 0x027CB800  # 16 x 0x1C (0x027CB800..0x027CB9C0)
+BOUNCE_ACTORS130 = 0x027CB9C0  # 16 x s16  (0x027CB9C0..0x027CB9E0)
+COVER_QUEUE130   = 0x027CBA00  # 16 x 0x20 (0x027CBA00..0x027CBC00)
+COVER_ACTORS130  = 0x027CBC00  # 16 x s16  (0x027CBC00..0x027CBC20)
+CODE1_130, CODE1_130_END = 0x027CBC40, 0x027CC000
+CODE2_130, CODE2_130_END = 0x027CC680, 0x027CCA00
+GET_PARTY_LIST130 = 0x023D53E8
+TACTICS_ACTIVE130 = 0x023D9FFC
+TACTICS_COUNT130  = 0x0216DFC8
+TACTICS_GUARD130  = 0x02181BD0
+TACTICS_MAGIC130  = 0x542D3650
+TACTICS_RECTS130  = 0x021818BC  # EXTRA_RECTS (0x021818E0) - 36
+
+
+class _Arena130:
+    def __init__(self, base, limit):
+        self.base, self.limit, self.cursor = base, limit, base
+        self.buf = bytearray(limit - base)
+
+    def emit(self, name, source):
+        at = self.cursor
+        blob = asm(source + "\n.ltorg\n", at)
+        assert len(blob) % 4 == 0 and at + len(blob) <= self.limit, (name, hex(at), len(blob))
+        self.buf[at - self.base : at - self.base + len(blob)] = blob
+        self.cursor += len(blob)
+        return at
+
+
+def _patch130(buf, base, at, old, new, desc):
+    off = at - base
+    assert 0 <= off and off + len(old) <= len(buf) and len(old) == len(new), desc
+    assert bytes(buf[off : off + len(old)]) == old, (desc, hex(at))
+    buf[off : off + len(new)] = new
+
+
+def apply130(source):
+    """Apply Build 130 changes in place on a Build 129 ROM image."""
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    c1 = _Arena130(CODE1_130, CODE1_130_END)
+    c2 = _Arena130(CODE2_130, CODE2_130_END)
+    syms = {}
+
+    syms["add_cover_actor"] = c1.emit("add_cover_actor", f"""
+        push {{r3, r4, lr}}
+        add r2, r0, #0x6e00
+        ldrsh lr, [r2, #0xfa]
+        ldr r4, ={COVER_ACTORS130}
+        mov ip, #0
+        b ac_chk
+      ac_loop:
+        lsl r3, ip, #1
+        ldrsh r3, [r4, r3]
+        cmp r1, r3
+        popeq {{r3, r4, pc}}
+        add ip, ip, #1
+      ac_chk:
+        cmp ip, lr
+        blt ac_loop
+        cmp lr, #0
+        poplt {{r3, r4, pc}}
+        cmp lr, #16
+        popge {{r3, r4, pc}}
+        lsl r3, lr, #1
+        strh r1, [r4, r3]
+        add r3, lr, #1
+        strh r3, [r2, #0xfa]
+        pop {{r3, r4, pc}}
+    """)
+
+    syms["add_bounce_actor"] = c1.emit("add_bounce_actor", f"""
+        push {{r3, r4, lr}}
+        add r2, r0, #0x6f00
+        ldrsh lr, [r2, #0xc2]
+        ldr r4, ={BOUNCE_ACTORS130}
+        mov ip, #0
+        b ab_chk
+      ab_loop:
+        lsl r3, ip, #1
+        ldrsh r3, [r4, r3]
+        cmp r1, r3
+        popeq {{r3, r4, pc}}
+        add ip, ip, #1
+      ab_chk:
+        cmp ip, lr
+        blt ab_loop
+        cmp lr, #0
+        poplt {{r3, r4, pc}}
+        cmp lr, #16
+        popge {{r3, r4, pc}}
+        lsl r3, lr, #1
+        strh r1, [r4, r3]
+        add r3, lr, #1
+        strh r3, [r2, #0xc2]
+        pop {{r3, r4, pc}}
+    """)
+
+    syms["init_cover"] = c1.emit("init_cover", f"""
+        push {{r4, lr}}
+        mov r4, r0
+        mov ip, #0
+        add r3, r4, #0x6000
+        strb ip, [r3, #0xe4d]
+        strb ip, [r3, #0xe4c]
+        ldr r0, ={COVER_ACTORS130}
+        mvn r1, #0
+        mov r2, #32
+        bl 0x02001aac
+        add r0, r4, #0x6e00
+        mov r1, #0
+        strh r1, [r0, #0xfa]
+        pop {{r4, pc}}
+    """)
+
+    syms["init_bounce"] = c1.emit("init_bounce", f"""
+        push {{r4, lr}}
+        mov r4, r0
+        mov ip, #0
+        add r3, r4, #0x6000
+        strb ip, [r3, #0xf00]
+        strb ip, [r3, #0xeff]
+        ldr r0, ={BOUNCE_ACTORS130}
+        mvn r1, #0
+        mov r2, #32
+        bl 0x02001aac
+        add r0, r4, #0x6f00
+        mov r1, #0
+        strh r1, [r0, #0xc2]
+        add r0, r4, #0x6000
+        str r1, [r0, #0xfc4]
+        str r1, [r0, #0xfc8]
+        str r1, [r0, #0xfcc]
+        str r1, [r0, #0xfd0]
+        pop {{r4, pc}}
+    """)
+
+    syms["enqueue_cover"] = c1.emit("enqueue_cover", f"""
+        push {{r3, r4, r5, r6, lr}}
+        mov r5, r0
+        mov r4, r1
+        add r0, r5, #0x6000
+        ldrb r2, [r0, #0xe4d]
+        cmp r2, #16
+        pophs {{r3, r4, r5, r6, pc}}
+        ldr r6, ={COVER_QUEUE130}
+        add r6, r6, r2, lsl #5
+        mov r0, r6
+        bl 0x021dcd28
+        ldrsh r3, [r4, #0x18]
+        strh r3, [r6, #0x18]
+        ldrsh r3, [r4, #0x1a]
+        strh r3, [r6, #0x1a]
+        mov r2, #0
+        strh r2, [r6, #0x1c]
+        strh r2, [r6, #0x1e]
+        add r0, r5, #0x6000
+        ldrb r2, [r0, #0xe4d]
+        cmp r2, #0
+        beq ec_inc
+        ldrh r1, [r6, #-4]
+        strh r1, [r6, #0x1e]
+      ec_inc:
+        add r2, r2, #1
+        strb r2, [r0, #0xe4d]
+        pop {{r3, r4, r5, r6, pc}}
+    """)
+
+    syms["enqueue_bounce"] = c1.emit("enqueue_bounce", f"""
+        push {{r4, r5, lr}}
+        mov r4, r0
+        add r0, r4, #0x6000
+        ldrb r3, [r0, #0xf00]
+        cmp r3, #16
+        pophs {{r4, r5, pc}}
+        ldr r2, ={BOUNCE_QUEUE130}
+        mov r0, #0x1c
+        mla r5, r3, r0, r2
+        mov r0, r5
+        bl 0x021dcd28
+        mov ip, #0
+        strh ip, [r5, #0x18]
+        strh ip, [r5, #0x1a]
+        add r0, r4, #0x6000
+        ldrb r3, [r0, #0xf00]
+        cmp r3, #0
+        beq eb_inc
+        ldrh r2, [r5, #-4]
+        strh r2, [r5, #0x1a]
+      eb_inc:
+        add r3, r3, #1
+        strb r3, [r0, #0xf00]
+        pop {{r4, r5, pc}}
+    """)
+
+    syms["btick_timers"] = c1.emit("btick_timers", f"ldr r5, ={BOUNCE_QUEUE130}; mov r6, #0; b 0x021de158")
+    syms["btick_entry"] = c1.emit("btick_entry", f"ldr r2, ={BOUNCE_QUEUE130}; mov r0, #0x1c; mla r6, r1, r0, r2; b 0x021de1c0")
+    syms["btick_s6_base"] = c1.emit("btick_s6_base", f"ldr r0, ={BOUNCE_QUEUE130}; mov r7, #0; b 0x021deb34")
+    syms["btick_s6_item"] = c1.emit("btick_s6_item", f"""
+        add r0, sl, #0x6000
+        ldrb r0, [r0, #0xf00]
+        cmp r7, r0
+        bhs 0x021dec14
+        ldr r1, ={BOUNCE_QUEUE130}
+        add r1, r1, sb
+        str r1, [sp, #0x14]
+        ldr r1, [r1, #0x0c]
+        mov r0, fp
+        bl 0x021600f8
+        movs r4, r0
+        beq 0x021dec14
+        add r0, r4, #0x14
+        str r0, [sp, #0x0c]
+        mov r8, #1
+        b 0x021deb84
+    """)
+    syms["btick_s8_clean"] = c1.emit("btick_s8_clean", f"""
+      s8_loop:
+        ldr r2, ={BOUNCE_ACTORS130}
+        lsl r3, r5, #1
+        ldrsh r1, [r2, r3]
+        mov r0, r4
+        bl 0x0200fe78
+        cmp r0, #0
+        blne 0x02033fec
+        ldr r2, ={BOUNCE_ACTORS130}
+        lsl r3, r5, #1
+        strh r6, [r2, r3]
+        add r5, r5, #1
+        cmp r5, #16
+        blt s8_loop
+        b 0x021decdc
+    """)
+
+    syms["ctick_timers"] = c1.emit("ctick_timers", f"ldr r5, ={COVER_QUEUE130}; mov r6, #0; b 0x021dcf48")
+    syms["ctick_entry"] = c1.emit("ctick_entry", f"ldr r3, ={COVER_QUEUE130}; add r0, sp, #0x298; mov r1, #0x14; add r5, r3, r2, lsl #5; b 0x021dcfa4")
+    syms["ctick_delay0"] = c1.emit("ctick_delay0", f"ldr r0, ={COVER_QUEUE130}; ldrh r0, [r0, #0x1e]; b 0x021dd73c")
+    syms["ctick_clean"] = c1.emit("ctick_clean", f"""
+      cc_loop:
+        ldr r2, ={COVER_QUEUE130}
+        add r2, r2, r6, lsl #5
+        ldrsh r1, [r2, #0x18]
+        mov r0, r4
+        bl 0x0200fe78
+        cmp r0, #0
+        blne 0x02033fec
+        ldr r2, ={COVER_QUEUE130}
+        add r2, r2, r6, lsl #5
+        strh r5, [r2, #0x18]
+        strh r5, [r2, #0x1a]
+        add r6, r6, #1
+        ldrb r0, [r7, #0xe4d]
+        cmp r6, r0
+        blt cc_loop
+        b 0x021de0f4
+    """)
+
+    cover_reads = [
+        ("ca_rd0", 0x021DD070, "r7", "r1", 0x021DD07C),
+        ("ca_rd1", 0x021DD380, "r5", "r3", 0x021DD38C),
+        ("ca_rd2", 0x021DD3F8, "r6", "r1", 0x021DD404),
+        ("ca_rd3", 0x021DD534, "r7", "r1", 0x021DD540),
+        ("ca_rd4", 0x021DDB2C, "r8", "r1", 0x021DDB38),
+        ("ca_rd5", 0x021DDCD0, "r7", "r3", 0x021DDCDC),
+    ]
+    for name, _, idx, dst, ret in cover_reads:
+        syms[name] = c2.emit(name, f"ldr r0, ={COVER_ACTORS130}; lsl {dst}, {idx}, #1; ldrsh {dst}, [r0, {dst}]; b {ret}")
+
+    syms["tactics_cursor"] = c2.emit("tactics_cursor", f"""
+        push {{r1, ip, lr}}
+        mrs lr, cpsr
+        cmp r0, #18
+        blt tc_native
+        cmp r0, #21
+        bge tc_native
+        ldr ip, ={TACTICS_ACTIVE130}
+        ldr ip, [ip]
+        cmp ip, #2
+        bne tc_native
+        ldrb ip, [sl, #0xc4]
+        cmp ip, #24
+        bne tc_native
+        ldr ip, ={TACTICS_COUNT130}
+        ldrb ip, [ip]
+        cmp ip, #4
+        bls tc_native
+        ldr ip, ={TACTICS_GUARD130}
+        ldr ip, [ip]
+        ldr r1, ={TACTICS_MAGIC130}
+        cmp ip, r1
+        bne tc_native
+        ldr ip, ={TACTICS_RECTS130}
+        add r0, ip, r0, lsl #1
+        msr cpsr_f, lr
+        pop {{r1, ip, lr}}
+        b 0x0204de30
+      tc_native:
+        msr cpsr_f, lr
+        pop {{r1, ip, lr}}
+        add r0, sl, r0, lsl #1
+        b 0x0204de30
+    """)
+
+    syms["ov17_appearance_id"] = c2.emit("ov17_appearance_id", "cmp r1, #233; cmpne r1, #234; cmpne r1, #3; b 0x021b3958")
+    syms["ov0_e774"] = c2.emit("ov0_e774", f"push {{r0, r1, r2, r3, lr}}; bl {GET_PARTY_LIST130}; mov r6, r0; mov r8, r1; pop {{r0, r1, r2, r3, lr}}; b 0x0217e778")
+    syms["ov0_e96c"] = c2.emit("ov0_e96c", f"push {{r0, r1, r2, r3, lr}}; bl {GET_PARTY_LIST130}; mov r6, r0; mov r7, r1; pop {{r0, r1, r2, r3, lr}}; b 0x0217e970")
+    syms["ov0_ea74"] = c2.emit("ov0_ea74", f"push {{r1, r2, r3, lr}}; bl {GET_PARTY_LIST130}; mov r6, r0; mov r0, r1; pop {{r1, r2, r3, lr}}; b 0x0217ea78")
+    syms["ov0_cc_read"] = c2.emit("ov0_cc_read", f"push {{r0, r2, r3, lr}}; bl {GET_PARTY_LIST130}; ldrb r1, [r0, r7]; pop {{r0, r2, r3, lr}}; mov r0, r6; b 0x0217ccac")
+    syms["ov0_ec_read"] = c2.emit("ov0_ec_read", f"push {{r0, r1, r2, r3, lr}}; bl {GET_PARTY_LIST130}; ldrb r6, [r0, r5]; pop {{r0, r1, r2, r3, lr}}; mov r0, sb; b 0x0217ece8")
+
+    ally_sites = [
+        ("ov25_de4c0", "overlay25", 0x021DE4C0, "r2"),
+        ("ov25_de5c8", "overlay25", 0x021DE5C8, "r0"),
+        ("ov25_de630", "overlay25", 0x021DE630, "r0"),
+        ("ov25_de658", "overlay25", 0x021DE658, "r0"),
+        ("ov25_debcc", "overlay25", 0x021DEBCC, "r5"),
+        ("ov25_dec2c", "overlay25", 0x021DEC2C, "r5"),
+        ("ov25_eac2c", "overlay25", 0x021EAC2C, "r0"),
+        ("ov25_eac54", "overlay25", 0x021EAC54, "r0"),
+        ("ov25_eace0", "overlay25", 0x021EACE0, "r7"),
+        ("ov24_ea080", "overlay24", 0x021EA080, "r2"),
+        ("ov24_ec084", "overlay24", 0x021EC084, "r1"),
+        ("ov24_ec124", "overlay24", 0x021EC124, "r0"),
+    ]
+    for name, _, at, reg in ally_sites:
+        syms[name] = c2.emit(name, f"cmp {reg}, #233; cmpne {reg}, #234; cmpne {reg}, #206; cmpne {reg}, #3; b {at + 4}")
+
+    # 1. Patch ARM9 in-place (autoload[5] PR #5, autoload[7] code arenas, core Tactics cursor)
+    arm9 = bytearray(rom.arm9)
+    code = ndspy.code.MainCodeFile(bytes(arm9), 0x02000000)
+    sec_offs = {}
+    off_cur = 0
+    for s in code.sections:
+        sec_offs[s.ramAddress] = off_cur
+        off_cur += len(s.data)
+    al5_off = sec_offs[0x023D2000]
+    al7_off = sec_offs[0x027B0000]
+
+    for va, site, regs in ((0x023D2250, 0x0215615C, "r3-r7"), (0x023D2270, 0x021562B4, "r4-r8")):
+        old_b = asm(f"push {{ip}}; mov ip, r6; cmp ip, #233; cmpne ip, #234; moveq ip, #0; cmp ip, #3; pop {{ip}}; b {site + 4}", va)
+        new_b = asm(f"cmp r6, #233; cmpne r6, #234; cmpne r6, #3; ble {site + 4}; ldrsh r0, [r4, #2]; adds r0, r0, #1; popeq {{{regs}, pc}}; b {site + 4}", va)
+        _patch130(arm9, 0x023D2000 - al5_off, va, old_b, new_b, f"PR#5 {hex(va)}")
+
+    for at, buf_in, label in ((CODE1_130, c1.buf, "code1"), (CODE2_130, c2.buf, "code2")):
+        _patch130(arm9, 0x027B0000 - al7_off, at, bytes(len(buf_in)), bytes(buf_in), label)
+    for zva, zsz in ((BOUNCE_QUEUE130, 0x1E0), (COVER_QUEUE130, 0x220)):
+        zpos = al7_off + (zva - 0x027B0000)
+        assert arm9[zpos : zpos + zsz] == bytes(zsz)
+
+    _patch130(arm9, 0x02000000, 0x0204DE2C, asm("add r0, sl, r0, lsl #1", 0x0204DE2C),
+              asm(f"b {syms['tactics_cursor']}", 0x0204DE2C), "Issue#6a tactics cursor")
+    rom.arm9 = bytes(arm9)
+
+    # 2. Patch overlays 0, 17, 24, 25
+    ovs = rom.loadArm9Overlays()
+
+    ov0 = bytearray(ovs[0].data)
+    b0 = ovs[0].ramAddress
+    assert ov0[0x02156118 - b0 : 0x0215611C - b0] == asm("push {r3, r4, r5, r6, r7, lr}", 0x02156118)
+    assert ov0[0x02156270 - b0 : 0x02156274 - b0] == asm("push {r4, r5, r6, r7, r8, lr}", 0x02156270)
+    _patch130(ov0, b0, 0x0216346C, asm("push {r3, lr}", 0x0216346C), asm(f"b {syms['add_cover_actor']}", 0x0216346C), "ov0 add_cover_actor")
+    _patch130(ov0, b0, 0x021634C8, asm("push {r3, lr}", 0x021634C8), asm(f"b {syms['add_bounce_actor']}", 0x021634C8), "ov0 add_bounce_actor")
+
+    ov0_loops = [
+        (0x02175638, "bl 0x02010838; mov r6, r0; ldrb r7, [r6, #0xf7c]", f"bl {GET_PARTY_LIST130}; mov r6, r0; mov r7, r1"),
+        (0x02175650, "add r0, r6, r8; add r0, r0, #0xf00; ldrsb sb, [r0, #0x78]", "ldrb sb, [r6, r8]; nop; nop"),
+        (0x021756C8, "bl 0x02010838; mov r8, r0; ldrb sb, [r8, #0xf7c]", f"bl {GET_PARTY_LIST130}; mov r8, r0; mov sb, r1"),
+        (0x021756E0, "add r0, r8, sl; add r0, r0, #0xf00; ldrsb r6, [r0, #0x78]", "ldrb r6, [r8, sl]; nop; nop"),
+        (0x0217591C, "bl 0x02010838; mov r5, r0; ldrb r6, [r5, #0xf7c]", f"bl {GET_PARTY_LIST130}; mov r5, r0; mov r6, r1"),
+        (0x02175934, "add r0, r5, r7; add r0, r0, #0xf00; ldrsb r1, [r0, #0x78]", "ldrb r1, [r5, r7]; nop; nop"),
+        (0x0217E640, "bl 0x02010838; mov r6, r0; mov r8, #0; ldrb r7, [r6, #0xf7c]", f"bl {GET_PARTY_LIST130}; mov r6, r0; mov r8, #0; mov r7, r1"),
+        (0x0217E65C, "add r0, r6, r8; add r0, r0, #0xf00; ldrsb r1, [r0, #0x78]", "ldrb r1, [r6, r8]; nop; nop"),
+        (0x0217E774, "ldrb r8, [r6, #0xf7c]", f"b {syms['ov0_e774']}"),
+        (0x0217E78C, "add r0, r6, sb; add r0, r0, #0xf00; ldrsb r1, [r0, #0x78]", "ldrb r1, [r6, sb]; nop; nop"),
+        (0x0217E96C, "ldrb r7, [r6, #0xf7c]", f"b {syms['ov0_e96c']}"),
+        (0x0217E974, "add r0, r6, r8; add r0, r0, #0xf00; ldrsb r1, [r0, #0x78]", "ldrb r1, [r6, r8]; nop; nop"),
+        (0x0217EA74, "ldrb r0, [r6, #0xf7c]", f"b {syms['ov0_ea74']}"),
+        (0x0217EA84, "add r0, r6, sb; add r0, r0, #0xf00; ldrsb r1, [r0, #0x78]", "ldrb r1, [r6, sb]; nop; nop"),
+        (0x0217CC8C, "bl 0x02010838; ldrb r5, [r0, #0xf7c]", f"bl {GET_PARTY_LIST130}; mov r5, r1"),
+        (0x0217CCA0, "add r0, r6, r7", f"b {syms['ov0_cc_read']}"),
+        (0x0217ECCC, "bl 0x02010838; ldrb r4, [r0, #0xf7c]", f"bl {GET_PARTY_LIST130}; mov r4, r1"),
+        (0x0217ECDC, "add r0, sb, r5", f"b {syms['ov0_ec_read']}"),
+    ]
+    for at, old_s, new_s in ov0_loops:
+        _patch130(ov0, b0, at, asm(old_s, at), asm(new_s, at), f"ov0 {hex(at)}")
+    ovs[0].data = bytes(ov0)
+    rom.files[ovs[0].fileID] = ovs[0].save(compress=True)
+
+    ov17 = bytearray(ovs[17].data)
+    _patch130(ov17, ovs[17].ramAddress, 0x021B3954, asm("cmp r1, #3", 0x021B3954),
+              asm(f"b {syms['ov17_appearance_id']}", 0x021B3954), "Issue#6b ov017")
+    ovs[17].data = bytes(ov17)
+    rom.files[ovs[17].fileID] = ovs[17].save(compress=False)
+
+    ov24 = bytearray(ovs[24].data)
+    b24 = ovs[24].ramAddress
+    for name, mod, at, reg in ally_sites:
+        if mod == "overlay24":
+            _patch130(ov24, b24, at, asm(f"cmp {reg}, #3", at), asm(f"b {syms[name]}", at), name)
+    ovs[24].data = bytes(ov24)
+    rom.files[ovs[24].fileID] = ovs[24].save(compress=False)
+
+    ov25 = bytearray(ovs[25].data)
+    b25 = ovs[25].ramAddress
+    ov25_hooks = [
+        (0x021DCC70, "push {r3, r4, r5, lr}", f"b {syms['enqueue_cover']}"),
+        (0x021DCD5C, "push {r4, lr}", f"b {syms['init_cover']}"),
+        (0x021DCD98, "push {r4, lr}", f"b {syms['init_bounce']}"),
+        (0x021DCDE8, "push {r4, lr}", f"b {syms['enqueue_bounce']}"),
+        (0x021DE14C, "add r1, sl, #0x308", f"b {syms['btick_timers']}"),
+        (0x021DE1B0, "add r0, sl, #0x308", f"b {syms['btick_entry']}"),
+        (0x021DEB28, "add r0, sl, #0x308", f"b {syms['btick_s6_base']}"),
+        (0x021DEB54, "add r1, sl, sb", f"b {syms['btick_s6_item']}"),
+        (0x021DEBA4, "str r1, [r0, #0xf0c]", "str r1, [r0, #4]"),
+        (0x021DECA4, "add r0, sl, r5, lsl #1", f"b {syms['btick_s8_clean']}"),
+        (0x021DCF3C, "add r1, sl, #0xe50", f"b {syms['ctick_timers']}"),
+        (0x021DCF90, "add r0, sl, #0xe50", f"b {syms['ctick_entry']}"),
+        (0x021DD734, "add r0, sl, #0x6e00", f"b {syms['ctick_delay0']}"),
+        (0x021DE0B4, "add r0, sl, r6, lsl #5", f"b {syms['ctick_clean']}"),
+    ]
+    for at, old_s, new_s in ov25_hooks:
+        _patch130(ov25, b25, at, asm(old_s, at), asm(new_s, at), f"ov25 {hex(at)}")
+    for name, at, idx, _, _ in cover_reads:
+        _patch130(ov25, b25, at, asm(f"add r0, sl, {idx}, lsl #1", at), asm(f"b {syms[name]}", at), name)
+    for name, mod, at, reg in ally_sites:
+        if mod == "overlay25":
+            _patch130(ov25, b25, at, asm(f"cmp {reg}, #3", at), asm(f"b {syms[name]}", at), name)
+    ovs[25].data = bytes(ov25)
+    rom.files[ovs[25].fileID] = ovs[25].save(compress=False)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    rom.saveToFile(str(source))

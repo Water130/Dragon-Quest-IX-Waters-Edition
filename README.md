@@ -2,9 +2,9 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.4">v0.11.4 · Build 129</a>　·　Windows x64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.5">v0.11.5 · Build 130</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.4/Waters-Edition-Setup-v0.11.4.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.5/Waters-Edition-Setup-v0.11.5.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six heroes. Twelve vocations.
 
@@ -13,13 +13,13 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.4/Waters-Edition-Setup-v0.11.4.html)** · Open the downloaded HTML file in Chrome or Edge. Choose **EN** and your emulator. Drop **both ZIPs** onto the page together, one containing your original European DQIX game (YDQP, revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.5/Waters-Edition-Setup-v0.11.5.html)** · Open the downloaded HTML file in Chrome or Edge. Choose **EN** and your emulator. Drop **both ZIPs** onto the page together, one containing your original European DQIX game (YDQP, revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
 
-**New in Build 129 · Dynamic difficulty.** Travel light or bring all six. From Stornway onward, enemies adapt to your party size at the start of each battle. [See the four tiers](#battles-and-loot)
+**New in Build 130 · Battle, tactics and texture fixes.** Fixes the melonDS story-guest battle freeze, six-party Bounce AoE softlocks, 5th/6th member battle tactics, Field Tactics cursors, and reordered party member textures. Verified on **DeSmuME and melonDS 1.1**. [See what changed →](CHANGELOG.md#english)
 
 **Already playing?** Save in game, close the emulator and back up your save. Run the assistant with your original European game, import a copy of the save and extract the new ZIP into a separate folder. Open `Water.nds` and choose *Continue*. Avoid old emulator save states.
 
-[Read the full Build 70–129 changelog →](CHANGELOG.md#english)
+[Read the full Build 70–130 changelog →](CHANGELOG.md#english)
 
 ## Player guides
 
@@ -31,7 +31,7 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 | Sellma’s stock | [512 items, ranks and prices](DQVC.md#catalogue) |
 | Inn upgrades | [Reputation points](DQVC.md#rep) · [All 23 special guests](DQVC.md#vip) |
 | A vocation pairing | [Weapons, passives, skills, spells and stats](VOCATIONS-EN.md) |
-| Editing the mod | [Build 129 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
+| Editing the mod | [Build 130 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
 | Making a video, livestream or modified version | [Terms and sample credit](LICENSE.md#english) |
 
 ## Two vocations, one character

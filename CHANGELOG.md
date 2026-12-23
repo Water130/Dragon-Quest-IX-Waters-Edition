@@ -1,12 +1,20 @@
-# Water’s Edition · v0.11.4
+# Water’s Edition · v0.11.5
 
-[English](#english) · [Français](#français) · **Build 129** · Builds 70–129
+[English](#english) · [Français](#français) · **Build 130** · Builds 70–130
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.5 · Build 130 · Battle, tactics and texture fixes
+
+- **Story guest battle freeze (#3, PR #5)** — Guarded the NULL monster-table lookup in block and evasion rolls when an enemy physically hits a story guest (actor 206), fixing the melonDS 1.1 ARM9 MPU freeze. Credit to [@simplysanatori](https://github.com/simplysanatori) for PR #5.
+- **Bounce / Reverse Cycle AoE softlock (#4)** — Relocated the Bounce and Cover reflection queues and actor arrays to 16-entry buffers in resident RAM (removing the collision with `saved_task`), added bounds guards, and fixed 12 remaining four-ally checks in `ov024` and `ov025`.
+- **5th and 6th party members on Tactics (#6)** — Fixed nine legacy four-member battle order and Tactics loops in `ov000` so slots 5 and 6 execute cleanly on any tactic and reset cleanly on cancel.
+- **Field Tactics cursors & reordered textures (#6)** — Fixed Field Tactics cursor positioning for cells 18–20 (rows 5–6 Colour and Confirm, EN and FR) and fixed `ov017` VRAM descriptors so allies 233/234 render cleanly when moved into slots 1–3.
+- **Dual-emulator verification standard** — Build 130 is verified on both **DeSmuME** and **melonDS 1.1 (8 MiB, JIT off)** across reordered six-member parties, story guest combat, and reflected area spells. [Setup guide](INSTALL.md#english)
 
 ### v0.11.4 · Build 129 · Dynamic difficulty
 
@@ -45,6 +53,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 130 | Fixed story-guest melonDS battle freeze, six-party Bounce AoE softlocks, 5th/6th member Tactics loops, Field Tactics cursors and reordered ally textures. |
 | 129 | Enemy stats now scale with party size. A full party of six retains Build 128 difficulty. |
 | 128 | Both vocations teach their full spell lists. Five skills return to their original MP costs. |
 | 127 | Fixed secondary magic bonuses and HP/MP rounding on vocation changes. |
@@ -124,6 +133,14 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.5 · Version 130 · Correctifs combats, tactiques et textures
+
+- **Freeze en combat avec un invité du scénario (#3, PR #5)** — Protection contre le déréférencement `NULL` dans les jets de parade et d’esquive lorsqu’un monstre attaque physiquement un invité (acteur 206), corrigeant le freeze sous melonDS 1.1. Merci à [@simplysanatori](https://github.com/simplysanatori) pour la PR #5.
+- **Softlock Réflexion (*Bounce*) / *Reverse Cycle* en zone (#4)** — Déplacement des files et listes d’acteurs Réflexion et Couverture vers des tampons de 16 entrées en mémoire résidente (fin de la collision avec `saved_task`), ajout de bornes et correction de 12 contrôles d’alliés oubliés dans `ov024` et `ov025`.
+- **5e et 6e alliés sous Tactique en combat (#6)** — Correction de neuf boucles héritées à quatre membres dans `ov000` afin que les 5e et 6e personnages agissent proprement sous toutes les tactiques et se réinitialisent à l’annulation.
+- **Curseurs Tactique et textures réordonnées (#6)** — Alignement exact des curseurs sur les cellules 18 à 20 (boutons Couleur lignes 5–6 et Confirmer, FR et EN) et correction des descripteurs VRAM dans `ov017` pour les alliés 233/234 placés en emplacements 1 à 3.
+- **Standard double émulateur** — La v130 est vérifiée sur **DeSmuME** et **melonDS 1.1 (8 Mio, JIT désactivé)** avec équipe réordonnée à six, combat avec invité scénario et sorts de zone réfléchis. [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.4 · Version 129 · Difficulté dynamique
 
 - Les statistiques des ennemis dépendent désormais du nombre de membres permanents au début du combat. [Paliers et exemples](#équilibrage-des-ennemis)
@@ -161,6 +178,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 130 | Correction du freeze melonDS avec un invité du scénario, du softlock Réflexion en zone à six, des tactiques des 5e et 6e alliés, des curseurs Tactique et des textures réordonnées. |
 | 129 | Les statistiques des ennemis évoluent avec l’effectif. À six, la difficulté de la v128 est conservée. |
 | 128 | Apprentissage complet des sorts en secondaire et retour des coûts en PM. |
 | 127 | Correction des bonus magiques de la secondaire et des arrondis de PV et PM lors des changements de vocation. |
