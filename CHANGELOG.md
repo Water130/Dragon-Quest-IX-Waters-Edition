@@ -1,12 +1,18 @@
-# Water’s Edition · v0.11.7
+# Water’s Edition · v0.11.8
 
-[English](#english) · [Français](#français) · **Build 137** · Builds 70–137
+[English](#english) · [Français](#français) · **Build 138** · Builds 70–138
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.8 · Build 138 · Zapple damage fix, 5/6-party menu colours, Divination & layout
+
+- **Zapple / Superéclair damage fix (#10)** — Reassigned Zapple (`aid = 947`) from `did = 133` to free `did = 142` across all five `actdt_b_*.nat` tables and relocated its record (`95–340 ± 12`, `MMig 110–999`) to the end of `actdamage_b.nat` (exact file size preserved, strictly sorted). Previously, `0x02079EF0` searched `actdamage_a.nat` first and matched Yggdrasil dew (`did = 133`, fixed `999–999`), causing every Zapple cast to deal ~999 base damage. Verified all other custom spells (`946`, `948–955`) have zero collisions with `actdamage_a.nat`. Credit to [@yungcesco](https://github.com/yungcesco) for reporting Issue #10.
+- **5/6-party menu colours & Priest Divination (PR #9)** — Integrated `edits138` (`COLORS138` at `0x027CCC00`, 172 B): per-row HP warning colours in the name bar, unsigned `233`/`234` frame colours in Equipment and Attributes, `ACTOR_RGB` borders in Whole Party (`ov002`) and Skill Points (`ov013`, exact compressed size preserved), and Priest Divination (`ov003`) reading the 6-member church list.
+- **5/6-party window & text fit (PR #9)** — Integrated `windows138` (`ICON138` at `0x027CCCB0`, `LAYOUT138` at `0x02175530`): taller church Status box, dynamic 6-tile/5-tile Whole Party columns with clean 6-column close, hide-before-draw and wrapped long English vocations, plus 5/6-member name bar icon alignment, English level first-digit fix, white underline and second-vocation digit spacing. Verified on both DeSmuME and melonDS 1.1 (8 MiB, JIT off). Huge credit to [@simplysanatori](https://github.com/simplysanatori) for PR #9! [Setup guide](INSTALL.md#english)
 
 ### v0.11.7 · Builds 133–137 · Character 5/6 equip appearances, Craft-from-Equipped & buff speedup
 
@@ -66,6 +72,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 138 | Fixed Zapple’s `did = 133` collision with Yggdrasil dew (`999–999` → `95–340 ± 12`, #10) and integrated PR #9 (5/6-party menu colours, Priest Divination, Whole Party / church Status / name bar layout). |
 | 137 | Fixed character 5 & 6 3D equipment appearance and palette refresh when exiting the Equip menu (#8). |
 | 136 | Refined Alchemy recipe list (`■` green stock badge, no `E` row clutter) and Window 13 banner colors (blue `E:N`, green `Stock:M`, gold `Unique`). |
 | 135 | Fixed Sizz / Crame (`sp954.bact`) battle damage camera to frame only the targeted enemy group. |
@@ -153,6 +160,12 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.8 · Version 138 · Correctif Superéclair, couleurs de menus, Divination et fenêtres 5/6
+
+- **Correctif des dégâts de Superéclair / Zapple (#10)** — Déplacement de Superéclair (`aid = 947`) de `did = 133` vers l’identifiant libre `did = 142` dans les cinq tables `actdt_b_*.nat` et relocalisation de sa fiche (`95–340 ± 12`, `PMag 110–999`) en fin de `actdamage_b.nat` (taille exacte conservée, table strictement triée). Auparavant, `0x02079EF0` consultait `actdamage_a.nat` en premier et tombait sur Rosée d’Yggdrasil (`did = 133`, `999–999` fixe). Aucun autre sort custom (`946`, `948–955`) n’était en collision. Merci à [@yungcesco](https://github.com/yungcesco) pour l’Issue #10.
+- **Couleurs de menus et Divination à 5–6 membres (PR #9)** — Intégration de `edits138` (`COLORS138` en `0x027CCC00`, 172 o) : couleurs de PV par ligne dans la barre des noms, cadres `233`/`234` dans Équipement et Attributs, bordures `ACTOR_RGB` dans Toute l’équipe (`ov002`) et Points de compétence (`ov013`, même taille compressée), et Divination du prêtre (`ov003`) lisant la liste à 6 membres de l’église.
+- **Fenêtres et textes ajustés à 5–6 membres (PR #9)** — Intégration de `windows138` (`ICON138` en `0x027CCCB0`, `LAYOUT138` en `0x02175530`) : boîte Statut de l’église agrandie, colonnes dynamiques 6/5 tuiles de Toute l’équipe avec fermeture propre des 6 colonnes et découpe anglaise propre, plus barre des noms à 5/6 (icônes, 1er chiffre du niveau en anglais, ligne blanche et espacement de la 2e vocation). Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). Un grand merci à [@simplysanatori](https://github.com/simplysanatori) pour la PR #9 ! [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.7 · Versions 133–137 · Apparence d’équipement 5/6, alchimie depuis l’équipé et buffs rapides
 
 - **Apparence d’équipement des personnages 5 et 6 (v137, #8)** — Extension des deux boucles de sortie du menu Équipement (`ov017 @ 0x021A1738` appelant `0x0218F5A4` et `ARM9 @ 0x020732CC` appelant `0x02073250`) via deux steppers de 16 octets dans `CODE2` (`0x027CC960` / `0x027CC970`) afin que les acteurs `233` et `234` reconstruisent immédiatement leurs modèles 3D et rafraîchissent leurs palettes peau/cheveux/yeux à la fermeture du menu Équipement. Vérifié sur DeSmuME et melonDS 1.1 (changement simultané des 6 persos, solo, touches réelles, 0 octet de fuite). Merci à [@Gamerdude535](https://github.com/Gamerdude535) pour l’Issue #8.
@@ -211,6 +224,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 138 | Correction de la collision `did = 133` de Superéclair avec Rosée d’Yggdrasil (`999–999` → `95–340 ± 12`, #10) et intégration de la PR #9 (couleurs de menus 5/6, Divination, fenêtres Toute l’équipe / église / barre des noms). |
 | 137 | Correction de la mise à jour des modèles 3D et palettes des personnages 5 et 6 à la sortie du menu Équipement (#8). |
 | 136 | Finition visuelle de l’Alchimie (`■` vert en liste, `É:N` bleu, `Stock:M` vert et `Inédit` doré dans le bandeau). |
 | 135 | Correction de la caméra de dégâts de Crame / Sizz (`sp954.bact`) pour ne cadrer que le groupe ciblé. |
