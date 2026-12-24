@@ -2,9 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 141, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 141 as v0.11.9. Its patch is the result to compare against.
+This folder contains the mod’s own code. **To reproduce Build 142, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 141 as v0.11.9. The script checks that build on the way to 142.
 
-The build recompiles four ARM units for dual vocations, combat, weapon affinities, the EXP display and HP/MP retention. It reapplies the changes from 127 and 128, including growth records, MP costs and spell learning. Build 129 then adds dynamic difficulty. Build 130 fixes the melonDS story-guest freeze, six-party Bounce/Cover queues, four-member battle Tactics loops, Field Tactics cursors and reordered ally textures. The `apply137` step applies Builds 132–137: the Aquila tutorial fix and `ov017` extended-heap scene pools (#7), compiling `native/alchemy136.c` into `ov006` (Craft-from-Equipped and badges), compiling `native/battle_buff_speed134.c` into `ov025` (battle buff speedup), Sizz’s 1-group camera (`sp954.bact`), and the character 5/6 Equip-exit appearance fix (#8). Build 138 integrates PR #9 (5/6-party menu colours, Divination, Whole Party / church Status / name bar layout) and fixes Zapple’s `did = 133 → 142` collision (#10). Builds 139–141 compile `native/makeover139.c` (Makeover at Patty’s Inn), `native/transmog140.c` (Wardrobe Transmog), `native/arm141.c` (Armamentalist #12 fix), and `native/overview141.c` (dual-vocation Whole Party, PR #13). The 126 patch supplies earlier work such as the six-member engine and maps. The [historical sources](history/README.md) explain those changes. Editing that folder alone has no effect on a build.
+The build recompiles four ARM units for dual vocations, combat, weapon affinities, the EXP display and HP/MP retention. It reapplies the changes from 127 and 128, including growth records, MP costs and spell learning. Build 129 then adds dynamic difficulty. Build 130 fixes the melonDS story-guest freeze, six-party Bounce/Cover queues, four-member battle Tactics loops, Field Tactics cursors and reordered ally textures. The `apply137` step applies Builds 132–137: the Aquila tutorial fix and `ov017` extended-heap scene pools (#7), compiling `native/alchemy136.c` into `ov006` (Craft-from-Equipped and badges), compiling `native/battle_buff_speed134.c` into `ov025` (battle buff speedup), Sizz’s 1-group camera (`sp954.bact`), and the character 5/6 Equip-exit appearance fix (#8). Build 138 integrates PR #9 (5/6-party menu colours, Divination, Whole Party / church Status / name bar layout) and fixes Zapple’s `did = 133 → 142` collision (#10). Builds 139–141 compile `native/makeover139.c` (Makeover at Patty’s Inn), `native/transmog140.c` (Wardrobe Transmog), `native/arm141.c` (Armamentalist #12 fix), and `native/overview141.c` (dual-vocation Whole Party, PR #13). Build 142 draws the menu’s name bar again after Whole Party or an item’s page. The 126 patch supplies earlier work such as the six-member engine and maps. The [historical sources](history/README.md) explain those changes. Editing that folder alone has no effect on a build.
 
 ## Reproduce the release
 
@@ -24,7 +24,8 @@ py -3.12 -m venv ../../work/venv
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
 | Build 141 game | `a164ed40c934695d665cf2a3958d74799e6852ce033caf4b3c1e12769b6fee59` |
-| Published v0.11.9 patch | `49f444855f98b7b13c17d3bf4e58258f57e2a43814b10b451daeda9a6610d1cc` |
+| Build 142 game | `63161c5c9792bbaa11425d5a46815ea368756639d6c2329dbad168b464a80e2d` |
+| Build 142 patch | `d7002636972d952489a72dc11d3c0940a84dea9173786178e708207946a42a7a` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -44,7 +45,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the nine expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140 and 141. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the ten expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141 and 142. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

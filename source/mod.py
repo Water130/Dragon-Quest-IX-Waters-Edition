@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–141 edits."""
+"""Water’s Edition • native ARM modules and Build 127–142 edits."""
 from pathlib import Path
 import os
 import struct
@@ -2143,3 +2143,29 @@ def edits141(source, zig, work):
         code(0x02175494, f"b {layout['template']}", f"b {write_hook}")
         code(0x0215E4CC, "mov r3,#3", "mov r3,#1")
     return sorted(changes)
+
+
+# Build 142. Coming back from Whole Party or an item's page, the game reloads
+# the top screen's pictures and writes its own four name cards over the narrow ones
+# of the menu bar. Those are only drawn again when a value changes, so the bar stayed
+# scrambled. Now it starts over when the game's cards are loaded.
+BAR142=0x027ccd00       # Unused, after the code of windows138
+BAR_GUARD=0x0216e3b0    # In overlay 2, before the bar's code
+BAR_READY=0x021703b0    # Cleared, the bar loads all its pictures again
+
+
+def bar142(source):
+    code=asm(f"""push {{r3,r4,r5,lr}}; ldr r1,={BAR_GUARD}; ldr r1,[r1]
+        ldr r2,={int.from_bytes(b'P6-F','little')}; cmp r1,r2
+        ldreq r1,={BAR_READY}; moveq r2,#0; streq r2,[r1]; b 0x02020ab4""",BAR142)
+    with source.open('rb') as f:
+        reader=Reader(f)
+        start,end=reader.spans[2]
+        assert end-start==198496
+        assert fetch(f,start+BAR_GUARD-0x021536e0,16)==b'P6-FIELD-SELECT!'
+        assert not any(fetch(f,start+BAR_READY-0x021536e0,4))
+        pos=reader.locate(BAR142,len(code))
+        assert BAR142+len(code)<=DATA127 and not any(fetch(f,pos,len(code)))
+        hook=reader.locate(0x02020ab0,4)
+        assert fetch(f,hook,4)==asm('push {r3,r4,r5,lr}',0x02020ab0)
+    return sorted([(pos,len(code),code),(hook,4,asm(f'b {BAR142}',0x02020ab0))])
