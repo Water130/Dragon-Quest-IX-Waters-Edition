@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–141 edits."""
+"""Water’s Edition • native ARM modules and Build 127–142 edits."""
 from pathlib import Path
 import os
 import struct
@@ -2143,3 +2143,494 @@ def edits141(source, zig, work):
         code(0x02175494, f"b {layout['template']}", f"b {write_hook}")
         code(0x0215E4CC, "mov r3,#3", "mov r3,#1")
     return sorted(changes)
+
+
+# Build 142.
+# - PR #14 (@simplysanatori): Name bar redraw fix (`bar142` @ 0x027CCD00 + hook @ 0x02020AB0)
+#   preventing scrambled top-screen name cards after closing Whole Party or subscreens.
+# - Battle Buff HUD Timing Sync (`native/battle142.c` @ extended autoload[7] 0x027CD000..0x027D5000
+#   + 4 in-place relocated BL redirects inside all 12 `water/btl{1..6}_{fr,en}.bin` bundles):
+#   Eliminates premature buff/debuff/Tension/Fource spoilers before actors act by mirroring
+#   pre-round status into `disp_snap[16][0x80]`, capturing sparse diffs per ResultNode
+#   (`ov000@0x0215CCBC`) and ActionRecord end (`ov000@0x02157E10`), and committing each change
+#   at visual impact (`ov025@0x021DAD9C`) and action advance (`ov025@0x021DEF38`).
+# - Comprehensive 6-Ally Battle Parity Fixes (`ov024`, `ov000`, `ov025` — all +0 B overlay growth):
+#   Forbearance/Whipping Boy, Co-op Coups de Grace, CdG charge/ready counter, Back Atcha/Deflect/
+#   Mist Me/Counter OOB fix, Charm expiry guard, MP >= 255 & cost-reduction & Gold & consumable
+#   fixes, weapon/equipment/scroll passives, Electro Light full-party level sum, multi-hit death
+#   redirect, zero-overflow urgency-prioritized Tactics/Guest AI wrapper, and ov025 SFX/motions/
+#   plural grammar for Allies 5 & 6.
+
+AUTOLOAD7_BASE142 = 0x027B0000
+AL7_OLD_SIZE142 = 0x0001D000
+AL7_GROW142 = 0x00008000
+AL7_NEW_SIZE142 = AL7_OLD_SIZE142 + AL7_GROW142
+
+BAR142_BASE, BAR142_LIMIT = 0x027CCD00, 0x027CCF00
+BAR_GUARD142, BAR_READY142 = 0x0216E3B0, 0x021703B0
+
+B142_CODE_BASE, B142_CODE_LIMIT = 0x027CD000, 0x027D0000
+B142_BSS_BASE, B142_BSS_LIMIT = 0x027D0000, 0x027D5000
+
+NOMINAL_BTL142 = 0x023B0000
+BTL_ACTOR_OFFS142 = (0x23D8, 0x247C, 0x2A2C)
+BTL_GS_OFF142 = 0x2A04
+
+CMP3_SITES142 = [
+    (24, 0x021E9C18, "r0", True,  "ov24 Forbearance/Whipping Boy cover"),
+    (24, 0x021EA264, "r0", True,  "ov24 Deflect target side"),
+    (24, 0x021EA338, "r1", True,  "ov24 Mist Me redirect weights"),
+    (24, 0x021EA420, "r1", True,  "ov24 Passive counterattack"),
+    (24, 0x021E3F88, "r8", True,  "ov24 Charm skip enemy 0x020488DC 1"),
+    (24, 0x021E0834, "sb", True,  "ov24 Charm skip enemy 0x020488DC 2"),
+    (24, 0x021ECF7C, "r1", False, "ov24 CdG proc on taking damage"),
+    (24, 0x021ED2A0, "r8", False, "ov24 CdG proc after acting"),
+    (24, 0x021EBB9C, "r8", True,  "ov24 MP consume >= 255 boss guard"),
+    (24, 0x021EBC50, "r8", False, "ov24 MP cost reduction deduct"),
+    (24, 0x021EAC08, "r7", False, "ov24 MP cost reduction pre-check"),
+    (24, 0x021ECB30, "r1", True,  "ov24 MP drain immunity guard 1"),
+    (24, 0x021DE398, "sb", True,  "ov24 MP drain immunity guard 2"),
+    (24, 0x021ECDC8, "r8", True,  "ov24 MP restore msg >= 255 1"),
+    (24, 0x021DDFE4, "r7", True,  "ov24 MP restore msg >= 255 2"),
+    (24, 0x021EAD28, "r7", False, "ov24 Gold cost pre-check"),
+    (24, 0x021ED710, "r0", False, "ov24 Battle consumable item decrement"),
+    (24, 0x021E8E64, "r7", False, "ov24 Falcon Blade 2x hits 1"),
+    (24, 0x021E9AC8, "r4", False, "ov24 Falcon Blade 2x hits 2"),
+    (24, 0x021EA5F4, "r6", False, "ov24 Falcon Blade 2x hits 3"),
+    (24, 0x021E6144, "sb", False, "ov24 Miracle Sword HP drain"),
+    (24, 0x021E4C80, "r0", False, "ov24 Weapon special on-hit effects"),
+    (24, 0x021EC5C0, "r1", False, "ov24 Shield Scroll crit immunity"),
+    (24, 0x021E64FC, "r1", False, "ov24 Spiked Armour/Pincushion reflect"),
+    (24, 0x021E55C8, "r6", False, "ov24 Spell MP-absorb passive 1"),
+    (24, 0x021E55E8, "r7", False, "ov24 Spell MP-absorb passive 2"),
+    (24, 0x021EC680, "r1", False, "ov24 Weapon AoE damage falloff 1"),
+    (24, 0x021EA52C, "r4", False, "ov24 Weapon AoE damage falloff 2"),
+    (24, 0x021E5CF8, "r6", False, "ov24 Gold-on-hit passive 1"),
+    (24, 0x021E5D1C, "sb", False, "ov24 Gold-on-hit passive 2"),
+    (24, 0x021E2C74, "sl", True,  "ov24 Rider status accuracy 1"),
+    (24, 0x021E3104, "sl", True,  "ov24 Rider status accuracy 2"),
+    (24, 0x021E3448, "sb", True,  "ov24 Rider status accuracy 3"),
+    (24, 0x021E3910, "sb", True,  "ov24 Rider status accuracy 4"),
+    (24, 0x021E3B54, "sb", True,  "ov24 Rider status accuracy 5"),
+    (24, 0x021E4440, "sb", True,  "ov24 Rider status accuracy 6"),
+    (24, 0x021EB0D0, "r8", True,  "ov24 Enemy anger/counter trigger"),
+    (24, 0x021ED084, "r8", True,  "ov24 Last attacker tracking 1"),
+    (24, 0x021ED0AC, "r1", True,  "ov24 Last attacker tracking 2"),
+    (24, 0x021DE8E8, "r6", True,  "ov24 Kerplunk post-flag"),
+    (24, 0x021DB908, "sb", True,  "ov24 Kabuff tracking flag"),
+    (24, 0x021DB734, "sb", True,  "ov24 Gritty Ditty tracking flag"),
+    (24, 0x021DA64C, "r0", True,  "ov24 msg_select player vs enemy"),
+    (24, 0x021E8234, "r6", True,  "ov24 Group summary 1"),
+    (24, 0x021E828C, "r6", True,  "ov24 Group summary 2"),
+    (24, 0x021E82D4, "r6", True,  "ov24 Group summary 3"),
+    (24, 0x021E8314, "r6", True,  "ov24 Group summary 4"),
+    (24, 0x021E836C, "r6", True,  "ov24 Group summary 5"),
+    (24, 0x021E840C, "r6", True,  "ov24 Group summary 6"),
+    (24, 0x021E8660, "r0", True,  "ov24 Group summary 7"),
+    (24, 0x021E8704, "r0", True,  "ov24 Group summary 8"),
+    (24, 0x021E8730, "r0", True,  "ov24 Group summary 9"),
+    (24, 0x021E8800, "r0", True,  "ov24 Group summary 10"),
+    (0,  0x02159E6C, "r1", False, "ov0 get_actor_level"),
+    (0,  0x02158718, "r5", True,  "ov0 Charm expiry skip 0x020488DC"),
+    (0,  0x021573F0, "r8", False, "ov0 Wand MP-absorb on attack"),
+    (0,  0x0215F218, "r1", False, "ov0 First-strike equipment priority"),
+    (0,  0x021572C8, "r7", True,  "ov0 Sleep/Confusion wakeup chance"),
+    (0,  0x02154D34, "r7", True,  "ov0 Multi-hit redirect on death 1"),
+    (0,  0x02154D9C, "r7", True,  "ov0 Multi-hit redirect on death 2"),
+    (0,  0x02154DF8, "r7", True,  "ov0 Multi-hit redirect on death 3"),
+    (0,  0x02154E58, "r7", True,  "ov0 Multi-hit redirect on death 4"),
+    (0,  0x02154EB4, "r7", True,  "ov0 Multi-hit redirect on death 5"),
+    (0,  0x0215F6CC, "r6", True,  "ov0 Confused ally action ID"),
+    (0,  0x0215B078, "sb", True,  "ov0 Synthetic Tension/CdG ID 1"),
+    (0,  0x0215BA6C, "r0", True,  "ov0 Synthetic Tension/CdG ID 2"),
+    (0,  0x0215BE34, "r0", True,  "ov0 Synthetic Tension/CdG ID 3"),
+    (25, 0x021DD858, "r2", True,  "ov25 Cover SFX"),
+    (25, 0x021DDBD4, "r0", True,  "ov25 Cover skip enemy call"),
+    (25, 0x021DE000, "r4", True,  "ov25 Cover death side 1"),
+    (25, 0x021DE038, "r4", True,  "ov25 Cover death side 2"),
+    (25, 0x021EA65C, "r0", True,  "ov25 Same-side check 1"),
+    (25, 0x021EA694, "r0", True,  "ov25 Same-side check 2"),
+    (25, 0x021EA7C4, "r6", True,  "ov25 Side summary routing 1"),
+    (25, 0x021EA80C, "r6", True,  "ov25 Side summary routing 2"),
+    (25, 0x021EA890, "r6", True,  "ov25 Side summary routing 3"),
+    (25, 0x021EA91C, "r6", True,  "ov25 Side summary routing 4"),
+    (25, 0x021EAABC, "r0", True,  "ov25 Side summary routing 5"),
+    (25, 0x021EAAE4, "r0", True,  "ov25 Side summary routing 6"),
+    (25, 0x021EAB18, "r7", True,  "ov25 Side summary routing 7"),
+    (25, 0x021E9C8C, "r0", True,  "ov25 Side summary routing 8"),
+    (25, 0x021E9CE4, "r1", True,  "ov25 Side summary routing 9"),
+    (25, 0x021ED6F8, "r6", True,  "ov25 Multi-target name fmt 1"),
+    (25, 0x021ED92C, "r8", True,  "ov25 Multi-target name fmt 2"),
+    (25, 0x021D931C, "fp", True,  "ov25 Hit/evade SFX/motion 1"),
+    (25, 0x021D94E4, "fp", True,  "ov25 Hit/evade SFX/motion 2"),
+    (25, 0x021D950C, "fp", True,  "ov25 Hit/evade SFX/motion 3"),
+    (25, 0x021D9598, "r1", True,  "ov25 Hit/evade SFX/motion 4"),
+    (25, 0x021D9678, "r2", True,  "ov25 Hit/evade SFX/motion 5"),
+    (25, 0x021D97A8, "fp", True,  "ov25 Hit/evade SFX/motion 6"),
+    (25, 0x021D9A08, "r1", True,  "ov25 Hit/evade SFX/motion 7"),
+    (25, 0x021D9A48, "r0", True,  "ov25 Hit/evade SFX/motion 8"),
+    (25, 0x021DA610, "r0", True,  "ov25 Hit/evade SFX/motion 9"),
+    (25, 0x021DAA80, "r1", True,  "ov25 Hit/evade SFX/motion 10"),
+    (25, 0x021EA2D0, "r0", True,  "ov25 Hit/evade SFX 11"),
+    (25, 0x021EA36C, "r0", True,  "ov25 Hit/evade SFX 12"),
+    (25, 0x021EB7B0, "r0", True,  "ov25 Action end side check"),
+    (25, 0x021DCBA4, "r4", False, "ov25 Card highlight reset"),
+    (25, 0x021EBF80, "r1", False, "ov25 Weapon-specific swing VFX"),
+    (25, 0x021DFA54, "r0", True,  "ov25 Player motion-wait flag 1"),
+    (25, 0x021E1FB8, "r0", True,  "ov25 Player motion-wait flag 2"),
+]
+
+
+def _patch_buf142(buf, base, va, old_bytes, new_bytes, label):
+    off = va - base
+    actual = bytes(buf[off : off + len(old_bytes)])
+    assert actual == old_bytes, f"{label} @ {hex(va)}: expected {old_bytes.hex()}, got {actual.hex()}"
+    buf[off : off + len(new_bytes)] = new_bytes
+
+
+def _compile_battle142(zig, work):
+    wdir = work / "b142"
+    wdir.mkdir(parents=True, exist_ok=True)
+    ld_path = wdir / "battle142.ld"
+    obj_path = wdir / "battle142.o"
+    elf_path = wdir / "battle142.elf"
+    bin_path = wdir / "battle142.bin"
+    ld_path.write_text(
+        f"""
+SECTIONS {{
+  . = 0x{B142_CODE_BASE:08X};
+  .text : {{
+    KEEP(*(.start))
+    *(.text .text.*)
+    *(.rodata .rodata.*)
+    . = ALIGN(4);
+  }}
+  . = 0x{B142_BSS_BASE:08X};
+  .bss.b142 (NOLOAD) : {{
+    __b142_bss_start = .;
+    *(.bss.b142 .bss .bss.* COMMON)
+    . = ALIGN(4);
+    __b142_bss_end = .;
+  }}
+  /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}
+}}
+""",
+        encoding="utf-8",
+    )
+    env = dict(os.environ)
+    env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
+    env.setdefault("ZIG_LOCAL_CACHE_DIR", str(work / "zig-local"))
+    subprocess.run(
+        [
+            str(zig), "cc",
+            "-target", "arm-freestanding-eabi",
+            "-mcpu=arm946e_s", "-marm", "-Oz",
+            "-fno-builtin", "-ffreestanding",
+            "-fno-stack-protector", "-fno-unwind-tables",
+            "-fno-asynchronous-unwind-tables", "-fno-jump-tables",
+            "-Wall", "-Wextra", "-Werror",
+            "-c", str(NATIVE / "battle142.c"), "-o", str(obj_path),
+        ],
+        check=True,
+        env=env,
+    )
+    subprocess.run(
+        [str(zig), "ld.lld", "-T", str(ld_path), str(obj_path), "-o", str(elf_path)],
+        check=True,
+        env=env,
+    )
+    subprocess.run(
+        [str(zig), "objcopy", "-O", "binary", "--only-section=.text", str(elf_path), str(bin_path)],
+        check=True,
+        env=env,
+    )
+    payload = bin_path.read_bytes()
+    assert len(payload) > 256 and B142_CODE_BASE + len(payload) <= B142_CODE_LIMIT
+    api = struct.unpack_from("<20I", payload, 0)
+    assert api[0] == 0x32343142, hex(api[0])
+    names = [
+        "on_set_state", "round_start", "on_result_node", "on_action_end",
+        "on_impact_commit", "on_action_advance", "on_round_end",
+        "get_actor_for_buffs", "get_gs_for_popup",
+        "coop_collect", "count_cdg_ready", "sum_party_levels",
+        "ov25_count_party", "ai_ally_list4",
+        "g_b142", "ext_sl_b", "ext_sl_h", "bss_start", "bss_end",
+    ]
+    syms = {k: api[i + 1] for i, k in enumerate(names)}
+    assert B142_BSS_BASE <= syms["bss_start"] < syms["bss_end"] <= B142_BSS_LIMIT
+    return payload, syms
+
+
+def _extend_autoload7_142(arm9):
+    idx = bytes(arm9).find(struct.pack("<I", 0xDEC00621))
+    assert idx > 0x1C
+    mp_off = idx - 0x1C
+    al_start, al_end = struct.unpack_from("<II", arm9, mp_off)
+    assert al_start == 0x02120600 and al_end == 0x02120660 and len(arm9) == 0x120660
+    tbl_off = al_start - 0x02000000
+    e7_old = tbl_off + 7 * 12
+    addr7, sz7, bss7 = struct.unpack_from("<3I", arm9, e7_old)
+    assert addr7 == AUTOLOAD7_BASE142 and sz7 == AL7_OLD_SIZE142 and bss7 == 0
+    al7_off = tbl_off - AL7_OLD_SIZE142
+    arm9[tbl_off:tbl_off] = bytes(AL7_GROW142)
+    new_al_start = al_start + AL7_GROW142
+    new_al_end = al_end + AL7_GROW142
+    struct.pack_into("<II", arm9, mp_off, new_al_start, new_al_end)
+    e7_new = (new_al_start - 0x02000000) + 7 * 12
+    struct.pack_into("<3I", arm9, e7_new, AUTOLOAD7_BASE142, AL7_NEW_SIZE142, 0)
+    return al7_off
+
+
+def apply142(source, zig, work):
+    """Apply Build 142 (PR #14 Name Bar + Battle Buff HUD Sync + 6-Ally Battle Parity) in-place onto Build 141."""
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    payload_c, syms = _compile_battle142(zig, work)
+    blob = bytearray(payload_c)
+    while len(blob) & 3:
+        blob.append(0)
+    cur = [B142_CODE_BASE + len(blob)]
+    tramps = {}
+
+    def emit(name, code):
+        va = cur[0]
+        mc = asm(code, va)
+        blob.extend(mc)
+        while len(blob) & 3:
+            blob.append(0)
+        cur[0] = (va + len(mc) + 3) & ~3
+        tramps[name] = va
+        return va
+
+    emit("ov0_set_state", f"""
+        push {{r0-r3, r12, lr}}
+        mov r0, r1
+        bl {syms['on_set_state']}
+        pop {{r0-r3, r12, lr}}
+        str r1, [r0, #0xea8]
+        b 0x02160d84
+    """)
+    emit("ov0_round_start", f"""
+        push {{r0-r3, r12, lr}}
+        bl {syms['round_start']}
+        pop {{r0-r3, r12, lr}}
+        b 0x0215d63c
+    """)
+    emit("ov0_result_node", f"""
+        push {{r3, lr}}
+        cmp r1, #0
+        popeq {{r3, pc}}
+        push {{r0-r3, r4, r12}}
+        bl {syms['on_result_node']}
+        pop {{r0-r3, r4, r12}}
+        b 0x0215ccc8
+    """)
+    emit("ov0_action_end", f"""
+        push {{r0-r3, r12, lr}}
+        bl {syms['on_action_end']}
+        pop {{r0-r3, r12, lr}}
+        add sp, sp, #0x10
+        b 0x02157e14
+    """)
+    emit("ov25_impact_commit", f"""
+        push {{r0-r3, r12, lr}}
+        mov r0, sl
+        mov r1, r5
+        bl {syms['on_impact_commit']}
+        pop {{r0-r3, r12, lr}}
+        cmp r4, #0
+        b 0x021dada0
+    """)
+    emit("ov25_action_adv", f"""
+        cmp r1, #0
+        bne 0x021def4c
+        push {{r0-r3, r12, lr}}
+        bl {syms['on_action_advance']}
+        pop {{r0-r3, r12, lr}}
+        cmp r1, #0
+        b 0x021def3c
+    """)
+    emit("ov25_round_end", f"""
+        push {{r3, r4, r5, r6, r7, r8, sb, lr}}
+        push {{r0-r3, r12}}
+        bl {syms['on_round_end']}
+        pop {{r0-r3, r12}}
+        b 0x021db7fc
+    """)
+    emit("ov0_coop_collect", f"""
+        ldrsh r2, [sp, #0x50]
+        b {syms['coop_collect']}
+    """)
+    emit("ov24_ext_sl", f"""
+        cmp r1, #233
+        moveq r2, #0
+        beq ext_hit
+        cmp r1, #234
+        moveq r2, #1
+        beq ext_hit
+        cmp r1, #206
+        moveq r2, #2
+        beq ext_hit
+        cmp r1, #3
+        b 0x021ea188
+      ext_hit:
+        ldr r5, ={syms['ext_sl_b']}
+        add r5, r5, r2
+        ldr r6, ={syms['ext_sl_h']}
+        add r6, r6, r2, lsl #1
+        b 0x021ea1b0
+        .ltorg
+    """)
+    emit("ov24_electro_sum", f"""
+        sub sp, sp, #8
+        ldr r0, [sl, #0x10]
+        mov r1, sp
+        bl {syms['sum_party_levels']}
+        mov r8, r0
+        ldr r6, [sp]
+        add sp, sp, #8
+        cmp r6, #0
+        movle r0, #0
+        ble 0x021e2284
+        b 0x021e2178
+    """)
+    emit("ov25_plural_cnt", f"""
+        push {{r0-r3, r12, lr}}
+        mov r0, r4
+        bl {syms['ov25_count_party']}
+        pop {{r0-r3, r12, lr}}
+        b 0x021ee1dc
+    """)
+    emit("ov0_ai_ally_wrap", f"""
+        cmp r2, #4
+        bne 0x023d9840
+        ldr ip, =0x021edb00
+        cmp lr, ip
+        blo 0x023d9840
+        ldr ip, =0x021ff000
+        cmp lr, ip
+        bhs 0x023d9840
+        mov r2, r3
+        b {syms['ai_ally_list4']}
+        .ltorg
+    """)
+
+    cmp3_tramps = {}
+    for ov_id, va, reg, inc_guest, _ in CMP3_SITES142:
+        guest_line = "cmpne ip, #206\n" if inc_guest else ""
+        tva = emit(
+            f"cmp3_ov{ov_id}_{va:08x}",
+            f"""
+                push {{ip}}
+                mov ip, {reg}
+                cmp ip, #233
+                cmpne ip, #234
+                {guest_line}
+                moveq ip, #0
+                cmp ip, #3
+                pop {{ip}}
+                b {va + 4}
+            """,
+        )
+        cmp3_tramps[(ov_id, va)] = tva
+
+    assert B142_CODE_BASE + len(blob) <= B142_CODE_LIMIT
+
+    arm9 = bytearray(rom.arm9)
+    al7_off = _extend_autoload7_142(arm9)
+
+    bar142_code = asm(
+        f"""
+            push {{r3, r4, r5, lr}}
+            ldr r1, ={BAR_GUARD142}
+            ldr r1, [r1]
+            ldr r2, ={int.from_bytes(b'P6-F', 'little')}
+            cmp r1, r2
+            ldreq r1, ={BAR_READY142}
+            moveq r2, #0
+            streq r2, [r1]
+            b 0x02020ab4
+            .ltorg
+        """,
+        BAR142_BASE,
+    )
+    assert BAR142_BASE + len(bar142_code) <= BAR142_LIMIT
+    bar_rel = BAR142_BASE - AUTOLOAD7_BASE142
+    assert all(b == 0 for b in arm9[al7_off + bar_rel : al7_off + bar_rel + len(bar142_code)])
+    arm9[al7_off + bar_rel : al7_off + bar_rel + len(bar142_code)] = bar142_code
+    _patch_buf142(arm9, 0x02000000, 0x02020AB0, asm("push {r3, r4, r5, lr}", 0x02020AB0), asm(f"b {BAR142_BASE}", 0x02020AB0), "arm9 PR14 bar142")
+
+    code_rel = B142_CODE_BASE - AUTOLOAD7_BASE142
+    bss_rel = B142_BSS_BASE - AUTOLOAD7_BASE142
+    assert all(b == 0 for b in arm9[al7_off + code_rel : al7_off + code_rel + len(blob)])
+    assert all(b == 0 for b in arm9[al7_off + bss_rel : al7_off + bss_rel + (B142_BSS_LIMIT - B142_BSS_BASE)])
+    arm9[al7_off + code_rel : al7_off + code_rel + len(blob)] = blob
+    rom.arm9 = bytes(arm9)
+
+    ovs = rom.loadArm9Overlays()
+    ov2 = ovs[2]
+    assert bytes(ov2.data[BAR_GUARD142 - ov2.ramAddress : BAR_GUARD142 - ov2.ramAddress + 16]) == b"P6-FIELD-SELECT!"
+    assert bytes(ov2.data[BAR_READY142 - ov2.ramAddress : BAR_READY142 - ov2.ramAddress + 4]) == b"\x00\x00\x00\x00"
+
+    ov0 = ovs[0]
+    ov0_buf = bytearray(ov0.data)
+    ov0_orig_len = len(ov0_buf)
+    _patch_buf142(ov0_buf, ov0.ramAddress, 0x02160D80, asm("str r1, [r0, #0xea8]", 0x02160D80), asm(f"b {tramps['ov0_set_state']}", 0x02160D80), "ov0 set_state")
+    _patch_buf142(ov0_buf, ov0.ramAddress, 0x021697CC, asm("bl 0x0215d63c", 0x021697CC), asm(f"bl {tramps['ov0_round_start']}", 0x021697CC), "ov0 round_start")
+    _patch_buf142(ov0_buf, ov0.ramAddress, 0x0215CCBC, asm("push {r3, lr}", 0x0215CCBC), asm(f"b {tramps['ov0_result_node']}", 0x0215CCBC), "ov0 result_node")
+    _patch_buf142(ov0_buf, ov0.ramAddress, 0x02157E10, asm("add sp, sp, #0x10", 0x02157E10), asm(f"b {tramps['ov0_action_end']}", 0x02157E10), "ov0 action_end")
+    _patch_buf142(ov0_buf, ov0.ramAddress, 0x02157760, asm("bl 0x0215e9fc", 0x02157760), asm(f"bl {tramps['ov0_coop_collect']}", 0x02157760), "ov0 coop_collect")
+    _patch_buf142(ov0_buf, ov0.ramAddress, 0x0215E9FC, asm("b 0x023d9840", 0x0215E9FC), asm(f"b {tramps['ov0_ai_ally_wrap']}", 0x0215E9FC), "ov0 ai_ally_wrap")
+    for ov_id, va, reg, _, label in CMP3_SITES142:
+        if ov_id == 0:
+            _patch_buf142(ov0_buf, ov0.ramAddress, va, asm(f"cmp {reg}, #3", va), asm(f"b {cmp3_tramps[(0, va)]}", va), label)
+    assert len(ov0_buf) == ov0_orig_len
+    ov0.data = bytes(ov0_buf)
+    rom.files[ov0.fileID] = ov0.save(compress=ov0.compressed)
+
+    ov24 = ovs[24]
+    ov24_buf = bytearray(ov24.data)
+    ov24_orig_len = len(ov24_buf)
+    _patch_buf142(ov24_buf, ov24.ramAddress, 0x021EABA8, asm("beq 0x021eabd0", 0x021EABA8), asm("bge 0x021eabd0", 0x021EABA8), "ov24 Co-op CdG >= 4")
+    _patch_buf142(ov24_buf, ov24.ramAddress, 0x021EA184, asm("cmp r1, #3", 0x021EA184), asm(f"b {tramps['ov24_ext_sl']}", 0x021EA184), "ov24 Back Atcha/Deflect OOB")
+    _patch_buf142(ov24_buf, ov24.ramAddress, 0x021EB2B4, asm("push {r4, r5, r6, r7, r8, lr}", 0x021EB2B4), asm(f"b {syms['count_cdg_ready']}", 0x021EB2B4), "ov24 CdG ready counter")
+    _patch_buf142(ov24_buf, ov24.ramAddress, 0x021E2108, asm("ldr r0, [sl, #0x10]", 0x021E2108), asm(f"b {tramps['ov24_electro_sum']}", 0x021E2108), "ov24 Electro Light level sum")
+    for ov_id, va, reg, _, label in CMP3_SITES142:
+        if ov_id == 24:
+            _patch_buf142(ov24_buf, ov24.ramAddress, va, asm(f"cmp {reg}, #3", va), asm(f"b {cmp3_tramps[(24, va)]}", va), label)
+    assert len(ov24_buf) == ov24_orig_len
+    ov24.data = bytes(ov24_buf)
+    rom.files[ov24.fileID] = ov24.save(compress=ov24.compressed)
+
+    ov25 = ovs[25]
+    ov25_buf = bytearray(ov25.data)
+    ov25_orig_len = len(ov25_buf)
+    _patch_buf142(ov25_buf, ov25.ramAddress, 0x021DAD9C, asm("cmp r4, #0", 0x021DAD9C), asm(f"b {tramps['ov25_impact_commit']}", 0x021DAD9C), "ov25 impact commit")
+    _patch_buf142(ov25_buf, ov25.ramAddress, 0x021DEF38, asm("cmp r1, #0", 0x021DEF38), asm(f"b {tramps['ov25_action_adv']}", 0x021DEF38), "ov25 action advance")
+    _patch_buf142(ov25_buf, ov25.ramAddress, 0x021DB7F8, asm("push {r3, r4, r5, r6, r7, r8, sb, lr}", 0x021DB7F8), asm(f"b {tramps['ov25_round_end']}", 0x021DB7F8), "ov25 round end")
+    _patch_buf142(ov25_buf, ov25.ramAddress, 0x021EE140, asm("ldr r0, [sp, #0x58]", 0x021EE140), asm(f"b {tramps['ov25_plural_cnt']}", 0x021EE140), "ov25 6-ally plural count")
+    for ov_id, va, reg, _, label in CMP3_SITES142:
+        if ov_id == 25:
+            _patch_buf142(ov25_buf, ov25.ramAddress, va, asm(f"cmp {reg}, #3", va), asm(f"b {cmp3_tramps[(25, va)]}", va), label)
+    assert len(ov25_buf) == ov25_orig_len
+    ov25.data = bytes(ov25_buf)
+    rom.files[ov25.fileID] = ov25.save(compress=ov25.compressed)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+
+    for lang in ("fr", "en"):
+        for n in range(1, 7):
+            bname = f"water/btl{n}_{lang}.bin"
+            bdata = bytearray(rom.getFileByName(bname))
+            magic, _, base = struct.unpack_from("<8sII", bdata, 0)
+            roff, rcnt, tot = struct.unpack_from("<III", bdata, 40)
+            assert magic == b"P6BT0001" and base == NOMINAL_BTL142 and tot == len(bdata), bname
+            rels = {e & 0x3FFFFFFF: e >> 30 for e in struct.unpack_from(f"<{rcnt}I", bdata, roff)}
+            for off in BTL_ACTOR_OFFS142:
+                assert rels.get(off) == 1, (bname, hex(off))
+                va = NOMINAL_BTL142 + off
+                _patch_buf142(bdata, NOMINAL_BTL142, va, asm("bl 0x0200ff2c", va), asm(f"bl {syms['get_actor_for_buffs']}", va), f"{bname}@{hex(off)}")
+            assert rels.get(BTL_GS_OFF142) == 1, (bname, hex(BTL_GS_OFF142))
+            va = NOMINAL_BTL142 + BTL_GS_OFF142
+            _patch_buf142(bdata, NOMINAL_BTL142, va, asm("bl 0x0200f398", va), asm(f"bl {syms['get_gs_for_popup']}", va), f"{bname}@{hex(BTL_GS_OFF142)}")
+            rom.setFileByName(bname, bytes(bdata))
+
+    rom.saveToFile(str(source))

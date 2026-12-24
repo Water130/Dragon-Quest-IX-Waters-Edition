@@ -1,12 +1,18 @@
-# Water’s Edition · v0.11.9
+# Water’s Edition · v0.11.10
 
-[English](#english) · [Français](#français) · **Build 141** · Builds 70–141
+[English](#english) · [Français](#français) · **Build 142** · Builds 70–142
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.10 · Build 142 · Battle Buff HUD Sync, 6-Ally Combat Parity & Name Bar Fix
+
+- **Battle Buff HUD Timing Sync (Build 142)** — Extended `autoload[7]` by `+32 KiB` (`0x027B0000..0x027D5000`, keeping `44 KiB` free reserve) and compiled `native/battle142.c` (`0x027CD000..0x027CF1E0`, BSS `0x027D0000..0x027D4D58`) with 4 in-place relocated `BL` redirects inside all 12 `water/btl{1..6}_{fr,en}.bin` bundles. Mirrors pre-round actor status into `disp_snap[16][0x80]`, records sparse diffs per `ResultNode` (`ov000@0x0215CCBC`) and per action end (`ov000@0x02157E10`), and commits each visual update at `ov025` impact (`0x021DAD9C`) and action advance (`0x021DEF38`) — eliminating premature buff/debuff/Tension/Fource spoilers in both the BG3 micro-icons and the `SELECT` Buff Inspector.
+- **Comprehensive 6-Ally Battle Parity Fixes (Build 142)** — Patched `101` remaining `cmp #3` sites plus `12` dedicated hooks across `ov000`, `ov024`, and `ov025` (all `+0 B` overlay growth): Forbearance/Whipping Boy cover, Co-op Coups de Grâce (`>= 4` living allies & Ally 5/6 initiator), Coup de Grâce procs & active-ready count, Back Atcha/Deflect/Mist Me/Passive Counter OOB fix, Charm expiry guard, MP ≥ 255 / MP-cost reduction / Gold / consumable fixes, weapon/equipment/scroll passives (Falcon Blade, Miracle Sword, Shield Scroll, Wand MP absorb, Spiked Armour, AoE falloff, first-strike, gold-on-hit, rider accuracy), Electro Light full-party level sum, multi-hit death redirects, urgency-prioritised zero-overflow Tactics/Guest AI wrapper, and `ov025` SFX/motions/plural grammar.
+- **Name Bar Redraw Fix (Build 142, PR #14)** — Installed `bar142` (`0x027CCD00` + branch at `0x02020AB0`) so returning from Whole Party, item inspection, Equipment, Attributes, Battle Records, or Transmog cleanly redraws all 2–6 top-screen name cards without scrambling. Credit to [@simplysanatori](https://github.com/simplysanatori) for PR #14! Verified on both DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.9 · Builds 139–141 · Makeover, Wardrobe Transmog, Whole Party dual vocations & Armamentalist fix
 
@@ -79,6 +85,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 142 | Synchronised Battle Buff HUD with real `ov025` impact/action timing (zero premature spoilers), fixed all remaining 4→6 ally combat parity gaps across `ov000`/`ov024`/`ov025` (Forbearance, Co-op/regular CdG, Back Atcha OOB, MP ≥ 255, weapon/scroll passives, Tactics AI), and integrated PR #14 (top-screen name bar redraw fix). |
 | 141 | Fixed Armamentalist’s `+20%` Magical Might passive being dropped on landed 0-damage hits (#12) and integrated PR #13 (Whole Party Layout 3 showing both vocations, levels, and revocations). |
 | 140 | Added Global Wardrobe-Based Transmog (**Misc. → Transmog** and **START** in Equip, Hide Helmet, Clear/Clear All, global 3D field/battle/menu rendering, backward-compatible save trailer). |
 | 139 | Added **Makeover** / **Relooking** at Patty’s Inn for all 1–6 active party members using the native 3D Character Creator with safe gender-gear auto-unequip. |
@@ -170,6 +177,12 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.10 · Version 142 · Synchronisation des buffs en combat, parité 6 alliés et barre des noms
+
+- **Synchronisation des buffs en combat (Version 142)** — Extension d’`autoload[7]` de `+32 Kio` (`0x027B0000..0x027D5000`, `44 Kio` de réserve libre conservés) et compilation de `native/battle142.c` (`0x027CD000..0x027CF1E0`, BSS `0x027D0000..0x027D4D58`) avec redirection en place de 4 `BL` dans les 12 bundles `water/btl{1..6}_{fr,en}.bin`. Le miroir `disp_snap[16][0x80]` fige l’état de début de tour, enregistre les différences par `ResultNode` (`ov000@0x0215CCBC`) et fin d’action (`ov000@0x02157E10`) et ne les applique qu’au moment de l’impact (`ov025@0x021DAD9C`) ou du passage à l’action suivante (`ov025@0x021DEF38`), supprimant les spoilers dans les micro-icônes et l’inspecteur `SELECT`.
+- **Parité complète des alliés 5 et 6 en combat (Version 142)** — Correction de `101` tests `cmp #3` restants et `12` hooks dédiés dans `ov000`, `ov024` et `ov025` (`+0 o` sur les overlays) : Abnégation/Souffre-douleur, Coups de grâce coopératifs et individuels, correctif hors limites Contre/Déflexion/Écran de brume/Riposte, expiration du Charme, gestion des PM ≥ 255 / réduction de coût / Or / consommables, passifs d’armes/équipement/parchemins, somme des niveaux pour Éclair électro, redirection multi-coups après K.O., enveloppe IA Tactique/invités prioritaire sans débordement de pile, et sons/animations/pluriels `ov025`.
+- **Correction de la barre des noms (Version 142, PR #14)** — Ajout de `bar142` (`0x027CCD00` + branchement à `0x02020AB0`) réinitialisant la barre des noms de l’écran du haut au retour de « Toute l’équipe », Équipement, Caractéristiques, Résultats des combats ou Transmog. Merci à [@simplysanatori](https://github.com/simplysanatori) pour la PR #14 ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.9 · Versions 139–141 · Relooking, Transmog global, deux vocations dans « Toute l’équipe » et correctif Armagicien
 
 - **Deux vocations dans « Toute l’équipe » — Layout 3 (Version 141, PR #13)** — Compilation de `native/overview141.c` dans `ov002` (`0x021763C0..0x021773C0`, zéro BSS, taille d’overlay inchangée) affichant vocation principale et secondaire, niveaux et réincarnations séparés par une barre de la couleur du personnage (FR/EN), avec largeurs dynamiques 8/6/5 tuiles. Merci à [@simplysanatori](https://github.com/simplysanatori) pour #11 et la PR #13 !
@@ -241,6 +254,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 142 | Synchronisation de l’affichage des buffs en combat avec l’impact réel `ov025` (zéro spoiler), correction complète de la parité 4→6 alliés dans `ov000`/`ov024`/`ov025` (Abnégation, Coups de grâce, Contre/Déflexion, PM ≥ 255, passifs d’armes, IA Tactique) et intégration de la PR #14 (barre des noms). |
 | 141 | Correction du passif `+20 %` PMag de l’Armagicien perdu sur les coups touchés à 0 dégât (#12) et intégration de la PR #13 (Layout 3 « Toute l’équipe » avec les deux vocations, niveaux et réincarnations). |
 | 140 | Ajout du Transmog global basé sur l’Armoire (**Divers → Transmog** et **START** dans Équiper, Masquer le casque, Retirer/Tout retirer, rendu 3D global, sauvegarde rétrocompatible). |
 | 139 | Ajout du **Relooking** chez Bérangère pour les 1 à 6 membres actifs via l’éditeur 3D natif avec déséquipement auto des pièces incompatibles avec le sexe. |
