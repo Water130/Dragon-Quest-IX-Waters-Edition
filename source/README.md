@@ -2,9 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 138, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 138 as v0.11.8. Its patch is the result to compare against.
+This folder contains the mod’s own code. **To reproduce Build 139, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 138 as v0.11.8. The script checks that build on the way to 139.
 
-The build recompiles four ARM units for dual vocations, combat, weapon affinities, the EXP display and HP/MP retention. It reapplies the changes from 127 and 128, including growth records, MP costs and spell learning. Build 129 then adds dynamic difficulty. Build 130 fixes the melonDS story-guest freeze, six-party Bounce/Cover queues, four-member battle Tactics loops, Field Tactics cursors and reordered ally textures. The `apply137` step applies Builds 132–137: the Aquila tutorial fix and `ov017` extended-heap scene pools (#7), compiling `native/alchemy136.c` into `ov006` (Craft-from-Equipped and badges), compiling `native/battle_buff_speed134.c` into `ov025` (battle buff speedup), Sizz’s 1-group camera (`sp954.bact`), and the character 5/6 Equip-exit appearance fix (#8). Build 138 integrates PR #9 (5/6-party menu colours, Divination, Whole Party / church Status / name bar layout) and fixes Zapple’s `did = 133 → 142` collision (#10). The 126 patch supplies earlier work such as the six-member engine and maps. The [historical sources](history/README.md) explain those changes. Editing that folder alone has no effect on a build.
+The build recompiles four ARM units for dual vocations, combat, weapon affinities, the EXP display and HP/MP retention. It reapplies the changes from 127 and 128, including growth records, MP costs and spell learning. Build 129 then adds dynamic difficulty. Build 130 fixes the melonDS story-guest freeze, six-party Bounce/Cover queues, four-member battle Tactics loops, Field Tactics cursors and reordered ally textures. The `apply137` step applies Builds 132–137: the Aquila tutorial fix and `ov017` extended-heap scene pools (#7), compiling `native/alchemy136.c` into `ov006` (Craft-from-Equipped and badges), compiling `native/battle_buff_speed134.c` into `ov025` (battle buff speedup), Sizz’s 1-group camera (`sp954.bact`), and the character 5/6 Equip-exit appearance fix (#8). Build 138 integrates PR #9 (5/6-party menu colours, Divination, Whole Party / church Status / name bar layout) and fixes Zapple’s `did = 133 → 142` collision (#10). Build 139 compiles `native/overview139.c` into `ov002` to show both vocations and their levels in Whole Party (#11). The 126 patch supplies earlier work such as the six-member engine and maps. The [historical sources](history/README.md) explain those changes. Editing that folder alone has no effect on a build.
 
 ## Reproduce the release
 
@@ -24,7 +24,8 @@ py -3.12 -m venv ../../work/venv
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
 | Build 138 game | `bca7cbbc6c57b00c183d1996bc16358bd98573852134d6bbe5b5452ead939582` |
-| Published v0.11.8 patch | `f2e622901959f603fe1315a21e2fe4405f1bcc3c8d9a144743bf9ef97784af87` |
+| Build 139 game | `4e572319658e37df0dc02f44d36379670cf73162f16db2c1edc54534c29ffc46` |
+| Build 139 patch | `51b316b46611b46e19c422679b45a29eabad482dd9d61565f7c9ef18f9b6e0ca` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -44,7 +45,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the six expected output hashes for 127, 128, 129, 130, 137 and 138. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the seven expected output hashes for 127, 128, 129, 130, 137, 138 and 139. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

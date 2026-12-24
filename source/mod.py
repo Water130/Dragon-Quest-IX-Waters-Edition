@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–138 edits."""
+"""Water’s Edition • native ARM modules and Build 127–139 edits."""
 from pathlib import Path
 import os
 import struct
@@ -1523,4 +1523,50 @@ def zapple138(source):
         new_dmg_b=dmg_b[:4]+b''.join(new_recs)
         assert len(new_dmg_b)==len(dmg_b)
         changes.append((origin,len(new_dmg_b),new_dmg_b))
+    return sorted(changes)
+
+
+# Build 139. Whole Party shows both vocations with their levels. The four text
+# templates of Build 138 make room for native/overview139.c, which writes the text
+# of a column for each member.
+# - The columns start two rows higher and are three taller.
+# - Up to four members get eight tiles each, five get six and six get five.
+OVERVIEW139,OVERVIEW_END139=0x021763c0,0x021773c0
+
+
+def vocations139(source,zig,work):
+    changes=[]
+    payload,symbols=_compile_zig137(zig,work,'overview139',NATIVE/'overview139.c','overview',
+        OVERVIEW139,OVERVIEW_END139,0x39333150,['overview'])
+    with source.open('rb') as f:
+        start,end=Reader(f).spans[2]
+        assert end-start==198496
+        def put(at,old,new):
+            assert len(old)==len(new) and fetch(f,start+at-0x021536e0,len(old))==old,hex(at)
+            changes.append((start+at-0x021536e0,len(new),new))
+        def code(at,before,after):put(at,asm(before,at),asm(after,at))
+        table=fetch(f,start+COLUMN_DEFS-0x021536e0,0x200)
+        rows=[at for at in range(0,0x200,7) if 44<=table[at]<=49]
+        assert [table[at] for at in rows]==[*range(44,50)]
+        widths=[COLUMN_DEFS+at+3 for at in rows]
+        for at in widths:put(at+1,b'\x13',b'\x16')
+        first=widths[0]
+        place=OVERVIEW139+(len(payload)+3&~3)
+        block=payload.ljust(place-OVERVIEW139,b'\0')+asm(f"""
+            cmp r0,#5; movhi r1,#5; moveq r1,#6; movlo r1,#8; ldr r2,={first}
+            {';'.join(f'strb r1,[r2,#{at-first}]' for at in widths)}
+            mul r8,r1,r0; rsb r8,r8,#32; asr r8,r8,#1; b 0x0215e4a0; .ltorg""",place)
+        write=OVERVIEW139+len(block)
+        block+=asm(f"""pop {{r0,r2,r3,ip,lr}}; add r0,sp,#0x40; add r1,sl,#0x1c00; ldrb r1,[r1,#0x20]
+            ldr r2,={first}; ldrb r2,[r2]; bl {symbols['overview']}; b 0x0215e8cc; .ltorg""",write)
+        assert OVERVIEW139+len(block)<=OVERVIEW_END139
+        size=max(len(block),0x800)
+        old=fetch(f,start+OVERVIEW139-0x021536e0,size)
+        for at in range(0,0x800,0x200):assert old[at:].startswith(b'<SDRC=14,2,2,')
+        assert not any(old[0x800:])
+        put(OVERVIEW139,old,block.ljust(size,b'\0'))
+        layout=layout138(widths)[1]
+        code(0x0217541c,f"b {layout['place']}",f'b {place}')
+        code(0x02175494,f"b {layout['template']}",f'b {write}')
+        code(0x0215e4cc,'mov r3,#3','mov r3,#1')
     return sorted(changes)
