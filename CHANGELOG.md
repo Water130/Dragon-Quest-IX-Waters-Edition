@@ -1,12 +1,19 @@
-# Water’s Edition · v0.11.8
+# Water’s Edition · v0.11.9
 
-[English](#english) · [Français](#français) · **Build 138** · Builds 70–138
+[English](#english) · [Français](#français) · **Build 141** · Builds 70–141
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.9 · Builds 139–141 · Makeover, Wardrobe Transmog, Whole Party dual vocations & Armamentalist fix
+
+- **Whole Party dual vocations — Layout 3 (Build 141, PR #13)** — Compiled `native/overview141.c` into `ov002` (`0x021763C0..0x021773C0`, zero BSS, exact overlay size preserved) so each column displays both primary and secondary vocations, their levels, and revocation marks separated by a bar in the character’s colour (English and French), with dynamic 8/6/5-tile column widths. Credit to [@simplysanatori](https://github.com/simplysanatori) for #11 and PR #13!
+- **Armamentalist passive on 0-damage hits (Build 141, #12)** — Compiled `native/arm141.c` into `autoload[7]` (`0x027C0A80..0x027C0F80`, zero BSS) wrapping `impact()` at `0x027C8264` so landed physical hits that roll `0` base damage against high Defence still receive the Armamentalist’s `+20%` Magical Might bonus, while misses, dodges, blocks, parries, invulnerability, failed Thunder Thrust / Hatchet Man rolls, Metal enemies, and elemental immunities remain `0`. Credit to [@simplysanatori](https://github.com/simplysanatori) for reporting #12!
+- **Global Wardrobe-Based Transmog (Build 140)** — Compiled `native/transmog140.c` across `autoload[7]` and `ov005`, hooking `ov002` (**Misc. → Transmog**), `ov005` (**START** toggle + rotatable 3D try-on grid + Hide Helmet / Clear Slot / Clear All), `ov017`, `ov023`, and `ov025` for global 3D rendering across Field, Inn, Cutscenes, Battle, and Menus, persisted in a backward-compatible `DQ9WTMG1` save trailer at `+0x74E4`.
+- **Makeover at Patty’s Inn (Build 139)** — Compiled `native/makeover139.c` across `autoload[7]` and `ov009`, adding a bilingual **Makeover** / **Relooking** menu option in `data/bin/menu/bm_lui.gp2` for all 1–6 active party members with full 3D Character Creator editing and safe auto-unequip of gender-incompatible gear. Verified on both DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.8 · Build 138 · Zapple damage fix, 5/6-party menu colours, Divination & layout
 
@@ -72,6 +79,9 @@
 
 | Build | Changes |
 | --- | --- |
+| 141 | Fixed Armamentalist’s `+20%` Magical Might passive being dropped on landed 0-damage hits (#12) and integrated PR #13 (Whole Party Layout 3 showing both vocations, levels, and revocations). |
+| 140 | Added Global Wardrobe-Based Transmog (**Misc. → Transmog** and **START** in Equip, Hide Helmet, Clear/Clear All, global 3D field/battle/menu rendering, backward-compatible save trailer). |
+| 139 | Added **Makeover** / **Relooking** at Patty’s Inn for all 1–6 active party members using the native 3D Character Creator with safe gender-gear auto-unequip. |
 | 138 | Fixed Zapple’s `did = 133` collision with Yggdrasil dew (`999–999` → `95–340 ± 12`, #10) and integrated PR #9 (5/6-party menu colours, Priest Divination, Whole Party / church Status / name bar layout). |
 | 137 | Fixed character 5 & 6 3D equipment appearance and palette refresh when exiting the Equip menu (#8). |
 | 136 | Refined Alchemy recipe list (`■` green stock badge, no `E` row clutter) and Window 13 banner colors (blue `E:N`, green `Stock:M`, gold `Unique`). |
@@ -160,6 +170,13 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.9 · Versions 139–141 · Relooking, Transmog global, deux vocations dans « Toute l’équipe » et correctif Armagicien
+
+- **Deux vocations dans « Toute l’équipe » — Layout 3 (Version 141, PR #13)** — Compilation de `native/overview141.c` dans `ov002` (`0x021763C0..0x021773C0`, zéro BSS, taille d’overlay inchangée) affichant vocation principale et secondaire, niveaux et réincarnations séparés par une barre de la couleur du personnage (FR/EN), avec largeurs dynamiques 8/6/5 tuiles. Merci à [@simplysanatori](https://github.com/simplysanatori) pour #11 et la PR #13 !
+- **Passif Armagicien sur les coups à 0 dégât (Version 141, #12)** — Compilation de `native/arm141.c` dans `autoload[7]` (`0x027C0A80..0x027C0F80`, zéro BSS) autour de `impact()` (`0x027C8264`) afin d’appliquer les `+20 %` de Puissance magique même sur un coup physique touché à `0` dégât de base face à une forte Défense, tout en laissant à `0` les ratés, esquives, parades, invulnérabilités, *Tonnerre divin* / *Coupe claire* manqués, ennemis de métal et immunités élémentaires. Merci à [@simplysanatori](https://github.com/simplysanatori) pour #12 !
+- **Transmog global depuis l’Armoire (Version 140)** — Compilation de `native/transmog140.c` dans `autoload[7]` et `ov005`, ajoutant **Divers → Transmog**, la bascule **START** dans Équiper, l’aperçu 3D rotatif, **Masquer le casque / Retirer transmog / Tout retirer**, le rendu 3D global (terrain, auberge, cinématiques, combat, menus) et la sauvegarde rétrocompatible `DQ9WTMG1` (`+0x74E4`).
+- **Relooking chez Bérangère (Version 139)** — Compilation de `native/makeover139.c` dans `autoload[7]` et `ov009`, ajoutant l’option bilingue **Relooking** / **Makeover** dans `data/bin/menu/bm_lui.gp2` pour les 1 à 6 personnages actifs avec l’éditeur 3D complet et le déséquipement automatique des pièces incompatibles avec le sexe choisi. Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.8 · Version 138 · Correctif Superéclair, couleurs de menus, Divination et fenêtres 5/6
 
 - **Correctif des dégâts de Superéclair / Zapple (#10)** — Déplacement de Superéclair (`aid = 947`) de `did = 133` vers l’identifiant libre `did = 142` dans les cinq tables `actdt_b_*.nat` et relocalisation de sa fiche (`95–340 ± 12`, `PMag 110–999`) en fin de `actdamage_b.nat` (taille exacte conservée, table strictement triée). Auparavant, `0x02079EF0` consultait `actdamage_a.nat` en premier et tombait sur Rosée d’Yggdrasil (`did = 133`, `999–999` fixe). Aucun autre sort custom (`946`, `948–955`) n’était en collision. Merci à [@yungcesco](https://github.com/yungcesco) pour l’Issue #10.
@@ -224,6 +241,9 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 141 | Correction du passif `+20 %` PMag de l’Armagicien perdu sur les coups touchés à 0 dégât (#12) et intégration de la PR #13 (Layout 3 « Toute l’équipe » avec les deux vocations, niveaux et réincarnations). |
+| 140 | Ajout du Transmog global basé sur l’Armoire (**Divers → Transmog** et **START** dans Équiper, Masquer le casque, Retirer/Tout retirer, rendu 3D global, sauvegarde rétrocompatible). |
+| 139 | Ajout du **Relooking** chez Bérangère pour les 1 à 6 membres actifs via l’éditeur 3D natif avec déséquipement auto des pièces incompatibles avec le sexe. |
 | 138 | Correction de la collision `did = 133` de Superéclair avec Rosée d’Yggdrasil (`999–999` → `95–340 ± 12`, #10) et intégration de la PR #9 (couleurs de menus 5/6, Divination, fenêtres Toute l’équipe / église / barre des noms). |
 | 137 | Correction de la mise à jour des modèles 3D et palettes des personnages 5 et 6 à la sortie du menu Équipement (#8). |
 | 136 | Finition visuelle de l’Alchimie (`■` vert en liste, `É:N` bleu, `Stock:M` vert et `Inédit` doré dans le bandeau). |

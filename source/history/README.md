@@ -8,7 +8,7 @@ These files preserve earlier mod logic, including Python patch writers, inline A
 
 The older files came from a sequence of incremental builds. Some need a prior build, generated headers, private manifests, local tooling or tables derived from the developer’s own game. They are not standalone commands. Launchers, machine paths, installation scripts and test environments have been omitted or adapted. For several input checks, [preimages.py](preimages.py) expects locally supplied data by SHA-256 instead of embedding bytes.
 
-To port an older edit, start with the table examples in [customize.py](../customize.py). Verify the target field in Build 138, check for later edits at the same address, then yield a tuple of file offset, length and replacement bytes. Use `--custom` and test with a separate save.
+To port an older edit, start with the table examples in [customize.py](../customize.py). Verify the target field in Build 141, check for later edits at the same address, then yield a tuple of file offset, length and replacement bytes. Use `--custom` and test with a separate save.
 
 ## Français
 
@@ -16,7 +16,7 @@ Ces fichiers conservent le code des anciennes versions du mod, dont les scripts 
 
 Les versions précédentes se construisaient les unes sur les autres. Certains fichiers dépendent d’anciennes versions, d’en-têtes générés, de rapports privés, d’outils locaux ou de tables lues dans une copie personnelle du jeu. Ils ne se lancent pas séparément. Les lanceurs, chemins personnels, scripts d’installation et environnements de test ont été retirés ou adaptés. Pour plusieurs contrôles, [preimages.py](preimages.py) attend une entrée locale identifiée par son empreinte SHA-256.
 
-Pour adapter un ancien changement, pars des exemples de [customize.py](../customize.py). Vérifie le champ dans la version 138 et cherche les modifications plus récentes à la même adresse. Renvoie ensuite un triplet avec la position dans le fichier, la longueur et les octets à écrire. Utilise `--custom` et une sauvegarde de test.
+Pour adapter un ancien changement, pars des exemples de [customize.py](../customize.py). Vérifie le champ dans la version 141 et cherche les modifications plus récentes à la même adresse. Renvoie ensuite un triplet avec la position dans le fichier, la longueur et les octets à écrire. Utilise `--custom` et une sauvegarde de test.
 
 ## Code
 
@@ -25,9 +25,9 @@ Pour adapter un ancien changement, pars des exemples de [customize.py](../custom
 | Six heroes · Groupe à six | [Party](party6_runtime.py) · [Order](party6_order.py) · [Formation](party6_battle_formation.py) · [Order lock](locked_order126.py) |
 | Save extension · Sauvegarde | [Format](party6_save_format.py) · [Read/write](party6_save.py) · [Workspace](party6_save_workspace.py) |
 | Guests · Invités | [Scripted allies](party6_scripted_allies.py) · [Guest heap](guest_heap124.py) · [Names](guest_names125.py) · [Battle buffs 134](../native/battle_buff_speed134.c) · [Builds 130–137](../mod.py) |
-| Six-member UI · Interfaces | [Battle](party6_battle_bundle.py) · [Field](party6_field_hud.py) · [Journal](journal93.py) · [Palettes](palette_bounds124.py) · [Build 138 · edits138, windows138, zapple138](../mod.py) |
+| Six-member UI · Interfaces | [Battle](party6_battle_bundle.py) · [Field](party6_field_hud.py) · [Journal](journal93.py) · [Palettes](palette_bounds124.py) · [Build 138](../mod.py) · [Makeover 139](../native/makeover139.c) · [Transmog 140](../native/transmog140.c) · [Whole Party 141](../native/overview141.c) |
 | Dual vocations · Doubles vocations | [Growth and EXP](../native/dual79.c) · [Hooks](build_v79.py) · [HP/MP](../native/ratio127.c) |
-| Passives · Passifs | [Combat](../native/combat79.inc) · [Affinities](../native/affinity81.inc) · [Shared healing](build_v101.py) · [Cloud](cloud104.c) |
+| Passives · Passifs | [Combat](../native/combat79.inc) · [Armamentalist 141](../native/arm141.c) · [Affinities](../native/affinity81.inc) · [Shared healing](build_v101.py) · [Cloud](cloud104.c) |
 | Weapons · Armes | [Choices](choices81.py) · [Equipment](build_v81.py) · [Automatic switching](party6_weapon_auto_swap.py) |
 | Skill points · Compétences | [Progression](build_v83.py) · [Refund](refund84.c) · [Cap](build_v89.py) · [Menus](menu86.c) |
 | Spells · Sorts | [Charm](build_v70.py) · [Lightning](build_v96.py) · [Fire](build_v97.py) · [Learning](../mod.py) |

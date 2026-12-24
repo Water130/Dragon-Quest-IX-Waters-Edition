@@ -345,10 +345,17 @@
 !/source/history/vpc_catalogue121.py
 !/source/mod.py
 !/source/native/affinity81.inc
+!/source/native/alchemy136.c
+!/source/native/alchemy136_excl.h
+!/source/native/arm141.c
 !/source/native/badges110.h
 !/source/native/bars110.c
+!/source/native/battle_buff_speed134.c
 !/source/native/combat79.inc
 !/source/native/dual79.c
 !/source/native/gauges79.inc
+!/source/native/makeover139.c
+!/source/native/overview141.c
 !/source/native/ratio127.c
+!/source/native/transmog140.c
 !/source/requirements.txt

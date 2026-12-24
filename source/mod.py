@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–138 edits."""
+"""Water’s Edition • native ARM modules and Build 127–141 edits."""
 from pathlib import Path
 import os
 import struct
@@ -1523,4 +1523,623 @@ def zapple138(source):
         new_dmg_b=dmg_b[:4]+b''.join(new_recs)
         assert len(new_dmg_b)==len(dmg_b)
         changes.append((origin,len(new_dmg_b),new_dmg_b))
+    return sorted(changes)
+
+
+# Builds 139-141.
+# - Build 139: Relooking / Makeover at Patty's Inn (native/makeover139.c -> autoload[7] + ov009,
+#   ov003 hooks, data/bin/menu/bm_lui.gp2).
+# - Build 140: Global Wardrobe-Based Transmog System (native/transmog140.c -> autoload[7] + ov005,
+#   ARM9 + ov002/ov017/ov023/ov025 hooks, backward-compatible DQ9WTMG1 save trailer @ +0x74E4).
+# - Build 141:
+#   * Issue #12 (@simplysanatori): Armamentalist +20% Magical Might passive preserved when a
+#     landed physical hit rolls 0 base damage against high Defence (native/arm141.c @ 0x027C0A80).
+#   * PR #13 (@simplysanatori, Layout 3): Whole Party displays both vocations, levels and
+#     revocations separated by a character-coloured bar (native/overview141.c @ 0x021763C0).
+
+MK_CODE_BASE139, MK_CODE_LIMIT139 = 0x027C1500, 0x027C1EC0
+MK_BSS_BASE139, MK_BSS_LIMIT139 = 0x027C1F00, 0x027C2000
+OV9_BASE139, OV9_VAN_SIZE139, OV9_CODE_BASE139, OV9_LIMIT139 = 0x021842A0, 0x00006AC0, 0x0218AD60, 0x0218B5A0
+SID_MAKEOVER139, LBL_MK_SOLO139, LBL_MK_PARTY139 = 0x00CA, 0x00D6, 0x00D7
+
+TM_CODE_BASE140, TM_CODE_LIMIT140 = 0x027C6100, 0x027C6C00
+TM_CODE2_BASE140, TM_CODE2_LIMIT140 = 0x027B78C0, 0x027B8000
+TM_CODE3_BASE140, TM_CODE3_LIMIT140 = 0x027B4900, 0x027B5000
+TM_BSS_BASE140, TM_BSS_LIMIT140 = 0x027C6D00, 0x027C6E00
+TM_VIS_BASE140, TM_VIS_LIMIT140 = 0x027B5880, 0x027B6000
+OV5_BASE140, OV5_VAN_SIZE140, OV5_CODE_BASE140, OV5_LIMIT140 = 0x021536E0, 0x00009740, 0x0215CE20, 0x021842A0
+
+ARM141_BASE, ARM141_LIMIT, ARM141_MAGIC = 0x027C0A80, 0x027C0F80, 0x31343141
+OVERVIEW141_BASE, OVERVIEW141_LIMIT, OVERVIEW141_MAGIC = 0x021763C0, 0x021773C0, 0x39333150
+
+
+def _compact101(data):
+    n = len(data)
+    cost = [0] * (n + 1)
+    tokens = [None] * n
+    for i in range(n - 1, -1, -1):
+        chosen = (1, 0)
+        best = 9 + cost[i + 1]
+        for j in range(3, min(18, n - i) + 1):
+            k = data.rfind(data[i : i + j], max(0, i - 4096), i)
+            if k < 0:
+                break
+            if 17 + cost[i + j] <= best:
+                chosen = (j, i - k)
+                best = 17 + cost[i + j]
+        cost[i] = best
+        tokens[i] = chosen
+    out = bytearray(struct.pack("<I", n * 8 + 1))
+    i = 0
+    while i < n:
+        idx = len(out)
+        out.append(0)
+        for bit in range(7, -1, -1):
+            if i >= n:
+                break
+            length, dist = tokens[i]
+            if length == 1:
+                out.append(data[i])
+            else:
+                out[idx] |= 1 << bit
+                out.extend(struct.pack(">H", ((length - 3) << 12) | (dist - 1)))
+            i += length
+    return bytes(out)
+
+
+def _pad4(x):
+    return x + b"\0" * ((-len(x)) % 4)
+
+
+def _encode_cfgbin139(tag, vals, types=None):
+    cnt = len(vals)
+    if types is None:
+        types = [1] * cnt
+    n_tbytes = (cnt + 3) // 4
+    tbytes = bytearray(n_tbytes)
+    for i, t in enumerate(types):
+        tbytes[i // 4] |= (t & 3) << ((i % 4) * 2)
+    hdr = bytearray(struct.pack("<HB", tag, cnt)) + tbytes
+    while len(hdr) & 3:
+        hdr.append(0xFF)
+    body = b"".join(struct.pack("<i" if v < 0 else "<I", v) for v in vals)
+    return bytes(hdr) + body
+
+
+def _parse_cfgbin139(data, end_off):
+    entries = []
+    pos = 16
+    while pos + 4 <= end_off:
+        tag = struct.unpack_from("<H", data, pos)[0]
+        if tag == 0xFFFF:
+            break
+        cnt = data[pos + 2]
+        n_tbytes = (cnt + 3) // 4
+        types = [(data[pos + 3 + (i // 4)] >> ((i % 4) * 2)) & 3 for i in range(cnt)]
+        vstart = (pos + 3 + n_tbytes + 3) & ~3
+        vals = list(struct.unpack_from(f"<{cnt}I", data, vstart))
+        entries.append((tag, vals, types))
+        pos = vstart + cnt * 4
+    return entries
+
+
+def _pad16_ff139(b):
+    rem = len(b) & 15
+    return b if rem == 0 else b + b"\xff" * (16 - rem)
+
+
+def _patch_bm_lui_gp2_139(gp):
+    codec, members = archive(gp)
+    assert codec == 0 and len(members) == 7
+    start = struct.unpack_from("<H", gp, 10)[0] * 4
+    prefix = bytearray(gp[:start])
+    body = bytearray()
+
+    def patch_wnd(raw):
+        entry_cnt, file_len, u2, u3 = struct.unpack_from("<4I", raw, 0)
+        assert file_len == len(raw)
+        entries = _parse_cfgbin139(raw, len(raw))
+        assert len(entries) == entry_cnt
+        out_entries, i = [], 0
+        saw_1d = saw_1e = False
+        while i < len(entries):
+            tag, vals, types = entries[i]
+            if tag == 0x65 and len(vals) == 9 and vals[0] in (0x1D, 0x1E):
+                wid = vals[0]
+                assert i + 1 < len(entries) and entries[i + 1][0] == 0x66
+                _, lbls, _ = entries[i + 1]
+                vals = list(vals)
+                if wid == 0x1D:
+                    assert vals[4] == 7 and vals[7] == 4 and lbls == [0xB4, 0xBE, 0xB5, 0xB6]
+                    vals[4], vals[7] = 9, 5
+                    lbls = [0xB4, 0xBE, 0xB5, 0xB6, LBL_MK_SOLO139]
+                    saw_1d = True
+                else:
+                    assert vals[4] == 9 and vals[7] == 5 and lbls == [0xB7, 0xBF, 0xB8, 0xB9, 0xBA]
+                    vals[4], vals[7] = 11, 6
+                    lbls = [0xB7, 0xBF, 0xB8, 0xB9, 0xBA, LBL_MK_PARTY139]
+                    saw_1e = True
+                out_entries.append((tag, vals, types))
+                out_entries.append((0x66, lbls, [1] * len(lbls)))
+                i += 2
+                continue
+            out_entries.append((tag, vals, types))
+            i += 1
+        assert saw_1d and saw_1e
+        b = b"".join(_encode_cfgbin139(t, v, ty) for t, v, ty in out_entries)
+        tot = _pad16_ff139(bytes(16) + b)
+        return struct.pack("<4I", len(out_entries), len(tot), u2, u3) + tot[16:]
+
+    def patch_txt(raw):
+        entry_cnt, file_len, u2, u3 = struct.unpack_from("<4I", raw, 0)
+        assert file_len == len(raw)
+        entries = _parse_cfgbin139(raw, len(raw))
+        assert len(entries) == entry_cnt
+        y_updates = {0xB4: 5, 0xBE: 18, 0xB5: 31, 0xB6: 57, 0xB7: 5, 0xB8: 18, 0xBF: 31, 0xB9: 44, 0xBA: 70}
+        nav_updates = {
+            0xB5: (0xBE, LBL_MK_SOLO139, 0xFFFFFFFF, 0xFFFFFFFF),
+            0xB6: (LBL_MK_SOLO139, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF),
+            0xB9: (0xBF, LBL_MK_PARTY139, 0xFFFFFFFF, 0xFFFFFFFF),
+            0xBA: (LBL_MK_PARTY139, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF),
+        }
+        out_entries, i, touched, saw_64 = [], 0, set(), False
+        while i < len(entries):
+            tag, vals, types = entries[i]
+            if tag == 0x64 and len(vals) == 1 and not saw_64:
+                out_entries.append((tag, [vals[0] + 2], types))
+                saw_64 = True
+                i += 1
+                continue
+            if tag == 0x65 and len(vals) == 7 and vals[0] in y_updates:
+                lid = vals[0]
+                vals = list(vals)
+                vals[2] = y_updates[lid]
+                out_entries.append((tag, vals, types))
+                touched.add(lid)
+                if lid in nav_updates:
+                    assert i + 1 < len(entries) and entries[i + 1][0] == 0x66
+                    out_entries.append((0x66, list(nav_updates[lid]), [1, 1, 1, 1]))
+                    i += 2
+                    continue
+                i += 1
+                continue
+            out_entries.append((tag, vals, types))
+            i += 1
+        assert saw_64 and touched == set(y_updates)
+        sample_ty = next(ty for t, v, ty in entries if t == 0x65 and len(v) == 7 and v[0] == 0xB4)
+        out_entries.append((0x65, [LBL_MK_SOLO139, 12, 44, 0, 10, 15, SID_MAKEOVER139], sample_ty))
+        out_entries.append((0x66, [0xB5, 0xB6, 0xFFFFFFFF, 0xFFFFFFFF], [1, 1, 1, 1]))
+        out_entries.append((0x65, [LBL_MK_PARTY139, 12, 57, 0, 10, 15, SID_MAKEOVER139], sample_ty))
+        out_entries.append((0x66, [0xB9, 0xBA, 0xFFFFFFFF, 0xFFFFFFFF], [1, 1, 1, 1]))
+        b = b"".join(_encode_cfgbin139(t, v, ty) for t, v, ty in out_entries)
+        tot = _pad16_ff139(bytes(16) + b)
+        return struct.pack("<4I", len(out_entries), len(tot), u2, u3) + tot[16:]
+
+    def patch_lang(raw, label_text):
+        entry_cnt, str_off, str_sz, str_cnt = struct.unpack_from("<4I", raw, 0)
+        entries = _parse_cfgbin139(raw, str_off)
+        assert len(entries) == entry_cnt
+        saw_66 = False
+        for idx, (t, vals, ty) in enumerate(entries):
+            if t == 0x66 and len(vals) == 1:
+                entries[idx] = (t, [vals[0] + 1], ty)
+                saw_66 = True
+                break
+        assert saw_66
+        pool = bytearray(raw[str_off : str_off + str_sz])
+        new_rel = len(pool)
+        pool.extend(label_text.encode("ascii") + b"\x00")
+        entries.append((0x67, [SID_MAKEOVER139, new_rel], [1, 0]))
+        ent_bytes = b"".join(_encode_cfgbin139(t, v, ty) for t, v, ty in entries)
+        ent_sec = _pad16_ff139(bytes(16) + ent_bytes)
+        full = _pad16_ff139(ent_sec + bytes(pool))
+        return struct.pack("<4I", len(entries), len(ent_sec), len(pool), str_cnt + 1) + full[16:]
+
+    for i, (name, raw_bin) in enumerate(members):
+        a, b = struct.unpack_from("<II", prefix, 28 + 12 * i)
+        if name == "bm_lui_wnd.bin":
+            new_bin = patch_wnd(raw_bin)
+        elif name == "bm_lui_txt.bin":
+            new_bin = patch_txt(raw_bin)
+        elif name == "bm_lui_fr.bin":
+            new_bin = patch_lang(raw_bin, "Relooking")
+        else:
+            new_bin = patch_lang(raw_bin, "Makeover")
+        chunk = _compact101(new_bin)
+        struct.pack_into("<II", prefix, 28 + 12 * i, (a & 0xFF000000) | (len(body) // 4), (b & 0xFF000000) | len(chunk))
+        body.extend(_pad4(chunk))
+    struct.pack_into("<I", prefix, 16, len(body) // 4)
+    return bytes(prefix + body)
+
+
+def _al7_file_off(arm9_bytes):
+    idx = arm9_bytes.find(struct.pack("<I", 0xDEC00621))
+    assert idx >= 0x1C
+    al_start, al_end, al_data = struct.unpack_from("<3I", arm9_bytes, idx - 0x1C)
+    cur = al_data - 0x02000000
+    for i in range((al_end - al_start) // 12):
+        addr, sz, _ = struct.unpack_from("<3I", arm9_bytes, (al_start - 0x02000000) + i * 12)
+        if i == 7:
+            assert addr == 0x027B0000
+            return cur, sz
+        cur += sz
+    raise KeyError("autoload[7]")
+
+
+def _patch_mem(buf, base, va, old_b, new_b, desc):
+    off = va - base
+    assert len(old_b) == len(new_b) and bytes(buf[off : off + len(old_b)]) == old_b, (desc, hex(va))
+    buf[off : off + len(new_b)] = new_b
+
+
+def apply139(source, zig, work):
+    """Apply Build 139 (Relooking / Makeover at Patty's Inn) in-place onto Build 138."""
+    env = dict(os.environ)
+    env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
+    env.setdefault("ZIG_LOCAL_CACHE_DIR", str(work / "zig-local"))
+    wdir = work / "mk139"
+    wdir.mkdir(parents=True, exist_ok=True)
+    ld = (
+        f"ENTRY(makeover139_api) SECTIONS {{ "
+        f". = 0x{OV9_CODE_BASE139:08x}; .ov9 : {{ *(.ov9.text*) *(.ov9.rodata*) . = ALIGN(4); }} "
+        f". = 0x{MK_CODE_BASE139:08x}; .mod : {{ KEEP(*(.start)) *(.text*) *(.rodata*) *(.data*) . = ALIGN(4); }} "
+        f". = 0x{MK_BSS_BASE139:08x}; .bss (NOLOAD) : {{ __bss_start = .; *(.bss.mkstate*) *(.bss*) *(COMMON) . = ALIGN(4); __bss_end = .; }} "
+        f"/DISCARD/ : {{ *(.ARM.exidx*) *(.eh_frame*) *(.comment*) }} }}"
+    )
+    (wdir / "makeover139.ld").write_text(ld, encoding="ascii")
+    subprocess.run(
+        [
+            str(zig), "cc", "-target", "arm-freestanding-eabi", "-mcpu=arm946e_s", "-Oz",
+            "-fno-sanitize=all", "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables",
+            "-marm", "-nostdlib", "-fno-builtin", "-Tmakeover139.ld", "-Wl,-e,makeover139_api",
+            "-o", "makeover139.elf", str(NATIVE / "makeover139.c"),
+        ],
+        cwd=wdir, env=env, check=True,
+    )
+    subprocess.run([str(zig), "objcopy", "-O", "binary", "-j", ".mod", "makeover139.elf", "makeover139_mod.bin"], cwd=wdir, env=env, check=True)
+    subprocess.run([str(zig), "objcopy", "-O", "binary", "-j", ".ov9", "makeover139.elf", "makeover139_ov9.bin"], cwd=wdir, env=env, check=True)
+    raw_mod = (wdir / "makeover139_mod.bin").read_bytes()
+    raw_ov9 = (wdir / "makeover139_ov9.bin").read_bytes()
+    sym_names = ["on_menu_sel", "state3_title", "on_pick_member", "on_state0_ret", "msg_lookup", "ov9_prefill", "ov9_commit"]
+    fields = struct.unpack_from(f"<{1 + len(sym_names) + 3}I", raw_mod, 0)
+    assert fields[0] == 0x3933314D
+    syms = {sym_names[i]: fields[1 + i] for i in range(len(sym_names))}
+
+    blob = bytearray(raw_mod)
+    while len(blob) & 3:
+        blob.append(0)
+    tramps = {}
+
+    def emit(buf, cur, name, code):
+        at = cur[0]
+        mc = asm(code, at)
+        buf.extend(mc)
+        cur[0] += len(mc)
+        tramps[name] = at
+
+    cur_mod = [MK_CODE_BASE139 + len(blob)]
+    emit(blob, cur_mod, "menu_sel", f"""push {{r0,r1,r2,r3,ip,lr}}; mov r2,r0; mov r0,r8; mov r1,r7; bl {syms['on_menu_sel']}
+        cmp r0,#0; pop {{r0,r1,r2,r3,ip,lr}}; bne 0x0216247c; sub r0,r0,#0xb4; b 0x02162158""")
+    emit(blob, cur_mod, "pick_member", f"""push {{r0,r1,r2,r3,ip,lr}}; mov r0,r6; mov r1,r4; bl {syms['on_pick_member']}
+        cmp r0,#0; pop {{r0,r1,r2,r3,ip,lr}}; beq 0x02161544; pop {{r3,r4,r5,r6,r7,pc}}""")
+    emit(blob, cur_mod, "state0_ret", f"""push {{r0,r1,r2,r3,ip,lr}}; mov r0,sl; bl {syms['on_state0_ret']}
+        cmp r0,#0; pop {{r0,r1,r2,r3,ip,lr}}; bne 0x02161fc4; ldrb r0,[sl,#0x4a1]; b 0x02161e30""")
+    assert MK_CODE_BASE139 + len(blob) <= MK_CODE_LIMIT139
+
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9 = bytearray(rom.arm9)
+    al7_off, _ = _al7_file_off(bytes(arm9))
+    rel_code = MK_CODE_BASE139 - 0x027B0000
+    rel_bss = MK_BSS_BASE139 - 0x027B0000
+    assert all(b == 0 for b in arm9[al7_off + rel_code : al7_off + rel_bss + (MK_BSS_LIMIT139 - MK_BSS_BASE139)])
+    arm9[al7_off + rel_code : al7_off + rel_code + len(blob)] = blob
+    rom.arm9 = bytes(arm9)
+
+    ovs = rom.loadArm9Overlays()
+    ov3 = ovs[3]
+    ov3_buf = bytearray(ov3.data)
+    _patch_mem(ov3_buf, ov3.ramAddress, 0x02162154, asm("sub r0,r0,#0xb4", 0x02162154), asm(f"b {tramps['menu_sel']}", 0x02162154), "ov3")
+    _patch_mem(ov3_buf, ov3.ramAddress, 0x02162C08, asm("bl 0x020813fc", 0x02162C08), asm(f"bl {syms['state3_title']}", 0x02162C08), "ov3")
+    _patch_mem(ov3_buf, ov3.ramAddress, 0x02162D3C, asm("bl 0x02161544", 0x02162D3C), asm(f"bl {tramps['pick_member']}", 0x02162D3C), "ov3")
+    _patch_mem(ov3_buf, ov3.ramAddress, 0x02161E2C, asm("ldrb r0,[sl,#0x4a1]", 0x02161E2C), asm(f"b {tramps['state0_ret']}", 0x02161E2C), "ov3")
+    for site in (0x02161100, 0x02161128):
+        _patch_mem(ov3_buf, ov3.ramAddress, site, asm("bl 0x020e0444", site), asm(f"bl {syms['msg_lookup']}", site), "ov3")
+    ov3.data = bytes(ov3_buf)
+    rom.files[ov3.fileID] = ov3.save(compress=ov3.compressed)
+
+    ov9 = ovs[9]
+    assert ov9.ramAddress == OV9_BASE139 and len(ov9.data) == OV9_VAN_SIZE139 and ov9.bssSize == 0
+    ov9_buf = bytearray(ov9.data) + bytearray(raw_ov9)
+    while len(ov9_buf) & 3:
+        ov9_buf.append(0)
+    cur_ov9 = [OV9_BASE139 + len(ov9_buf)]
+    emit(ov9_buf, cur_ov9, "ov9_prefill", f"""push {{r0,r1,r2,r3,ip,lr}}; mov r0,sb; bl {syms['ov9_prefill']}
+        pop {{r0,r1,r2,r3,ip,lr}}; ldr r0,[sb,#0xd88]; bx lr""")
+    emit(ov9_buf, cur_ov9, "ov9_commit", f"""cmp r0,#1; bne 0x02187b00; push {{r0,r1,r2,r3,ip,lr}}; mov r0,sl
+        bl {syms['ov9_commit']}; cmp r0,#0; pop {{r0,r1,r2,r3,ip,lr}}; bne 0x02187b00; b 0x021876ac""")
+    assert OV9_BASE139 + len(ov9_buf) <= OV9_LIMIT139
+    _patch_mem(ov9_buf, OV9_BASE139, 0x02185940, asm("ldr r0,[sb,#0xd88]", 0x02185940), asm(f"bl {tramps['ov9_prefill']}", 0x02185940), "ov9")
+    _patch_mem(ov9_buf, OV9_BASE139, 0x021876A4, asm("cmp r0,#1", 0x021876A4), asm(f"b {tramps['ov9_commit']}", 0x021876A4), "ov9")
+    ov9.data = bytes(ov9_buf)
+    ov9.ramSize = len(ov9_buf)
+    ov9.bssSize = 0
+    rom.files[ov9.fileID] = ov9.save(compress=False)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+
+    rom.setFileByName("data/bin/menu/bm_lui.gp2", _patch_bm_lui_gp2_139(rom.getFileByName("data/bin/menu/bm_lui.gp2")))
+    rom.saveToFile(str(source))
+
+
+def apply140(source, zig, work):
+    """Apply Build 140 (Global Wardrobe-Based Transmog System) in-place onto Build 139."""
+    env = dict(os.environ)
+    env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
+    env.setdefault("ZIG_LOCAL_CACHE_DIR", str(work / "zig-local"))
+    wdir = work / "tm140"
+    wdir.mkdir(parents=True, exist_ok=True)
+    ld_path = wdir / "transmog140.ld"
+    ld_path.write_text(
+        f"SECTIONS {{ . = 0x{OV5_CODE_BASE140:08X}; .ov5 : {{ *(.ov5.text .ov5.text.*) *(.ov5.rodata .ov5.rodata.*) *(.ov5.data .ov5.data.*) . = ALIGN(4); }} "
+        f". = 0x{TM_CODE3_BASE140:08X}; .mod3 : {{ *(.mod3.text .mod3.text.*) . = ALIGN(4); }} "
+        f". = 0x{TM_VIS_BASE140:08X}; .bss.tmvis (NOLOAD) : {{ __vis_bss_start = .; *(.bss.tmvis) . = ALIGN(4); __vis_bss_end = .; }} "
+        f". = 0x{TM_CODE2_BASE140:08X}; .mod2 : {{ *(.mod2.text .mod2.text.*) . = ALIGN(4); }} "
+        f". = 0x{TM_CODE_BASE140:08X}; .mod : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) . = ALIGN(4); }} "
+        f". = 0x{TM_BSS_BASE140:08X}; .bss.tmstate (NOLOAD) : {{ __tm_bss_start = .; *(.bss.tmstate) . = ALIGN(4); __tm_bss_end = .; }} "
+        f"/DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }} }}\n",
+        encoding="utf-8",
+    )
+    subprocess.run(
+        [
+            str(zig), "cc", "-target", "arm-freestanding-eabi", "-mcpu=arm946e_s", "-marm", "-Oz",
+            "-fno-builtin", "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables",
+            "-fno-asynchronous-unwind-tables", "-fno-jump-tables", "-Wall", "-Wextra", "-Werror",
+            "-c", str(NATIVE / "transmog140.c"), "-o", str(wdir / "transmog140.o"),
+        ],
+        env=env, check=True,
+    )
+    subprocess.run([str(zig), "ld.lld", "-T", str(ld_path), str(wdir / "transmog140.o"), "-o", str(wdir / "transmog140.elf")], env=env, check=True)
+    secs = {}
+    for sec in (".mod", ".mod2", ".mod3", ".ov5"):
+        outp = wdir / f"tm_{sec[1:]}.bin"
+        subprocess.run([str(zig), "objcopy", "-O", "binary", f"--only-section={sec}", str(wdir / "transmog140.elf"), str(outp)], env=env, check=True)
+        secs[sec] = outp.read_bytes()
+    payload_mod, payload_mod2, payload_mod3, payload_ov5 = secs[".mod"], secs[".mod2"], secs[".mod3"], secs[".ov5"]
+    api = struct.unpack_from("<34I", payload_mod, 0)
+    assert api[0] == 0x30343154
+    names = [
+        "save_pack", "load_unpack", "ov17_extract_vis", "vis11_build",
+        "vis_find_rec", "vis_head_rec", "vis_arms_torso_rec", "battle_weap_rec",
+        "ov23_apply_vis10", "ov23_arms_is_bare", "ov2_misc_str", "ov2_misc_select",
+        "ov2_clear_mode", "on_sex_change",
+        "tm5_on_init", "tm5_on_teardown", "tm5_on_tick", "tm5_fill_grid",
+        "tm5_get_eq_save_arr", "tm5_empty_slot_str", "tm5_can_equip_ui", "tm5_allow_state5",
+        "tm5_popup_rows", "tm5_popup_label", "tm5_popup_confirm", "tm5_on_cursor",
+        "tm5_on_char_switch", "g_tm", "g_tm_vis",
+        "tm_bss_start", "tm_bss_end", "vis_bss_start", "vis_bss_end",
+    ]
+    syms = {k: api[i + 1] for i, k in enumerate(names)}
+
+    blob = bytearray(payload_mod)
+    while len(blob) & 3:
+        blob.append(0)
+    cur_mod = [TM_CODE_BASE140 + len(blob)]
+    tramps = {}
+
+    def emit(buf, cur, name, code):
+        va = cur[0]
+        mc = asm(code, va)
+        buf.extend(mc)
+        while len(buf) & 3:
+            buf.append(0)
+        cur[0] = (va + len(mc) + 3) & ~3
+        tramps[name] = va
+
+    emit(blob, cur_mod, "save_hook", f"ldr r0,[sp]; push {{r0-r3,r12,lr}}; ldr r0,[r0,#4]; cmp r0,#0; blne {syms['save_pack']}; pop {{r0-r3,r12,lr}}; b 0x023d5f34")
+    emit(blob, cur_mod, "load_hook", f"push {{r4,lr}}; mov r4,r0; bl 0x023da6c0; mov r0,r4; bl {syms['load_unpack']}; mov r0,#1; pop {{r4,pc}}")
+    emit(blob, cur_mod, "ov17_extract", f"push {{r4,r5,lr}}; sub sp,sp,#4; mov r4,#0xb; str r4,[sp]; bl 0x020def04; ldrsh r0,[r6,#8]; mov r1,sb; ldr r2,[sp,#0x18]; bl {syms['ov17_extract_vis']}; add sp,sp,#4; pop {{r4,r5,pc}}")
+    emit(blob, cur_mod, "load_vis_head", f"push {{r1-r3,r12,lr}}; add r0,fp,#0x500; ldrsh r0,[r0,#0x68]; mov r1,r6; bl {syms['vis_head_rec']}; mov r6,r0; pop {{r1-r3,r12,lr}}; cmp r6,#0; mvn r0,#0; beq 0x02072f9c; b 0x02072f84")
+    emit(blob, cur_mod, "load_vis_arms", f"push {{r1-r3,r12,lr}}; add r0,fp,#0x500; ldrsh r0,[r0,#0x68]; mov r1,r7; ldrsh r2,[r4,#8]; bl {syms['vis_arms_torso_rec']}; cmp r0,#0; movne r7,r0; pop {{r1-r3,r12,lr}}; bne 0x02073050; b 0x02073060")
+    emit(blob, cur_mod, "ov17_face_hide", f"push {{r1,r2,r3,r12,lr}}; add r0,r1,#0x500; ldrsh r0,[r0,#0x68]; add r1,r1,#0x274; bl {syms['vis_head_rec']}; pop {{r1,r2,r3,r12,lr}}; cmp r0,#0; bx lr")
+    emit(blob, cur_mod, "ov25_weap", f"push {{r0,r1,r2,r12,lr}}; mov r0,r1; mov r1,r3; bl {syms['battle_weap_rec']}; mov r3,r0; pop {{r0,r1,r2,r12,lr}}; b 0x02072ea4")
+    emit(blob, cur_mod, "ov23_vis10_sl", f"push {{r0,r1,r2,r3,r12,lr}}; bl 0x021e5fdc; ldm sp,{{r0,r1,r2}}; ldr r3,[sl,#0xc0c]; bl {syms['ov23_apply_vis10']}; pop {{r0,r1,r2,r3,r12,pc}}")
+    emit(blob, cur_mod, "ov23_vis10_r5", f"push {{r0,r1,r2,r3,r12,lr}}; bl 0x021e5fdc; ldm sp,{{r0,r1,r2}}; ldr r3,[r5,#0xc0c]; bl {syms['ov23_apply_vis10']}; pop {{r0,r1,r2,r3,r12,pc}}")
+    emit(blob, cur_mod, "ov23_bare_arms", f"push {{r0,r2,r3,r12,lr}}; ldrb r0,[sl,#0xc15]; mov r1,r4; bl {syms['ov23_arms_is_bare']}; mov r1,r0; pop {{r0,r2,r3,r12,pc}}")
+    emit(blob, cur_mod, "ov2_misc_case8", f"mov r0,r8; mov r1,r5; bl {syms['ov2_misc_select']}; cmp r0,#2; beq 0x021664d0; cmp r0,#1; beq 0x02166460; b 0x0216659c")
+    emit(blob, cur_mod, "ov2_s2_cancel", f"push {{r0-r3,r12,lr}}; bl {syms['ov2_clear_mode']}; pop {{r0-r3,r12,lr}}; b 0x02156e90")
+    assert TM_CODE_BASE140 + len(blob) <= TM_CODE_LIMIT140
+
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9 = bytearray(rom.arm9)
+    al7_off, _ = _al7_file_off(bytes(arm9))
+    for base_va, data in ((TM_CODE_BASE140, blob), (TM_CODE2_BASE140, payload_mod2), (TM_CODE3_BASE140, payload_mod3)):
+        rel = base_va - 0x027B0000
+        assert all(b == 0 for b in arm9[al7_off + rel : al7_off + rel + len(data)])
+        arm9[al7_off + rel : al7_off + rel + len(data)] = data
+    _patch_mem(arm9, 0x02000000, 0x020AACBC, asm("b 0x023d5f34", 0x020AACBC), asm(f"b {tramps['save_hook']}", 0x020AACBC), "arm9")
+    _patch_mem(arm9, 0x02000000, 0x020A95B4, asm("b 0x023da6c0", 0x020A95B4), asm(f"b {tramps['load_hook']}", 0x020A95B4), "arm9")
+    for va in (0x020AAF88, 0x020AB9C4, 0x020ABD28):
+        _patch_mem(arm9, 0x02000000, va, struct.pack("<I", 0x74E4), struct.pack("<I", 0x75E4), "arm9")
+    for va in (0x020AB318, 0x020AB5D8):
+        _patch_mem(arm9, 0x02000000, va, struct.pack("<I", 0x7460), struct.pack("<I", 0x7560), "arm9")
+    _patch_mem(arm9, 0x02000000, 0x0207315C, asm("bl 0x02072b0c", 0x0207315C), asm(f"bl {syms['vis11_build']}", 0x0207315C), "arm9")
+    _patch_mem(arm9, 0x02000000, 0x02073178, asm("bl 0x02083564", 0x02073178), asm(f"bl {syms['vis_find_rec']}", 0x02073178), "arm9")
+    _patch_mem(arm9, 0x02000000, 0x02072F78, asm("cmp r6,#0", 0x02072F78), asm(f"b {tramps['load_vis_head']}", 0x02072F78), "arm9")
+    _patch_mem(arm9, 0x02000000, 0x02073038, asm("ldrsh r1,[r4,#8]", 0x02073038), asm(f"b {tramps['load_vis_arms']}", 0x02073038), "arm9")
+    rom.arm9 = bytes(arm9)
+
+    ovs = rom.loadArm9Overlays()
+    ov2 = ovs[2]
+    ov2_buf = bytearray(ov2.data)
+    _patch_mem(ov2_buf, ov2.ramAddress, 0x02156124, asm("movne r0,#0", 0x02156124), asm("mov r0,#1", 0x02156124), "ov2")
+    for va in (0x0215F5E0, 0x0215F68C, 0x0215C3A8):
+        _patch_mem(ov2_buf, ov2.ramAddress, va, asm("bl 0x020e0444", va), asm(f"bl {syms['ov2_misc_str']}", va), "ov2")
+    _patch_mem(ov2_buf, ov2.ramAddress, 0x02166370, asm("b 0x021664d0", 0x02166370), asm(f"b {tramps['ov2_misc_case8']}", 0x02166370), "ov2")
+    _patch_mem(ov2_buf, ov2.ramAddress, 0x02162700, asm("bl 0x02156e90", 0x02162700), asm(f"bl {tramps['ov2_s2_cancel']}", 0x02162700), "ov2")
+    ov2.data = bytes(ov2_buf)
+    rom.files[ov2.fileID] = ov2.save(compress=ov2.compressed)
+
+    ov17 = ovs[17]
+    ov17_buf = bytearray(ov17.data)
+    _patch_mem(ov17_buf, ov17.ramAddress, 0x021B35FC, asm("bl 0x020def04", 0x021B35FC), asm(f"bl {tramps['ov17_extract']}", 0x021B35FC), "ov17")
+    for va in (0x0218F67C, 0x021B34B4, 0x021B3994):
+        _patch_mem(ov17_buf, ov17.ramAddress, va, asm("bl 0x02072b0c", va), asm(f"bl {syms['vis11_build']}", va), "ov17")
+    _patch_mem(ov17_buf, ov17.ramAddress, 0x021B3B2C, asm("bl 0x02083564", 0x021B3B2C), asm(f"bl {syms['vis_find_rec']}", 0x021B3B2C), "ov17")
+    _patch_mem(ov17_buf, ov17.ramAddress, 0x021B4690, asm("adds r0,r1,#0x274", 0x021B4690), asm(f"bl {tramps['ov17_face_hide']}", 0x021B4690), "ov17")
+    ov17.data = bytes(ov17_buf)
+    rom.files[ov17.fileID] = ov17.save(compress=ov17.compressed)
+
+    ov23 = ovs[23]
+    ov23_buf = bytearray(ov23.data)
+    _patch_mem(ov23_buf, ov23.ramAddress, 0x021E59E0, asm("bl 0x021e5fdc", 0x021E59E0), asm(f"bl {tramps['ov23_vis10_sl']}", 0x021E59E0), "ov23")
+    _patch_mem(ov23_buf, ov23.ramAddress, 0x021E53C0, asm("bl 0x021e5fdc", 0x021E53C0), asm(f"bl {tramps['ov23_vis10_sl']}", 0x021E53C0), "ov23")
+    _patch_mem(ov23_buf, ov23.ramAddress, 0x021E54C4, asm("bl 0x021e5fdc", 0x021E54C4), asm(f"bl {tramps['ov23_vis10_r5']}", 0x021E54C4), "ov23")
+    _patch_mem(ov23_buf, ov23.ramAddress, 0x021E5C64, asm("ldrsh r1,[r4,#8]", 0x021E5C64), asm(f"bl {tramps['ov23_bare_arms']}", 0x021E5C64), "ov23")
+    ov23.data = bytes(ov23_buf)
+    rom.files[ov23.fileID] = ov23.save(compress=ov23.compressed)
+
+    ov25 = ovs[25]
+    ov25_buf = bytearray(ov25.data)
+    _patch_mem(ov25_buf, ov25.ramAddress, 0x021E6444, asm("bl 0x02072ea4", 0x021E6444), asm(f"bl {tramps['ov25_weap']}", 0x021E6444), "ov25")
+    ov25.data = bytes(ov25_buf)
+    rom.files[ov25.fileID] = ov25.save(compress=ov25.compressed)
+
+    ov5 = ovs[5]
+    assert ov5.ramAddress == OV5_BASE140 and len(ov5.data) == OV5_VAN_SIZE140 and ov5.bssSize == 0
+    ov5_buf = bytearray(ov5.data) + bytearray(payload_ov5)
+    while len(ov5_buf) & 3:
+        ov5_buf.append(0)
+    cur_ov5 = [OV5_BASE140 + len(ov5_buf)]
+    emit(ov5_buf, cur_ov5, "ov5_init", f"push {{r0-r3,r12,lr}}; mov r0,sl; bl {syms['tm5_on_init']}; pop {{r0-r3,r12,lr}}; mov r2,#0; b 0x02154164")
+    emit(ov5_buf, cur_ov5, "ov5_teardown", f"push {{r3,r4,r5,r6,r7,lr}}; push {{r0-r3,r12}}; bl {syms['tm5_on_teardown']}; pop {{r0-r3,r12}}; b 0x0215419c")
+    emit(ov5_buf, cur_ov5, "ov5_tick", f"push {{r3,r4,r5,lr}}; push {{r0-r3,r12}}; bl {syms['tm5_on_tick']}; pop {{r0-r3,r12}}; b 0x02154dec")
+    emit(ov5_buf, cur_ov5, "ov5_grid", f"push {{r3,r4,r5,r6,r7,r8,sb,lr}}; mov r6,r0; bl {syms['tm5_fill_grid']}; cmp r0,#0; popne {{r3,r4,r5,r6,r7,r8,sb,pc}}; mov r0,r6; b 0x021555c4")
+    emit(ov5_buf, cur_ov5, "ov5_empty_str", f"mov r2,sb; b {syms['tm5_empty_slot_str']}")
+    emit(ov5_buf, cur_ov5, "ov5_qty_skip", f"ldr r1,={syms['g_tm']}; ldrb r1,[r1,#2]; cmp r1,#0; bxne lr; push {{r4,r5,r6,r7,r8,sb,sl,fp,lr}}; b 0x0215acc4; .ltorg")
+    emit(ov5_buf, cur_ov5, "ov5_no_sort", f"ldr r2,={syms['g_tm']}; ldrb r2,[r2,#2]; cmp r2,#0; movne r0,#0; bxne lr; b 0x02012454; .ltorg")
+    emit(ov5_buf, cur_ov5, "ov5_allow_s5", f"push {{r1-r3,r12,lr}}; mov r2,r0; mov r0,r1; mov r1,r2; bl {syms['tm5_allow_state5']}; pop {{r1-r3,r12,lr}}; cmp r0,#0; bx lr")
+    emit(ov5_buf, cur_ov5, "ov5_pop_open", f"push {{r0-r3,r12,lr}}; mov r0,r5; bl {syms['tm5_popup_rows']}; mov r6,r0; pop {{r0-r3,r12,lr}}; b 0x0215993c")
+    emit(ov5_buf, cur_ov5, "ov5_pop_lcnt", f"push {{r0-r3,r12,lr}}; mov r0,sl; bl {syms['tm5_popup_rows']}; mov r5,r0; add r1,sl,#0x3d00; ldrsb r1,[r1,#0xbb]; cmp r1,#0; movlt r6,#0; blt done_lcnt; cmp r1,#8; movlt r6,#1; movge r6,#0; done_lcnt: pop {{r0-r3,r12,lr}}; b 0x02159aa0")
+    emit(ov5_buf, cur_ov5, "ov5_pop_lbl", f"mov r2,sl; mov r3,r8; b {syms['tm5_popup_label']}")
+    emit(ov5_buf, cur_ov5, "ov5_pop_conf", f"push {{r0-r3,r12,lr}}; mov r0,r4; bl {syms['tm5_popup_confirm']}; cmp r0,#0; pop {{r0-r3,r12,lr}}; bne 0x0215910c; add r0,r4,#0x3d00; b 0x02159044")
+    emit(ov5_buf, cur_ov5, "ov5_cursor", f"push {{r3,lr}}; push {{r0-r3,r12}}; bl {syms['tm5_on_cursor']}; pop {{r0-r3,r12}}; b 0x02155200")
+    emit(ov5_buf, cur_ov5, "ov5_charsw", f"push {{r4,lr}}; mov r4,r0; bl {syms['tm5_on_char_switch']}; mov r0,r4; b 0x021551dc")
+    assert OV5_BASE140 + len(ov5_buf) <= OV5_LIMIT140
+
+    _patch_mem(ov5_buf, OV5_BASE140, 0x02154160, asm("mov r2,#0", 0x02154160), asm(f"b {tramps['ov5_init']}", 0x02154160), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x02154198, asm("push {r3,r4,r5,r6,r7,lr}", 0x02154198), asm(f"b {tramps['ov5_teardown']}", 0x02154198), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x02154DE8, asm("push {r3,r4,r5,lr}", 0x02154DE8), asm(f"b {tramps['ov5_tick']}", 0x02154DE8), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x021555C0, asm("push {r3,r4,r5,r6,r7,r8,sb,lr}", 0x021555C0), asm(f"b {tramps['ov5_grid']}", 0x021555C0), "ov5")
+    for va in (0x02155570, 0x0215A448, 0x0215AEBC, 0x0215B0E0, 0x0215B580, 0x0215BBB0):
+        _patch_mem(ov5_buf, OV5_BASE140, va, asm("bl 0x02052e24", va), asm(f"bl {syms['tm5_get_eq_save_arr']}", va), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x0215AFD8, asm("bl 0x020e0444", 0x0215AFD8), asm(f"bl {tramps['ov5_empty_str']}", 0x0215AFD8), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x0215ACC0, asm("push {r4,r5,r6,r7,r8,sb,sl,fp,lr}", 0x0215ACC0), asm(f"b {tramps['ov5_qty_skip']}", 0x0215ACC0), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x02157370, asm("bl 0x02012454", 0x02157370), asm(f"bl {tramps['ov5_no_sort']}", 0x02157370), "ov5")
+    for va in (0x0215A020, 0x0215AD84, 0x0215BFF8):
+        _patch_mem(ov5_buf, OV5_BASE140, va, asm("bl 0x020dd4d4", va), asm(f"bl {syms['tm5_can_equip_ui']}", va), "ov5")
+    for va in (0x02156468, 0x021575EC, 0x021578E0):
+        _patch_mem(ov5_buf, OV5_BASE140, va, asm("cmp r0,#0", va), asm(f"bl {tramps['ov5_allow_s5']}", va), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x02159928, asm("mov r6,#4", 0x02159928), asm(f"b {tramps['ov5_pop_open']}", 0x02159928), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x02159A84, asm("mov r5,#4", 0x02159A84), asm(f"b {tramps['ov5_pop_lcnt']}", 0x02159A84), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x02159AEC, asm("bl 0x020e0444", 0x02159AEC), asm(f"bl {tramps['ov5_pop_lbl']}", 0x02159AEC), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x02159040, asm("add r0,r4,#0x3d00", 0x02159040), asm(f"b {tramps['ov5_pop_conf']}", 0x02159040), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x021551FC, asm("push {r3,lr}", 0x021551FC), asm(f"b {tramps['ov5_cursor']}", 0x021551FC), "ov5")
+    _patch_mem(ov5_buf, OV5_BASE140, 0x021551D4, asm("push {r4,lr}", 0x021551D4), asm(f"b {tramps['ov5_charsw']}", 0x021551D4), "ov5")
+    ov5.data = bytes(ov5_buf)
+    ov5.ramSize = len(ov5_buf)
+    ov5.bssSize = 0
+    rom.files[ov5.fileID] = ov5.save(compress=False)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    rom.saveToFile(str(source))
+
+
+def _compile_unit141(zig, work, name, src_path, entry, base, limit, magic):
+    wdir = work / f"u141_{name}"
+    wdir.mkdir(parents=True, exist_ok=True)
+    ld = wdir / f"{name}.ld"
+    obj = wdir / f"{name}.o"
+    elf = wdir / f"{name}.elf"
+    raw = wdir / f"{name}.bin"
+    ld.write_text(
+        f"SECTIONS {{ . = 0x{base:08x}; .text : {{ KEEP(*(.start)) *(.text*) *(.rodata*) *(.data*) . = ALIGN(4); }} "
+        f".bss (NOLOAD) : {{ __bss_start = .; *(.bss*) *(COMMON) . = ALIGN(4); __bss_end = .; }} "
+        f"/DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }} }}\n",
+        encoding="utf8",
+    )
+    env = dict(os.environ)
+    env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
+    env.setdefault("ZIG_LOCAL_CACHE_DIR", str(work / "zig-local"))
+    subprocess.run(
+        [
+            str(zig), "cc", "-target", "arm-freestanding-eabi", "-mcpu=arm946e_s", "-Os",
+            "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-sanitize=all",
+            "-marm", "-fno-builtin", "-c", str(src_path), "-o", str(obj),
+        ],
+        env=env, check=True,
+    )
+    subprocess.run([str(zig), "ld.lld", "-T", str(ld), "-e", entry, "-o", str(elf), str(obj)], env=env, check=True)
+    subprocess.run([str(zig), "objcopy", "-O", "binary", str(elf), str(raw)], env=env, check=True)
+    payload = raw.read_bytes()
+    assert len(payload) >= 16 and base + len(payload) <= limit
+    got_magic, sym_addr, bss_s, bss_e = struct.unpack_from("<4I", payload, 0)
+    assert got_magic == magic and bss_s == bss_e
+    return payload, sym_addr
+
+
+def edits141(source, zig, work):
+    """Build 141 in-place edits: Issue #12 Armamentalist 0-dmg hit fix + PR #13 Whole Party Layout 3."""
+    arm_payload, impact_addr = _compile_unit141(zig, work, "arm141", NATIVE / "arm141.c", "impact141", ARM141_BASE, ARM141_LIMIT, ARM141_MAGIC)
+    ov_payload, overview_addr = _compile_unit141(zig, work, "overview141", NATIVE / "overview141.c", "overview", OVERVIEW141_BASE, OVERVIEW141_LIMIT, OVERVIEW141_MAGIC)
+    changes = []
+    with source.open("rb") as f:
+        reader = Reader(f)
+        # 1. arm141 in autoload[7] + impact bridge redirect at 0x027C8264
+        pos = reader.locate(ARM141_BASE, len(arm_payload))
+        assert not any(fetch(f, pos, len(arm_payload)))
+        changes.append((pos, len(arm_payload), arm_payload))
+        hpos = reader.locate(0x027C8264, 4)
+        assert fetch(f, hpos, 4) == asm("bl 0x027B1AEC", 0x027C8264)
+        changes.append((hpos, 4, asm(f"bl {impact_addr}", 0x027C8264)))
+
+        # 2. overview141 in ov002 (PR #13 Layout 3)
+        start, end = reader.spans[2]
+        assert end - start == 198496
+
+        def put(at, old, new):
+            assert len(old) == len(new) and fetch(f, start + at - 0x021536E0, len(old)) == old, hex(at)
+            changes.append((start + at - 0x021536E0, len(new), new))
+
+        def code(at, before, after):
+            put(at, asm(before, at), asm(after, at))
+
+        table = fetch(f, start + COLUMN_DEFS - 0x021536E0, 0x200)
+        rows = [at for at in range(0, 0x200, 7) if 44 <= table[at] <= 49]
+        assert [table[at] for at in rows] == [*range(44, 50)]
+        widths = [COLUMN_DEFS + at + 3 for at in rows]
+        for at in widths:
+            put(at + 1, b"\x13", b"\x16")
+        first = widths[0]
+        place = OVERVIEW141_BASE + ((len(ov_payload) + 3) & ~3)
+        block = ov_payload.ljust(place - OVERVIEW141_BASE, b"\0") + asm(
+            f"""cmp r0,#5; movhi r1,#5; moveq r1,#6; movlo r1,#8; ldr r2,={first}
+            {";".join(f"strb r1,[r2,#{at - first}]" for at in widths)}
+            mul r8,r1,r0; rsb r8,r8,#32; asr r8,r8,#1; b 0x0215e4a0; .ltorg""",
+            place,
+        )
+        write_hook = OVERVIEW141_BASE + len(block)
+        block += asm(
+            f"""pop {{r0,r2,r3,ip,lr}}; add r0,sp,#0x40; add r1,sl,#0x1c00; ldrb r1,[r1,#0x20]
+            ldr r2,={first}; ldrb r2,[r2]; bl {overview_addr}; b 0x0215e8cc; .ltorg""",
+            write_hook,
+        )
+        assert OVERVIEW141_BASE + len(block) <= OVERVIEW141_LIMIT
+        size = max(len(block), 0x800)
+        old = fetch(f, start + OVERVIEW141_BASE - 0x021536E0, size)
+        for at in range(0, 0x800, 0x200):
+            assert old[at:].startswith(b"<SDRC=14,2,2,")
+        assert not any(old[0x800:])
+        put(OVERVIEW141_BASE, old, block.ljust(size, b"\0"))
+        layout = layout138(widths)[1]
+        code(0x0217541C, f"b {layout['place']}", f"b {place}")
+        code(0x02175494, f"b {layout['template']}", f"b {write_hook}")
+        code(0x0215E4CC, "mov r3,#3", "mov r3,#1")
     return sorted(changes)

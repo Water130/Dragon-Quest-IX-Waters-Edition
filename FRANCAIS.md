@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.8">v0.11.8 · Build 138</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.9">v0.11.9 · Build 141</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.8/Waters-Edition-Setup-v0.11.8.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.9/Waters-Edition-Setup-v0.11.9.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,13 +13,13 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.8/Waters-Edition-Setup-v0.11.8.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.9/Waters-Edition-Setup-v0.11.9.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
-**Nouveauté de la v138 · Correctif Superéclair (#10), couleurs de menus, Divination et fenêtres 5/6 (PR #9).** Corrige le bug à 999 dégâts de Superéclair (collision avec Rosée d’Yggdrasil), rétablit les bonnes couleurs de PV et cadres pour les alliés 5 et 6, ajoute les 5e et 6e membres à la Divination et ajuste les textes/colonnes de « Toute l’équipe », de l’église et de la barre des noms. Vérifié sur **DeSmuME et melonDS 1.1**. [Voir les changements →](CHANGELOG.md#français)
+**Nouveauté de la v141 · Relooking, Transmog global, doubles vocations dans « Toute l’équipe » (PR #13) et correctif Armagicien (#12).** Ajoute le Relooking chez Bérangère, la transmogrification globale basée sur l’Armoire (**Divers → Transmog** ou **START** dans Équiper), l’affichage des deux vocations et réincarnations dans « Toute l’équipe » et corrige le bonus `+20 %` PMag de l’Armagicien sur les coups touchés à 0 dégât de base. Vérifié sur **DeSmuME et melonDS 1.1**. [Voir les changements →](CHANGELOG.md#français)
 
 **Tu as déjà une partie en cours ?** Sauvegarde en jeu, ferme l’émulateur et conserve une copie du journal. Relance l’assistant avec ton jeu européen d’origine, importe la copie de ta sauvegarde et extrais le nouveau ZIP dans un dossier séparé. Lance `Water.nds` et choisis *Continuer*. Évite les anciens états instantanés de l’émulateur.
 
-[Voir tous les changements de la v70 à la v138 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v141 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -31,7 +31,7 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 138](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 141](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage
