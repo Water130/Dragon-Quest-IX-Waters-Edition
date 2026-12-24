@@ -79,6 +79,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 142 | Fixed the name bar being scrambled after Whole Party or an item’s page with two or more members (PR #14). |
 | 141 | Fixed Armamentalist’s `+20%` Magical Might passive being dropped on landed 0-damage hits (#12) and integrated PR #13 (Whole Party Layout 3 showing both vocations, levels, and revocations). |
 | 140 | Added Global Wardrobe-Based Transmog (**Misc. → Transmog** and **START** in Equip, Hide Helmet, Clear/Clear All, global 3D field/battle/menu rendering, backward-compatible save trailer). |
 | 139 | Added **Makeover** / **Relooking** at Patty’s Inn for all 1–6 active party members using the native 3D Character Creator with safe gender-gear auto-unequip. |
@@ -241,6 +242,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 142 | Correction de la barre des noms brouillée après « Toute l’équipe » ou la page d’un objet à partir de deux membres (PR #14). |
 | 141 | Correction du passif `+20 %` PMag de l’Armagicien perdu sur les coups touchés à 0 dégât (#12) et intégration de la PR #13 (Layout 3 « Toute l’équipe » avec les deux vocations, niveaux et réincarnations). |
 | 140 | Ajout du Transmog global basé sur l’Armoire (**Divers → Transmog** et **START** dans Équiper, Masquer le casque, Retirer/Tout retirer, rendu 3D global, sauvegarde rétrocompatible). |
 | 139 | Ajout du **Relooking** chez Bérangère pour les 1 à 6 membres actifs via l’éditeur 3D natif avec déséquipement auto des pièces incompatibles avec le sexe. |
