@@ -85,6 +85,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 143 | Fixed battle items for characters 5 and 6. A used item now leaves their bag, and their equipped Prayer ring shows in the Items list. |
 | 142 | Synchronised Battle Buff HUD with real `ov025` impact/action timing (zero premature spoilers), fixed all remaining 4→6 ally combat parity gaps across `ov000`/`ov024`/`ov025` (Forbearance, Co-op/regular CdG, Back Atcha OOB, MP ≥ 255, weapon/scroll passives, Tactics AI), and integrated PR #14 (top-screen name bar redraw fix). |
 | 141 | Fixed Armamentalist’s `+20%` Magical Might passive being dropped on landed 0-damage hits (#12) and integrated PR #13 (Whole Party Layout 3 showing both vocations, levels, and revocations). |
 | 140 | Added Global Wardrobe-Based Transmog (**Misc. → Transmog** and **START** in Equip, Hide Helmet, Clear/Clear All, global 3D field/battle/menu rendering, backward-compatible save trailer). |
@@ -254,6 +255,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 143 | Correction des objets en combat pour les personnages 5 et 6. L’objet utilisé quitte maintenant leur sac, et leur bague de prière équipée apparaît dans la liste des objets. |
 | 142 | Synchronisation de l’affichage des buffs en combat avec l’impact réel `ov025` (zéro spoiler), correction complète de la parité 4→6 alliés dans `ov000`/`ov024`/`ov025` (Abnégation, Coups de grâce, Contre/Déflexion, PM ≥ 255, passifs d’armes, IA Tactique) et intégration de la PR #14 (barre des noms). |
 | 141 | Correction du passif `+20 %` PMag de l’Armagicien perdu sur les coups touchés à 0 dégât (#12) et intégration de la PR #13 (Layout 3 « Toute l’équipe » avec les deux vocations, niveaux et réincarnations). |
 | 140 | Ajout du Transmog global basé sur l’Armoire (**Divers → Transmog** et **START** dans Équiper, Masquer le casque, Retirer/Tout retirer, rendu 3D global, sauvegarde rétrocompatible). |

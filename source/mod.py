@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–142 edits."""
+"""Water’s Edition • native ARM modules and Build 127–143 edits."""
 from pathlib import Path
 import os
 import struct
@@ -2633,4 +2633,37 @@ def apply142(source, zig, work):
             _patch_buf142(bdata, NOMINAL_BTL142, va, asm("bl 0x0200f398", va), asm(f"bl {syms['get_gs_for_popup']}", va), f"{bname}@{hex(BTL_GS_OFF142)}")
             rom.setFileByName(bname, bytes(bdata))
 
+    rom.saveToFile(str(source))
+
+
+# Build 143. Battle items for characters 5 and 6, whose IDs are 233 and 234.
+# - 0x020ddb48 runs after an action. It takes a used item out of the bag, and rolls
+#   the 25% chance for a Prayer ring to break. It returned early for every ID above 3,
+#   so their items never ran out.
+# - 0x02171c04 adds the worn gear when the Items list opens, which is the only place
+#   the Prayer ring comes from. It read the ID as a signed byte, so 233 became -23
+#   and the ring was never listed for them.
+ITEM_USED=0x020ddb70
+ITEM_LIST=0x02171c14    # In overlay 0
+
+
+def apply143(source):
+    rom=ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9=bytearray(rom.arm9)
+    _patch_buf142(arm9,0x02000000,ITEM_USED,
+        asm("""cmp r8,#0; blt 0x020ddb84; cmp r8,#3; movle r0,#1; ble 0x020ddb88
+            mov r0,#0; cmp r0,#0; moveq r0,#0; beq 0x020ddcc0""",ITEM_USED),
+        asm("""cmp r8,#3; bls 0x020ddb94; cmp r8,#233; cmpne r8,#234
+            beq 0x020ddb94; mov r0,#0; b 0x020ddcc0; mov r0,r0; mov r0,r0""",ITEM_USED),"arm9 item used")
+    rom.arm9=bytes(arm9)
+    ovs=rom.loadArm9Overlays()
+    ov0=ovs[0];data=bytearray(ov0.data)
+    _patch_buf142(data,ov0.ramAddress,ITEM_LIST,
+        asm("""lsl r0,r0,#24; asrs r4,r0,#24; bmi 0x02171c2c; cmp r4,#3; movle r0,#1
+            ble 0x02171c30; mov r0,#0; cmp r0,#0; beq 0x02171d84""",ITEM_LIST),
+        asm("""and r4,r0,#255; cmp r4,#3; bls 0x02171c38; cmp r4,#233; cmpne r4,#234
+            bne 0x02171d84; mov r0,r0; mov r0,r0; mov r0,r0""",ITEM_LIST),"ov0 worn gear in Items")
+    ov0.data=bytes(data)
+    rom.files[ov0.fileID]=ov0.save(compress=ov0.compressed)
+    rom.arm9OverlayTable=ndspy.code.saveOverlayTable(ovs)
     rom.saveToFile(str(source))
