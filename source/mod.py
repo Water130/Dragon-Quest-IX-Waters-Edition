@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–132 edits."""
+"""Water’s Edition • native ARM modules and Build 127–137 edits."""
 from pathlib import Path
 import os
 import struct
@@ -6,6 +6,7 @@ import subprocess
 
 from keystone import Ks, KS_ARCH_ARM, KS_MODE_ARM
 import ndspy.code
+import ndspy.narc
 import ndspy.rom
 
 from formats import LANGS, SIG, Reader, fetch, parts, rows, tagged, u32 as U
@@ -882,25 +883,42 @@ def apply130(source):
     rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
     rom.saveToFile(str(source))
 
-# Build 131 (ov006): Alchemy crafted / equipped / character-inventory badges,
-# bilingual Window 13 status bar, and 6-party ingredient count & consumption.
-OV6_BASE131 = 0x021536E0
-OV6_VAN_DATA131 = 0xCCA0
-OV6_VAN_BSS131 = 0x20
-OV6_CODE_BASE131 = 0x02160400
-OV6_LIMIT131 = 0x02184000
+SIDE132 = 0x023DBF00
+GPL132_ENTRY = 0x023D53E8
+GPL132_TARGET = 0x027CC900
+OV17_POOLS132 = (0x021A065C, 0x021A0820, 0x021A09F4, 0x021A0C38, 0x021A0DFC, 0x021A0FD0)
 
 
-def apply131(source, zig, work):
-    """Compile native/alchemy131.c and apply Build 131 in place on Build 130."""
+# Builds 133-137 (ov006 Alchemy v136, ov025 battle buff speedup v134,
+# actspl sp954 Crame 1-group camera v135, and Issue #8 Equip-exit slots 5 & 6 v137).
+OV6_BASE136 = 0x021536E0
+OV6_VAN_DATA136 = 0xCCA0
+OV6_VAN_BSS136 = 0x20
+OV6_CODE_BASE136 = 0x02160400
+OV6_LIMIT136 = 0x02184000
+
+OV25_BASE134 = 0x021D8A40
+OV25_BASE_DATA134 = 0x171A0
+OV25_CODE_BASE134 = 0x021EFBE0
+OV25_LIMIT134 = 0x02200000
+
+STEP137_OV17_R8 = 0x027CC960
+STEP137_ARM9_R4 = 0x027CC970
+CODE2_TAIL_END137 = 0x027CCA00
+
+
+def _compile_zig137(zig, work, name, src_path, entry_sym, base_addr, limit_addr, magic, sym_names):
+    ld_file = work / f"{name}.ld"
+    elf_file = work / f"{name}.elf"
+    bin_file = work / f"{name}.bin"
     ld = (
-        f"ENTRY(alchemy131_api) SECTIONS {{ "
-        f". = 0x{OV6_CODE_BASE131:08x}; "
+        f"ENTRY({entry_sym}) SECTIONS {{ "
+        f". = 0x{base_addr:08x}; "
         f".mod : {{ KEEP(*(.start)) *(.text*) *(.rodata*) *(.data*) "
         f". = ALIGN(4); __bss_start = .; *(.bss*) *(COMMON) . = ALIGN(4); __bss_end = .; }} "
         f"/DISCARD/ : {{ *(.ARM.exidx*) *(.eh_frame*) *(.comment*) }} }}"
     )
-    (work / "alchemy131.ld").write_text(ld, encoding="ascii")
+    ld_file.write_text(ld, encoding="ascii")
     env = os.environ.copy()
     env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
     env.setdefault("ZIG_LOCAL_CACHE_DIR", str(work / "zig-local"))
@@ -917,124 +935,47 @@ def apply131(source, zig, work):
             "-marm",
             "-nostdlib",
             "-fno-builtin",
-            "-Talchemy131.ld",
-            "-Wl,-e,alchemy131_api",
-            "-o", "alchemy131.elf",
-            str(NATIVE / "alchemy131.c"),
+            f"-I{NATIVE}",
+            f"-T{ld_file.name}",
+            f"-Wl,-e,{entry_sym}",
+            "-o", elf_file.name,
+            str(src_path),
         ],
         cwd=work,
         env=env,
         check=True,
     )
     subprocess.run(
-        [str(zig), "objcopy", "-O", "binary", "alchemy131.elf", "alchemy131.bin"],
+        [str(zig), "objcopy", "-O", "binary", elf_file.name, bin_file.name],
         cwd=work,
         env=env,
         check=True,
     )
-    raw = (work / "alchemy131.bin").read_bytes()
-    fields = struct.unpack_from("<9I", raw, 0)
-    assert fields[0] == 0x31333141, hex(fields[0])
-    syms = {
-        "decorate_row": fields[1],
-        "on_highlight": fields[2],
-        "header_init": fields[3],
-        "count_ingr_eq": fields[4],
-        "scan_pockets_6p": fields[5],
-        "consume_one_6p": fields[6],
-    }
-    bss_start, bss_end = fields[7], fields[8]
-    assert OV6_CODE_BASE131 <= bss_start <= bss_end < OV6_LIMIT131
-    total = (bss_end - OV6_CODE_BASE131 + 3) & ~3
-    payload = raw + bytes(total - len(raw))
+    raw = bin_file.read_bytes()
+    fields = struct.unpack_from(f"<{1 + len(sym_names) + 2}I", raw, 0)
+    assert fields[0] == magic, (name, hex(fields[0]), hex(magic))
+    syms = {sym_names[i]: fields[1 + i] for i in range(len(sym_names))}
+    bss_start, bss_end = fields[-2], fields[-1]
+    assert base_addr <= bss_start <= bss_end < limit_addr
+    total = (bss_end - base_addr + 3) & ~3
+    return raw + bytes(total - len(raw)), syms
 
+
+def apply137(source, vanilla, zig, work):
+    """Apply Builds 132-137 cleanly on top of a Build 130 ROM image.
+
+    Includes:
+      - Build 132: Aquila new-game tutorial fix (GET_PARTY_LIST) + Issue #7 ov017 extended heap pools
+      - Build 134: ov025 6-party battle buff/debuff/expiration speedup (native/battle_buff_speed134.c)
+      - Build 135: Crame / Sizz (sp954.bact) 1-group-only damage camera framing in actspl.nsarc
+      - Builds 131/133/134/136: ov006 Alchemy UI badges, exclusive highlight, Craft-from-Equipped with
+        confirmation & auto-re-equip, and 6-party ingredient handling (native/alchemy136.c)
+      - Build 137: Issue #8 Equipment-exit 3D appearance & palette refresh for characters 5 & 6 (233/234)
+    """
     rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
-    ovs = rom.loadArm9Overlays()
-    ov6 = ovs[6]
-    assert ov6.ramAddress == OV6_BASE131 and len(ov6.data) == OV6_VAN_DATA131 and ov6.bssSize == OV6_VAN_BSS131
+    van_rom = ndspy.rom.NintendoDSRom.fromFile(str(vanilla))
 
-    buf = bytearray(ov6.data)
-    buf.extend(bytes(OV6_CODE_BASE131 - (OV6_BASE131 + len(buf))))
-    buf.extend(payload)
-
-    tramp_cur = OV6_BASE131 + len(buf)
-    tramps = {}
-
-    def emit_tramp(name, src):
-        nonlocal tramp_cur
-        at = tramp_cur
-        code = asm(src, at)
-        assert len(code) % 4 == 0
-        buf.extend(code)
-        tramp_cur += len(code)
-        tramps[name] = at
-        return at
-
-    emit_tramp("row", f"""
-        mov r0, sl
-        mov r1, r5
-        mov r2, r8
-        b {syms['decorate_row']}
-    """)
-    emit_tramp("ingr_eq", f"""
-        push {{r0, r1, r2, r3, ip, lr}}
-        mov r0, r5
-        mov r1, r6
-        mov r2, r4
-        add r3, sp, #0x20
-        bl {syms['count_ingr_eq']}
-        pop {{r0, r1, r2, r3, ip, lr}}
-        b 0x02155cd8
-    """)
-    emit_tramp("pockets", f"""
-        push {{r0, r1, r2, r3, ip, lr}}
-        mov r0, sl
-        mov r1, r4
-        mov r2, r6
-        bl {syms['scan_pockets_6p']}
-        pop {{r0, r1, r2, r3, ip, lr}}
-        b 0x02158f24
-    """)
-    assert OV6_BASE131 + len(buf) < OV6_LIMIT131
-
-    _patch130(
-        buf, OV6_BASE131, 0x0215F92C,
-        asm("ldr r0, [sl, #4]; ldr sb, [r0, r8, lsl #2]", 0x0215F92C),
-        asm(f"bl {tramps['row']}; mov sb, r0", 0x0215F92C),
-        "ov006 recipe list row badges",
-    )
-    for site in (0x0215B6DC, 0x0215E054):
-        _patch130(buf, OV6_BASE131, site, asm("bl 0x021555b0", site), asm(f"bl {syms['on_highlight']}", site), f"ov006 {hex(site)}")
-    _patch130(buf, OV6_BASE131, 0x0215FA40, asm("bl 0x02080b50", 0x0215FA40), asm(f"bl {syms['header_init']}", 0x0215FA40), "ov006 header")
-    _patch130(buf, OV6_BASE131, 0x02155C00, asm("mov r7, #0; b 0x02155ccc", 0x02155C00), asm(f"mov r7, #0; b {tramps['ingr_eq']}", 0x02155C00), "ov006 eq")
-    _patch130(buf, OV6_BASE131, 0x02158EB8, asm("b 0x02158f18", 0x02158EB8), asm(f"b {tramps['pockets']}", 0x02158EB8), "ov006 pockets")
-    for site in (0x02157614, 0x02157640, 0x0215766C):
-        _patch130(buf, OV6_BASE131, site, asm("bl 0x02086d98", site), asm(f"bl {syms['consume_one_6p']}", site), f"ov006 consume {hex(site)}")
-
-    ov6.data = bytes(buf)
-    ov6.ramSize = len(buf)
-    ov6.bssSize = 0
-    rom.files[ov6.fileID] = ov6.save(compress=False)
-    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
-    rom.saveToFile(str(source))
-
-
-# Build 132:
-#  1. Fix new-game Aquila opening tutorial softlock: GET_PARTY_LIST now falls back
-#     to the native party list [save+0xF78] whenever native_count > SIDE_count.
-#  2. Issue #7 (brschlegel): move all six ov017 scene-mode pool allocators (492 KiB)
-#     from ROOT_ALLOC (0x02012D98) to MODEL_ALLOC (0x023DC2C0, 8 MiB extended heap
-#     with automatic 4 MiB fallback).
-SIDE132 = 0x023DBF00
-GPL132_ENTRY = 0x023D53E8
-GPL132_TARGET = 0x027CC900
-GPL132_LIMIT = 0x027CCA00
-OV17_POOLS132 = (0x021A065C, 0x021A0820, 0x021A09F4, 0x021A0C38, 0x021A0DFC, 0x021A0FD0)
-
-
-def apply132(source):
-    """Apply Build 132 changes in place on a Build 131 ROM image."""
-    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    # --- 1. ARM9: Build 132 GET_PARTY_LIST + Build 137 Issue #8 Equip-exit palette refresh ---
     arm9 = bytearray(rom.arm9)
     idx = bytes(arm9).find(struct.pack("<I", 0xDEC00621))
     assert idx >= 0x1C
@@ -1078,11 +1019,16 @@ def apply132(source):
         """,
         GPL132_TARGET,
     )
-    assert GPL132_TARGET + len(gpl_blob) <= GPL132_LIMIT
+    assert len(gpl_blob) == 96 and GPL132_TARGET + len(gpl_blob) == STEP137_OV17_R8
+    step_ov17 = asm("cmp r8, #3; moveq r8, #233; addne r8, r8, #1; b 0x021A173C", STEP137_OV17_R8)
+    step_arm9 = asm("cmp r4, #3; moveq r4, #233; addne r4, r4, #1; b 0x020732D0", STEP137_ARM9_R4)
+    code2_blob = gpl_blob + step_ov17 + step_arm9
+    assert GPL132_TARGET + len(code2_blob) <= CODE2_TAIL_END137
+
     o7 = al7_off + (GPL132_TARGET - 0x027B0000)
-    o7_end = al7_off + (GPL132_LIMIT - 0x027B0000)
+    o7_end = al7_off + (CODE2_TAIL_END137 - 0x027B0000)
     assert all(b == 0 for b in arm9[o7:o7_end])
-    arm9[o7 : o7 + len(gpl_blob)] = gpl_blob
+    arm9[o7 : o7 + len(code2_blob)] = code2_blob
 
     al3_off, al3_sz = secs[0x023D5000]
     assert al3_sz == 0x1000
@@ -1107,16 +1053,170 @@ def apply132(source):
     )
     new_gpl = asm(f"b {GPL132_TARGET}", GPL132_ENTRY) + b"\x00\x00\xa0\xe1" * 12
     _patch130(arm9, 0x023D5000 - al3_off, GPL132_ENTRY, old_gpl, new_gpl, "v132 GET_PARTY_LIST")
+
+    _patch130(arm9, 0x02000000, 0x020732CC, asm("add r4, r4, #1", 0x020732CC), asm(f"b 0x{STEP137_ARM9_R4:08X}", 0x020732CC), "v137 arm9 pal step")
+    _patch130(arm9, 0x02000000, 0x020732D0, asm("cmp r4, #4", 0x020732D0), asm("cmp r4, #235", 0x020732D0), "v137 arm9 pal bound")
     rom.arm9 = bytes(arm9)
 
     ovs = rom.loadArm9Overlays()
+
+    # --- 2. ov017: Build 132 Issue #7 extended heap pools + Build 137 Issue #8 Equip-exit 3D rebuild ---
     ov17 = ovs[17]
     assert not ov17.compressed
     ov17_buf = bytearray(ov17.data)
     b17 = ov17.ramAddress
     for pc in OV17_POOLS132:
         _patch130(ov17_buf, b17, pc, asm("bl 0x02012d98", pc), asm("bl 0x023dc2c0", pc), f"ov17 {hex(pc)}")
+    _patch130(ov17_buf, b17, 0x021A1738, asm("add r8, r8, #1", 0x021A1738), asm(f"b 0x{STEP137_OV17_R8:08X}", 0x021A1738), "v137 ov17 equip step")
+    _patch130(ov17_buf, b17, 0x021A173C, asm("cmp r8, #4", 0x021A173C), asm("cmp r8, #235", 0x021A173C), "v137 ov17 equip bound")
     ov17.data = bytes(ov17_buf)
     rom.files[ov17.fileID] = ov17.save(compress=False)
+
+    # --- 3. ov006: Build 136 Alchemy UI, badges & Craft-from-Equipped (rebuilt from vanilla ov006) ---
+    alch_payload, asyms = _compile_zig137(
+        zig, work, "alchemy136", NATIVE / "alchemy136.c", "alchemy136_api",
+        OV6_CODE_BASE136, OV6_LIMIT136, 0x36333141,
+        [
+            "decorate_row", "on_highlight", "header_init", "count_ingr_eq",
+            "scan_pockets_6p", "consume_one_6p", "can_craft_recipe", "can_craft_qty",
+            "confirm_or_start", "state10_sub20_21", "msg_lookup", "exec_craft_by_recipe",
+        ],
+    )
+    van_ov6 = van_rom.loadArm9Overlays()[6]
+    assert van_ov6.ramAddress == OV6_BASE136 and len(van_ov6.data) == OV6_VAN_DATA136 and van_ov6.bssSize == OV6_VAN_BSS136
+    ov6 = ovs[6]
+    buf6 = bytearray(van_ov6.data)
+    buf6.extend(bytes(OV6_CODE_BASE136 - (OV6_BASE136 + len(buf6))))
+    buf6.extend(alch_payload)
+    t6_cur = OV6_BASE136 + len(buf6)
+    t6 = {}
+
+    def emit6(name, src):
+        nonlocal t6_cur
+        code = asm(src, t6_cur)
+        assert len(code) % 4 == 0
+        buf6.extend(code)
+        t6[name] = t6_cur
+        t6_cur += len(code)
+
+    emit6("row", f"mov r0, sl; mov r1, r5; mov r2, r8; b {asyms['decorate_row']}")
+    emit6("ingr_eq", f"""
+        push {{r0, r1, r2, r3, ip, lr}}
+        mov r0, r5; mov r1, r6; mov r2, r4; add r3, sp, #0x20
+        bl {asyms['count_ingr_eq']}
+        pop {{r0, r1, r2, r3, ip, lr}}
+        b 0x02155cd8
+    """)
+    emit6("pockets", f"""
+        push {{r0, r1, r2, r3, ip, lr}}
+        mov r0, sl; mov r1, r4; mov r2, r6
+        bl {asyms['scan_pockets_6p']}
+        pop {{r0, r1, r2, r3, ip, lr}}
+        b 0x02158f24
+    """)
+    emit6("state10", f"""
+        ldrb r1, [r6, #0x390]
+        cmp r1, #0x20
+        cmpne r1, #0x21
+        beq sub20_go
+        cmp r1, #0
+        b 0x0215def8
+      sub20_go:
+        mov r0, r6
+        bl {asyms['state10_sub20_21']}
+        pop {{r3, r4, r5, r6, r7, pc}}
+    """)
+    emit6("confirm_sub7", f"mov r0, r6; mov r1, #1; mov r2, #8; bl {asyms['confirm_or_start']}; pop {{r3, r4, r5, r6, r7, pc}}")
+    emit6("confirm_sub9", f"mov r0, r6; ldrb r1, [r6, #0x387]; mov r2, #7; bl {asyms['confirm_or_start']}; pop {{r3, r4, r5, r6, r7, pc}}")
+    assert OV6_BASE136 + len(buf6) < OV6_LIMIT136
+
+    _patch130(buf6, OV6_BASE136, 0x0215F92C, asm("ldr r0, [sl, #4]; ldr sb, [r0, r8, lsl #2]", 0x0215F92C), asm(f"bl {t6['row']}; mov sb, r0", 0x0215F92C), "ov6 row")
+    for site in (0x0215B6DC, 0x0215E054):
+        _patch130(buf6, OV6_BASE136, site, asm("bl 0x021555b0", site), asm(f"bl {asyms['on_highlight']}", site), f"ov6 {hex(site)}")
+    _patch130(buf6, OV6_BASE136, 0x0215FA40, asm("bl 0x02080b50", 0x0215FA40), asm(f"bl {asyms['header_init']}", 0x0215FA40), "ov6 hdr")
+    _patch130(buf6, OV6_BASE136, 0x02155C00, asm("mov r7, #0; b 0x02155ccc", 0x02155C00), asm(f"mov r7, #0; b {t6['ingr_eq']}", 0x02155C00), "ov6 ingr")
+    _patch130(buf6, OV6_BASE136, 0x02158EB8, asm("b 0x02158f18", 0x02158EB8), asm(f"b {t6['pockets']}", 0x02158EB8), "ov6 pock")
+    for site in (0x02157614, 0x02157640, 0x0215766C):
+        _patch130(buf6, OV6_BASE136, site, asm("bl 0x02086d98", site), asm(f"bl {asyms['consume_one_6p']}", site), f"ov6 cons {hex(site)}")
+    _patch130(buf6, OV6_BASE136, 0x021537D0, asm("push {r3, r4, r5, lr}", 0x021537D0), asm(f"b {asyms['can_craft_recipe']}", 0x021537D0), "ov6 can_rec")
+    _patch130(buf6, OV6_BASE136, 0x02153A78, asm("push {r3, r4, r5, lr}", 0x02153A78), asm(f"b {asyms['can_craft_qty']}", 0x02153A78), "ov6 can_qty")
+    _patch130(buf6, OV6_BASE136, 0x0215DEF0, asm("ldrb r1, [r6, #0x390]; cmp r1, #0", 0x0215DEF0), asm(f"b {t6['state10']}; nop", 0x0215DEF0), "ov6 st10")
+    _patch130(buf6, OV6_BASE136, 0x0215E424, asm("mov r1, #8", 0x0215E424), asm(f"b {t6['confirm_sub7']}", 0x0215E424), "ov6 sub7")
+    _patch130(buf6, OV6_BASE136, 0x0215E508, asm("mov r0, #0xb", 0x0215E508), asm(f"b {t6['confirm_sub9']}", 0x0215E508), "ov6 sub9")
+    for site in (0x0215A070, 0x0215A1B0):
+        _patch130(buf6, OV6_BASE136, site, asm("bl 0x020e0444", site), asm(f"bl {asyms['msg_lookup']}", site), f"ov6 msg {hex(site)}")
+    for site in (0x0215EA80, 0x0215F038):
+        _patch130(buf6, OV6_BASE136, site, asm("bl 0x0215759c", site), asm(f"bl {asyms['exec_craft_by_recipe']}", site), f"ov6 craft {hex(site)}")
+
+    ov6.data = bytes(buf6)
+    ov6.ramSize = len(buf6)
+    ov6.bssSize = 0
+    rom.files[ov6.fileID] = ov6.save(compress=False)
+
+    # --- 4. ov025: Build 134 6-party battle buff/debuff/expiration speedup ---
+    buff_payload, bsyms = _compile_zig137(
+        zig, work, "battle_buff_speed134", NATIVE / "battle_buff_speed134.c", "battle_buff_speed134_api",
+        OV25_CODE_BASE134, OV25_LIMIT134, 0x34333142,
+        ["on_action_start", "on_msg_show", "get_msg_hold", "cap_min_dur", "cap_msg_time", "filter_cam_zoom", "scale_op8_wait"],
+    )
+    ov25 = ovs[25]
+    assert ov25.ramAddress == OV25_BASE134 and len(ov25.data) == OV25_BASE_DATA134 and ov25.bssSize == 0
+    buf25 = bytearray(ov25.data)
+    buf25.extend(buff_payload)
+    t25_cur = OV25_BASE134 + len(buf25)
+    t25 = {}
+
+    def emit25(name, src):
+        nonlocal t25_cur
+        code = asm(src, t25_cur)
+        assert len(code) % 4 == 0
+        buf25.extend(code)
+        t25[name] = t25_cur
+        t25_cur += len(code)
+
+    emit25("action_start", f"str r0, [sl, #8]; push {{r0, r1, r2, r3, ip, lr}}; mov r1, r0; ldrsh r0, [r4]; bl {bsyms['on_action_start']}; pop {{r0, r1, r2, r3, ip, pc}}")
+    emit25("msg_show", f"push {{r0, r1, r2, r3, ip, lr}}; mov r0, r5; ldr r1, [sp, #0x6c]; bl {bsyms['on_msg_show']}; pop {{r0, r1, r2, r3, ip, lr}}; add r1, r4, #0x1000; bx lr")
+    emit25("msg_hold", f"push {{r0, r1, r3, r4, ip, lr}}; ldrh r0, [r1, #0x62]; bl {bsyms['get_msg_hold']}; mov r2, r0; pop {{r0, r1, r3, r4, ip, pc}}")
+    emit25("min_dur", f"push {{r1, r2, r3, r4, ip, lr}}; ldr r0, [r5, #4]; mov r1, r4; bl {bsyms['cap_min_dur']}; pop {{r1, r2, r3, r4, ip, pc}}")
+    emit25("msg_time", f"push {{r1, r2, r3, r4, ip, lr}}; ldr r0, [r5, #0xc]; mov r1, r4; bl {bsyms['cap_msg_time']}; pop {{r1, r2, r3, r4, ip, pc}}")
+    emit25("cam_zoom", f"push {{r0, r2, r3, r4, ip, lr}}; mov r4, r0; mov r0, r1; ldrb r1, [fp, #0x300]; bl {bsyms['filter_cam_zoom']}; mov r1, r0; strh r1, [r4, #2]; pop {{r0, r2, r3, r4, ip, pc}}")
+    emit25("op8_wait", f"push {{r0, r1, r3, r4, ip, lr}}; ldr r0, [r4, #8]; bl {bsyms['scale_op8_wait']}; mov r2, r0; pop {{r0, r1, r3, r4, ip, pc}}")
+    assert OV25_BASE134 + len(buf25) < OV25_LIMIT134
+
+    _patch130(buf25, OV25_BASE134, 0x021E8E4C, asm("str r0, [sl, #8]", 0x021E8E4C), asm(f"bl {t25['action_start']}", 0x021E8E4C), "ov25 act")
+    _patch130(buf25, OV25_BASE134, 0x021EE338, asm("add r1, r4, #0x1000", 0x021EE338), asm(f"bl {t25['msg_show']}", 0x021EE338), "ov25 mshow")
+    _patch130(buf25, OV25_BASE134, 0x021EE388, asm("ldrh r2, [r1, #0x62]", 0x021EE388), asm(f"bl {t25['msg_hold']}", 0x021EE388), "ov25 mhold")
+    _patch130(buf25, OV25_BASE134, 0x021ECEAC, asm("ldr r0, [r5, #4]", 0x021ECEAC), asm(f"bl {t25['min_dur']}", 0x021ECEAC), "ov25 mindur")
+    _patch130(buf25, OV25_BASE134, 0x021ECEB4, asm("ldr r0, [r5, #0xc]", 0x021ECEB4), asm(f"bl {t25['msg_time']}", 0x021ECEB4), "ov25 mtime")
+    _patch130(buf25, OV25_BASE134, 0x021ED094, asm("strh r1, [r0, #2]", 0x021ED094), asm(f"bl {t25['cam_zoom']}", 0x021ED094), "ov25 cam")
+    _patch130(buf25, OV25_BASE134, 0x021E30F8, asm("ldr r2, [r4, #8]", 0x021E30F8), asm(f"bl {t25['op8_wait']}", 0x021E30F8), "ov25 op8")
+
+    ov25.data = bytes(buf25)
+    ov25.ramSize = len(buf25)
+    ov25.bssSize = 0
+    rom.files[ov25.fileID] = ov25.save(compress=False)
     rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+
+    # --- 5. actspl.nsarc/sp954.bact: Build 135 Crame / Sizz 1-group damage camera framing ---
+    narc = ndspy.narc.NARC(rom.getFileByName("data/skill/actspl.nsarc"))
+    raw954 = narc.getFileByName("sp954.bact")
+    op_cnt, old_sb, str_len, u3 = struct.unpack_from("<4I", raw954, 0)
+    assert op_cnt == 27 and u3 == 3
+    words = list(struct.unpack_from(f"<{(old_sb - 16) // 4}I", raw954, 16))
+    while words and words[-1] == 0xFFFFFFFF:
+        words.pop()
+    anchor = [0x05020016, 6, 1, 0x0101000C, 3]
+    hit = next(i for i in range(len(words) - len(anchor) + 1) if words[i : i + len(anchor)] == anchor)
+    insert = [0x0502004F, 0x03, 0x33, 0x05020016, 0x04, 0x00, 0x05020016, 0x33, 0x01]
+    new_words = words[: hit + 3] + insert + words[hit + 3 :]
+    code_bytes = struct.pack(f"<{len(new_words)}I", *new_words)
+    str_base = 16 + len(code_bytes)
+    pad = (-str_base) % 16
+    str_base += pad
+    strings = bytearray(raw954[old_sb : old_sb + str_len])
+    while len(strings) % 16 != 0:
+        strings.append(0xFF)
+    narc.setFileByName("sp954.bact", struct.pack("<4I", op_cnt + 3, str_base, str_len, u3) + code_bytes + (b"\xFF" * pad) + bytes(strings))
+    rom.setFileByName("data/skill/actspl.nsarc", narc.save())
+
     rom.saveToFile(str(source))

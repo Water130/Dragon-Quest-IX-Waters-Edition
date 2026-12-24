@@ -1,12 +1,19 @@
-# Water’s Edition · v0.11.6
+# Water’s Edition · v0.11.7
 
-[English](#english) · [Français](#français) · **Build 132** · Builds 70–132
+[English](#english) · [Français](#français) · **Build 137** · Builds 70–137
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.7 · Builds 133–137 · Character 5/6 equip appearances, Craft-from-Equipped & buff speedup
+
+- **Equipment appearances for characters 5 & 6 (Build 137, #8)** — Extended both Equipment-menu exit loops (`ov017 @ 0x021A1738` calling `0x0218F5A4` and `ARM9 @ 0x020732CC` calling `0x02073250`) via two 16-byte `CODE2` steppers (`0x027CC960` / `0x027CC970`) so physical actors `233` and `234` immediately refresh their 3D equipment models and hair/skin/eye palettes upon closing the Equip screen. Verified across simultaneous 6-party edits, solo parties, real keypad inputs, and 0-byte leaks on both DeSmuME and melonDS 1.1. Credit to [@Gamerdude535](https://github.com/Gamerdude535) for Issue #8.
+- **Alchemy Craft-from-Equipped & UI polish (Builds 133, 134, 136)** — Rebuilt `ov006` (`native/alchemy136.c`) to allow crafting by recipe using non-cursed equipment worn by any of the 6 active party members, with a bilingual Yes/No confirmation prompt and automatic re-equip when the result fits the unequipped member. Cleaned up Window 9 rows (vanilla alignment, green `■` for Bag + 6-party stock) and Window 13 top banner (blue `E:N`, green `Stock:M`, gold `Unique` strictly for alchemy-exclusive recipes computed from all ROM sources).
+- **6-party battle buff / debuff / expiration speedup (Build 134)** — Extended `ov025` (`native/battle_buff_speed134.c`) to speed up multi-target party buffs, debuffs, and buff expirations ~3×–4× while keeping DQ9’s sequential task scheduler and all attacks, damage spells, heals, revives, Flee, and story scripts 100% vanilla.
+- **Sizz / Crame 1-group camera framing (Build 135)** — Inserted the three vanilla 1-group target-isolation opcodes into `data/skill/actspl.nsarc/sp954.bact` so Sizz frames only the targeted enemy group on its damage cut-in camera. [Setup guide](INSTALL.md#english)
 
 ### v0.11.6 · Builds 131–132 · New-game Aquila fix, extended-heap scene pools & Alchemy badges
 
@@ -59,6 +66,11 @@
 
 | Build | Changes |
 | --- | --- |
+| 137 | Fixed character 5 & 6 3D equipment appearance and palette refresh when exiting the Equip menu (#8). |
+| 136 | Refined Alchemy recipe list (`■` green stock badge, no `E` row clutter) and Window 13 banner colors (blue `E:N`, green `Stock:M`, gold `Unique`). |
+| 135 | Fixed Sizz / Crame (`sp954.bact`) battle damage camera to frame only the targeted enemy group. |
+| 134 | Added Alchemy Craft-from-Equipped (with confirmation & auto-re-equip across 6 allies) and ~3×–4× 6-party battle buff/debuff/expiration speedup in `ov025`. |
+| 133 | Unified Alchemy Stock counter (Bag + 6-party pockets), strict ROM-computed Alchemy-Exclusive `Unique`/`Inédit` tagging, and cleaner layout. |
 | 132 | Fixed the v0.11.5 new-game Aquila tutorial softlock and moved all six `ov017` scene pools (492 KiB) into the 8 MiB extended heap (#7). |
 | 131 | Added bilingual Alchemy crafted/equipped/held badges (`★`, `E`/`É`, `■`), Window 13 status bar, and 6-party ingredient consistency in `ov006`. |
 | 130 | Fixed story-guest melonDS battle freeze, six-party Bounce AoE softlocks, 5th/6th member Tactics loops, Field Tactics cursors and reordered ally textures. |
@@ -141,6 +153,13 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.7 · Versions 133–137 · Apparence d’équipement 5/6, alchimie depuis l’équipé et buffs rapides
+
+- **Apparence d’équipement des personnages 5 et 6 (v137, #8)** — Extension des deux boucles de sortie du menu Équipement (`ov017 @ 0x021A1738` appelant `0x0218F5A4` et `ARM9 @ 0x020732CC` appelant `0x02073250`) via deux steppers de 16 octets dans `CODE2` (`0x027CC960` / `0x027CC970`) afin que les acteurs `233` et `234` reconstruisent immédiatement leurs modèles 3D et rafraîchissent leurs palettes peau/cheveux/yeux à la fermeture du menu Équipement. Vérifié sur DeSmuME et melonDS 1.1 (changement simultané des 6 persos, solo, touches réelles, 0 octet de fuite). Merci à [@Gamerdude535](https://github.com/Gamerdude535) pour l’Issue #8.
+- **Alchimie depuis l’équipement porté et finition UI (v133, v134, v136)** — Reconstruction d’`ov006` (`native/alchemy136.c`) permettant d’alchimiser par recette un équipement non maudit porté par l’un des 6 personnages actifs, avec fenêtre de confirmation Oui/Non bilingue et ré-équipement automatique si l’objet créé est compatible. Liste des recettes épurée (alignement vanilla, `■` vert pour le Stock Sac + poches des 6 alliés) et bandeau en fenêtre 13 (`É:N` bleu, `Stock:M` vert, `Inédit` doré strictement réservé aux recettes exclusives à l’alchimie).
+- **Accélération des buffs, débuffs et expirations à 6 en combat (v134)** — Extension d’`ov025` (`native/battle_buff_speed134.c`) accélérant d’environ 3× à 4× les buffs, débuffs et expirations tout en conservant le planificateur séquentiel natif et des attaques, sorts offensifs, soins, résurrections, Fuite et scripts d’histoire 100 % d’origine.
+- **Caméra 1 groupe de Crame / Sizz (v135)** — Insertion des trois opcodes d’isolation d’un groupe dans `data/skill/actspl.nsarc/sp954.bact` pour cadrer uniquement le groupe ciblé lors des dégâts de Crame. [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.6 · Versions 131–132 · Correctif nouvelle partie Aquila, pools en heap étendu et badges d’alchimie
 
 - **Softlock du combat tutoriel avec Aquila (v132, correctif urgent de la v0.11.5)** — Mise à jour de `GET_PARTY_LIST` (`0x023D53E8` → `0x027CC900`) pour utiliser la liste native dès que `native_count > SIDE_count`, afin que les alliés temporaires scénarisés comme Aquila (acteur 1) reçoivent leur `OK!` au premier combat. Vérifié de la création du héros jusqu’à l’Observatoire en français et en anglais.
@@ -192,6 +211,11 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 137 | Correction de la mise à jour des modèles 3D et palettes des personnages 5 et 6 à la sortie du menu Équipement (#8). |
+| 136 | Finition visuelle de l’Alchimie (`■` vert en liste, `É:N` bleu, `Stock:M` vert et `Inédit` doré dans le bandeau). |
+| 135 | Correction de la caméra de dégâts de Crame / Sizz (`sp954.bact`) pour ne cadrer que le groupe ciblé. |
+| 134 | Ajout de l’alchimie depuis l’équipement porté (confirmation + ré-équipement auto sur 6 alliés) et accélération ~3×–4× des buffs/débuffs/expirations en combat (`ov025`). |
+| 133 | Unification du compteur Stock (Sac + poches des 6 alliés) et marquage `Inédit`/`Unique` strictement calculé sur les sources de la ROM. |
 | 132 | Correction du blocage en nouvelle partie avec Aquila et déplacement des six pools de scènes `ov017` (492 Kio) vers le heap étendu 8 Mio (#7). |
 | 131 | Ajout des badges d’alchimie bilingues (`★`, `É`/`E`, `■`), du bandeau d’état en fenêtre 13 et de la cohérence des ingrédients sur 6 personnages dans `ov006`. |
 | 130 | Correction du freeze melonDS avec un invité du scénario, du softlock Réflexion en zone à six, des tactiques des 5e et 6e alliés, des curseurs Tactique et des textures réordonnées. |
