@@ -4,7 +4,7 @@
 
 This folder contains the mod’s own code. **To reproduce Build 138, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 137 as v0.11.7. The script checks that build on the way to 138.
 
-The build recompiles four ARM units for dual vocations, combat, weapon affinities, the EXP display and HP/MP retention. It reapplies the changes from 127 and 128, including growth records, MP costs and spell learning. Build 129 then adds dynamic difficulty. Build 130 fixes the melonDS story-guest freeze, six-party Bounce/Cover queues, four-member battle Tactics loops, Field Tactics cursors and reordered ally textures. The `apply137` step applies Builds 132–137: the Aquila tutorial fix and `ov017` extended-heap scene pools (#7), compiling `native/alchemy136.c` into `ov006` (Craft-from-Equipped and badges), compiling `native/battle_buff_speed134.c` into `ov025` (battle buff speedup), Sizz’s 1-group camera (`sp954.bact`), and the character 5/6 Equip-exit appearance fix (#8). Build 138 fixes wrong menu colors and the priest’s Divination in parties of five or six. The 126 patch supplies earlier work such as the six-member engine and maps. The [historical sources](history/README.md) explain those changes. Editing that folder alone has no effect on a build.
+The build recompiles four ARM units for dual vocations, combat, weapon affinities, the EXP display and HP/MP retention. It reapplies the changes from 127 and 128, including growth records, MP costs and spell learning. Build 129 then adds dynamic difficulty. Build 130 fixes the melonDS story-guest freeze, six-party Bounce/Cover queues, four-member battle Tactics loops, Field Tactics cursors and reordered ally textures. The `apply137` step applies Builds 132–137: the Aquila tutorial fix and `ov017` extended-heap scene pools (#7), compiling `native/alchemy136.c` into `ov006` (Craft-from-Equipped and badges), compiling `native/battle_buff_speed134.c` into `ov025` (battle buff speedup), Sizz’s 1-group camera (`sp954.bact`), and the character 5/6 Equip-exit appearance fix (#8). Build 138 fixes wrong menu colors and the priest’s Divination in parties of five or six. It also fits the text of Whole Party and the church’s Status box inside their windows, and tidies the name bar of five or six members: the icons, the first digit of a level, the line under the name and the colors beside it. The 126 patch supplies earlier work such as the six-member engine and maps. The [historical sources](history/README.md) explain those changes. Editing that folder alone has no effect on a build.
 
 ## Reproduce the release
 
@@ -24,9 +24,9 @@ py -3.12 -m venv ../../work/venv
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
 | Build 137 game | `cddd61d56c72d564e7fb1a05880fdfee7f317f4ca218395135cd204856e680a9` |
-| Build 138 game | `fab1b8301e165a94141759fd8eb8a8868f9e3a598b82fc653fcbb5a2c3c37821` |
+| Build 138 game | `ca0da28d9dd87366260e46044dd04e25757505c551142ebb0751c8f903c9965f` |
 | Published v0.11.7 patch | `6f81a6fc187d75e8e54e1dad758b9b16532df7c45344cea68e8bc01f27dce50a` |
-| Build 138 patch | `3918da4a18f30c05ae996e7449f9055ee595a88ae733977db9cb2811cabf441f` |
+| Build 138 patch | `7ff15765cd0120f8cb4781ae93af04f87cdcd90fb3ecf98ab9cc09326639e47a` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 

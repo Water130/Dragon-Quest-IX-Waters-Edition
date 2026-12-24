@@ -1320,3 +1320,190 @@ def edits138(source):
     assert len(blob)==len(packed),(len(blob),len(packed))
     changes.append((start,len(blob),blob))
     return sorted(changes)
+
+
+# Also Build 138. Text that ran over the edge of its window:
+# - The church Status box got eight pixels less from five members on, which cut
+#   off the last name.
+# - Every party size had the narrow Whole Party columns that only six need. Up
+#   to five now get six tiles each, the same total as six columns of five.
+# - A line crossed the maximum MP. The columns are one tile taller now.
+# - The member list was hidden after the columns were drawn, so a corner over
+#   its border kept one of its pixels in the member's color.
+# - Going back only counted the four native columns, so the first one stayed on
+#   the screen with a party of six.
+# - The vocation icon in the bar with five or six members touched the left border
+#   of its card. It moves right with its "Lv.", by two pixels, or one in French
+#   where "Niv." is wider. The number stays where it is.
+# - The same bar cut the left edge off a level's first digit in English, so 99
+#   looked like 39 and 84 like 34. The copy starts one pixel earlier now.
+# - The same cards had lost the native white line under the name, and the color
+#   on both sides of it was a pixel narrower in its last two rows.
+# - The digits of the second vocation's level were a pixel further apart than the
+#   ones above them, and would touch the French "Niv.".
+COLUMN_DEFS=0x02175bc0  # Party overview windows, seven bytes each, from Build 53
+LAYOUT138=0x02175530    # Unused, between its code and the table above
+ICON138=0x027CCCB0      # Unused, after the code of edits138
+TEMPLATES138={'fr':0x021763c0,'en':0x021767c0}  # Wide, then narrow at +0x200
+VOCATIONS138=(0x021773c0,0x021774c0)  # First and second line, 13 English then 13 French
+STRINGS138=0x02177700   # Unused, after the strings of Build 53
+# These don't fit a column of five tiles in one piece.
+NARROW138={7:('Gladia-','tor'),8:('Armam-','entalist'),11:('Lumi-','nary')}
+
+
+def overview138(lang,tiles):
+    names={'fr':('PV','PM','Niv.','Att.',"D<'e>f.",'Agi.'),
+           'en':('HP','MP','Lv.','Atk.','Def.','Agi.')}[lang]
+    hp,mp,level,attack,defence,agility=names
+    wide=tiles==6
+    x,number,middle=(4,18,4) if wide else (3,11,0)
+    # The member color sits beside the name, or above and below it when a long
+    # name needs the whole column.
+    name='<SDRC=14,2,2,44,14><SDRC=1,6,2,36,14>' if wide else '<SDRC=14,2,2,36,14><SDRC=1,2,5,36,9>'
+    line=f'<LINEX=15,{number+8},{number+24},%d>'
+    return (name+line%31+line%56+'<LINE=16><LINE=69><LINE=112>'
+        f'<XY=%d,{4 if wide else 3}><str_1>'
+        f'<XY={x},114>{attack}<XY={x},125>{defence}<XY={x},136>{agility}'
+        f'<XY={x},27>{hp}<XY={x},52>{mp}<XY={5+middle},101>{level}'
+        '<XY=%d,71><str_2><XY=%d,81><str_4>'
+        f'<XY={16+middle},91><str_3>'
+        f'<XY={number},20><val_1><XY={number},32><val_2><XY={number},45><val_3><XY={number},57><val_4>'
+        f'<XY={16+middle},101><val_5><XY={number},115><val_6><XY={number},126><val_7><XY={number},137><val_8>'
+        ).encode()+b'\0'
+
+
+def layout138(widths):
+    """Code for the party overview. widths: the six window widths in COLUMN_DEFS."""
+    code=b'';entry={}
+    def add(name,source):
+        nonlocal code
+        at=LAYOUT138+len(code);entry[name]=at
+        code+=asm(source+'; .ltorg',at)
+    first=widths[0]
+    # Column width by party size, and the first column's place.
+    add('place',f"""cmp r0,#5; movhi r1,#5; movls r1,#6; ldr r2,={first}
+        {';'.join(f'strb r1,[r2,#{at-first}]' for at in widths)}
+        mul r8,r1,r0; rsb r8,r8,#32; asr r8,r8,#1; b 0x0215e4a0""")
+    add('step',f'ldr r0,={first}; ldrb r0,[r0]; add r8,r8,r0; b 0x0215e5c4')
+    # Center the name, both lines of the vocation and pick the template.
+    add('name',f"""ldr r1,={first}; ldrb r1,[r1]; sub r1,r1,#5; add r0,r0,r1,lsl #3
+        asr r7,r0,#1; cmp r7,#2; movlt r7,#2; b 0x0215e6b8""")
+    add('vocation',f'ldr r1,={first}; ldrb r1,[r1]; rsb r1,r0,r1,lsl #3; b 0x0215e79c')
+    # The narrow columns have their own vocation tables right after the wide ones.
+    for line,scratch,back in ((0,'r3',0x021754c8),(1,'r0',0x02175510)):
+        table=VOCATIONS138[line]
+        add(f'line{line}',f"""ldr {scratch},={first}; ldrb {scratch},[{scratch}]; cmp {scratch},#5
+            addeq r2,r2,#26; ldr {scratch},={table}; b {back}""")
+    # str_4 is bound here. Its x position is the fifth argument of the format.
+    add('second',f"""mov r5,r2; mov r0,r4; mov r1,#3; bl 0x02046584
+        mov r0,r5; mov r1,#0; bl 0x020420f8; ldr r1,={first}; ldrb r1,[r1]
+        rsb r0,r0,r1,lsl #3; asr r0,r0,#1; str r0,[sp,#24]
+        pop {{r1-r3,r5,ip,lr}}; add r0,r10,#0x20; b 0x0215e8b0""")
+    add('template',f"""ldreq r1,={TEMPLATES138['fr']}; ldrne r1,={TEMPLATES138['en']}
+        ldr r0,={first}; ldrb r0,[r0]; cmp r0,#5; addeq r1,r1,#0x200
+        pop {{r0,r2,r3,ip,lr}}; b 0x0215e8bc""")
+    return code,entry
+
+
+def icon138():
+    """The icon's X for a card at r7, the X of its "Lv." and the step between digits."""
+    french='bl 0x0200f398; ldrb r0,[r0,#5]; cmp r0,#2'
+    icon=asm(f'push {{r4,lr}}; {french}; addne r0,r7,#0x4000; addeq r0,r7,#0x3000; pop {{r4,pc}}',ICON138)
+    level=ICON138+len(icon)
+    icon+=asm(f'push {{r0,r2,r3,lr}}; {french}; movne r1,#14; moveq r1,#13; pop {{r0,r2,r3,pc}}',level)
+    digit=ICON138+len(icon)  # The second level is the only number at Y 57
+    return icon+asm('cmp r6,#57; subne r7,r7,#6; subeq r7,r7,#5; bx lr',digit),level,digit
+
+
+def windows138(source):
+    changes=[]
+    with source.open('rb') as f:
+        reader=Reader(f)
+        def spot(number,at,size):  # Overlays 2 and 3 are stored uncompressed
+            start,end=reader.spans[number]
+            assert end-start=={2:198496,3:199520}[number]
+            return start+at-0x021536e0
+        def put(number,at,old,new):
+            pos=spot(number,at,len(old))
+            assert len(old)==len(new) and fetch(f,pos,len(old))==old,hex(at)
+            changes.append((pos,len(new),new))
+        def code(number,at,before,after):put(number,at,asm(before,at),asm(after,at))
+        code(3,0x0215b8d4,'addhs r0,r0,#0x17','addhs r0,r0,#0x1f')
+        # The six windows of the overview: one tile taller, width set when it opens.
+        table=fetch(f,spot(2,COLUMN_DEFS,0x200),0x200);widths={}
+        for at in range(0,0x200,7):
+            if table[at]==255:break
+            if 44<=table[at]<=49:
+                assert table[at+1:at+7]==bytes([1,1,5,18,10,1])
+                widths[table[at]]=COLUMN_DEFS+at+3
+                put(2,COLUMN_DEFS+at+4,b'\x12',b'\x13')
+        assert sorted(widths)==[*range(44,50)]
+        block,entry=layout138([widths[k] for k in sorted(widths)])
+        assert LAYOUT138+len(block)<=COLUMN_DEFS
+        put(2,LAYOUT138,bytes(len(block)),block)
+        code(2,0x0217541c,'add r8,r0,r0,lsl #2',f"b {entry['place']}")
+        code(2,0x0215e5c0,'add r8,r8,#5',f"b {entry['step']}")
+        code(2,0x02175474,'asr r7,r0,#1',f"b {entry['name']}")
+        code(2,0x0215e798,'rsb r1,r0,#0x28',f"b {entry['vocation']}")
+        code(2,0x02175514,'mov r0,r4',f"b {entry['second']}")
+        code(2,0x02175494,'ldreq r1,[pc,#8]',f"b {entry['template']}")
+        # Hide the member list first, then draw the columns.
+        draw='mov r0,r6; bl 0x0215e44c'
+        hide='''mov sb,#0; add r4,r6,#0x2c8; mov r8,sb; ldr r7,[pc,#{}]; b {}
+          next: ldrb r2,[r7,sb]; mov r1,r8; add r0,r4,#0xc00; bl 0x0205df08; add sb,sb,#1
+          test: cmp sb,#3; blt next'''
+        code(2,0x0216513c,draw+'; '+hide.format(0x218,'test'),hide.format(0x220,'test')+'; '+draw)
+        # The bar's vocation icon, in overlay 2 and in the copy in qmark.bin.
+        helper,level,digit=icon138()
+        pos=reader.locate(ICON138,len(helper))
+        assert ICON138+len(helper)<=DATA127 and not any(fetch(f,pos,len(helper)))
+        changes.append((pos,len(helper),helper))
+        code(2,0x0216e4e0,'add r0,r7,#0x2000',f'bl {ICON138}')
+        code(2,0x0216eebc,'mov r1,#12',f'bl {level}')
+        code(2,0x0216f550,'sub r7,r7,#6',f'bl {digit}')
+        pos=reader.locate(0x027b31d4,4)
+        assert fetch(f,pos,4)==asm('add fp,r0,#27',0x027b31d4)
+        changes.append((pos,4,asm('add fp,r0,#26',0x027b31d4)))
+        start,end=reader.spans[reader.fs.idOf('water/qmark.bin')]  # Loaded at 0x02780000
+        assert end-start==0x30000
+        for at,before,to in ((0x027a9520,'add r0,r7,#0x2000',ICON138),(0x027a9efc,'mov r1,#12',level),
+                             (0x027aa590,'sub r7,r7,#6',digit)):
+            pos=start+at-0x02780000
+            assert fetch(f,pos,4)==asm(before,at),hex(at)
+            changes.append((pos,4,asm(f'bl {to}',at)))
+        # The picture of a card, 64 by 64 with four bits a pixel, in its four copies.
+        for pos in (spot(2,0x02170bc0,0x800),spot(3,0x02182240,0x800),start+0x2bc00,
+                    reader.spans[reader.fs.idOf('water/walk6.bin')][0]+0x1600):
+            for at,old,new in ((0x114,'be211111','be221111'),(0x118,'be211111','be221111'),
+                               (0x194,'11111111','11111112'),(0x198,'11111111','11111112'),
+                               (0x11c,'bce11111','bceeeeee'),*((k,'11111111','eeeeeeee') for k in (0x13c,0x15c,0x17c,0x19c))):
+                old,new=(bytes.fromhex(''.join(t[k+1]+t[k] for k in range(0,8,2))) for t in (old,new))
+                assert fetch(f,pos+at,4)==old,(hex(at),fetch(f,pos+at,4).hex())
+                changes.append((pos+at,4,new))
+        # Close all six columns, not only the native four.
+        code(2,0x02156ed8,'cmp r2,#0x2f','cmp r2,#0x31')
+        code(2,0x02156f0c,'cmp r7,#0x2f','cmp r7,#0x31')
+        # The second line of a vocation is centered now, so it drops its own position.
+        code(2,0x021754c4,'ldr r3,[pc,#0xc]',f"b {entry['line0']}")
+        code(2,0x0217550c,'ldr r0,[pc,#0x18]',f"b {entry['line1']}")
+        blob=b''
+        for line,table in enumerate(VOCATIONS138):
+            old=fetch(f,spot(2,table,208),208);wide=[]
+            assert not any(old[104:])
+            for at in struct.unpack('<26I',old[:104]):
+                text=fetch(f,spot(2,at,40),40).split(b'\0')[0]
+                assert not line or not text or text.startswith(b'<XY=')
+                wide.append(at+text.find(b'>')+1 if line else at)
+            narrow=wide[:]
+            for job,text in NARROW138.items():
+                narrow[job]=STRINGS138+len(blob);blob+=text[line].encode()+b'\0'
+            put(2,table,old,struct.pack('<52I',*wide,*narrow))
+        put(2,STRINGS138,bytes(len(blob)),blob)
+        for lang,at in TEMPLATES138.items():
+            for tiles in (6,5):
+                text=overview138(lang,tiles)
+                here=at+(0x200 if tiles==5 else 0)
+                old=fetch(f,spot(2,here,0x200),0x200)
+                assert len(text)<=0x200 and (not any(old) if tiles==5 else old.startswith(b'<SDRC=14,2,2,36,14>'))
+                put(2,here,old,text.ljust(0x200,b'\0'))
+    return sorted(changes)

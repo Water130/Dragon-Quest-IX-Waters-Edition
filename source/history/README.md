@@ -25,7 +25,7 @@ Pour adapter un ancien changement, pars des exemples de [customize.py](../custom
 | Six heroes · Groupe à six | [Party](party6_runtime.py) · [Order](party6_order.py) · [Formation](party6_battle_formation.py) · [Order lock](locked_order126.py) |
 | Save extension · Sauvegarde | [Format](party6_save_format.py) · [Read/write](party6_save.py) · [Workspace](party6_save_workspace.py) |
 | Guests · Invités | [Scripted allies](party6_scripted_allies.py) · [Guest heap](guest_heap124.py) · [Names](guest_names125.py) · [Battle buffs 134](../native/battle_buff_speed134.c) · [Builds 130–137](../mod.py) |
-| Six-member UI · Interfaces | [Battle](party6_battle_bundle.py) · [Field](party6_field_hud.py) · [Journal](journal93.py) · [Palettes](palette_bounds124.py) · [Build 138 · edits138](../mod.py) |
+| Six-member UI · Interfaces | [Battle](party6_battle_bundle.py) · [Field](party6_field_hud.py) · [Journal](journal93.py) · [Palettes](palette_bounds124.py) · [Build 138 · edits138, windows138](../mod.py) |
 | Dual vocations · Doubles vocations | [Growth and EXP](../native/dual79.c) · [Hooks](build_v79.py) · [HP/MP](../native/ratio127.c) |
 | Passives · Passifs | [Combat](../native/combat79.inc) · [Affinities](../native/affinity81.inc) · [Shared healing](build_v101.py) · [Cloud](cloud104.c) |
 | Weapons · Armes | [Choices](choices81.py) · [Equipment](build_v81.py) · [Automatic switching](party6_weapon_auto_swap.py) |

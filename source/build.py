@@ -25,7 +25,7 @@ BUILD128 = "06b237e017dba47bbc1c891cf1a0df05cf8ebb19ce39f169c88b006386d8d731"
 BUILD129 = "cb46efdd8df4cc66e914101937a70bed1a8068fec10de6bfd9642895b7d46d66"
 BUILD130 = "4c6ae71994d844f5f674622a4f68671bb2905d2cfa4b7b8e4e44d4fd76500e01"
 BUILD137 = "cddd61d56c72d564e7fb1a05880fdfee7f317f4ca218395135cd204856e680a9"
-BUILD138 = "fab1b8301e165a94141759fd8eb8a8868f9e3a598b82fc653fcbb5a2c3c37821"
+BUILD138 = "ca0da28d9dd87366260e46044dd04e25757505c551142ebb0751c8f903c9965f"
 
 
 def check(path, expected=None):
@@ -93,6 +93,7 @@ def run(args):
         mod.apply137(image, clean, zig, tmp)
         print("137", check(image, None if args.custom else BUILD137))
         apply(image, mod.edits138(image))
+        apply(image, mod.windows138(image))
         print("138", check(image, None if args.custom else BUILD138))
         if args.custom:
             count = apply(image, customize.edits(image))
