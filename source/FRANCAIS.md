@@ -2,9 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 137, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.7 distribue le résultat à obtenir, la version 137.
+Ce dossier contient le code du mod. **Pour reconstruire la version 138, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.7 distribue la version 137. Le script la vérifie avant de passer à la version 138.
 
-Le script recompile quatre modules ARM pour les doubles vocations, le combat, les affinités d’armes, les barres d’EXP et la conservation des PV et PM. Il applique les changements des versions 127 et 128, dont les courbes de progression, le coût des aptitudes et l’apprentissage des sorts. La version 129 ajoute ensuite la difficulté dynamique. La version 130 corrige le freeze melonDS avec un invité du scénario, le softlock Réflexion/Couverture à six, les boucles Tactique à quatre membres, les curseurs Tactique et les textures des alliés réordonnés. La fonction `apply137` réunit les versions 132 à 137 : correctif Aquila et pools de scènes `ov017` (#7), compilation de `native/alchemy136.c` dans `ov006` (alchimie depuis l’équipé et badges), compilation de `native/battle_buff_speed134.c` dans `ov025` (accélération des buffs), caméra 1 groupe de Crame (`sp954.bact`) et correctif d’apparence d’équipement des slots 5 et 6 (#8). Le patch 126 fournit les changements antérieurs, dont le groupe à six et les cartes. Le [code historique](history/README.md) explique ces changements. Les fichiers de ce sous-dossier ne sont pas exécutés par la compilation actuelle.
+Le script recompile quatre modules ARM pour les doubles vocations, le combat, les affinités d’armes, les barres d’EXP et la conservation des PV et PM. Il applique les changements des versions 127 et 128, dont les courbes de progression, le coût des aptitudes et l’apprentissage des sorts. La version 129 ajoute ensuite la difficulté dynamique. La version 130 corrige le freeze melonDS avec un invité du scénario, le softlock Réflexion/Couverture à six, les boucles Tactique à quatre membres, les curseurs Tactique et les textures des alliés réordonnés. La fonction `apply137` réunit les versions 132 à 137 : correctif Aquila et pools de scènes `ov017` (#7), compilation de `native/alchemy136.c` dans `ov006` (alchimie depuis l’équipé et badges), compilation de `native/battle_buff_speed134.c` dans `ov025` (accélération des buffs), caméra 1 groupe de Crame (`sp954.bact`) et correctif d’apparence d’équipement des slots 5 et 6 (#8). La version 138 corrige des couleurs de menu erronées et la Divination du prêtre dans les groupes de cinq ou six. Le patch 126 fournit les changements antérieurs, dont le groupe à six et les cartes. Le [code historique](history/README.md) explique ces changements. Les fichiers de ce sous-dossier ne sont pas exécutés par la compilation actuelle.
 
 ## Reproduire la version publiée
 
@@ -24,7 +24,9 @@ py -3.12 -m venv ../../work/venv
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
 | Jeu en version 137 | `cddd61d56c72d564e7fb1a05880fdfee7f317f4ca218395135cd204856e680a9` |
+| Jeu en version 138 | `fab1b8301e165a94141759fd8eb8a8868f9e3a598b82fc653fcbb5a2c3c37821` |
 | Patch v0.11.7 publié | `6f81a6fc187d75e8e54e1dad758b9b16532df7c45344cea68e8bc01f27dce50a` |
+| Patch de la version 138 | `3918da4a18f30c05ae996e7449f9055ee595a88ae733977db9cb2811cabf441f` |
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
@@ -44,7 +46,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les cinq empreintes attendues des versions 127, 128, 129, 130 et 137. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les six empreintes attendues des versions 127, 128, 129, 130, 137 et 138. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

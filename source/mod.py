@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–137 edits."""
+"""Water’s Edition • native ARM modules and Build 127–138 edits."""
 from pathlib import Path
 import os
 import struct
@@ -8,6 +8,7 @@ from keystone import Ks, KS_ARCH_ARM, KS_MODE_ARM
 import ndspy.code
 import ndspy.narc
 import ndspy.rom
+from ndspy import codeCompression
 
 from formats import LANGS, SIG, Reader, fetch, parts, rows, tagged, u32 as U
 
@@ -1220,3 +1221,102 @@ def apply137(source, vanilla, zig, work):
     rom.setFileByName("data/skill/actspl.nsarc", narc.save())
 
     rom.saveToFile(str(source))
+
+
+# Build 138. IDs 233 and 234 and the last two rows still met four-member code:
+# - The name bar draws by row, but its text color followed the native ID, and
+#   the last two rows copied the leader's.
+# - Signed as bytes, 233 and 234 are negative, which the color loader takes as
+#   "all four members", so they got the leader's frame.
+# - The party overview and skill screens had fixed colors for both.
+# - Divination asked for the native list, so the priest skipped both of them.
+COLORS138=0x027ccc00   # Unused, between the bridges and data of Build 127
+ACTOR_RGB=0x023d1880   # Actor ID to border color, -1 when absent
+
+
+def helpers138():
+    # The same limits as the native four: none, 8% and 25% of the maximum HP.
+    name=asm(f"""
+        strh r0,[r1]; push {{r1,lr}}
+        bl 0x0200f398; ldrb r1,[r4,r6]; bl 0x0200fe00
+        cmp r0,#0; blne 0x02053c7c; cmp r0,#0; beq normal
+        ldrh r1,[r0,#0x1c]; ldrh r2,[r0,#0x6c]; cmp r2,#0; beq normal
+        cmp r1,#0; moveq r0,#0x1f; beq done
+        add r3,r1,r1,lsl #3; add r3,r3,r1,lsl #4; cmp r3,r2,lsl #1
+        movls r0,#0x1900; addls r0,r0,#0xdf; bls done
+        cmp r2,r1,lsl #2; movhs r0,#0x31c; addhs r0,r0,#3; bhs done
+      normal: mov r0,#0x8000; sub r0,r0,#1
+      done: pop {{r1,lr}}; strh r0,[r1,#0x1a]; bx lr
+    """,COLORS138)
+    load=COLORS138+len(name)
+    one=asm('cmn r1,#23; cmnne r1,#22; andeq r1,r1,#255; cmp r1,#0; b 0x020dc8c8',load)
+    border=load+len(one)
+    skill=asm(f"""
+        strh r0,[r5,#0x1a]; push {{r4,lr}}
+        add r0,r7,#233; bl {ACTOR_RGB}; cmn r0,#1; strhne r0,[r5,#0x1a]
+        pop {{r4,pc}}
+    """,border)
+    return name+one+skill,load,border
+
+
+def edits138(source):
+    changes=[]
+    with source.open('rb') as f:
+        reader=Reader(f)
+        def put(at,before,after,overlay=None):
+            old,new=asm(before,at),asm(after,at)
+            if overlay is None: pos=reader.locate(at,len(old))
+            else:              # Stored uncompressed
+                number,base,size=overlay
+                start,end=reader.spans[number]
+                assert end-start==size
+                pos=start+at-base
+            assert len(old)==len(new) and fetch(f,pos,len(old))==old,hex(at)
+            changes.append((pos,len(new),new))
+        code,load,border=helpers138()
+        pos=reader.locate(COLORS138,len(code))
+        assert COLORS138+len(code)<=DATA127 and not any(fetch(f,pos,len(code)))
+        changes.append((pos,len(code),code))
+        # Name bar: keep the leader's text color out of the last two rows,
+        # then color each row's name from its own HP.
+        put(0x023d18f0,'mov r2,#0x1e','mov r2,#0x1c')
+        put(0x023d1944,'strh r0,[r1]',f'bl {COLORS138}')
+        put(0x020dc8c4,'cmp r1,#0',f'b {load}')
+        # Divination, overlay 3: read the six IDs the church window already has.
+        church=(3,0x021536e0,199520)
+        put(0x0215a630,'''add r0,sp,#0; mov r1,#4; ldr r4,[sl,#0x7c]; bl 0x0200f374
+            mov r0,r6; add r1,sp,#0; bl 0x020114fc; mov r7,r0''',
+            '''ldrb r7,[sl,#0x590]; ldr r4,[sl,#0x7c]; mov r8,#0; b 0x0215a6d0
+            mov r0,r0; mov r0,r0; mov r0,r0; mov r0,r0''',church)
+        put(0x0215a658,'add r0,sp,#0; ldrb r1,[r0,r8]',
+            'add r0,sl,r8; ldrb r1,[r0,#0x591]',church)
+        # Party overview, overlay 2. Stored uncompressed.
+        start,end=reader.spans[2]
+        assert end-start==198496
+        at,base=0x021753c0,0x021536e0
+        old=asm("""push {r0-r3,ip}; ldr r0,[pc,#0x3c]; ldr r1,[pc,#0x3c]; mov r2,#16
+            ldrh r3,[r0],#2; strh r3,[r1]; strh r3,[r1,#0x20]; add r1,r1,#2
+            subs r2,r2,#1; bne 0x021753d0
+            ldr r0,[pc,#0x20]; ldr r1,[pc,#0x20]; strh r1,[r0]
+            ldr r1,[pc,#0x1c]; strh r1,[r0,#0x20]; pop {r0-r3,ip}
+            push {r4-fp,lr}; b 0x0215e450""",at)+struct.pack('<5I',0x50000c0,0x5000140,0x500015c,0x199d,0x2aea)
+        new=asm(f"""push {{r0-r4,lr}}; mov r4,#0x5000000; add r4,r4,#0x140
+            sub r1,r4,#0x80; mov r2,#30
+          copy: ldrh r3,[r1,r2]; strh r3,[r4,r2]; add r0,r4,r2; strh r3,[r0,#0x20]
+            subs r2,r2,#2; bpl copy
+            mov r0,#233; bl {ACTOR_RGB}; cmn r0,#1; strhne r0,[r4,#0x1c]
+            mov r0,#234; bl {ACTOR_RGB}; cmn r0,#1; strhne r0,[r4,#0x3c]
+            pop {{r0-r4,lr}}; push {{r4-fp,lr}}; b 0x0215e450""",at).ljust(len(old),bytes(1))
+        assert len(new)==len(old)==92 and fetch(f,start+at-base,len(old))==old
+        changes.append((start+at-base,len(new),new))
+        # Skill screen, overlay 13. One instruction, so its compressed size stays the same.
+        start,end=reader.spans[13]
+        packed=fetch(f,start,end-start)
+    skill=bytearray(codeCompression.decompress(packed))
+    pos=0x02188060-0x021842a0
+    assert skill[pos:pos+4]==asm('strh r0,[r5,#0x1a]',0x02188060)
+    skill[pos:pos+4]=asm(f'bl {border}',0x02188060)
+    blob=codeCompression.compress(bytes(skill))
+    assert len(blob)==len(packed),(len(blob),len(packed))
+    changes.append((start,len(blob),blob))
+    return sorted(changes)
