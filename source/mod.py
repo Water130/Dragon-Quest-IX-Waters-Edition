@@ -1,5 +1,6 @@
-"""Water’s Edition • native ARM modules and Build 127–130 edits."""
+"""Water’s Edition • native ARM modules and Build 127–132 edits."""
 from pathlib import Path
+import os
 import struct
 import subprocess
 
@@ -878,5 +879,244 @@ def apply130(source):
             _patch130(ov25, b25, at, asm(f"cmp {reg}, #3", at), asm(f"b {syms[name]}", at), name)
     ovs[25].data = bytes(ov25)
     rom.files[ovs[25].fileID] = ovs[25].save(compress=False)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    rom.saveToFile(str(source))
+
+# Build 131 (ov006): Alchemy crafted / equipped / character-inventory badges,
+# bilingual Window 13 status bar, and 6-party ingredient count & consumption.
+OV6_BASE131 = 0x021536E0
+OV6_VAN_DATA131 = 0xCCA0
+OV6_VAN_BSS131 = 0x20
+OV6_CODE_BASE131 = 0x02160400
+OV6_LIMIT131 = 0x02184000
+
+
+def apply131(source, zig, work):
+    """Compile native/alchemy131.c and apply Build 131 in place on Build 130."""
+    ld = (
+        f"ENTRY(alchemy131_api) SECTIONS {{ "
+        f". = 0x{OV6_CODE_BASE131:08x}; "
+        f".mod : {{ KEEP(*(.start)) *(.text*) *(.rodata*) *(.data*) "
+        f". = ALIGN(4); __bss_start = .; *(.bss*) *(COMMON) . = ALIGN(4); __bss_end = .; }} "
+        f"/DISCARD/ : {{ *(.ARM.exidx*) *(.eh_frame*) *(.comment*) }} }}"
+    )
+    (work / "alchemy131.ld").write_text(ld, encoding="ascii")
+    env = os.environ.copy()
+    env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
+    env.setdefault("ZIG_LOCAL_CACHE_DIR", str(work / "zig-local"))
+    subprocess.run(
+        [
+            str(zig), "cc",
+            "-target", "arm-freestanding-eabi",
+            "-mcpu=arm946e_s",
+            "-Os",
+            "-fno-sanitize=all",
+            "-ffreestanding",
+            "-fno-stack-protector",
+            "-fno-unwind-tables",
+            "-marm",
+            "-nostdlib",
+            "-fno-builtin",
+            "-Talchemy131.ld",
+            "-Wl,-e,alchemy131_api",
+            "-o", "alchemy131.elf",
+            str(NATIVE / "alchemy131.c"),
+        ],
+        cwd=work,
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        [str(zig), "objcopy", "-O", "binary", "alchemy131.elf", "alchemy131.bin"],
+        cwd=work,
+        env=env,
+        check=True,
+    )
+    raw = (work / "alchemy131.bin").read_bytes()
+    fields = struct.unpack_from("<9I", raw, 0)
+    assert fields[0] == 0x31333141, hex(fields[0])
+    syms = {
+        "decorate_row": fields[1],
+        "on_highlight": fields[2],
+        "header_init": fields[3],
+        "count_ingr_eq": fields[4],
+        "scan_pockets_6p": fields[5],
+        "consume_one_6p": fields[6],
+    }
+    bss_start, bss_end = fields[7], fields[8]
+    assert OV6_CODE_BASE131 <= bss_start <= bss_end < OV6_LIMIT131
+    total = (bss_end - OV6_CODE_BASE131 + 3) & ~3
+    payload = raw + bytes(total - len(raw))
+
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    ovs = rom.loadArm9Overlays()
+    ov6 = ovs[6]
+    assert ov6.ramAddress == OV6_BASE131 and len(ov6.data) == OV6_VAN_DATA131 and ov6.bssSize == OV6_VAN_BSS131
+
+    buf = bytearray(ov6.data)
+    buf.extend(bytes(OV6_CODE_BASE131 - (OV6_BASE131 + len(buf))))
+    buf.extend(payload)
+
+    tramp_cur = OV6_BASE131 + len(buf)
+    tramps = {}
+
+    def emit_tramp(name, src):
+        nonlocal tramp_cur
+        at = tramp_cur
+        code = asm(src, at)
+        assert len(code) % 4 == 0
+        buf.extend(code)
+        tramp_cur += len(code)
+        tramps[name] = at
+        return at
+
+    emit_tramp("row", f"""
+        mov r0, sl
+        mov r1, r5
+        mov r2, r8
+        b {syms['decorate_row']}
+    """)
+    emit_tramp("ingr_eq", f"""
+        push {{r0, r1, r2, r3, ip, lr}}
+        mov r0, r5
+        mov r1, r6
+        mov r2, r4
+        add r3, sp, #0x20
+        bl {syms['count_ingr_eq']}
+        pop {{r0, r1, r2, r3, ip, lr}}
+        b 0x02155cd8
+    """)
+    emit_tramp("pockets", f"""
+        push {{r0, r1, r2, r3, ip, lr}}
+        mov r0, sl
+        mov r1, r4
+        mov r2, r6
+        bl {syms['scan_pockets_6p']}
+        pop {{r0, r1, r2, r3, ip, lr}}
+        b 0x02158f24
+    """)
+    assert OV6_BASE131 + len(buf) < OV6_LIMIT131
+
+    _patch130(
+        buf, OV6_BASE131, 0x0215F92C,
+        asm("ldr r0, [sl, #4]; ldr sb, [r0, r8, lsl #2]", 0x0215F92C),
+        asm(f"bl {tramps['row']}; mov sb, r0", 0x0215F92C),
+        "ov006 recipe list row badges",
+    )
+    for site in (0x0215B6DC, 0x0215E054):
+        _patch130(buf, OV6_BASE131, site, asm("bl 0x021555b0", site), asm(f"bl {syms['on_highlight']}", site), f"ov006 {hex(site)}")
+    _patch130(buf, OV6_BASE131, 0x0215FA40, asm("bl 0x02080b50", 0x0215FA40), asm(f"bl {syms['header_init']}", 0x0215FA40), "ov006 header")
+    _patch130(buf, OV6_BASE131, 0x02155C00, asm("mov r7, #0; b 0x02155ccc", 0x02155C00), asm(f"mov r7, #0; b {tramps['ingr_eq']}", 0x02155C00), "ov006 eq")
+    _patch130(buf, OV6_BASE131, 0x02158EB8, asm("b 0x02158f18", 0x02158EB8), asm(f"b {tramps['pockets']}", 0x02158EB8), "ov006 pockets")
+    for site in (0x02157614, 0x02157640, 0x0215766C):
+        _patch130(buf, OV6_BASE131, site, asm("bl 0x02086d98", site), asm(f"bl {syms['consume_one_6p']}", site), f"ov006 consume {hex(site)}")
+
+    ov6.data = bytes(buf)
+    ov6.ramSize = len(buf)
+    ov6.bssSize = 0
+    rom.files[ov6.fileID] = ov6.save(compress=False)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    rom.saveToFile(str(source))
+
+
+# Build 132:
+#  1. Fix new-game Aquila opening tutorial softlock: GET_PARTY_LIST now falls back
+#     to the native party list [save+0xF78] whenever native_count > SIDE_count.
+#  2. Issue #7 (brschlegel): move all six ov017 scene-mode pool allocators (492 KiB)
+#     from ROOT_ALLOC (0x02012D98) to MODEL_ALLOC (0x023DC2C0, 8 MiB extended heap
+#     with automatic 4 MiB fallback).
+SIDE132 = 0x023DBF00
+GPL132_ENTRY = 0x023D53E8
+GPL132_TARGET = 0x027CC900
+GPL132_LIMIT = 0x027CCA00
+OV17_POOLS132 = (0x021A065C, 0x021A0820, 0x021A09F4, 0x021A0C38, 0x021A0DFC, 0x021A0FD0)
+
+
+def apply132(source):
+    """Apply Build 132 changes in place on a Build 131 ROM image."""
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9 = bytearray(rom.arm9)
+    idx = bytes(arm9).find(struct.pack("<I", 0xDEC00621))
+    assert idx >= 0x1C
+    al_start, al_end, al_data = struct.unpack_from("<3I", arm9, idx - 0x1C)
+    cur = al_data - 0x02000000
+    secs = {}
+    for i in range((al_end - al_start) // 12):
+        addr, sz, _ = struct.unpack_from("<3I", arm9, (al_start - 0x02000000) + i * 12)
+        secs[addr] = (cur, sz)
+        cur += sz
+
+    al7_off, al7_sz = secs[0x027B0000]
+    assert al7_sz == 0x1D000
+    gpl_blob = asm(
+        f"""
+        push {{r2, r3, ip, lr}}
+        bl 0x0200f398
+        cmp r0, #0
+        beq gpl_side_only
+        bl 0x02010838
+        ldrb r3, [r0, #0xf7c]
+        ldr r2, ={SIDE132}
+        ldrb r1, [r2, #7]
+        cmp r1, #1
+        bne gpl_native
+        ldrb r1, [r2, #6]
+        cmp r3, r1
+        bhi gpl_native
+        mov r0, r2
+        pop {{r2, r3, ip, pc}}
+      gpl_native:
+        mov r1, r3
+        add r0, r0, #0xf00
+        add r0, r0, #0x78
+        pop {{r2, r3, ip, pc}}
+      gpl_side_only:
+        ldr r0, ={SIDE132}
+        ldrb r1, [r0, #6]
+        pop {{r2, r3, ip, pc}}
+        .ltorg
+        """,
+        GPL132_TARGET,
+    )
+    assert GPL132_TARGET + len(gpl_blob) <= GPL132_LIMIT
+    o7 = al7_off + (GPL132_TARGET - 0x027B0000)
+    o7_end = al7_off + (GPL132_LIMIT - 0x027B0000)
+    assert all(b == 0 for b in arm9[o7:o7_end])
+    arm9[o7 : o7 + len(gpl_blob)] = gpl_blob
+
+    al3_off, al3_sz = secs[0x023D5000]
+    assert al3_sz == 0x1000
+    old_gpl = asm(
+        f"""
+        push {{r2, r3, lr}}
+        ldr r0, ={SIDE132}
+        ldrb r2, [r0, #7]
+        cmp r2, #1
+        ldrbeq r1, [r0, #6]
+        beq gpl_done
+        bl 0x0200f398
+        bl 0x02010838
+        ldrb r1, [r0, #0xf7c]
+        add r0, r0, #0xf00
+        add r0, r0, #0x78
+      gpl_done:
+        pop {{r2, r3, pc}}
+        .ltorg
+        """,
+        GPL132_ENTRY,
+    )
+    new_gpl = asm(f"b {GPL132_TARGET}", GPL132_ENTRY) + b"\x00\x00\xa0\xe1" * 12
+    _patch130(arm9, 0x023D5000 - al3_off, GPL132_ENTRY, old_gpl, new_gpl, "v132 GET_PARTY_LIST")
+    rom.arm9 = bytes(arm9)
+
+    ovs = rom.loadArm9Overlays()
+    ov17 = ovs[17]
+    assert not ov17.compressed
+    ov17_buf = bytearray(ov17.data)
+    b17 = ov17.ramAddress
+    for pc in OV17_POOLS132:
+        _patch130(ov17_buf, b17, pc, asm("bl 0x02012d98", pc), asm("bl 0x023dc2c0", pc), f"ov17 {hex(pc)}")
+    ov17.data = bytes(ov17_buf)
+    rom.files[ov17.fileID] = ov17.save(compress=False)
     rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
     rom.saveToFile(str(source))

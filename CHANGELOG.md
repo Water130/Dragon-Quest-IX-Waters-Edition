@@ -1,12 +1,18 @@
-# Water’s Edition · v0.11.5
+# Water’s Edition · v0.11.6
 
-[English](#english) · [Français](#français) · **Build 130** · Builds 70–130
+[English](#english) · [Français](#français) · **Build 132** · Builds 70–132
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.6 · Builds 131–132 · New-game Aquila fix, extended-heap scene pools & Alchemy badges
+
+- **New-game Aquila tutorial softlock (Build 132, urgent hotfix for v0.11.5)** — Updated `GET_PARTY_LIST` (`0x023D53E8` → `0x027CC900`) to fall back to the native party list whenever `native_count > SIDE_count`, so scripted temporary allies such as Aquila (actor 1) receive their AI ready flag in the opening battle. Verified from character creation through the Observatory in both English and French.
+- **Extended-heap scene pools (Build 132, #7)** — Redirected all six `ov017` scene-mode pool allocators (`0x021A065C`, `0x021A0820`, `0x021A09F4`, `0x021A0C38`, `0x021A0DFC`, `0x021A0FD0`, 492 KiB each) from the root heap to `MODEL_ALLOC` (`0x023DC2C0`) in the 3,068 KiB extended 8 MiB heap, with automatic 4 MiB fallback. Verified across all six scene modes (`0..5`), Oubliette B4 (root-heap headroom raised from 3.5 KiB to 623 KiB), and 0-byte leaks on both DeSmuME and melonDS 1.1. Credit to [@brschlegel](https://github.com/brschlegel) for Issue #7.
+- **Alchemy indicators & 6-party consistency (Build 131)** — Extended `ov006` with `native/alchemy131.c` to display crafted (`★`), equipped (gold `E`), and pocket-held (sky-blue `■`) badges across all six allies, a bilingual Window 13 status bar (`★Made`/`New`, `E:N Held:N Bag:N`), and full six-party equipped/pocket ingredient counting and consumption. [Setup guide](INSTALL.md#english)
 
 ### v0.11.5 · Build 130 · Battle, tactics and texture fixes
 
@@ -53,6 +59,8 @@
 
 | Build | Changes |
 | --- | --- |
+| 132 | Fixed the v0.11.5 new-game Aquila tutorial softlock and moved all six `ov017` scene pools (492 KiB) into the 8 MiB extended heap (#7). |
+| 131 | Added bilingual Alchemy crafted/equipped/held badges (`★`, `E`/`É`, `■`), Window 13 status bar, and 6-party ingredient consistency in `ov006`. |
 | 130 | Fixed story-guest melonDS battle freeze, six-party Bounce AoE softlocks, 5th/6th member Tactics loops, Field Tactics cursors and reordered ally textures. |
 | 129 | Enemy stats now scale with party size. A full party of six retains Build 128 difficulty. |
 | 128 | Both vocations teach their full spell lists. Five skills return to their original MP costs. |
@@ -133,6 +141,12 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.6 · Versions 131–132 · Correctif nouvelle partie Aquila, pools en heap étendu et badges d’alchimie
+
+- **Softlock du combat tutoriel avec Aquila (v132, correctif urgent de la v0.11.5)** — Mise à jour de `GET_PARTY_LIST` (`0x023D53E8` → `0x027CC900`) pour utiliser la liste native dès que `native_count > SIDE_count`, afin que les alliés temporaires scénarisés comme Aquila (acteur 1) reçoivent leur `OK!` au premier combat. Vérifié de la création du héros jusqu’à l’Observatoire en français et en anglais.
+- **Pools de scènes dans le heap étendu (v132, #7)** — Redirection des six allocateurs de pools de scènes d’`ov017` (`0x021A065C`, `0x021A0820`, `0x021A09F4`, `0x021A0C38`, `0x021A0DFC`, `0x021A0FD0`, 492 Kio) vers `MODEL_ALLOC` (`0x023DC2C0`) dans le heap étendu 8 Mio de 3 068 Kio, avec repli automatique en 4 Mio. Vérifié sur les 6 modes de scènes (`0..5`), l’Oubliette N-4 (marge libre du *root heap* passée de 3,5 Kio à 623 Kio) et 0 octet de fuite sur DeSmuME et melonDS 1.1. Merci à [@brschlegel](https://github.com/brschlegel) pour l’Issue #7.
+- **Indicateurs d’alchimie et cohérence 6 personnages (v131)** — Extension d’`ov006` via `native/alchemy131.c` : badges déjà créé (`★`), équipé (`É` doré) et en poche (`■` bleu ciel) sur les 6 alliés, bandeau bilingue en fenêtre 13 (`★Créé`/`Inédit`, `É:N Inv:N Sac:N`), et comptage/consommation des ingrédients sur les 6 membres actifs. [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.5 · Version 130 · Correctifs combats, tactiques et textures
 
 - **Freeze en combat avec un invité du scénario (#3, PR #5)** — Protection contre le déréférencement `NULL` dans les jets de parade et d’esquive lorsqu’un monstre attaque physiquement un invité (acteur 206), corrigeant le freeze sous melonDS 1.1. Merci à [@simplysanatori](https://github.com/simplysanatori) pour la PR #5.
@@ -178,6 +192,8 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 132 | Correction du blocage en nouvelle partie avec Aquila et déplacement des six pools de scènes `ov017` (492 Kio) vers le heap étendu 8 Mio (#7). |
+| 131 | Ajout des badges d’alchimie bilingues (`★`, `É`/`E`, `■`), du bandeau d’état en fenêtre 13 et de la cohérence des ingrédients sur 6 personnages dans `ov006`. |
 | 130 | Correction du freeze melonDS avec un invité du scénario, du softlock Réflexion en zone à six, des tactiques des 5e et 6e alliés, des curseurs Tactique et des textures réordonnées. |
 | 129 | Les statistiques des ennemis évoluent avec l’effectif. À six, la difficulté de la v128 est conservée. |
 | 128 | Apprentissage complet des sorts en secondaire et retour des coûts en PM. |
