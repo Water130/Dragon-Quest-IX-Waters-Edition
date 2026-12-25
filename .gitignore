@@ -61,6 +61,7 @@
 !/source/history/
 !/source/FRANCAIS.md
 !/source/README.md
+!/source/battle_cards.py
 !/source/build.py
 !/source/customize.py
 !/source/formats.py

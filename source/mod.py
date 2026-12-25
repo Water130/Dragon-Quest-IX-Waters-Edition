@@ -1,8 +1,9 @@
-"""Water’s Edition • native ARM modules and Build 127–144 edits."""
+"""Water’s Edition • native ARM modules and Build 127–145 edits."""
 from pathlib import Path
 import os
 import struct
 import subprocess
+import zlib
 
 from keystone import Ks, KS_ARCH_ARM, KS_MODE_ARM
 import ndspy.code
@@ -10,6 +11,7 @@ import ndspy.narc
 import ndspy.rom
 from ndspy import codeCompression
 
+import battle_cards
 from formats import LANGS, SIG, Reader, archive, fetch, parts, rows, tagged, u32 as U
 
 NATIVE = Path(__file__).resolve().parent / "native"
@@ -2742,4 +2744,246 @@ def apply144(source):
         ov.data = bytes(data)
         rom.files[ov.fileID] = ov.save(compress=ov.compressed)
     rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    rom.saveToFile(str(source))
+
+
+# Build 145. PR #17 + PR #18 (@simplysanatori):
+# - Battle menu after weapon change: moves normal battle buff icons + blank tile copy to
+#   0x0620B4C0..0x0620B800 (away from BG2 windows), delays SELECT while the 7th window
+#   ("takes off" message) is open, and fixes magenta corner dots on the SELECT popup.
+# - Original-style party battle frames (battle_cards.py): 40/72 px for 1-4 members, 32/63 for 5,
+#   28/51 for 6; clean HP/MP bar top row via cropped small-card digits at 0x0660C500; proper
+#   vocation icon spacing & level placement for 1 vs 2 vocations.
+# - Leader-down post-victory crash fix (ARM9 @ 0x02010848), 6-member field list & walking
+#   recovery timers (FIELD145 @ 0x027CCE00..0x027CCE8C: walking recovery, 4 event conditions,
+#   Divination EXP), 3 ov023 end-of-battle message/chest loops, and ARMv5 mov r0,r0 NOPs
+#   (fixing 64-bit ARM melonDS JIT).
+# - PR #18 (icons145): restores original shading, shapes (Armamentalist/Paladin/Sage/Luminary/
+#   Ranger from windata3.bncg) and centring across all 12 coloured vocation icons.
+BTL_TILES145 = (
+    (0x2050, "font rows", "mov r7,#0", "mov r7,#8"),
+    (0x2068, "font loop",
+        """mov r0,#0; mov r2,#0; rsb r3,r2,#7; mov r12,#1; lsl r3,r12,r3; tst r8,r3
+        movne r12,#2; bne 0x023b2094; tst r9,r3; movne r12,#3; moveq r12,#1
+        lsl r3,r2,#2; orr r0,r0,r12,lsl r3; add r2,r2,#1; cmp r2,#8; blo 0x023b2070
+        str r0,[r1],#4; mov r6,r8; add r7,r7,#1; cmp r7,#8; blo 0x023b2054
+        subs r5,r5,#1; bne 0x023b204c; ldr r1,[pc,#0x6c]""",
+        """mov r6,r8; mov r2,#8; tst r9,#1; mov r12,#1; movne r12,#3; tst r8,#1
+        movne r12,#2; orr r0,r12,r0,lsl #4; lsr r8,r8,#1; lsr r9,r9,#1; subs r2,r2,#1
+        bne 0x023b2070; str r0,[r1],#4; subs r7,r7,#1; bne 0x023b2054
+        subs r5,r5,#1; bne 0x023b204c
+        add r1,r1,#0x260; sub r0,r1,#0x14c0; mov r2,#208
+        ldr r3,[r0],#4; str r3,[r1],#4; subs r2,r2,#1; bne 0x023b20b8"""),
+    (0x21F0, "popup tiles",
+        """mov r0,#1; str r0,[r6]; mov r0,#0; str r0,[r6,#4]; ldr r1,[pc,#0xd8]
+        ldr r0,[r1]; str r0,[r6,#8]; bic r0,r0,#0x1600; orr r0,r0,#0x800; str r0,[r1]""",
+        """ldrb r0,[r4,#0x23c]; cmp r0,#7; bhs 0x023b22c4; mov r0,r4; bl 0x023b1fc8
+        mov r2,#1; str r2,[r6]; str r0,[r6,#8]; bic r0,r0,#0x1600; str r0,[r1]"""),
+)
+BTL_BLANK145 = (0x213C, 0x25E8)
+BTL_ICONS145 = (0x2600, 0x2604, 0x2608, 0x260C, *range(0x28E4, 0x291C, 4), 0x2920, 0x2924,
+                *range(0x2930, 0x2948, 4))
+ICON_SHIFT145 = (0x0620B4C0 - 0x0620A000) // 32
+BTL_CORNERS145 = (0x3520, 0x3560, 0x35E0, 0x3620)
+ICON_X145 = 0x027B3560
+
+LEADER_LIST145 = 0x02010848
+FIELD_BASE145, FIELD_LIMIT145 = 0x027CCE00, BAR142_LIMIT
+FIELD145 = (
+    ("list", """push {{r4,lr}}; bl 0x023d53e8; str r1,[r3]
+        next: subs r1,r1,#1; ldrbpl r4,[r0,r1]; strpl r4,[r2,r1,lsl #2]; bpl next; pop {{r4,pc}}"""),
+    ("bytes", """push {{r4,lr}}; mov r4,r1; bl 0x023d53e8; mov r2,r1
+        next: subs r2,r2,#1; ldrbpl r3,[r0,r2]; strbpl r3,[r4,r2]; bpl next; mov r0,r1; pop {{r4,pc}}"""),
+    ("window", "cmp r1,#3; bxhi lr; b 0x02026f18"),
+    ("timers", "ldr r5,[pc,#0x20]; add r4,r5,#6; bx lr"),
+    ("reset", """ldr r0,[pc,#0x14]; mov r1,#40; mov r2,#12
+        next: subs r2,r2,#1; strbpl r1,[r0,r2]; bpl next; bx lr"""),
+)
+DIVINATION145 = 0x02158708
+FIELD_EDITS145 = (
+    (0x0208B05C, "mov r1,#0x28; b 0x0208b074", "bl {reset}; b 0x0208b07c"),
+    (0x0208B10C, "sub sp,sp,#0x68", "sub sp,sp,#0x78"),
+    (0x0208B190, "bl 0x02010844", "bl {list}"),
+    (0x0208B204, "add r5,sl,#0x94; add r4,sl,#0x98", "bl {timers}; mov r0,r0"),
+    (0x0208B310, "bl 0x02026f18", "bl {window}"),
+    (0x0208B3E0, "bl 0x02026f18", "bl {window}"),
+    (0x0208B49C, "add sp,sp,#0x68", "add sp,sp,#0x78"),
+    (0x02060510, "bl 0x02010844", "bl {list}"),
+    (0x0206097C, "bl 0x02010844", "bl {list}"),
+    (0x020614F8, "bl 0x02010844", "bl {list}"),
+    (0x02061A24, "bl 0x02010844", "bl {list}"),
+)
+COUNT145 = """mov r7,#0; mov r8,#0; mov sb,#0; b cond
+    loop: ldrb r6,[r0,sb]; mov r1,r6; {state}; bl 0x0200fe78
+    str r0,[sp,#4]; cmp r0,#0; beq next
+    mov r1,r6; ldr r0,[sl,#0x2a0]; bl 0x020a35f0; cmp r0,#0; beq next
+    ldr r0,[sp,#4]; {fought}; ldr r0,[r0,#0x130]; ldr r0,[r0]; tst r0,#1; {standing}
+    next: add sb,sb,#1
+    cond: bl 0x023d53e8; cmp sb,r1; blt loop"""
+LOOT145 = """mov sb,#0
+    next: bl 0x023d53e8; cmp sb,r1; movge r8,#0; bge 0x021f2b5c
+    ldrb r8,[r0,sb]; add sb,sb,#1; mov r1,r8; mov r0,r4; bl 0x0200fe78
+    str r0,[sp,#0xc]; cmp r0,#0; beq next
+    mov r1,r8; ldr r0,[sl,#0x2a0]; bl 0x020a35f0; cmp r0,#0; beq next
+    ldr r0,[sp,#0xc]; ldr r0,[r0,#0x130]; ldr r0,[r0]; tst r0,#1; bne next
+    mov r1,r8; mov r0,r4; bl 0x0200fe00; mov r8,r0"""
+MESSAGES145 = (
+    (0x021F2688, 0x021F2708, 0xB9ECB557, COUNT145.format(
+        state="ldr r0,[sp]", fought="add r8,r8,#1", standing="addeq r7,r7,#1")),
+    (0x021F2AE0, 0x021F2B5C, 0x9EFA605B, LOOT145),
+    (0x021F4E3C, 0x021F4EB4, 0x3D5FA395, COUNT145.format(
+        state="mov r0,r4", fought="add r7,r7,#1", standing="addeq r8,r8,#1")),
+)
+
+ICONS145, ICON145 = 0x027B3900, 128
+GREY_ICONS145 = 0x510
+GOLD145 = {11: 7, 1: 9, 12: 10, 9: 11}
+BLUE145 = {11: 3, 1: 12, 12: 13, 9: 5}
+GREY145 = {12: 4, 9: 5}
+
+
+def _plain_nops145(data):
+    data = bytearray(data)
+    for at in range(0, len(data) - 3, 4):
+        if data[at:at + 4] == b"\x00\xf0\x20\xe3":
+            data[at:at + 4] = b"\x00\x00\xa0\xe1"
+    return bytes(data)
+
+
+def _field_code145():
+    code, names = b"", {}
+    for name, text in FIELD145:
+        names[name] = FIELD_BASE145 + len(code)
+        code += asm(text.format(), names[name])
+    timers = FIELD_BASE145 + len(code) + 4
+    assert timers + 12 <= FIELD_LIMIT145
+    return names, code + struct.pack("<I", timers) + bytes([40] * 12)
+
+
+def apply145(source):
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    names, code = _field_code145()
+    ovs = rom.loadArm9Overlays()
+    divination = bytearray(ovs[2].data)
+    _patch_buf142(divination, ovs[2].ramAddress, DIVINATION145, asm("bl 0x020114fc", DIVINATION145),
+                  asm(f"bl {names['bytes']}", DIVINATION145), "ov2 Divination")
+    ovs[2].data = bytes(divination)
+    messages = bytearray(ovs[23].data)
+    for start, end, crc, new in MESSAGES145:
+        size, loop = end - start, asm(new, start)
+        old = bytes(messages[start - ovs[23].ramAddress:end - ovs[23].ramAddress])
+        assert zlib.crc32(old) == crc and len(loop) <= size, hex(start)
+        loop += asm("mov r0,r0", start) * ((size - len(loop)) // 4)
+        _patch_buf142(messages, ovs[23].ramAddress, start, old, loop, "ov23 battle messages")
+    ovs[23].data = bytes(messages)
+    for number, ov in ovs.items():
+        data = _plain_nops145(ov.data)
+        if number in (2, 23) or data != ov.data:
+            ov.data = data
+            rom.files[ov.fileID] = ov.save(compress=ov.compressed)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    arm9 = bytearray(rom.arm9)
+    before = asm("""cmp r1,#0; blt 0x0201085c; cmp r1,#3; movle r1,#1; ble 0x02010860
+        mov r1,#0; cmp r1,#0; popeq {r3,pc}""", LEADER_LIST145)
+    after = asm("""cmp r1,#3; bls 0x02010868; cmp r1,#233; cmpne r1,#234; popne {r3,pc}
+        mov r0,r0; mov r0,r0; mov r0,r0""", LEADER_LIST145)
+    assert len(before) == len(after) == 32
+    _patch_buf142(arm9, 0x02000000, LEADER_LIST145, before, after, "arm9 leader list")
+    al7, _ = _al7_file_off(arm9)
+    _patch_buf142(arm9, AUTOLOAD7_BASE142 - al7, FIELD_BASE145, bytes(len(code)), code, "field list")
+    _patch_buf142(arm9, AUTOLOAD7_BASE142 - al7, ICON_X145,
+                  asm("mov r3,#0xF000; movlo r3,#0xB000", ICON_X145),
+                  asm("mov r3,#0x10000; movlo r3,#0x8000", ICON_X145), "card icons")
+    for at, old, new in FIELD_EDITS145:
+        before, after = asm(old, at), asm(new.format(**names), at)
+        assert len(before) == len(after), hex(at)
+        _patch_buf142(arm9, 0x02000000, at, before, after, "arm9 field list")
+    rom.arm9 = _plain_nops145(arm9)
+    pac = rom.getFileByName("data/ani/bg_btl3.pac")
+    for lang in ("fr", "en"):
+        for n in range(1, 7):
+            name = f"water/btl{n}_{lang}.bin"
+            data = bytearray(rom.getFileByName(name))
+            magic, _, base = struct.unpack_from("<8sII", data, 0)
+            assert magic == b"P6BT0001" and base == NOMINAL_BTL142, name
+            for off, label, old, new in BTL_TILES145:
+                at = base + off
+                before, after = asm(old, at), asm(new, at)
+                assert len(before) == len(after), label
+                _patch_buf142(data, base, at, before, after, f"{name} {label}")
+            for off in BTL_BLANK145:
+                assert struct.unpack_from("<I", data, off)[0] == 0x01000100, (name, hex(off))
+                struct.pack_into("<I", data, off, (256 + ICON_SHIFT145) * 0x10001)
+            for off in BTL_ICONS145:
+                word = struct.unpack_from("<I", data, off)[0]
+                assert word >> 12 in (2, 3, 4, 5) and 257 <= word & 0x3FF < 282, (name, hex(off))
+                struct.pack_into("<I", data, off, word + ICON_SHIFT145)
+            for off in BTL_CORNERS145:
+                tile = data[off:off + 32].hex()
+                assert tile.count("0") == 3 and tile.count("3") >= 13, (name, hex(off))
+                data[off:off + 32] = bytes.fromhex(tile.replace("0", "3"))
+            rom.setFileByName(name, battle_cards.redraw(_plain_nops145(data), n, pac, asm))
+    rom.saveToFile(str(source))
+
+
+def _colour145(job, x, y, grey):
+    if grey in (0, 14):
+        return grey and 1
+    if job == 8:
+        return (GOLD145 if y < 6 else BLUE145)[grey]
+    if job == 9:
+        return 13 if grey == 12 and x < 6 else 12 if grey == 1 else 4
+    if job == 10:
+        return 7 if y == 6 and 3 <= x <= 5 else GREY145.get(grey, 14)
+    if job == 12:
+        return GREY145[grey] if grey in GREY145 and x + y < 13 else {11: 9, 1: 10, 12: 11}[grey]
+    return GOLD145[grey]
+
+
+def _icons145(battle, field, grey):
+    minstrel = field[6 * ICON145:7 * ICON145]
+    assert battle.count(minstrel) == 1
+    at = battle.index(minstrel) - 6 * ICON145
+    icons = bytearray(battle[at:at + len(field)])
+
+    def pixel(job, x, y, value=None):
+        i = job * ICON145 + (y // 8 * 2 + x // 8) * 32 + y % 8 * 4 + x % 8 // 2
+        old = icons[i] >> x % 2 * 4 & 15
+        if value is not None:
+            icons[i] ^= (old ^ value) << x % 2 * 4
+        return old
+
+    for job in range(8, 13):
+        for y in range(12):
+            for x in range(12):
+                i = job * ICON145 + (y // 8 * 2 + x // 8) * 32 + y % 8 * 4 + x % 8 // 2
+                pixel(job, x, y, _colour145(job, x, y, grey[i] >> x % 2 * 4 & 15))
+    for job in (2, 3, 11):
+        for y in range(12):
+            assert pixel(job, 11, y, 0) == (0 if y in (0, 11) else 1)
+        assert pixel(job, 10, 0, 0) == pixel(job, 10, 11, 0) == 1
+    for x in range(1, 11):
+        assert pixel(4, x, 2) == pixel(4, x, 11) == 1 and pixel(9, x, 5) == pixel(9, x, 6)
+        for job, first in ((4, 2), (9, 6)):
+            for y in range(first, 11):
+                pixel(job, x, y, pixel(job, x, y + 1))
+            pixel(job, x, 11, 1)
+    return at, bytes(icons)
+
+
+def icons145(source):
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9 = bytearray(rom.arm9)
+    al7, _ = _al7_file_off(arm9)
+    old = bytes(arm9[ICONS145 - AUTOLOAD7_BASE142 + al7:][:13 * ICON145])
+    grey = rom.getFileByName("data/ani/windata3.bncg")[GREY_ICONS145:][:13 * ICON145]
+    for lang in ("fr", "en"):
+        for n in range(1, 7):
+            name = f"water/btl{n}_{lang}.bin"
+            data = bytearray(rom.getFileByName(name))
+            at, icons = _icons145(bytes(data), old, grey)
+            data[at:at + len(icons)] = icons
+            rom.setFileByName(name, bytes(data))
+    _patch_buf142(arm9, AUTOLOAD7_BASE142 - al7, ICONS145, old, icons, "field icons")
+    rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))

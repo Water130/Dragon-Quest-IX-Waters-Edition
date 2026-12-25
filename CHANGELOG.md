@@ -1,12 +1,19 @@
-# Water’s Edition · v0.11.12
+# Water’s Edition · v0.11.13
 
-[English](#english) · [Français](#français) · **Build 144** · Builds 70–144
+[English](#english) · [Français](#français) · **Build 145** · Builds 70–145
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.13 · Build 145 · Battle Frames, Weapon-Change Fix, Leader-Down Crash & Vocation Icons (PR #17 & #18)
+
+- **Battle Menu After Weapon Changes & `SELECT` Popup (PR #17)** — Copied the battle buff icons and blank tile to `0x0620B4C0–0x0620B800` so opening six windows when removing/swapping a weapon no longer overwrites the party frames, HP/MP labels, buff icons, or `SELECT` popup; delayed `SELECT` while the 7th window (“takes off” message) is open, and replaced transparent outer pixels on the `SELECT` corner tiles (removing magenta dots).
+- **Original-Style Party Battle Cards & Bars (PR #17, `source/battle_cards.py`)** — Redrew all 12 `water/btl*.bin` bundles (EN & FR) with one white border and full character-colour rings: `40/72 px` (original size) for 1–4 members, `32/63 px` for 5, and `28/51 px` for 6. Restored the light top row on small 5/6-member HP/MP bars using clean cropped digit copies at `0x0660C500`, adjusted vocation icon spacing (`0x027B3560`), and restored level-label positioning for 1 vs 2 vocations.
+- **Original-Style Coloured Vocation Icons (PR #18)** — Restored original shading and centring for all 12 coloured vocation icons across field (`0x027B3900`), battle bundles, and Adventure Log, re-colouring Armamentalist, Paladin, Sage, Luminary, and Ranger directly from vanilla `windata3.bncg`.
+- **Leader-Down Crash, 6-Member Gaps & 64-bit ARM JIT Fix (PR #17)** — Fixed the post-victory crash when the leader is down and character 5 or 6 is next (`ARM9 @ 0x02010848`); added `FIELD145` (`140 B` at `0x027CCE00`) extending walking HP/MP recovery (12 timers), four event party checks, and Divination EXP to all six members; fixed three `ov023` end-of-battle / treasure-chest loops; and replaced all keystone `0xE320F000` NOPs with ARMv5 `mov r0, r0` (`0xE1A00000`), fixing battle crashes on melonDS’s 64-bit ARM JIT (Android). Credit to [@simplysanatori](https://github.com/simplysanatori) for PR #17 & PR #18! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.12 · Build 144 · Five Battle Checks Fix for Characters 5 & 6 (PR #16)
 
@@ -100,6 +107,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 145 | Integrated PR #17 & PR #18 (`@simplysanatori`): fixed battle menu & `SELECT` after weapon changes, redrew party battle frames (`source/battle_cards.py`, original 40/72 px up to 4) & all 12 coloured vocation icons, fixed post-victory leader-down crash (`0x02010848`), extended walking recovery/events/Divination/chest messages to 6 members (`FIELD145`), and replaced `0xE320F000` NOPs with `mov r0, r0` for 64-bit ARM JIT. |
 | 144 | Integrated PR #16 (`@simplysanatori`): fixed five battle checks for characters 5 & 6 — enemy aggro (`ov024 @ 0x021ED110`), quest weapon/gear kill records (`ov000 @ 0x021558FC`), AI Tactics elemental weaknesses (`ov024 @ 0x021FACB8`) & real MP costs (`ov024 @ 0x021F88A4`), and ally-blue action arrow (`ov025 @ 0x021DF87C`). |
 | 143 | Integrated PR #15 (`@simplysanatori`): fixed battle consumable removal, Prayer ring break checks (`ARM9 @ 0x020DDB70`), and equipped usable gear in the battle Items menu (`ov000 @ 0x02171C14`) for characters 5 & 6. |
 | 142 | Synchronised Battle Buff HUD with real `ov025` impact/action timing (zero premature spoilers), fixed all remaining 4→6 ally combat parity gaps across `ov000`/`ov024`/`ov025` (Forbearance, Co-op/regular CdG, Back Atcha OOB, MP ≥ 255, weapon/scroll passives, Tactics AI), and integrated PR #14 (top-screen name bar redraw fix). |
@@ -194,6 +202,13 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.13 · Version 145 · Cadres de combat, changement d’arme, crash meneur K.O. et icônes de vocation (PR #17 & #18)
+
+- **Menu de combat après changement d’arme et fenêtre `SELECT` (PR #17)** — Copie des icônes d’effets et de la tuile vide vers `0x0620B4C0–0x0620B800` pour que l’ouverture de six fenêtres lors d’un retrait/changement d’arme n’écrase plus les cadres, libellés PV/PM, icônes ou la fenêtre `SELECT` ; attente de la fermeture du message de retrait avant `SELECT` et suppression des points magenta aux coins de la fenêtre.
+- **Cadres d’équipe en combat et barres fidèles à l’original (PR #17, `source/battle_cards.py`)** — Refonte des 12 bundles `water/btl*.bin` (FR et EN) avec un seul contour blanc et le tour coloré complet : `40/72 px` (taille d’origine) de 1 à 4 membres, `32/63 px` à 5 et `28/51 px` à 6. Restauration de la ligne claire en haut des barres PV/PM sur petites cartes (chiffres recadrés à `0x0660C500`), espacement des icônes de vocation (`0x027B3560`) et placement du niveau pour 1 ou 2 vocations.
+- **Icônes de vocation fidèles à l’original (PR #18)** — Restauration des nuances et du centrage des 12 icônes de vocation en couleur sur le terrain (`0x027B3900`), en combat et dans le Journal d’aventure, avec recoloration d’Armagicien, Paladin, Sage, Sommité et Ranger depuis `windata3.bncg`.
+- **Plantage meneur K.O., oublis à 6 membres et JIT ARM 64 bits (PR #17)** — Correction du plantage après victoire quand le meneur est K.O. et que le personnage 5 ou 6 suit (`ARM9 @ 0x02010848`) ; ajout de `FIELD145` (`140 o` à `0x027CCE00`) étendant la récupération PV/PM en marchant (12 compteurs), quatre conditions d’événements et l’EXP de Divination aux six membres ; correction des trois boucles `ov023` de fin de combat et de coffre ; remplacement de tous les `0xE320F000` de keystone par `mov r0, r0` (`0xE1A00000`), corrigeant les plantages sous le JIT ARM 64 bits de melonDS (Android). Merci à [@simplysanatori](https://github.com/simplysanatori) pour les PR #17 et #18 ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.12 · Version 144 · Cinq correctifs de combat pour les personnages 5 et 6 (PR #16)
 
 - **Cinq vérifications de combat (`ov000`, `ov024`, `ov025`, 140 octets en place, PR #16)** — Extension de cinq contrôles limités à `0–3` pour inclure les personnages 5 et 6 (`233` et `234`) :
@@ -286,6 +301,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 145 | Intégration des PR #17 et #18 (`@simplysanatori`) : correction du menu de combat et de `SELECT` après changement d’arme, refonte des cadres de combat (`source/battle_cards.py`, taille d’origine jusqu’à 4) et des 12 icônes de vocation en couleur, correction du plantage post-victoire meneur K.O. (`0x02010848`), récupération en marchant/événements/Divination/coffre à 6 (`FIELD145`) et remplacement des NOP `0xE320F000` par `mov r0, r0` pour le JIT ARM 64 bits. |
 | 144 | Intégration de la PR #16 (`@simplysanatori`) : correction de cinq vérifications en combat pour les personnages 5 et 6 — aggro ennemie (`ov024 @ 0x021ED110`), enregistrement arme/équipement pour les quêtes (`ov000 @ 0x021558FC`), faiblesses élémentaires (`ov024 @ 0x021FACB8`) et coût réel en PM (`ov024 @ 0x021F88A4`) en IA Tactique, et flèche d’action bleue (`ov025 @ 0x021DF87C`). |
 | 143 | Intégration de la PR #15 (`@simplysanatori`) : correction de la consommation des objets de combat, de la casse de la Bague de prière (`ARM9 @ 0x020DDB70`) et de l’affichage des équipements utilisables dans le menu Objets en combat (`ov000 @ 0x02171C14`) pour les personnages 5 et 6. |
 | 142 | Synchronisation de l’affichage des buffs en combat avec l’impact réel `ov025` (zéro spoiler), correction complète de la parité 4→6 alliés dans `ov000`/`ov024`/`ov025` (Abnégation, Coups de grâce, Contre/Déflexion, PM ≥ 255, passifs d’armes, IA Tactique) et intégration de la PR #14 (barre des noms). |
