@@ -8,7 +8,7 @@ These files preserve earlier mod logic, including Python patch writers, inline A
 
 The older files came from a sequence of incremental builds. Some need a prior build, generated headers, private manifests, local tooling or tables derived from the developer’s own game. They are not standalone commands. Launchers, machine paths, installation scripts and test environments have been omitted or adapted. For several input checks, [preimages.py](preimages.py) expects locally supplied data by SHA-256 instead of embedding bytes.
 
-To port an older edit, start with the table examples in [customize.py](../customize.py). Verify the target field in Build 144, check for later edits at the same address, then yield a tuple of file offset, length and replacement bytes. Use `--custom` and test with a separate save.
+To port an older edit, start with the table examples in [customize.py](../customize.py). Verify the target field in Build 145, check for later edits at the same address, then yield a tuple of file offset, length and replacement bytes. Use `--custom` and test with a separate save.
 
 ## Français
 
@@ -16,7 +16,7 @@ Ces fichiers conservent le code des anciennes versions du mod, dont les scripts 
 
 Les versions précédentes se construisaient les unes sur les autres. Certains fichiers dépendent d’anciennes versions, d’en-têtes générés, de rapports privés, d’outils locaux ou de tables lues dans une copie personnelle du jeu. Ils ne se lancent pas séparément. Les lanceurs, chemins personnels, scripts d’installation et environnements de test ont été retirés ou adaptés. Pour plusieurs contrôles, [preimages.py](preimages.py) attend une entrée locale identifiée par son empreinte SHA-256.
 
-Pour adapter un ancien changement, pars des exemples de [customize.py](../customize.py). Vérifie le champ dans la version 144 et cherche les modifications plus récentes à la même adresse. Renvoie ensuite un triplet avec la position dans le fichier, la longueur et les octets à écrire. Utilise `--custom` et une sauvegarde de test.
+Pour adapter un ancien changement, pars des exemples de [customize.py](../customize.py). Vérifie le champ dans la version 145 et cherche les modifications plus récentes à la même adresse. Renvoie ensuite un triplet avec la position dans le fichier, la longueur et les octets à écrire. Utilise `--custom` et une sauvegarde de test.
 
 ## Code
 
@@ -36,5 +36,5 @@ Pour adapter un ancien changement, pars des exemples de [customize.py](../custom
 | Enemies and loot · Ennemis et butin | [Theft](build_v78.py) · [Scaling](build_v112.py) · [Metals](build_v113.py) · [Drops](drops_v114.py) |
 | Offline features · Contenu hors ligne | [Reputation](reputation58.c) · [Display](repui118.c) · [Catalogue](vpc_catalogue121.py) · [Shop](vpc122.c) |
 | Exploration | [Alchemy](build_v57_release.py) · [Alchemy 136](../native/alchemy136.c) · [Scene pools & Equip 132/137](../mod.py) · [Quests](qmark117.c) · [Recipes](recipes_v117.py) · [Save anywhere](party6_save_anywhere.py) |
-| Icons and sound · Icônes et sons | [Spells](glyphs67.py) · [Abilities](build_v99.py) · [Equipment](miniatures64.c) · [Guild cues](party6_guild_audio.py) |
+| Icons and sound · Icônes et sons | [Spells](glyphs67.py) · [Abilities](build_v99.py) · [Equipment](miniatures64.c) · [Vocations 145](../mod.py) · [Guild cues](party6_guild_audio.py) |
 | Memory · Mémoire | [Runtime](party6_extended_memory.py) · [Layout checks](audit_memory_map.py) · [Relocation](build_v123.py) |

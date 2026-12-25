@@ -2743,3 +2743,84 @@ def apply144(source):
         rom.files[ov.fileID] = ov.save(compress=ov.compressed)
     rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
     rom.saveToFile(str(source))
+
+
+# Build 145. The 12x12 vocation icons, 13 of 128 bytes. Build 93 made their edges darker, and most
+# of an icon is an edge, so the Priest's lost its light blue and the sword and shield some of their
+# greys. The battle files still have a copy with the original shades, but the battle shows this one
+# as well. icons145 changes both, so they stay the same.
+ICONS145, ICON145 = 0x027B3900, 128
+# The original grey ones are still in windata3. Five are coloured from there again:
+# the Armamentalist (8), Paladin (9), Sage (10), Luminary (11) and Ranger (12). In those, 11 is
+# black, 1 dark grey, 12 grey, 9 light grey and 14 the tile.
+GREY_ICONS145 = 0x510
+GOLD145 = {11: 7, 1: 9, 12: 10, 9: 11}
+BLUE145 = {11: 3, 1: 12, 12: 13, 9: 5}
+GREY145 = {12: 4, 9: 5}
+
+
+def _colour145(job, x, y, grey):
+    if grey in (0, 14):
+        return grey and 1
+    if job == 8:    # A gold swirl and a blue one
+        return (GOLD145 if y < 6 else BLUE145)[grey]
+    if job == 9:    # A grey rim, and two blues inside
+        return 13 if grey == 12 and x < 6 else 12 if grey == 1 else 4
+    if job == 10:    # A green book with grey page edges and a brown line on the label
+        return 7 if y == 6 and 3 <= x <= 5 else GREY145.get(grey, 14)
+    if job == 12:    # A gold bow, with a grey string and arrow
+        return GREY145[grey] if grey in GREY145 and x + y < 13 else {11: 9, 1: 10, 12: 11}[grey]
+    return GOLD145[grey]
+
+
+def _icons145(battle, field, grey):
+    """The icons in a battle file, and where they are in it. The Priest, Mage and Luminary are
+    an odd number of pixels wide, so the last column of their tile goes to centre them. The Martial
+    Artist had three rows above and one below, so that one moves up. The Paladin's shield was 11
+    rows high, so one of its four straight rows goes."""
+    minstrel = field[6 * ICON145:7 * ICON145]    # The same in both
+    assert battle.count(minstrel) == 1
+    at = battle.index(minstrel) - 6 * ICON145
+    icons = bytearray(battle[at:at + len(field)])
+
+    def pixel(job, x, y, value=None):
+        i = job * ICON145 + (y // 8 * 2 + x // 8) * 32 + y % 8 * 4 + x % 8 // 2
+        old = icons[i] >> x % 2 * 4 & 15
+        if value is not None:
+            icons[i] ^= (old ^ value) << x % 2 * 4
+        return old
+
+    for job in range(8, 13):
+        for y in range(12):
+            for x in range(12):
+                i = job * ICON145 + (y // 8 * 2 + x // 8) * 32 + y % 8 * 4 + x % 8 // 2
+                pixel(job, x, y, _colour145(job, x, y, grey[i] >> x % 2 * 4 & 15))
+    for job in (2, 3, 11):
+        for y in range(12):
+            assert pixel(job, 11, y, 0) == (0 if y in (0, 11) else 1)
+        assert pixel(job, 10, 0, 0) == pixel(job, 10, 11, 0) == 1
+    for x in range(1, 11):
+        assert pixel(4, x, 2) == pixel(4, x, 11) == 1 and pixel(9, x, 5) == pixel(9, x, 6)
+        for job, first in ((4, 2), (9, 6)):
+            for y in range(first, 11):
+                pixel(job, x, y, pixel(job, x, y + 1))
+            pixel(job, x, 11, 1)
+    return at, bytes(icons)
+
+
+def icons145(source):
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9 = bytearray(rom.arm9)
+    al7, _ = _al7_file_off(arm9)
+    old = bytes(arm9[ICONS145 - AUTOLOAD7_BASE142 + al7:][:13 * ICON145])
+    grey = rom.getFileByName("data/ani/windata3.bncg")[GREY_ICONS145:][:13 * ICON145]
+    for lang in ("fr", "en"):
+        for n in range(1, 7):
+            name = f"water/btl{n}_{lang}.bin"
+            data = bytearray(rom.getFileByName(name))
+            at, icons = _icons145(bytes(data), old, grey)
+            data[at:at + len(icons)] = icons
+            rom.setFileByName(name, bytes(data))
+    _patch_buf142(arm9, AUTOLOAD7_BASE142 - al7, ICONS145, old, icons, "field icons")
+    rom.arm9 = bytes(arm9)
+    rom.saveToFile(str(source))
