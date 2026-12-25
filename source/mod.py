@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–145 edits."""
+"""Water’s Edition • native ARM modules and Build 127–146 edits."""
 from pathlib import Path
 import os
 import struct
@@ -12,6 +12,7 @@ import ndspy.rom
 from ndspy import codeCompression
 
 import battle_cards
+import battle_popup
 from formats import LANGS, SIG, Reader, archive, fetch, parts, rows, tagged, u32 as U
 
 NATIVE = Path(__file__).resolve().parent / "native"
@@ -2986,4 +2987,18 @@ def icons145(source):
             rom.setFileByName(name, bytes(data))
     _patch_buf142(arm9, AUTOLOAD7_BASE142 - al7, ICONS145, old, icons, "field icons")
     rom.arm9 = bytes(arm9)
+    rom.saveToFile(str(source))
+
+
+# Build 146: the SELECT page in battle, see battle_popup.py.
+def apply146(source, zig, work):
+    code, syms = _compile_zig137(
+        zig, work, "effects146", NATIVE / "effects146.c", "effects146_api", battle_popup.CODE,
+        battle_popup.CODE + battle_popup.GROW, 0x36343145, battle_popup.API)
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    rom.arm9 = battle_popup.resident(rom.arm9, code, asm)
+    for lang in ("fr", "en"):
+        for n in range(1, 7):
+            name = f"water/btl{n}_{lang}.bin"
+            rom.setFileByName(name, battle_popup.hook(rom.getFileByName(name), n, lang == "fr", syms, asm))
     rom.saveToFile(str(source))

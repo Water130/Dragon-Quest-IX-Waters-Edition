@@ -1,12 +1,18 @@
-# Water’s Edition · v0.11.13
+# Water’s Edition · v0.11.14
 
-[English](#english) · [Français](#français) · **Build 145** · Builds 70–145
+[English](#english) · [Français](#français) · **Build 146** · Builds 70–146
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.14 · Build 146 · Battle Menu SELECT Effects Page (PR #19)
+
+- **Integrated Battle Menu `SELECT` Page (PR #19, `source/native/effects146.c` & `source/battle_popup.py`)** — Replaces the legacy battle `SELECT` popup with a native page rendered in the game’s own font. Party battle cards stay on screen (names, vocations, and levels remain via WIN0 clipping) while the right side displays the five main stats (`Atk.`, `Def.`, `Agi.`, `Chm.`, `Mgt.`), `Tension`, and every active effect with remaining turns in small digits, cycling cleanly if effects overflow.
+- **Enemy Cards & Two-Page Support** — Switching tabs shows matching enemy cards on the battle’s wood background with official battle names (such as “Slime A”, wrapped onto two lines if long) and adds a second page (`Foes 2`) when more than six enemies are present.
+- **Single-Press Mid-Round Access & Auto-Close** — `SELECT` also opens with a single press while a round plays out (with a compact header strip), reads live Build 142 non-spoiler buff data, and automatically closes when orders resume; selective VRAM tile restoration preserves any menu tiles written while open. Compiled at `0x027D5000–0x027D8000` (keeping `autoload[7] <= 0x027D8000`) with temporary tile buffers freed at battle end. Credit to [@simplysanatori](https://github.com/simplysanatori) for PR #19! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.13 · Build 145 · Battle Frames, Weapon-Change Fix, Leader-Down Crash & Vocation Icons (PR #17 & #18)
 
@@ -107,6 +113,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 146 | Integrated PR #19 (`@simplysanatori`): turned the battle `SELECT` page into part of the battle menu in the game’s own font (`source/native/effects146.c`, `source/battle_popup.py`), keeping party cards in place with stats, Tension & small-digit turns, adding enemy cards on wood background (and `Foes 2` over six), and adding single-press mid-round open with auto-close when orders resume. |
 | 145 | Integrated PR #17 & PR #18 (`@simplysanatori`): fixed battle menu & `SELECT` after weapon changes, redrew party battle frames (`source/battle_cards.py`, original 40/72 px up to 4) & all 12 coloured vocation icons, fixed post-victory leader-down crash (`0x02010848`), extended walking recovery/events/Divination/chest messages to 6 members (`FIELD145`), and replaced `0xE320F000` NOPs with `mov r0, r0` for 64-bit ARM JIT. |
 | 144 | Integrated PR #16 (`@simplysanatori`): fixed five battle checks for characters 5 & 6 — enemy aggro (`ov024 @ 0x021ED110`), quest weapon/gear kill records (`ov000 @ 0x021558FC`), AI Tactics elemental weaknesses (`ov024 @ 0x021FACB8`) & real MP costs (`ov024 @ 0x021F88A4`), and ally-blue action arrow (`ov025 @ 0x021DF87C`). |
 | 143 | Integrated PR #15 (`@simplysanatori`): fixed battle consumable removal, Prayer ring break checks (`ARM9 @ 0x020DDB70`), and equipped usable gear in the battle Items menu (`ov000 @ 0x02171C14`) for characters 5 & 6. |
@@ -201,6 +208,12 @@ This archive describes earlier releases. See the current compatibility notes and
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
+
+### v0.11.14 · Version 146 · Page d’effets SELECT intégrée au menu de combat (PR #19)
+
+- **Page `SELECT` intégrée au menu de combat (PR #19, `source/native/effects146.c` et `source/battle_popup.py`)** — Remplace l’ancienne fenêtre `SELECT` par une page dessinée dans la police du jeu. Les cadres de l’équipe restent à l’écran (noms, vocations et niveaux préservés par découpe WIN0) tandis que la partie droite affiche les cinq statistiques (`Atq.`, `Déf.`, `Agi.`, `Chm.`, `PMg.`), la `Tension` et chaque effet actif avec les tours restants en petits chiffres, en alternant proprement si les effets dépassent une ligne.
+- **Cadres ennemis et deuxième page** — Changer d’onglet affiche des cadres ennemis assortis sur le fond bois du combat avec les vrais noms du combat (comme « Gluant A », coupés sur deux lignes si longs) et ajoute une deuxième page (`Ennemis 2`) lorsqu’il y a plus de six ennemis.
+- **Ouverture en une pression pendant le tour et fermeture auto** — `SELECT` s’ouvre aussi d’une seule pression pendant le déroulement d’un tour (avec un bandeau supérieur), reste synchronisé en direct sans spoiler via la v142 et se ferme automatiquement au retour des ordres ; la restauration sélective VRAM préserve les tuiles mises à jour entre-temps. Compilé à `0x027D5000–0x027D8000` (`autoload[7] <= 0x027D8000`) avec tampons libérés en fin de combat. Merci à [@simplysanatori](https://github.com/simplysanatori) pour la PR #19 ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.13 · Version 145 · Cadres de combat, changement d’arme, crash meneur K.O. et icônes de vocation (PR #17 & #18)
 
@@ -301,6 +314,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 146 | Intégration de la PR #19 (`@simplysanatori`) : intégration de la page `SELECT` au menu de combat dans la police du jeu (`source/native/effects146.c`, `source/battle_popup.py`), cadres d’équipe conservés avec statistiques, Tension et tours en petits chiffres, cadres ennemis sur fond bois (et `Ennemis 2` au-delà de six), ouverture en une pression pendant le tour et fermeture automatique aux ordres suivants. |
 | 145 | Intégration des PR #17 et #18 (`@simplysanatori`) : correction du menu de combat et de `SELECT` après changement d’arme, refonte des cadres de combat (`source/battle_cards.py`, taille d’origine jusqu’à 4) et des 12 icônes de vocation en couleur, correction du plantage post-victoire meneur K.O. (`0x02010848`), récupération en marchant/événements/Divination/coffre à 6 (`FIELD145`) et remplacement des NOP `0xE320F000` par `mov r0, r0` pour le JIT ARM 64 bits. |
 | 144 | Intégration de la PR #16 (`@simplysanatori`) : correction de cinq vérifications en combat pour les personnages 5 et 6 — aggro ennemie (`ov024 @ 0x021ED110`), enregistrement arme/équipement pour les quêtes (`ov000 @ 0x021558FC`), faiblesses élémentaires (`ov024 @ 0x021FACB8`) et coût réel en PM (`ov024 @ 0x021F88A4`) en IA Tactique, et flèche d’action bleue (`ov025 @ 0x021DF87C`). |
 | 143 | Intégration de la PR #15 (`@simplysanatori`) : correction de la consommation des objets de combat, de la casse de la Bague de prière (`ARM9 @ 0x020DDB70`) et de l’affichage des équipements utilisables dans le menu Objets en combat (`ov000 @ 0x02171C14`) pour les personnages 5 et 6. |
