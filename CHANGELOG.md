@@ -90,6 +90,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 144 | Fixed five battle checks that left out characters 5 and 6. Their actions can now aggro enemies, their kills count with their weapon and gear for quests, AI tactics weigh enemy weaknesses and real MP costs for them, and their action arrow is blue instead of the enemies’ red. |
 | 143 | Integrated PR #15 (`@simplysanatori`): fixed battle consumable removal, Prayer ring break checks (`ARM9 @ 0x020DDB70`), and equipped usable gear in the battle Items menu (`ov000 @ 0x02171C14`) for characters 5 & 6. |
 | 142 | Synchronised Battle Buff HUD with real `ov025` impact/action timing (zero premature spoilers), fixed all remaining 4→6 ally combat parity gaps across `ov000`/`ov024`/`ov025` (Forbearance, Co-op/regular CdG, Back Atcha OOB, MP ≥ 255, weapon/scroll passives, Tactics AI), and integrated PR #14 (top-screen name bar redraw fix). |
 | 141 | Fixed Armamentalist’s `+20%` Magical Might passive being dropped on landed 0-damage hits (#12) and integrated PR #13 (Whole Party Layout 3 showing both vocations, levels, and revocations). |
@@ -265,6 +266,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 144 | Correction de cinq vérifications en combat qui oubliaient les personnages 5 et 6. Leurs actions peuvent maintenant attirer l’aggro des ennemis, leurs victoires comptent avec leur arme et leur équipement pour les quêtes, l’IA Tactique tient compte des faiblesses ennemies et du vrai coût en PM, et leur flèche d’action est bleue au lieu du rouge des ennemis. |
 | 143 | Intégration de la PR #15 (`@simplysanatori`) : correction de la consommation des objets de combat, de la casse de la Bague de prière (`ARM9 @ 0x020DDB70`) et de l’affichage des équipements utilisables dans le menu Objets en combat (`ov000 @ 0x02171C14`) pour les personnages 5 et 6. |
 | 142 | Synchronisation de l’affichage des buffs en combat avec l’impact réel `ov025` (zéro spoiler), correction complète de la parité 4→6 alliés dans `ov000`/`ov024`/`ov025` (Abnégation, Coups de grâce, Contre/Déflexion, PM ≥ 255, passifs d’armes, IA Tactique) et intégration de la PR #14 (barre des noms). |
 | 141 | Correction du passif `+20 %` PMag de l’Armagicien perdu sur les coups touchés à 0 dégât (#12) et intégration de la PR #13 (Layout 3 « Toute l’équipe » avec les deux vocations, niveaux et réincarnations). |

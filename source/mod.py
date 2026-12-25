@@ -2685,3 +2685,62 @@ def apply143(source):
     rom.files[ov0.fileID] = ov0.save(compress=ov0.compressed)
     rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
     rom.saveToFile(str(source))
+
+
+# Build 144. Five more checks that only knew IDs 0 to 3, so characters 5 and 6
+# (IDs 233 and 234) were left out.
+# - 0x021ed110: whether a character's action can aggro the enemies. Build 142 opened
+#   the check inside 0x021eb08c, but this one comes first.
+# - 0x021facb8: AI tactics rate a spell by the enemy's weakness to its element.
+# - 0x021f88a4: AI tactics compare the caster's MP with what the spell really costs.
+#   They used the base cost, without free casting or the passive that takes 25% off.
+# - 0x021558fc: the kill record stores the weapon type and the worn gear, which the
+#   weapon and nothing equipped quests read.
+# - 0x021df87c: the arrow from the character to the target was in the enemies' red.
+AGGRO_GATE=0x021ed110     # In overlay 24
+SPELL_SCORE=0x021facb8    # In overlay 24
+SPELL_MP=0x021f88a4       # In overlay 24
+KILL_RECORD=0x021558fc    # In overlay 0
+ARROW_COLOR=0x021df87c    # In overlay 25
+
+
+def apply144(source):
+    edits=(
+        (24,AGGRO_GATE,"enemy aggro",
+            """cmp r8,#0; blt 0x021ed124; cmp r8,#3; movle r0,#1; ble 0x021ed128
+            mov r0,#0; cmp r0,#0; beq 0x021ed22c""",
+            """cmp r8,#3; bls 0x021ed130; cmp r8,#233; cmpne r8,#234; bne 0x021ed22c
+            mov r0,r0; mov r0,r0; mov r0,r0"""),
+        (24,SPELL_SCORE,"spell weakness",
+            """cmp r0,#0; blt 0x021facc8; cmp r0,#3; movle r1,#1
+            cmp r1,#0; cmpne r2,#0; beq 0x021fad0c""",
+            """cmp r2,#0; beq 0x021fad0c; cmp r0,#3; bls 0x021facd4
+            cmp r0,#233; cmpne r0,#234; bne 0x021fad0c"""),
+        (24,SPELL_MP,"spell MP cost",
+            """mov r1,#0; cmp r0,#0; blt 0x021f88b8; cmp r0,#3; movle r1,#1; cmp r1,#0""",
+            """cmp r0,#3; bls 0x021f88cc; cmp r0,#233; cmpne r0,#234; beq 0x021f88cc
+            cmp r0,r0"""),
+        (0,KILL_RECORD,"kill record",
+            """cmp r9,#0; blt 0x02155910; cmp r9,#3; movle r0,#1; ble 0x02155914
+            mov r0,#0; cmp r0,#0; beq 0x02155978""",
+            """cmp r9,#3; bls 0x0215591c; cmp r9,#233; cmpne r9,#234; bne 0x02155978
+            mov r0,r0; mov r0,r0; mov r0,r0"""),
+        (25,ARROW_COLOR,"action arrow",
+            """cmp r0,#3; movls r0,#1; movhi r0,#0; cmp r0,#0; add r0,r10,#0x76
+            beq 0x021df920""",
+            """sub r1,r0,#233; cmp r1,#1; cmphi r0,#3; add r0,r10,#0x76
+            bhi 0x021df920; mov r0,r0"""),
+    )
+    rom=ndspy.rom.NintendoDSRom.fromFile(str(source))
+    ovs=rom.loadArm9Overlays()
+    for number in (0,24,25):
+        ov=ovs[number];data=bytearray(ov.data)
+        for n,at,label,old,new in edits:
+            if n!=number: continue
+            before,after=asm(old,at),asm(new,at)
+            assert len(before)==len(after),label
+            _patch_buf142(data,ov.ramAddress,at,before,after,f"ov{n} {label}")
+        ov.data=bytes(data)
+        rom.files[ov.fileID]=ov.save(compress=ov.compressed)
+    rom.arm9OverlayTable=ndspy.code.saveOverlayTable(ovs)
+    rom.saveToFile(str(source))
