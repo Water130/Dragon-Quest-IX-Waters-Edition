@@ -1,12 +1,22 @@
-# Water’s Edition · v0.11.11
+# Water’s Edition · v0.11.12
 
-[English](#english) · [Français](#français) · **Build 143** · Builds 70–143
+[English](#english) · [Français](#français) · **Build 144** · Builds 70–144
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.12 · Build 144 · Five Battle Checks Fix for Characters 5 & 6 (PR #16)
+
+- **Five Battle Parity Checks (`ov000`, `ov024`, `ov025`, 140 bytes in-place, PR #16)** — Extended five remaining `0–3` actor-ID checks to include characters 5 and 6 (`233` and `234`):
+  - **Enemy Aggro Gate (`ov024 @ 0x021ED110`)**: allows characters 5 & 6’s actions to trigger enemy anger/aggro (opening the upstream gate before `0x021EB08C`).
+  - **Quest Kill Records (`ov000 @ 0x021558FC`)**: records weapon type and worn equipment on kills by characters 5 & 6 so weapon and “nothing equipped” quests count them.
+  - **AI Tactics Elemental Weaknesses (`ov024 @ 0x021FACB8`)**: AI tactics weigh enemy elemental weaknesses when choosing spells for characters 5 & 6.
+  - **AI Tactics Real MP Cost (`ov024 @ 0x021F88A4`)**: AI tactics check real MP cost (free casting & `-25%` MP reduction passive) instead of raw base cost.
+  - **Ally Blue Action Arrow (`ov025 @ 0x021DF87C`)**: renders characters 5 & 6’s target action arrow in ally blue instead of enemy red.
+  Credit to [@simplysanatori](https://github.com/simplysanatori) for PR #16! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.11 · Build 143 · Battle Items Fix for Characters 5 & 6 (PR #15)
 
@@ -90,6 +100,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 144 | Integrated PR #16 (`@simplysanatori`): fixed five battle checks for characters 5 & 6 — enemy aggro (`ov024 @ 0x021ED110`), quest weapon/gear kill records (`ov000 @ 0x021558FC`), AI Tactics elemental weaknesses (`ov024 @ 0x021FACB8`) & real MP costs (`ov024 @ 0x021F88A4`), and ally-blue action arrow (`ov025 @ 0x021DF87C`). |
 | 143 | Integrated PR #15 (`@simplysanatori`): fixed battle consumable removal, Prayer ring break checks (`ARM9 @ 0x020DDB70`), and equipped usable gear in the battle Items menu (`ov000 @ 0x02171C14`) for characters 5 & 6. |
 | 142 | Synchronised Battle Buff HUD with real `ov025` impact/action timing (zero premature spoilers), fixed all remaining 4→6 ally combat parity gaps across `ov000`/`ov024`/`ov025` (Forbearance, Co-op/regular CdG, Back Atcha OOB, MP ≥ 255, weapon/scroll passives, Tactics AI), and integrated PR #14 (top-screen name bar redraw fix). |
 | 141 | Fixed Armamentalist’s `+20%` Magical Might passive being dropped on landed 0-damage hits (#12) and integrated PR #13 (Whole Party Layout 3 showing both vocations, levels, and revocations). |
@@ -183,6 +194,16 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.12 · Version 144 · Cinq correctifs de combat pour les personnages 5 et 6 (PR #16)
+
+- **Cinq vérifications de combat (`ov000`, `ov024`, `ov025`, 140 octets en place, PR #16)** — Extension de cinq contrôles limités à `0–3` pour inclure les personnages 5 et 6 (`233` et `234`) :
+  - **Aggro / colère ennemie (`ov024 @ 0x021ED110`)** : les actions des personnages 5 et 6 peuvent déclencher l’aggro ennemie (porte amont devant `0x021EB08C`).
+  - **Enregistrement des K.O. pour les quêtes (`ov000 @ 0x021558FC`)** : enregistre le type d’arme et l’équipement porté lors des K.O. des personnages 5 et 6 pour les quêtes d’arme / « sans équipement ».
+  - **IA Tactique — faiblesses élémentaires (`ov024 @ 0x021FACB8`)** : l’IA Tactique pondère les sorts selon la faiblesse élémentaire de la cible pour les personnages 5 et 6.
+  - **IA Tactique — coût réel en PM (`ov024 @ 0x021F88A4`)** : l’IA Tactique vérifie le vrai coût en PM (lancement gratuit et réduction `-25 %`) au lieu du coût de base.
+  - **Flèche d’action bleue (`ov025 @ 0x021DF87C`)** : affiche la flèche d’action des personnages 5 et 6 en bleu allié au lieu du rouge ennemi.
+  Merci à [@simplysanatori](https://github.com/simplysanatori) pour la PR #16 ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.11 · Version 143 · Correctif des objets de combat pour les personnages 5 et 6 (PR #15)
 
 - **Consommables de combat et casse de la Bague de prière (`ARM9 @ 0x020DDB70`, PR #15)** — Correctif en place de 36 octets dans `0x020DDB48` acceptant les identifiants `233` et `234` (personnages 5 et 6) en plus de `0–3`, afin que les consommables utilisés en combat quittent bien leurs poches et que la **Bague de prière** équipée applique son risque normal de casse (`25 %`), tout en laissant intacts les objets clés et réutilisables (comme la **Pierre philosophale**).
@@ -265,6 +286,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 144 | Intégration de la PR #16 (`@simplysanatori`) : correction de cinq vérifications en combat pour les personnages 5 et 6 — aggro ennemie (`ov024 @ 0x021ED110`), enregistrement arme/équipement pour les quêtes (`ov000 @ 0x021558FC`), faiblesses élémentaires (`ov024 @ 0x021FACB8`) et coût réel en PM (`ov024 @ 0x021F88A4`) en IA Tactique, et flèche d’action bleue (`ov025 @ 0x021DF87C`). |
 | 143 | Intégration de la PR #15 (`@simplysanatori`) : correction de la consommation des objets de combat, de la casse de la Bague de prière (`ARM9 @ 0x020DDB70`) et de l’affichage des équipements utilisables dans le menu Objets en combat (`ov000 @ 0x02171C14`) pour les personnages 5 et 6. |
 | 142 | Synchronisation de l’affichage des buffs en combat avec l’impact réel `ov025` (zéro spoiler), correction complète de la parité 4→6 alliés dans `ov000`/`ov024`/`ov025` (Abnégation, Coups de grâce, Contre/Déflexion, PM ≥ 255, passifs d’armes, IA Tactique) et intégration de la PR #14 (barre des noms). |
 | 141 | Correction du passif `+20 %` PMag de l’Armagicien perdu sur les coups touchés à 0 dégât (#12) et intégration de la PR #13 (Layout 3 « Toute l’équipe » avec les deux vocations, niveaux et réincarnations). |

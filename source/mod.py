@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–143 edits."""
+"""Water’s Edition • native ARM modules and Build 127–144 edits."""
 from pathlib import Path
 import os
 import struct
@@ -2683,5 +2683,63 @@ def apply143(source):
     _patch_buf142(data, ov0.ramAddress, ITEM_LIST143, old_list, new_list, "ov0 worn gear in Items")
     ov0.data = bytes(data)
     rom.files[ov0.fileID] = ov0.save(compress=ov0.compressed)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    rom.saveToFile(str(source))
+
+
+# Build 144. PR #16 (@simplysanatori): Five more battle checks that only knew IDs 0 to 3,
+# so characters 5 and 6 (IDs 233 and 234) were left out (140 bytes in-place, +0 B growth):
+# - 0x021ed110 (ov024): whether a character's action can aggro enemies (gate before 0x021eb08c).
+# - 0x021facb8 (ov024): AI tactics rate a spell by the enemy's elemental weakness.
+# - 0x021f88a4 (ov024): AI tactics compare MP against real spell cost (free cast / -25% passive).
+# - 0x021558fc (ov000): kill record stores weapon type & worn gear for weapon/gear quests.
+# - 0x021df87c (ov025): action arrow uses ally blue instead of enemy red.
+AGGRO_GATE = 0x021ED110    # In overlay 24
+SPELL_SCORE = 0x021FACB8   # In overlay 24
+SPELL_MP = 0x021F88A4      # In overlay 24
+KILL_RECORD = 0x021558FC   # In overlay 0
+ARROW_COLOR = 0x021DF87C   # In overlay 25
+
+
+def apply144(source):
+    edits = (
+        (24, AGGRO_GATE, "enemy aggro",
+            """cmp r8,#0; blt 0x021ed124; cmp r8,#3; movle r0,#1; ble 0x021ed128
+            mov r0,#0; cmp r0,#0; beq 0x021ed22c""",
+            """cmp r8,#3; bls 0x021ed130; cmp r8,#233; cmpne r8,#234; bne 0x021ed22c
+            mov r0,r0; mov r0,r0; mov r0,r0"""),
+        (24, SPELL_SCORE, "spell weakness",
+            """cmp r0,#0; blt 0x021facc8; cmp r0,#3; movle r1,#1
+            cmp r1,#0; cmpne r2,#0; beq 0x021fad0c""",
+            """cmp r2,#0; beq 0x021fad0c; cmp r0,#3; bls 0x021facd4
+            cmp r0,#233; cmpne r0,#234; bne 0x021fad0c"""),
+        (24, SPELL_MP, "spell MP cost",
+            """mov r1,#0; cmp r0,#0; blt 0x021f88b8; cmp r0,#3; movle r1,#1; cmp r1,#0""",
+            """cmp r0,#3; bls 0x021f88cc; cmp r0,#233; cmpne r0,#234; beq 0x021f88cc
+            cmp r0,r0"""),
+        (0, KILL_RECORD, "kill record",
+            """cmp r9,#0; blt 0x02155910; cmp r9,#3; movle r0,#1; ble 0x02155914
+            mov r0,#0; cmp r0,#0; beq 0x02155978""",
+            """cmp r9,#3; bls 0x0215591c; cmp r9,#233; cmpne r9,#234; bne 0x02155978
+            mov r0,r0; mov r0,r0; mov r0,r0"""),
+        (25, ARROW_COLOR, "action arrow",
+            """cmp r0,#3; movls r0,#1; movhi r0,#0; cmp r0,#0; add r0,r10,#0x76
+            beq 0x021df920""",
+            """sub r1,r0,#233; cmp r1,#1; cmphi r0,#3; add r0,r10,#0x76
+            bhi 0x021df920; mov r0,r0"""),
+    )
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    ovs = rom.loadArm9Overlays()
+    for number in (0, 24, 25):
+        ov = ovs[number]
+        data = bytearray(ov.data)
+        for n, at, label, old, new in edits:
+            if n != number:
+                continue
+            before, after = asm(old, at), asm(new, at)
+            assert len(before) == len(after), label
+            _patch_buf142(data, ov.ramAddress, at, before, after, f"ov{n} {label}")
+        ov.data = bytes(data)
+        rom.files[ov.fileID] = ov.save(compress=ov.compressed)
     rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
     rom.saveToFile(str(source))
