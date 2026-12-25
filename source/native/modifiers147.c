@@ -1,0 +1,393 @@
+/* The Modifiers menu in Misc., Build 147 by @simplysanatori.
+ *
+ * .text, .more and .bss.mods stay in memory: the choices, what goes into the save, and the places in
+ * the game that ask for a choice. .page and .names are the page and only exist while overlay 2 is
+ * loaded.
+ *
+ * A choice is kept as its number XOR the number of the normal choice, so zero is always normal. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed short s16;
+#define B(p,i) (*(u8*)((u32)(p)+(i)))
+#define H(p,i) (*(s16*)((u32)(p)+(i)))
+#define W(p,i) (*(u32*)((u32)(p)+(i)))
+#define FN(n,...) ((u32(*)(__VA_ARGS__))(n))
+#define FORMAT(o,...) ((o)+((int(*)(char*,const char*,...))0x02003ce8)(o,__VA_ARGS__))
+#define WIDTH(s) ((int)FN(0x020420f8,const char*,u32)(s,0))
+#define MENU __attribute__((section(".page")))
+#define MORE __attribute__((section(".more")))
+#define PART(name) __attribute__((section(name)))
+#define USED __attribute__((used))
+
+enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
+      DIFFICULTY,ENCOUNTERS,KEEP_HP,KEEP_MP,TENSION,ROWS};
+enum {PAGES=3,PAGE=0x40,MISC=0x15,TIP=0x16,CONFIRM=1};
+
+typedef struct {u8 choices,normal;} Rule;
+static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{3,0},{2,0},{2,0},{2,0}};
+static const u8 first[PAGES+1]={0,4,7,12};
+
+__attribute__((section(".bss.mods"))) static struct {u8 choice[16],page,phase,half;} mods;
+
+/* The choices of a row. In multiplayer every row is on its normal choice. */
+static u32 multiplayer(void){return FN(0x0202b7e8,u32)(FN(0x0202ae28,void)());}
+static u32 chosen(u32 row){
+    u32 value=mods.choice[row]^rules[row].normal;
+    return value<rules[row].choices?value:rules[row].normal;
+}
+static u32 mod(u32 row){return multiplayer()?rules[row].normal:chosen(row);}
+
+/* Saving: in the 44 bytes that the save extension (DQ9W6SV1) leaves at zero behind the sixth member.
+ * The bank's own checksum covers them, and older saves have zeros there, so everything is normal.
+ * Every save clears that part first, so this runs right before the checksum. */
+enum {EXTENSION=0x7000,CHOICES=0x74b8};
+extern void transmog_load(const u8*);
+static u32 extended(const u8 *bank){
+    return (u32)bank>=0x02000000&&W(bank,EXTENSION)==0x57395144&&W(bank,EXTENSION+4)==0x31565336;
+}
+USED void save(u8 *bank){
+    if(extended(bank))for(u32 i=0;i<ROWS;i++)bank[CHOICES+i]=mods.choice[i];
+}
+USED void load(const u8 *data){
+    transmog_load(data);
+    const u8 *bank=data-0x88;
+    u32 good=extended(bank);
+    for(u32 i=0;i<ROWS;i++)mods.choice[i]=good?bank[CHOICES+i]:0;
+}
+
+/* At power on, before the title. A console's memory isn't empty then. */
+USED void clear(void){for(u32 i=0;i<ROWS;i++)mods.choice[i]=0;}
+
+/* Rewards */
+static u32 scaled(u32 value,u32 row){
+    static const u8 halves[5]={0,1,2,4,6};
+    return (value*halves[mod(row)]+1)>>1;
+}
+USED u32 battle_exp(u32 number){return scaled(FN(0x0200c630,u32)(number),EXP);}
+USED u32 battle_gold(u32 number){return scaled(FN(0x0200c630,u32)(number),GOLD);}
+/* Two rolls: a drop below 2 out of n, and one below twice the item's percentage. */
+static u32 roll(u32 value){
+    u32 chance=mod(DROP_CHANCE);
+    if(!chance||!mod(DROP_COUNT))return 0x7fff;
+    if(chance==4)return 0;
+    return chance==1?value<<1:chance==3?value>>1:value;
+}
+USED u32 drop_roll(u32 n){return roll(FN(0x02032380,u32)(n));}
+USED u32 percent_roll(u32 random,u32 n){return roll(FN(0x0207430c,u32,u32)(random,n));}
+USED u32 drop_count(void){return 1<<(mod(DROP_COUNT)-1);}
+
+/* Battle */
+USED u32 difficulty(void){
+    u32 members=B(0x023d6aa4,0),mode=mod(DIFFICULTY);
+    return mode==1?0:mode==2?3:members<3||members>6?0:members-3;
+}
+
+/* Speed. Only the party walks faster, and only while the player has control, so scenes keep their
+ * timing. Fast shows three times as many letters each time, Instant all of them. */
+static u32 member(u32 id){return id<4||id-233<2;}
+USED u32 walk(u32 distance,const u8 *who){
+    if(!member((u16)H(who,4))||!FN(0x020100cc,u32)(FN(0x0200f398,void)())||W(0x020fb3f0,0x424))return distance;
+    return distance*(2+mod(WALK_SPEED))>>1;
+}
+USED u32 letters(u32 count){
+    u32 speed=mod(TEXT_SPEED);
+    return speed==2?0x7fff:speed?count*3:count;
+}
+
+#define PRESSED(keys) FN(0x02012454,u32,u32)(0x02114e30,keys)
+/* Battle Speed: the game's own step more than once for each picture, but only while a round plays
+ * out (phase 8, noted by the battle itself in each step). No clock changes, so everything in battle
+ * gets faster together. Choosing the orders, the results and a pressed button keep the normal
+ * speed. A step takes time too, which is why 2.5x needs three and 3x four of them. */
+USED MORE void step(void *map){
+    u32 choice=mod(BATTLE_SPEED);
+    mods.half=!mods.half;
+    u32 more=choice==1?mods.half:choice?choice-1:0;
+    do{
+        mods.phase=0;
+        FN(0x0218cbd4,void*)(map);
+    }while(more--&&mods.phase==8&&!PRESSED(0xfff));
+}
+
+/* Monsters on the map: how far one sees (0 = never notices the party), and the flags of one that
+ * touches the party (1 = no battle). 8 marks the ones that belong to the story. */
+USED u32 sight(const u8 *monster){return mod(ENCOUNTERS)?0:B(monster,0x13a);}
+USED u32 touch(const u8 *monster){
+    u32 flags=B(monster,0x17d);
+    return mod(ENCOUNTERS)==2&&!(flags&8)?flags|1:flags;
+}
+
+/* HP, MP and tension of the party's six in battle */
+USED MORE u32 kept(u32 id,u32 row){return member(id)&&mod(row);}
+USED MORE u32 tense(u8 *status){
+    u32 at=(u32)status;
+    if((at-0x020f384c>=0x2590&&at-0x023de400>=0x1400)||!H(status,0)||!mod(TENSION))return 0;
+    FN(0x02088230,u8*,u32)(status,4);
+    return 1;
+}
+
+/* The page's text. The first string of a row is its name, its choices follow. */
+#define X5 "None\0" "0.5x\0" "1x\0" "2x\0" "3x\0"
+#define S5 "1x\0" "1.5x\0" "2x\0" "2.5x\0" "3x\0"
+PART(".names") static const char names_en[]=
+    "Modifiers\0" "Confirm\0" "Rewards\0" "Speed\0" "Battle\0"
+    "EXP\0" X5 "Gold\0" X5 "Item Drops (%)\0" "None\0" "0.5x\0" "1x\0" "2x\0" "Always\0"
+    "Item Drops (#)\0" "None\0" "1x\0" "2x\0" "4x\0" "8x\0"
+    "Battle Speed\0" S5 "Walking Speed\0" S5 "Message Speed\0" "Normal\0" "Fast\0" "Instant\0"
+    "Difficulty\0" "Auto\0" "Original\0" "Hard\0" "Encounters\0" "Normal\0" "No Chase\0" "Off\0"
+    "HP\0" "Normal\0" "Never Drops\0" "MP\0" "Normal\0" "Never Drops\0"
+    "Tension\0" "Normal\0" "Always High\0";
+PART(".names") static const char names_fr[]=
+    "Modificateurs\0" "Confirmer\0" "Gains\0" "Vitesse\0" "Combat\0"
+    "Exp.\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "3x\0" "Or\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "3x\0"
+    "Objets (%)\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "Tout\0"
+    "Objets (#)\0" "Rien\0" "1x\0" "2x\0" "4x\0" "8x\0"
+    "Combat\0" S5 "Marche\0" S5 "Messages\0" "Normal\0" "Rapide\0" "Direct\0"
+    "Difficult<'e>\0" "Auto\0" "Origine\0" "Difficile\0" "Rencontres\0" "Normal\0" "Calme\0" "Non\0"
+    "PV\0" "Normal\0" "Infinis\0" "PM\0" "Normal\0" "Infinis\0"
+    "Tension\0" "Normal\0" "Au max\0";
+#define REWARD(q) "Battles give no " q ".\0" "Battles give half the " q ".\0" "Battles give normal " q ".\0" \
+    "Battles give double " q ".\0" "Battles give triple " q ".\0"
+#define SPEED(q) q " at normal speed.\0" q " at 1.5x speed.\0" q " at 2x speed.\0" q " at 2.5x speed.\0" q " at 3x speed.\0"
+PART(".tips") static const char tips_en[]=
+    REWARD("EXP") REWARD("gold")
+    "Monsters never drop items.\0" "Half the chance of a drop.\0" "Normal chance of a drop.\0"
+    "Double the chance of a drop.\0" "Monsters always drop items.\0"
+    "Monsters never drop items.\0" "Each drop gives one item.\0" "Each drop gives two items.\0"
+    "Each drop gives four items.\0" "Each drop gives eight items.\0"
+    SPEED("Battles play") SPEED("You walk")
+    "Text appears at normal speed.\0" "Text appears faster.\0" "Text appears all at once.\0"
+    "Enemies get stronger with a party of four or more.\0" "Enemies keep their original stats.\0"
+    "Enemies are always as strong as for a party of six.\0"
+    "Monsters chase you as usual.\0" "Monsters never chase you.\0" "Monsters on the map don<1>t start battles.\0"
+    "HP goes down as usual.\0" "HP never goes down in battle.\0"
+    "MP goes down as usual.\0" "MP never goes down in battle.\0"
+    "Tension builds as usual.\0" "Tension is always high.\0";
+#undef REWARD
+#undef SPEED
+#define REWARD(q) "Les combats ne donnent pas " q ".\0" "Moiti<'e> moins " q ".\0" "Quantit<'e> normale " q ".\0" \
+    "Deux fois plus " q ".\0" "Trois fois plus " q ".\0"
+#define SPEED(q) q " <`a> la vitesse normale.\0" q " 1.5x plus vite.\0" q " 2x plus vite.\0" q " 2.5x plus vite.\0" q " 3x plus vite.\0"
+PART(".tips_fr") static const char tips_fr[]=
+    REWARD("d<1>exp") REWARD("d<1>or")
+    "Les monstres ne laissent jamais d<1>objets.\0" "Moiti<'e> moins de chances.\0" "Chances normales.\0"
+    "Deux fois plus de chances.\0" "Les monstres laissent toujours un objet.\0"
+    "Les monstres ne laissent jamais d<1>objets.\0" "Un objet <`a> la fois.\0" "Deux objets <`a> la fois.\0"
+    "Quatre objets <`a> la fois.\0" "Huit objets <`a> la fois.\0"
+    SPEED("Les combats se jouent") SPEED("Vous marchez")
+    "Le texte d<'e>file normalement.\0" "Le texte d<'e>file plus vite.\0" "Le texte s<1>affiche d<1>un coup.\0"
+    "Les ennemis sont plus forts d<`e>s quatre h<'e>ros.\0" "Les ennemis gardent leurs stats d<1>origine.\0"
+    "Les ennemis sont toujours aussi forts que pour six h<'e>ros.\0"
+    "Les monstres vous poursuivent.\0" "Les monstres ne vous poursuivent pas.\0"
+    "Les monstres ne lancent plus de combat.\0"
+    "Les PV baissent normalement.\0" "Les PV ne baissent jamais en combat.\0"
+    "Les PM baissent normalement.\0" "Les PM ne baissent jamais en combat.\0"
+    "La tension monte normalement.\0" "La tension est toujours haute.\0";
+PART(".names") static const char menu_tip_en[]=
+    "Allows you to change settings such as EXP, speed and difficulty.";
+PART(".names") static const char menu_tip_fr[]=
+    "Permet de r<'e>gler l<1>exp., la vitesse et la difficult<'e>.";
+#define TEXT(name) (french()?name##_fr:name##_en)
+
+MENU static u32 french(void){return FN(0x0200fb10,u32)(FN(0x0200f398,void)())==2;}
+MENU static const char *string(const char *s,u32 index){
+    while(index--)while(*s++);
+    return s;
+}
+/* A row's place in the lists: names has its name too, tips only its choices. */
+MENU static u32 place(u32 row,u32 heading){
+    u32 at=heading?2+PAGES:0;
+    for(u32 i=0;i<row;i++)at+=rules[i].choices+heading;
+    return at;
+}
+
+/* Misc.: the same list as before in a new order, with this page (9) under Transmog (8). In
+ * multiplayer 8 is the game's own entry and the list stays as it is. */
+extern void game_misc_list(void*,s16*,s16*);
+MENU USED void misc_list(void *camp,s16 *out,s16 *count){
+    static const u8 order[10]={0,1,2,3,6,8,9,4,5,7};
+    s16 list[10],n;
+    game_misc_list(camp,list,&n);
+    u32 shown=0,rows=0;
+    for(s16 i=0;i<n;i++)shown|=1<<list[i];
+    if(multiplayer())for(;rows<(u32)n;rows++)out[rows]=list[rows];
+    else{
+        shown|=1<<9;
+        for(u32 i=0;i<10;i++)if(shown>>order[i]&1)out[rows++]=order[i];
+    }
+    *count=rows;
+}
+extern const char *transmog_string(void*,u32);
+MENU USED const char *misc_string(void *messages,u32 id){
+    if(id==4010)return TEXT(names);
+    if(id==4029)return TEXT(menu_tip);
+    return transmog_string(messages,id);
+}
+/* Eight rows fit the original window, two more need three tiles. */
+MORE USED u32 misc_height(u32 rows){
+    static const u8 more[3]={0,2,3};
+    return rows<8?19-2*(8-rows):19+more[rows>10?2:rows-8];
+}
+
+/* The page is a window over Misc. and writes its descriptions into the box that Misc. has. There is
+ * no room for another box. */
+#define SOUND(n) FN(0x0205eab0,u32,u32,u32)(0x02108760,n,0)
+MENU static u32 rows_on_page(void){return first[mods.page+1]-first[mods.page];}
+MENU static void cursor(u8 *manager,u32 rows,u32 at){
+    FN(0x0205cf08,void*)(manager);
+    FN(0x0205cf14,void*)(manager);
+    for(u32 i=0;i<2;i++){
+        u8 *c=manager+(i?0x54:4);
+        FN(0x0205ba78,void*,u32,u32,u32)(c,1,rows,0);
+        FN(0x0205badc,void*,u32)(c,rows);
+        W(c,4)=1;
+    }
+    FN(0x0205bcec,void*,u32)(manager+4,at);
+    FN(0x0205bb14,void*,u32)(manager+0x54,at);
+}
+/* The middle of every choice's column, and the first line of the rows. */
+static const u8 columns[3][5]={{124,182},{106,160,215},{106,133,160,188,215}};
+enum {LEFT=8,TOP=88,WIDE=30,HIGH=12,FOOT=79};
+MENU static u32 line(void){return rows_on_page()==5?12:13;}
+MENU static u32 rows_top(void){static const u8 y[4]={36,30,23,19};return y[rows_on_page()-2];}
+
+MENU static void write_page(char *o,u32 at){
+    const char *text=TEXT(names);
+    u32 rows=rows_on_page(),y=rows_top();
+    const char *title=string(text,2+mods.page);
+    o=FORMAT(o,"<CURSOR=%d><PLTT=15><XY=12,4><N=0>%s</N>",at,string(text,0));
+    o=FORMAT(o,"<XY=%d,4>%s<PLTT=13><XY=122,4><tri-L><XY=193,4><tri-R><PLTT=15><LINE=16><LINE=%d>",
+             160-WIDTH(title)/2,title,FOOT);
+    o=FORMAT(o,"<SDRC=15,79,16,1,%d>",FOOT-16);
+    for(u32 i=0;i<rows;i++,y+=line()){
+        u32 row=first[mods.page]+i,count=rules[row].choices,now=chosen(row);
+        const char *s=string(text,place(row,1));
+        o=FORMAT(o,"<XY=12,%d><N=%d>%s</N>",y,i+1,s);
+        for(u32 k=0;k<count;k++){
+            while(*s++);
+            int x=columns[count==5?2:count-2][k]-WIDTH(s)/2;
+            if(k==now)o=FORMAT(o,"<XY=%d,%d><tri-R><PLTT=5>",x-6,y);
+            o=FORMAT(o,"<XY=%d,%d>%s<PLTT=15>",x,y,s);
+        }
+    }
+    FORMAT(o,"<XY=12,%d><N=%d>%s</N>",FOOT+4,rows+1,string(text,1));
+}
+MENU static void write_tip(char *o,u32 at){
+    u32 rows=rows_on_page(),row=first[mods.page]+at-1;
+    FORMAT(o,"%s",at-1<rows?string(TEXT(tips),place(row,0)+chosen(row)):TEXT(menu_tip));
+}
+MENU static void draw(u8 *camp,u8 *manager,u32 at){
+    char *text=(char*)W(camp,0x1bd0);
+    write_page(text,at);
+    FN(0x0205d5e0,void*,u32,char*,u32,u32)(manager,PAGE,text,0,0);
+    write_tip(text,at);
+    FN(0x0205d5e0,void*,u32,char*,u32,u32)(manager,TIP,text,0,0);
+}
+MENU static void open(u8 *camp,u8 *manager){
+    char *text=(char*)W(camp,0x1bd0);
+    FN(0x0205de34,void*,u32,u32)(manager,0,2);
+    B(manager,0xb1)=PAGE;
+    H(manager,0xa4)=LEFT/8,H(manager,0xa6)=TOP/8;       /* Place and size in tiles */
+    H(manager,0xa0)=WIDE,H(manager,0xa2)=HIGH;
+    H(manager,0xa8)=12,H(manager,0xaa)=7;               /* Where the text starts, and its lines */
+    H(manager,0xac)=10,H(manager,0xae)=13;
+    B(manager,0xb5)=1,B(manager,0xb7)=10;
+    write_page(text,1);
+    /* All windows share 0x8000 bytes of tiles and the French ones are too wide for one more. So this
+     * one starts early if it has to, in the part of Misc. that it covers. Closing draws Misc. again. */
+    u8 *misc=(u8*)FN(0x0205d82c,void*,u32)(manager,MISC);
+    u32 size=W(misc,0xa4),space=0x8000-WIDE*HIGH*32-W(misc,0xa0);
+    if(size>space)W(misc,0xa4)=space;
+    FN(0x0205d314,void*,char*,u32,u32,u32,u32,u32,u32)(manager,text,0,0,0,0,0,0);
+    W(misc,0xa4)=size;
+    FN(0x0205dec4,void*,u32,u32)(manager,TIP,0);        /* Not grey like the rest of Misc. */
+    cursor(manager,rows_on_page()+2,1);
+    draw(camp,manager,1);
+}
+/* What the stylus is on: a row and maybe one of its choices, or an arrow in the title. */
+MENU static u32 touched(u32 *row,u32 *choice,int *turn){
+    if(!B(0x02114e54,0x55))return 0;
+    int x,y;
+    FN(0x02012a94,u32,int*,int*)(0x02114e54,&x,&y);
+    x-=LEFT,y-=TOP;
+    if(y>=0&&y<16){
+        *turn=x>=114&&x<136?-1:x>=184&&x<206?1:0;
+        return *turn!=0;
+    }
+    y-=rows_top()-2;
+    if(x<0||y<0)return 0;
+    u32 rows=rows_on_page(),end=line();
+    for(*row=0;*row<rows&&(u32)y>=end;end+=line())++*row;
+    if(*row==rows)return 0;
+    *choice=chosen(first[mods.page]+*row);
+    if(x<82)return 1;
+    u32 count=rules[first[mods.page]+*row].choices;
+    const u8 *middle=columns[count==5?2:count-2];
+    for(*choice=0;*choice<count-1&&x>(middle[*choice]+middle[*choice+1])/2;)++*choice;
+    return 1;
+}
+MENU USED void page_open(u8 *camp){
+    SOUND(CONFIRM);
+    B(camp,0xf80)=W(camp,0x1bb8);
+    W(camp,0x247c)&=~4;
+    W(camp,0x1bb8)=PAGE;
+    W(camp,0x1bc0)=0;
+}
+MENU USED void page_update(u8 *camp){
+    u8 *manager=camp+0xec8;
+    u32 moved=W(camp,0x1bc8);
+    W(camp,0x1bc8)=0;
+    if(!W(camp,0x1bc0)){
+        mods.page=0;
+        open(camp,manager);
+        W(camp,0x1bc0)=1;
+        return;
+    }
+    W(camp,0x247c)|=4;
+    u32 at=FN(0x0205d7a4,void*)(manager),rows=rows_on_page(),row=at-1,choice=0;
+    int turn=0,step=0;
+    if(touched(&row,&choice,&turn)){
+        if(!turn){
+            at=row+1;
+            step=(int)(choice-chosen(first[mods.page]+row));
+            cursor(manager,rows+2,at);
+            moved=1;
+        }
+    }else{
+        step=PRESSED(0x20)?-1:PRESSED(0x10)?1:0;
+        turn=PRESSED(0x200)?-1:PRESSED(0x100)?1:0;
+        if(!at)turn=PRESSED(0x401)?1:turn?turn:step;
+    }
+    if(turn){
+        mods.page=turn>0?(mods.page==PAGES-1?0:mods.page+1):mods.page?mods.page-1:PAGES-1;
+        rows=rows_on_page();
+        if(at)at=1;
+        cursor(manager,rows+2,at);
+        SOUND(CONFIRM);
+        moved=1;
+    }else if(step&&row<rows){
+        u32 r=first[mods.page]+row,value=chosen(r)+step;
+        if(value<rules[r].choices){
+            mods.choice[r]=value^rules[r].normal;
+            SOUND(CONFIRM);
+            moved=1;
+        }
+    }
+    u32 done=at==rows+1&&(PRESSED(0x401)||FN(0x0205da48,void*,u32)(manager,PAGE));
+    if(done)SOUND(CONFIRM);
+    if(done||FN(0x02161b48,void*,u32)(camp,1)){
+        W(camp,0x247c)&=~4;
+        FN(0x02156e90,void*)(camp);
+        FN(0x02182c18,void*,u32,u32)(camp,TIP,0);
+        return;
+    }
+    if(moved)draw(camp,manager,at);
+}
+
+extern u8 __bss_start[],__bss_end[];
+USED __attribute__((section(".start"))) static const u32 header[]={
+    0x37343142,(u32)save,(u32)load,(u32)clear,(u32)step,(u32)battle_exp,(u32)battle_gold,(u32)drop_roll,(u32)percent_roll,
+    (u32)drop_count,(u32)difficulty,(u32)walk,(u32)letters,(u32)sight,(u32)touch,(u32)kept,(u32)tense,
+    (u32)misc_list,(u32)misc_string,(u32)misc_height,(u32)page_open,(u32)page_update,
+    (u32)__bss_start,(u32)__bss_end};
