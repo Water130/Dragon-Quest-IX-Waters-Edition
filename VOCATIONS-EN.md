@@ -4,7 +4,7 @@
 
 # The twelve vocations · Water’s Edition
 
-**v0.11.10 · Build 142**
+**v0.11.11 · Build 143**
 
 A character with two vocations counts as **one party member**. Only permanent members taking part in battle determine the [difficulty tier](CHANGELOG.md#enemy-balance). Story guests are excluded.
 

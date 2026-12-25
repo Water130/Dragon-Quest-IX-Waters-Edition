@@ -1,12 +1,17 @@
-# Water’s Edition · v0.11.10
+# Water’s Edition · v0.11.11
 
-[English](#english) · [Français](#français) · **Build 142** · Builds 70–142
+[English](#english) · [Français](#français) · **Build 143** · Builds 70–143
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.11 · Build 143 · Battle Items Fix for Characters 5 & 6 (PR #15)
+
+- **Battle Consumables & Prayer Ring Break (`ARM9 @ 0x020DDB70`, PR #15)** — Patched `0x020DDB48` (36 bytes in-place) to accept actor IDs `233` and `234` (characters 5 & 6) alongside `0–3`, ensuring single-use consumables leave characters 5 & 6’s pockets after battle actions and equipped **Prayer rings** roll their normal `25%` break chance while key and non-consumable items (such as **Sage’s stone**) remain intact.
+- **Equipped Usable Gear in Battle Items Menu (`ov000 @ 0x02171C14`, PR #15)** — Patched `0x02171C04` (36 bytes in-place) to read the actor ID as an unsigned byte (`and r4, r0, #255`, fixing `233 → -23`) and accept `233` and `234` alongside `0–3`, so equipped usable gear (such as **Prayer ring**) now appears in characters 5 & 6’s battle **Items** list. Credit to [@simplysanatori](https://github.com/simplysanatori) for PR #15! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.10 · Build 142 · Battle Buff HUD Sync, 6-Ally Combat Parity & Name Bar Fix
 
@@ -85,6 +90,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 143 | Integrated PR #15 (`@simplysanatori`): fixed battle consumable removal, Prayer ring break checks (`ARM9 @ 0x020DDB70`), and equipped usable gear in the battle Items menu (`ov000 @ 0x02171C14`) for characters 5 & 6. |
 | 142 | Synchronised Battle Buff HUD with real `ov025` impact/action timing (zero premature spoilers), fixed all remaining 4→6 ally combat parity gaps across `ov000`/`ov024`/`ov025` (Forbearance, Co-op/regular CdG, Back Atcha OOB, MP ≥ 255, weapon/scroll passives, Tactics AI), and integrated PR #14 (top-screen name bar redraw fix). |
 | 141 | Fixed Armamentalist’s `+20%` Magical Might passive being dropped on landed 0-damage hits (#12) and integrated PR #13 (Whole Party Layout 3 showing both vocations, levels, and revocations). |
 | 140 | Added Global Wardrobe-Based Transmog (**Misc. → Transmog** and **START** in Equip, Hide Helmet, Clear/Clear All, global 3D field/battle/menu rendering, backward-compatible save trailer). |
@@ -177,6 +183,11 @@ This archive describes earlier releases. See the current compatibility notes and
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
 
+### v0.11.11 · Version 143 · Correctif des objets de combat pour les personnages 5 et 6 (PR #15)
+
+- **Consommables de combat et casse de la Bague de prière (`ARM9 @ 0x020DDB70`, PR #15)** — Correctif en place de 36 octets dans `0x020DDB48` acceptant les identifiants `233` et `234` (personnages 5 et 6) en plus de `0–3`, afin que les consommables utilisés en combat quittent bien leurs poches et que la **Bague de prière** équipée applique son risque normal de casse (`25 %`), tout en laissant intacts les objets clés et réutilisables (comme la **Pierre philosophale**).
+- **Équipements utilisables dans le menu Objets en combat (`ov000 @ 0x02171C14`, PR #15)** — Correctif en place de 36 octets dans `0x02171C04` lisant l’identifiant d’acteur en octet non signé (`and r4, r0, #255`, corrigeant `233 → -23`) et acceptant `233` et `234` en plus de `0–3`, pour afficher les équipements utilisables équipés (comme la **Bague de prière**) dans le menu **Objets** en combat des personnages 5 et 6. Merci à [@simplysanatori](https://github.com/simplysanatori) pour la PR #15 ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.10 · Version 142 · Synchronisation des buffs en combat, parité 6 alliés et barre des noms
 
 - **Synchronisation des buffs en combat (Version 142)** — Extension d’`autoload[7]` de `+32 Kio` (`0x027B0000..0x027D5000`, `44 Kio` de réserve libre conservés) et compilation de `native/battle142.c` (`0x027CD000..0x027CF1E0`, BSS `0x027D0000..0x027D4D58`) avec redirection en place de 4 `BL` dans les 12 bundles `water/btl{1..6}_{fr,en}.bin`. Le miroir `disp_snap[16][0x80]` fige l’état de début de tour, enregistre les différences par `ResultNode` (`ov000@0x0215CCBC`) et fin d’action (`ov000@0x02157E10`) et ne les applique qu’au moment de l’impact (`ov025@0x021DAD9C`) ou du passage à l’action suivante (`ov025@0x021DEF38`), supprimant les spoilers dans les micro-icônes et l’inspecteur `SELECT`.
@@ -254,6 +265,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 143 | Intégration de la PR #15 (`@simplysanatori`) : correction de la consommation des objets de combat, de la casse de la Bague de prière (`ARM9 @ 0x020DDB70`) et de l’affichage des équipements utilisables dans le menu Objets en combat (`ov000 @ 0x02171C14`) pour les personnages 5 et 6. |
 | 142 | Synchronisation de l’affichage des buffs en combat avec l’impact réel `ov025` (zéro spoiler), correction complète de la parité 4→6 alliés dans `ov000`/`ov024`/`ov025` (Abnégation, Coups de grâce, Contre/Déflexion, PM ≥ 255, passifs d’armes, IA Tactique) et intégration de la PR #14 (barre des noms). |
 | 141 | Correction du passif `+20 %` PMag de l’Armagicien perdu sur les coups touchés à 0 dégât (#12) et intégration de la PR #13 (Layout 3 « Toute l’équipe » avec les deux vocations, niveaux et réincarnations). |
 | 140 | Ajout du Transmog global basé sur l’Armoire (**Divers → Transmog** et **START** dans Équiper, Masquer le casque, Retirer/Tout retirer, rendu 3D global, sauvegarde rétrocompatible). |

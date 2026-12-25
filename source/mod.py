@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–142 edits."""
+"""Water’s Edition • native ARM modules and Build 127–143 edits."""
 from pathlib import Path
 import os
 import struct
@@ -2633,4 +2633,55 @@ def apply142(source, zig, work):
             _patch_buf142(bdata, NOMINAL_BTL142, va, asm("bl 0x0200f398", va), asm(f"bl {syms['get_gs_for_popup']}", va), f"{bname}@{hex(BTL_GS_OFF142)}")
             rom.setFileByName(bname, bytes(bdata))
 
+    rom.saveToFile(str(source))
+
+
+# Build 143.
+# - PR #15 (@simplysanatori): Fix battle items for characters 5 & 6 (actor IDs 233 & 234):
+#   * ARM9 @ 0x020DDB70 (inside 0x020DDB48, 36 bytes in-place): accept IDs 233 and 234
+#     alongside 0..3 when removing used consumables from the character's pocket after a
+#     battle action and rolling the 25% break chance on an equipped Prayer ring. Key items
+#     and non-consumables (such as Sage's stone) remain untouched.
+#   * ov000 @ 0x02171C14 (inside 0x02171C04, 36 bytes in-place): read the actor ID as an
+#     unsigned byte (`and r4, r0, #255`) instead of signed (`233 -> -23`) and accept IDs
+#     233 and 234 alongside 0..3 so equipped usable gear (such as Prayer ring) appears in
+#     characters 5 & 6's battle Items menu.
+
+ITEM_USED143 = 0x020DDB70
+ITEM_LIST143 = 0x02171C14
+
+
+def apply143(source):
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    old_used = asm(
+        """cmp r8,#0; blt 0x020ddb84; cmp r8,#3; movle r0,#1; ble 0x020ddb88
+           mov r0,#0; cmp r0,#0; moveq r0,#0; beq 0x020ddcc0""",
+        ITEM_USED143,
+    )
+    new_used = asm(
+        """cmp r8,#3; bls 0x020ddb94; cmp r8,#233; cmpne r8,#234
+           beq 0x020ddb94; mov r0,#0; b 0x020ddcc0; mov r0,r0; mov r0,r0""",
+        ITEM_USED143,
+    )
+    arm9 = bytearray(rom.arm9)
+    _patch_buf142(arm9, 0x02000000, ITEM_USED143, old_used, new_used, "arm9 item used")
+    rom.arm9 = bytes(arm9)
+
+    ovs = rom.loadArm9Overlays()
+    ov0 = ovs[0]
+    old_list = asm(
+        """lsl r0,r0,#24; asrs r4,r0,#24; bmi 0x02171c2c; cmp r4,#3; movle r0,#1
+           ble 0x02171c30; mov r0,#0; cmp r0,#0; beq 0x02171d84""",
+        ITEM_LIST143,
+    )
+    new_list = asm(
+        """and r4,r0,#255; cmp r4,#3; bls 0x02171c38; cmp r4,#233; cmpne r4,#234
+           bne 0x02171d84; mov r0,r0; mov r0,r0; mov r0,r0""",
+        ITEM_LIST143,
+    )
+    data = bytearray(ov0.data)
+    _patch_buf142(data, ov0.ramAddress, ITEM_LIST143, old_list, new_list, "ov0 worn gear in Items")
+    ov0.data = bytes(data)
+    rom.files[ov0.fileID] = ov0.save(compress=ov0.compressed)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
     rom.saveToFile(str(source))
