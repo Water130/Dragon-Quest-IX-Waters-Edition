@@ -1,0 +1,182 @@
+"""Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself.
+
+This puts the code into the game and connects it: the row in Misc., the save, and one place in the
+game for each modifier."""
+import os
+import struct
+import subprocess
+
+# What stays in memory: the code and choices, in the last free part before Build 142's memory, and
+# the French descriptions in a gap further up.
+CODE, STATE, CODE_END = 0x027CF1E0, 0x027CFFC0, 0x027D0000
+FRENCH, FRENCH_END = 0x027B8988, 0x027B9000
+MORE, MORE_END = 0x027C1168, 0x027C1400     # And the rest of the code
+# What goes into overlay 2, the menu: the page in space that nothing there uses, and the names
+# behind its end. Overlays 0 and 3 already use that memory, it's free up to overlay 7.
+PAGE, PAGE_END = 0x02181E10, 0x02182BD0
+NAMES, NAMES_END = 0x02183E40, 0x021842A0
+API = ("save load clear step battle_exp battle_gold drop_roll percent_roll drop_count difficulty walk letters sight "
+       "touch misc_list misc_string misc_height page_open page_update").split()
+CHECKSUM = 0x023DA600                      # Of the longer save, called with its start + 0x88
+LOADER, SCALING = 0x027B0000, 0x023D2000    # Parts of the ARM9 file that go to their own address
+
+
+def _target(word, at):
+    """Where a branch at this address goes."""
+    assert word >> 25 & 7 == 5, hex(at)
+    offset = word & 0xFFFFFF
+    return at + 8 + 4 * (offset - (offset >> 23 << 24))
+
+
+def _section(arm9, base):
+    """Where the loader's part for this address starts in the file."""
+    at = arm9.find(struct.pack("<I", 0xDEC00621))
+    start, end, data = struct.unpack_from("<3I", arm9, at - 0x1C)
+    data -= 0x02000000
+    for entry in range(start - 0x02000000, end - 0x02000000, 12):
+        address, size, _ = struct.unpack_from("<3I", arm9, entry)
+        if address == base:
+            return data
+        data += size
+    raise KeyError(hex(base))
+
+
+def _build(zig, work, source, transmog, asm):
+    folder = work / "b147"
+    folder.mkdir(parents=True, exist_ok=True)
+    names = "game_misc_list transmog_load transmog_string".split()
+    known = dict(zip(names, (0, *transmog)))
+    env = dict(os.environ)
+    env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
+    env.setdefault("ZIG_LOCAL_CACHE_DIR", str(work / "zig-local"))
+
+    def run(*args):
+        subprocess.run([str(zig), *map(str, args)], check=True, env=env)
+
+    run("cc", "-target", "arm-freestanding-eabi", "-mcpu=arm946e_s", "-marm", "-Oz", "-fno-builtin",
+        "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
+        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / "modifiers.o")
+    # The original start of the game's own Misc. list goes first, so its address is known.
+    known["game_misc_list"] = CODE
+    (folder / "modifiers.ld").write_text(
+        "".join(f"{name} = {value:#x};\n" for name, value in known.items()) + f"""
+SECTIONS {{
+  . = {CODE + 8:#x}; .text : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) *(.tips) . = ALIGN(4); }}
+  . = {STATE:#x}; .bss (NOLOAD) : {{ __bss_start = .; *(.bss.mods) . = ALIGN(4); __bss_end = .; }}
+  . = {MORE:#x}; .more : {{ *(.more) . = ALIGN(4); }}
+  . = {FRENCH:#x}; .french : {{ *(.tips_fr) . = ALIGN(4); }}
+  . = {PAGE:#x}; .page : {{ *(.page) . = ALIGN(4); }}
+  . = {NAMES:#x}; .names : {{ *(.names) . = ALIGN(16); }}
+  /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}
+}}
+""", encoding="utf-8")
+    run("ld.lld", "-T", folder / "modifiers.ld", folder / "modifiers.o", "-o", folder / "modifiers.elf")
+    parts = []
+    for name in ("text", "more", "french", "page", "names"):
+        run("objcopy", "-O", "binary", f"--only-section=.{name}", folder / "modifiers.elf", folder / f"{name}.bin")
+        parts.append((folder / f"{name}.bin").read_bytes())
+    code = asm("push {r4-r11,lr}; b 0x02156084", CODE) + parts[0]
+    api = struct.unpack_from(f"<{len(API) + 3}I", parts[0])
+    assert api[0] == 0x37343142 and api[-2] == STATE and api[-1] <= CODE_END
+    return code, parts[1:], dict(zip(API, api[1:]))
+
+
+def apply(source, zig, work, mod):
+    asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
+    fight, menu, field, battle = (bytearray(ovs[number].data) for number in (0, 2, 17, 23))
+    resident, scaling = (base - _section(arm9, base) for base in (LOADER, SCALING))
+    word = lambda at: struct.unpack_from("<I", arm9, at - (resident if at >= LOADER else 0x02000000))[0]
+
+    def patch(where, at, old, new):
+        """Same number of instructions in and out, and the old ones have to be there."""
+        data, base = {"arm9": (arm9, 0x02000000), "resident": (arm9, resident), "scaling": (arm9, scaling),
+                      "fight": (fight, ovs[0].ramAddress), "menu": (menu, ovs[2].ramAddress),
+                      "field": (field, ovs[17].ramAddress), "battle": (battle, ovs[23].ramAddress)}[where]
+        old, new = asm(old, at), asm(new, at)
+        assert len(old) == len(new), hex(at)
+        mod._patch_buf142(data, base, at, old, new, f"{where} modifiers")
+
+    # Transmog's two functions, found through the calls of Build 140.
+    load_at, name_at = _target(word(0x020A95B4), 0x020A95B4) + 16, 0x0215F5E0
+    transmog = (_target(word(load_at), load_at),
+                _target(struct.unpack_from("<I", menu, name_at - ovs[2].ramAddress)[0], name_at))
+    code, (more, french, page, names), to = _build(zig, work, mod.NATIVE / "modifiers147.c", transmog, asm)
+
+    # Small steps between the game's registers and the code above.
+    stubs = {}
+
+    def stub(name, source):
+        nonlocal code
+        stubs[name] = CODE + len(code)
+        code += asm(source, stubs[name])
+
+    stub("page", f"ldr r2,[r0,#0xbb8]; cmp r2,#0x40; bxne lr; mov r0,r5; bl {to['page_update']}; b 0x02155c84")
+    stub("select", f"cmp r0,#9; beq pick; cmp r0,#8; bx lr; pick: mov r0,r8; bl {to['page_open']}; b 0x0216659c")
+    stub("height", f"push {{r2,r3,lr}}; ldrsh r0,[sp,#12]; bl {to['misc_height']}; mov r1,r0; ldrsb r0,[r6,#3]; pop {{r2,r3,pc}}")
+    stub("count", f"push {{r0,r1,r3,r12,lr}}; bl {to['drop_count']}; mov r2,r0; pop {{r0,r1,r3,r12,pc}}")
+    stub("difficulty", f"push {{r1-r3,r12,lr}}; bl {to['difficulty']}; pop {{r1-r3,r12,pc}}")
+    stub("save", f"push {{r0,r1,lr}}; sub r0,r0,#0x88; bl {to['save']}; pop {{r0,r1,lr}}; b {CHECKSUM}")
+    stub("clear", f"push {{r0,lr}}; bl {to['clear']}; pop {{r0,lr}}; b 0x0208661c")
+    stub("walk", f"push {{r1-r3,r12,lr}}; mul r0,r4,r5; mov r1,r8; bl {to['walk']}; pop {{r1-r3,r12,pc}}")
+    stub("letters", f"push {{r1-r3,r12,lr}}; mov r0,r9; bl {to['letters']}; mov r9,r0; add r0,r10,#0x5b; pop {{r1-r3,r12,pc}}")
+    # The battle notes which phase it's in.
+    stub("phase", f"ldr r0,[r7,#0xea8]; push {{r1,lr}}; ldr r1,phase; strb r0,[r1]; pop {{r1,pc}}; phase: .word {STATE + 17:#x}")
+    stub("sight", f"push {{r1-r3,r12,lr}}; mov r0,r5; bl {to['sight']}; pop {{r1-r3,r12,pc}}")
+    stub("touch", f"push {{r1-r3,r12,lr}}; mov r0,r9; bl {to['touch']}; pop {{r1-r3,r12,pc}}")
+    for start, data, end in ((CODE, code, STATE), (MORE, more, MORE_END), (FRENCH, french, FRENCH_END), (PAGE, page, PAGE_END),
+                             (NAMES, names, NAMES_END)):
+        assert start + len(data) <= end, f"{start:#x}: {len(data)} bytes"
+    mod._patch_buf142(arm9, resident, CODE, bytes(CODE_END - CODE), code.ljust(CODE_END - CODE, b"\0"), "modifiers")
+    mod._patch_buf142(arm9, resident, MORE, bytes(len(more)), more, "more modifiers")
+    mod._patch_buf142(arm9, resident, FRENCH, bytes(len(french)), french, "modifiers in French")
+    mod._patch_buf142(menu, ovs[2].ramAddress, PAGE, bytes(len(page)), page, "modifiers page")
+    assert ovs[2].ramAddress + len(menu) == NAMES and not ovs[2].bssSize
+    menu += names
+
+    # The page and its row in Misc. The list has ten rows now, two bytes more than its readers left
+    # room for on the stack.
+    patch("menu", 0x02155C34, "ldr r2,[r0,#0xbb8]", f"bl {stubs['page']}")
+    patch("menu", 0x02156080, "push {r4-r11,lr}", f"b {to['misc_list']}")
+    patch("menu", 0x02166344, "cmp r0,#8", f"bl {stubs['select']}")
+    for at in (name_at, 0x0215F68C):
+        patch("menu", at, f"bl {transmog[1]}", f"bl {to['misc_string']}")
+    for start, end, size in ((0x0215F4EC, 0x0215F63C, 0x1C), (0x0215F648, 0x0215F69C, 0x14),
+                             (0x0215BE04, 0x0215BF28, 0x14), (0x02161CF4, 0x021622E4, 0x14),
+                             (0x0216616C, 0x0216659C, 0x14)):
+        patch("menu", start, f"sub sp,sp,#{size}", f"sub sp,sp,#{size + 4}")
+        patch("menu", end, f"add sp,sp,#{size}", f"add sp,sp,#{size + 4}")
+    patch("menu", 0x0215BEBC, "cmp r5,#0; ldrsb r1,[r6,#4]; ldrsb r0,[r6,#3]; movlt r5,#0; sub r1,r1,r5",
+          f"bl {stubs['height']}; mov r0,r0; mov r0,r0; mov r0,r0; mov r0,r0")
+
+    # The save
+    patch("arm9", 0x020AACD4, f"bl {CHECKSUM}", f"bl {stubs['save']}")
+    patch("resident", load_at, f"bl {transmog[0]}", f"bl {to['load']}")
+
+    patch("arm9", 0x02000EA4, "bl 0x0208661c", f"bl {stubs['clear']}")
+
+    # The modifiers
+    patch("battle", 0x021EE078, "bl 0x0200c630", f"bl {to['battle_exp']}")
+    patch("battle", 0x021EE0A0, "bl 0x0200c630", f"bl {to['battle_gold']}")
+    patch("battle", 0x021F4A04, "bl 0x02032380", f"bl {to['drop_roll']}")
+    patch("battle", 0x021F4ACC, "bl 0x02032380", f"bl {to['drop_roll']}")
+    patch("battle", 0x021F47E8, "bl 0x0207430c", f"bl {to['percent_roll']}")
+    patch("battle", 0x021EEDE0, "mov r2,#1", f"bl {stubs['count']}")
+    patch("battle", 0x021EEDE8, "mov r3,r2", "mov r3,#1")
+    patch("battle", 0x021EEE44, "mov r2,#1", f"bl {stubs['count']}")
+    patch("scaling", 0x023D2004, "ldr r0,[pc,#16]", f"b {stubs['difficulty']}")
+
+    patch("arm9", 0x02033628, "mul r0,r4,r5", f"bl {stubs['walk']}")
+    patch("arm9", 0x02065D34, "add r0,r10,#0x5b", f"bl {stubs['letters']}")
+    patch("arm9", 0x02079114, "ldrb r0,[r5,#0x13a]", f"bl {stubs['sight']}")
+    patch("field", 0x02196778, "ldrb r0,[r9,#0x17d]", f"bl {stubs['touch']}")
+    patch("field", 0x0218C6C4, "bl 0x0218cbd4", f"bl {to['step']}")
+    patch("fight", 0x021606D0, "ldr r0,[r7,#0xea8]", f"bl {stubs['phase']}")
+
+    for number, data in ((0, fight), (2, menu), (17, field), (23, battle)):
+        ovs[number].data = bytes(data)
+        rom.files[ovs[number].fileID] = ovs[number].save(compress=ovs[number].compressed)
+    rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
+    rom.arm9 = bytes(arm9)
+    rom.saveToFile(str(source))
+    return [len(x) for x in (code, more, french, page, names)]

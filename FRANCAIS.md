@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.14">v0.11.14 · Build 146</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.15">v0.11.15 · Build 147</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.14/Waters-Edition-Setup-v0.11.14.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.15/Waters-Edition-Setup-v0.11.15.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,13 +13,13 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.14/Waters-Edition-Setup-v0.11.14.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.15/Waters-Edition-Setup-v0.11.15.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
-**Nouveauté de la v146 · Page d’effets `SELECT` intégrée au menu de combat (PR #19).** Remplace l’ancienne fenêtre `SELECT` par une page dessinée dans la police du jeu par-dessus les cadres de l’équipe, avec les cinq statistiques, la Tension, tous les effets et leurs tours en petits chiffres, des cadres ennemis sur fond bois (et une 2ᵉ page au-delà de six), ainsi qu’une ouverture en une pression pendant le tour avec fermeture automatique aux ordres suivants. Vérifié sur **DeSmuME et melonDS 1.1**. [Voir les changements →](CHANGELOG.md#français)
+**Nouveauté de la v147 · Menu Modificateurs optionnel dans `Divers` (PR #21).** Ajoute sous Transmog une page optionnelle (sur Normal par défaut) dans les fenêtres et la police du jeu pour régler les Gains (Exp., Or, Objets %/#), la Vitesse (Combat 1x–3x compatible avec `SELECT`/synchro buffs, Marche, Messages) et le Combat (Difficulté Auto/Origine/Difficile, Rencontres), sauvegardée dans `DQ9W6SV1` et désactivée en multijoueur. Vérifié sur **DeSmuME et melonDS 1.1**. [Voir les changements →](CHANGELOG.md#français)
 
 **Tu as déjà une partie en cours ?** Sauvegarde en jeu, ferme l’émulateur et conserve une copie du journal. Relance l’assistant avec ton jeu européen d’origine, importe la copie de ta sauvegarde et extrais le nouveau ZIP dans un dossier séparé. Lance `Water.nds` et choisis *Continuer*. Évite les anciens états instantanés de l’émulateur.
 
-[Voir tous les changements de la v70 à la v146 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v147 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -31,7 +31,7 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 146](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 147](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage

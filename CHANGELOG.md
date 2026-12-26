@@ -1,12 +1,20 @@
-# Water’s Edition · v0.11.14
+# Water’s Edition · v0.11.15
 
-[English](#english) · [Français](#français) · **Build 146** · Builds 70–146
+[English](#english) · [Français](#français) · **Build 147** · Builds 70–147
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.15 · Build 147 · Optional Modifiers Menu in Misc. (PR #21)
+
+- **Modifiers Menu in `Misc.` (PR #21 / Issue #20, `source/native/modifiers147.c` & `source/modifiers.py`)** — Adds an optional Modifiers page under Transmog in `Misc.`, rendered in the game’s own windows and font in English and French, with every row defaulting to Normal:
+  - **Rewards**: EXP (`None`–`3x`), Gold (`None`–`3x`), Item Drops % (`None`–`Always`), Item Drops # (`None`, `1x`–`8x`).
+  - **Speed**: Battle Speed (`1x`–`3x`, stepping battle phase 8 natively with zero clock/buff-sync/`SELECT` drift and instant button bailout), Walking Speed (`1x`–`3x`, player-controlled party outside cutscenes), Message Speed (`Normal` = Water’s Edition speed, `Fast`, `Instant`).
+  - **Battle**: Difficulty (`Auto` = Build 129 scaling, `Original`, `Hard` = 6-member scaling), Encounters (`Normal`, `No Chase`, `Off` preserving story monsters).
+- **Backward-Compatible Save & Clean Memory Footprint** — Persists all 9 choices XOR-encoded (`0 = Normal`) inside unused `DQ9W6SV1` tail bytes `0x74B8–0x74C0` (covered by the bank CRC-32, disjoint from Transmog at `0x74E4`), hides the entry and forces Normal in multiplayer, and fits entirely in existing free gaps (`autoload[7]` stays at `0x027D8000`) plus `ov002` below `ov007`. Credit to [@simplysanatori](https://github.com/simplysanatori) for PR #21! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.14 · Build 146 · Battle Menu SELECT Effects Page (PR #19)
 
@@ -113,6 +121,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 147 | Integrated PR #21 (`@simplysanatori`): added optional, defaults-to-Normal Modifiers menu under Transmog in `Misc.` (`source/native/modifiers147.c`, `source/modifiers.py`) for Rewards (EXP/Gold/Drops %/#), Speed (Battle 1x–3x, Walking, Messages), and Battle (Difficulty Auto/Original/Hard, Encounters), persisted in `DQ9W6SV1` `0x74B8–0x74C0`, hidden/normal in multiplayer, zero `autoload[7]` growth. |
 | 146 | Integrated PR #19 (`@simplysanatori`): turned the battle `SELECT` page into part of the battle menu in the game’s own font (`source/native/effects146.c`, `source/battle_popup.py`), keeping party cards in place with stats, Tension & small-digit turns, adding enemy cards on wood background (and `Foes 2` over six), and adding single-press mid-round open with auto-close when orders resume. |
 | 145 | Integrated PR #17 & PR #18 (`@simplysanatori`): fixed battle menu & `SELECT` after weapon changes, redrew party battle frames (`source/battle_cards.py`, original 40/72 px up to 4) & all 12 coloured vocation icons, fixed post-victory leader-down crash (`0x02010848`), extended walking recovery/events/Divination/chest messages to 6 members (`FIELD145`), and replaced `0xE320F000` NOPs with `mov r0, r0` for 64-bit ARM JIT. |
 | 144 | Integrated PR #16 (`@simplysanatori`): fixed five battle checks for characters 5 & 6 — enemy aggro (`ov024 @ 0x021ED110`), quest weapon/gear kill records (`ov000 @ 0x021558FC`), AI Tactics elemental weaknesses (`ov024 @ 0x021FACB8`) & real MP costs (`ov024 @ 0x021F88A4`), and ally-blue action arrow (`ov025 @ 0x021DF87C`). |
@@ -208,6 +217,14 @@ This archive describes earlier releases. See the current compatibility notes and
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
+
+### v0.11.15 · Version 147 · Menu Modificateurs optionnel dans Divers (PR #21)
+
+- **Menu Modificateurs dans `Divers` (PR #21 / Issue #20, `source/native/modifiers147.c` et `source/modifiers.py`)** — Ajoute sous Transmog dans `Divers` une page Modificateurs optionnelle dans les fenêtres et la police du jeu (FR & EN), avec toutes les lignes sur Normal par défaut :
+  - **Gains** : Exp. (`Rien`–`3x`), Or (`Rien`–`3x`), Objets % (`Rien`–`Tout`), Objets # (`Rien`, `1x`–`8x`).
+  - **Vitesse** : Combat (`1x`–`3x`, en exécutant la phase 8 nativement sans dérégler les horloges, `v134`/`v142` ni `SELECT`, avec arrêt immédiat si un bouton est pressé), Marche (`1x`–`3x`, hors cinématiques sous contrôle du joueur), Messages (`Normal` = vitesse Water’s Edition, `Rapide`, `Direct`).
+  - **Combat** : Difficulté (`Auto` = équilibrage v129, `Origine`, `Difficile` = niveau 6 membres), Rencontres (`Normal`, `Calme`, `Non` en préservant les monstres d’histoire).
+- **Sauvegarde rétrocompatible et empreinte mémoire propre** — Enregistre les 9 choix (`0 = Normal`) dans les octets libres `0x74B8–0x74C0` de `DQ9W6SV1` (couverts par le CRC-32 existant, séparés de Transmog en `0x74E4`), masque l’entrée et force Normal en multijoueur, et se loge dans les espaces libres existants (`autoload[7]` inchangé à `0x027D8000`) ainsi que `ov002` avant `ov007`. Merci à [@simplysanatori](https://github.com/simplysanatori) pour la PR #21 ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.14 · Version 146 · Page d’effets SELECT intégrée au menu de combat (PR #19)
 
@@ -314,6 +331,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 147 | Intégration de la PR #21 (`@simplysanatori`) : ajout du menu optionnel Modificateurs (Normal par défaut) sous Transmog dans `Divers` (`source/native/modifiers147.c`, `source/modifiers.py`) pour les Gains (Exp./Or/Objets %/#), la Vitesse (Combat 1x–3x, Marche, Messages) et le Combat (Difficulté Auto/Origine/Difficile, Rencontres), sauvegardé dans `DQ9W6SV1` `0x74B8–0x74C0`, masqué/normal en multijoueur, sans agrandir `autoload[7]`. |
 | 146 | Intégration de la PR #19 (`@simplysanatori`) : intégration de la page `SELECT` au menu de combat dans la police du jeu (`source/native/effects146.c`, `source/battle_popup.py`), cadres d’équipe conservés avec statistiques, Tension et tours en petits chiffres, cadres ennemis sur fond bois (et `Ennemis 2` au-delà de six), ouverture en une pression pendant le tour et fermeture automatique aux ordres suivants. |
 | 145 | Intégration des PR #17 et #18 (`@simplysanatori`) : correction du menu de combat et de `SELECT` après changement d’arme, refonte des cadres de combat (`source/battle_cards.py`, taille d’origine jusqu’à 4) et des 12 icônes de vocation en couleur, correction du plantage post-victoire meneur K.O. (`0x02010848`), récupération en marchant/événements/Divination/coffre à 6 (`FIELD145`) et remplacement des NOP `0xE320F000` par `mov r0, r0` pour le JIT ARM 64 bits. |
 | 144 | Intégration de la PR #16 (`@simplysanatori`) : correction de cinq vérifications en combat pour les personnages 5 et 6 — aggro ennemie (`ov024 @ 0x021ED110`), enregistrement arme/équipement pour les quêtes (`ov000 @ 0x021558FC`), faiblesses élémentaires (`ov024 @ 0x021FACB8`) et coût réel en PM (`ov024 @ 0x021F88A4`) en IA Tactique, et flèche d’action bleue (`ov025 @ 0x021DF87C`). |
