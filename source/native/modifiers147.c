@@ -21,12 +21,12 @@ typedef signed short s16;
 #define USED __attribute__((used))
 
 enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
-      DIFFICULTY,ENCOUNTERS,KEEP_HP,KEEP_MP,TENSION,ROWS};
+      DIFFICULTY,ENCOUNTERS,ROWS};
 enum {PAGES=3,PAGE=0x40,MISC=0x15,TIP=0x16,CONFIRM=1};
 
 typedef struct {u8 choices,normal;} Rule;
-static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{3,0},{2,0},{2,0},{2,0}};
-static const u8 first[PAGES+1]={0,4,7,12};
+static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{3,0}};
+static const u8 first[PAGES+1]={0,4,7,9};
 
 __attribute__((section(".bss.mods"))) static struct {u8 choice[16],page,phase,half;} mods;
 
@@ -118,15 +118,6 @@ USED u32 touch(const u8 *monster){
     return mod(ENCOUNTERS)==2&&!(flags&8)?flags|1:flags;
 }
 
-/* HP, MP and tension of the party's six in battle */
-USED MORE u32 kept(u32 id,u32 row){return member(id)&&mod(row);}
-USED MORE u32 tense(u8 *status){
-    u32 at=(u32)status;
-    if((at-0x020f384c>=0x2590&&at-0x023de400>=0x1400)||!H(status,0)||!mod(TENSION))return 0;
-    FN(0x02088230,u8*,u32)(status,4);
-    return 1;
-}
-
 /* The page's text. The first string of a row is its name, its choices follow. */
 #define X5 "None\0" "0.5x\0" "1x\0" "2x\0" "3x\0"
 #define S5 "1x\0" "1.5x\0" "2x\0" "2.5x\0" "3x\0"
@@ -135,18 +126,14 @@ PART(".names") static const char names_en[]=
     "EXP\0" X5 "Gold\0" X5 "Item Drops (%)\0" "None\0" "0.5x\0" "1x\0" "2x\0" "Always\0"
     "Item Drops (#)\0" "None\0" "1x\0" "2x\0" "4x\0" "8x\0"
     "Battle Speed\0" S5 "Walking Speed\0" S5 "Message Speed\0" "Normal\0" "Fast\0" "Instant\0"
-    "Difficulty\0" "Auto\0" "Original\0" "Hard\0" "Encounters\0" "Normal\0" "No Chase\0" "Off\0"
-    "HP\0" "Normal\0" "Never Drops\0" "MP\0" "Normal\0" "Never Drops\0"
-    "Tension\0" "Normal\0" "Always High\0";
+    "Difficulty\0" "Auto\0" "Original\0" "Hard\0" "Encounters\0" "Normal\0" "No Chase\0" "Off\0";
 PART(".names") static const char names_fr[]=
     "Modificateurs\0" "Confirmer\0" "Gains\0" "Vitesse\0" "Combat\0"
     "Exp.\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "3x\0" "Or\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "3x\0"
     "Objets (%)\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "Tout\0"
     "Objets (#)\0" "Rien\0" "1x\0" "2x\0" "4x\0" "8x\0"
     "Combat\0" S5 "Marche\0" S5 "Messages\0" "Normal\0" "Rapide\0" "Direct\0"
-    "Difficult<'e>\0" "Auto\0" "Origine\0" "Difficile\0" "Rencontres\0" "Normal\0" "Calme\0" "Non\0"
-    "PV\0" "Normal\0" "Infinis\0" "PM\0" "Normal\0" "Infinis\0"
-    "Tension\0" "Normal\0" "Au max\0";
+    "Difficult<'e>\0" "Auto\0" "Origine\0" "Difficile\0" "Rencontres\0" "Normal\0" "Calme\0" "Non\0";
 #define REWARD(q) "Battles give no " q ".\0" "Battles give half the " q ".\0" "Battles give normal " q ".\0" \
     "Battles give double " q ".\0" "Battles give triple " q ".\0"
 #define SPEED(q) q " at normal speed.\0" q " at 1.5x speed.\0" q " at 2x speed.\0" q " at 2.5x speed.\0" q " at 3x speed.\0"
@@ -160,10 +147,7 @@ PART(".tips") static const char tips_en[]=
     "Text appears at normal speed.\0" "Text appears faster.\0" "Text appears all at once.\0"
     "Enemies get stronger with a party of four or more.\0" "Enemies keep their original stats.\0"
     "Enemies are always as strong as for a party of six.\0"
-    "Monsters chase you as usual.\0" "Monsters never chase you.\0" "Monsters on the map don<1>t start battles.\0"
-    "HP goes down as usual.\0" "HP never goes down in battle.\0"
-    "MP goes down as usual.\0" "MP never goes down in battle.\0"
-    "Tension builds as usual.\0" "Tension is always high.\0";
+    "Monsters chase you as usual.\0" "Monsters never chase you.\0" "Monsters on the map don<1>t start battles.\0";
 #undef REWARD
 #undef SPEED
 #define REWARD(q) "Les combats ne donnent pas " q ".\0" "Moiti<'e> moins " q ".\0" "Quantit<'e> normale " q ".\0" \
@@ -180,10 +164,7 @@ PART(".tips_fr") static const char tips_fr[]=
     "Les ennemis sont plus forts d<`e>s quatre h<'e>ros.\0" "Les ennemis gardent leurs stats d<1>origine.\0"
     "Les ennemis sont toujours aussi forts que pour six h<'e>ros.\0"
     "Les monstres vous poursuivent.\0" "Les monstres ne vous poursuivent pas.\0"
-    "Les monstres ne lancent plus de combat.\0"
-    "Les PV baissent normalement.\0" "Les PV ne baissent jamais en combat.\0"
-    "Les PM baissent normalement.\0" "Les PM ne baissent jamais en combat.\0"
-    "La tension monte normalement.\0" "La tension est toujours haute.\0";
+    "Les monstres ne lancent plus de combat.\0";
 PART(".names") static const char menu_tip_en[]=
     "Allows you to change settings such as EXP, speed and difficulty.";
 PART(".names") static const char menu_tip_fr[]=
@@ -388,6 +369,6 @@ MENU USED void page_update(u8 *camp){
 extern u8 __bss_start[],__bss_end[];
 USED __attribute__((section(".start"))) static const u32 header[]={
     0x37343142,(u32)save,(u32)load,(u32)clear,(u32)step,(u32)battle_exp,(u32)battle_gold,(u32)drop_roll,(u32)percent_roll,
-    (u32)drop_count,(u32)difficulty,(u32)walk,(u32)letters,(u32)sight,(u32)touch,(u32)kept,(u32)tense,
+    (u32)drop_count,(u32)difficulty,(u32)walk,(u32)letters,(u32)sight,(u32)touch,
     (u32)misc_list,(u32)misc_string,(u32)misc_height,(u32)page_open,(u32)page_update,
     (u32)__bss_start,(u32)__bss_end};

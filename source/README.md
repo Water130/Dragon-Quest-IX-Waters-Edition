@@ -23,8 +23,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 147 game | `860b393a017aa04957cb6c4ad48b63d741998a9d3d3d7c0bcf4f7237e9eb1a60` |
-| Build 147 patch | `a344f01b8473e9ab5c2bc78b3bc47ba0ce670bb50aea978cf0fac392b8094831` |
+| Build 147 game | `7850008df8a752193c91334709583d1ad2047cdab5eeffb0e136649d35185306` |
+| Build 147 patch | `c2027b05daf21d137c8a00f22d166585d5cc0c03404deda5f19bd6419ad6156e` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 

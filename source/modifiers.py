@@ -16,7 +16,7 @@ MORE, MORE_END = 0x027C1168, 0x027C1400     # And the rest of the code
 PAGE, PAGE_END = 0x02181E10, 0x02182BD0
 NAMES, NAMES_END = 0x02183E40, 0x021842A0
 API = ("save load clear step battle_exp battle_gold drop_roll percent_roll drop_count difficulty walk letters sight "
-       "touch kept tense misc_list misc_string misc_height page_open page_update").split()
+       "touch misc_list misc_string misc_height page_open page_update").split()
 CHECKSUM = 0x023DA600                      # Of the longer save, called with its start + 0x88
 LOADER, SCALING = 0x027B0000, 0x023D2000    # Parts of the ARM9 file that go to their own address
 
@@ -124,15 +124,6 @@ def apply(source, zig, work, mod):
     stub("phase", f"ldr r0,[r7,#0xea8]; push {{r1,lr}}; ldr r1,phase; strb r0,[r1]; pop {{r1,pc}}; phase: .word {STATE + 17:#x}")
     stub("sight", f"push {{r1-r3,r12,lr}}; mov r0,r5; bl {to['sight']}; pop {{r1-r3,r12,pc}}")
     stub("touch", f"push {{r1-r3,r12,lr}}; mov r0,r9; bl {to['touch']}; pop {{r1-r3,r12,pc}}")
-    # What HP or MP is left: the same number when the row says so, and healing always counts.
-    for name, who, row, left, now, loss in (("hp", "r8", 9, "r4", "r0", "r7"), ("mp", "r5", 10, "r1", "r0", "r4")):
-        stub(name, f"cmp {loss},#0; suble {left},{now},{loss}; bxle lr; push {{r0-r3,r12,lr}}; mov r0,{who}; "
-                   f"mov r1,#{row}; bl {to['kept']}; cmp r0,#0; pop {{r0-r3,r12,lr}}; movne {left},{now}; "
-                   f"subeq {left},{now},{loss}; bx lr")
-    stub("start", f"str r0,[r6,#0x14]; push {{r0-r3,r12,lr}}; mov r0,r6; bl {to['tense']}; pop {{r0-r3,r12,lr}}; "
-                  f"ldr r0,[r6,#0x14]; bx lr")
-    stub("round", f"ldr r0,[r10,#0x138]; push {{r0-r3,r12,lr}}; bl {to['tense']}; pop {{r0-r3,r12,pc}}")
-    stub("calm", f"push {{r0,lr}}; bl {to['tense']}; cmp r0,#0; pop {{r0,lr}}; bxne lr; ldr r2,[r0,#0x14]; b 0x02088248")
     for start, data, end in ((CODE, code, STATE), (MORE, more, MORE_END), (FRENCH, french, FRENCH_END), (PAGE, page, PAGE_END),
                              (NAMES, names, NAMES_END)):
         assert start + len(data) <= end, f"{start:#x}: {len(data)} bytes"
@@ -181,12 +172,6 @@ def apply(source, zig, work, mod):
     patch("field", 0x02196778, "ldrb r0,[r9,#0x17d]", f"bl {stubs['touch']}")
     patch("field", 0x0218C6C4, "bl 0x0218cbd4", f"bl {to['step']}")
     patch("fight", 0x021606D0, "ldr r0,[r7,#0xea8]", f"bl {stubs['phase']}")
-    patch("fight", 0x0215A040, "sub r4,r0,r7", f"bl {stubs['hp']}")
-    patch("fight", 0x0215A150, "sub r1,r0,r4", f"bl {stubs['mp']}")
-    # Tension: full when a battle starts and after each round, and still full after a move that uses it up
-    patch("arm9", 0x020893D4, "str r0,[r6,#0x14]", f"bl {stubs['start']}")
-    patch("fight", 0x0215E7C4, "ldr r0,[r10,#0x138]", f"bl {stubs['round']}")
-    patch("arm9", 0x02088244, "ldr r2,[r0,#0x14]", f"b {stubs['calm']}")
 
     for number, data in ((0, fight), (2, menu), (17, field), (23, battle)):
         ovs[number].data = bytes(data)
