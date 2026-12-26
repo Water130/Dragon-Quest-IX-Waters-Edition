@@ -78,6 +78,9 @@ KEEP u32 progress110(Gauge*g,u32 animate){
  * twenty pixels tall. Reserve the complete bonus column from the start
  * so no names, bars or native EXP strings move during the presentation. */
 #include "badges110.h"
+#if BUILD >= 149    /* Thumb, to make room */
+#pragma clang attribute push(__attribute__((target("thumb"))), apply_to = function)
+#endif
 // Six scanlines per glyph. The ten digit shapes match the native EXP
 // amount, including the flat 4 and the asymmetric 1.
 static const u32 font[]={
@@ -111,7 +114,11 @@ static void number(u8*base,u32 pitch,u32 x,u32 y,u32 value,u32 ink){
 static void line(u8 *base,u32 pitch,u32 y,u32 ink,u32 pixels){
     // 48 interior pixels. Preserve the two borders and the untouched
     // right-hand EXP column even on the longest awards.
+#if BUILD >= 149    /* The same number. Thumb has no short way to divide. */
+    u32 end=1+((pixels*48+36)*233017>>24);
+#else
     u32 end=1+(pixels*48+36)/72;
+#endif
     if(pixels&&end<2)end=2;
     if(pixels<72&&end>48)end=48;
     u32 *r=(u32*)pixel(base,pitch,112,y);
@@ -127,6 +134,7 @@ static void lane(u8 *base,u32 pitch,u32 y,u32 j,Gauge*g,u32 ink){
     Lane s=META[j];
     if(!s.first)return;
     for(u32 i=0;i<3;i++)line(base,pitch,y+2+i,ink,g->width);
+#if BUILD < 149
     // The table belongs to this particular gauge, even after swapping
     // vocations or reordering the party. Use no actor or save offsets.
     u32 delta=g->table-0x23d3900u;
@@ -134,11 +142,18 @@ static void lane(u8 *base,u32 pitch,u32 y,u32 j,Gauge*g,u32 ink){
         const u32 *badge=badges[delta/300];
         for(u32 r=0;r<8;r++)*(u32*)pixel(base,pitch,64,y+r)=badge[r];
     }
+#endif
     ++y;
-    glyph(base,pitch,74,y,10,15);
-    glyph(base,pitch,78,y,11,15);
-    glyph(base,pitch,84,y,12,15);
-    number(base,pitch,s.first>9?91:86,y,s.first,15);
+#if BUILD >= 149
+    // One pixel over for the wider icons, except from level 10 or more with +10 or more.
+    u32 x=s.first<10||s.last<s.first+10;
+#else
+    const u32 x=0;
+#endif
+    glyph(base,pitch,74+x,y,10,15);
+    glyph(base,pitch,78+x,y,11,15);
+    glyph(base,pitch,84+x,y,12,15);
+    number(base,pitch,(s.first>9?91:86)+x,y,s.first,15);
     if(s.shown){
         // Erase the previous counter before +9 becomes +10.
         for(u32 r=0;r<6;r++){
@@ -150,6 +165,50 @@ static void lane(u8 *base,u32 pitch,u32 y,u32 j,Gauge*g,u32 ink){
         number(base,pitch,s.shown<10?103:107,y,s.shown,ink);
     }
 }
+#if BUILD >= 149
+/* The skill point page's 9x9 icons (SMALL149 in mod.py), without the empty line above or below. */
+static __attribute__((noinline)) void icon(u8 *base,u32 pitch,u32 y,u32 j,Gauge*g){
+    static const u8 inks[]={2,15,1,3,4,3,6,7,8,9,10,11,12,13,14,15};
+    if(!META[j].first)return;
+    // The table belongs to this particular gauge, even after swapping
+    // vocations or reordering the party. Use no actor or save offsets.
+    u32 table=0x23d3900;
+    for(u32 i=1;i<13;i++,table+=300){
+        if(g->table!=table)continue;
+        for(u32 r=0;r<8;r++)
+            for(u32 x=0;x<9;x++){
+                if(!(x&7)&&(!r||r==7))continue;    // Round corners
+                u32 ink=*pixel((u8*)0x27ae800+128*i,2,x,r+(i==3))>>4*(x&1)&15;
+                set(base,pitch,64+x,y+r,i==6&&ink==9?5:inks[ink]);    // The Minstrel's red
+            }
+    }
+}
+/* Columns 8 and 9 of the window have nothing but the icons and the start of "Lv.", so their tiles get
+ * palette 14, where only the first four colours are in use. White is 15 there too, but the window's
+ * background is 2, not 1. The game fills in the window's map after the first pictures, so the icons
+ * wait for that, and then they're drawn once. */
+static void column(u32 win,u8 *base,u32 pitch,u32 rows){
+    static const u16 colours[]={    // From 4
+        0x4631,0x2091,0x08aa,0x1152,0x265a,0x09d5,0x351c,0x3f9f,0x65a6,0x7ef0,0x2228,0x7fff};
+    u16 *map=*(u16**)(win+0xd4);
+    if(!map||!map[pitch*2+8]||map[pitch*2+8]>>12)return;
+    *(u16*)(win+0xc2)=0xffff;    // Every tile has its own palette
+    for(u32 i=0;i<12;i++)((volatile u16*)0x50005c8)[i]=colours[i];
+    for(u32 r=2;r<=(20*rows+14)>>3;r++){
+        u32 *tile=(u32*)(base+32*(8+pitch*r));
+        for(u32 i=0;i<16;i++)tile[i]=r==2&&!(i&7)?~0u:0x22222222;    // The line under the title
+        map[pitch*r+8]|=14<<12;
+        map[pitch*r+9]|=14<<12;
+    }
+    for(u32 i=0;i<rows;i++){
+        u32 dual=BLUE[i].table!=0;
+        u32 y=20*i+(dual?18:22);
+        icon(base,pitch,y,i,GREEN+i);
+        if(dual)icon(base,pitch,y+9,i+6,BLUE+i);
+    }
+}
+#pragma clang attribute pop
+#endif
 static void frame(u32 list,u32 y){
     FN(0x2041bbc,u32,u32,u32,u32,u32,u32)(list,3,112,y+1,50,5);
     FN(0x2041bbc,u32,u32,u32,u32,u32,u32)(list,1,113,y+2,48,3);
@@ -165,6 +224,9 @@ KEEP void paint110(u32 win,u32 rows){
     u8 *base=*(u8**)(win+8);
     u32 pitch=*(u16*)(win+0xa8);
     if(!base||pitch<20||pitch>64||rows>6)return;
+#if BUILD >= 149
+    column(win,base,pitch,rows);
+#endif
     for(u32 i=0;i<rows;i++){
         u32 dual=BLUE[i].table!=0;
         u32 y=20*i+(dual?18:22);
