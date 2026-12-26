@@ -345,6 +345,7 @@
 !/source/history/vpc_catalogue119.py
 !/source/history/vpc_catalogue120.py
 !/source/history/vpc_catalogue121.py
+!/source/looks.py
 !/source/mod.py
 !/source/modifiers.py
 !/source/name_bar.py
