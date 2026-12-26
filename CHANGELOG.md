@@ -121,6 +121,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 148 | With five members, the name bar outside battle fills the whole width of the screen. With five or six, the HP and MP bars look like the original game’s, blue for HP and orange for MP. |
 | 147 | Integrated PR #21 (`@simplysanatori`): added optional, defaults-to-Normal Modifiers menu under Transmog in `Misc.` (`source/native/modifiers147.c`, `source/modifiers.py`) for Rewards (EXP/Gold/Drops %/#), Speed (Battle 1x–3x, Walking, Messages), and Battle (Difficulty Auto/Original/Hard, Encounters), persisted in `DQ9W6SV1` `0x74B8–0x74C0`, hidden/normal in multiplayer, zero `autoload[7]` growth. |
 | 146 | Integrated PR #19 (`@simplysanatori`): turned the battle `SELECT` page into part of the battle menu in the game’s own font (`source/native/effects146.c`, `source/battle_popup.py`), keeping party cards in place with stats, Tension & small-digit turns, adding enemy cards on wood background (and `Foes 2` over six), and adding single-press mid-round open with auto-close when orders resume. |
 | 145 | Integrated PR #17 & PR #18 (`@simplysanatori`): fixed battle menu & `SELECT` after weapon changes, redrew party battle frames (`source/battle_cards.py`, original 40/72 px up to 4) & all 12 coloured vocation icons, fixed post-victory leader-down crash (`0x02010848`), extended walking recovery/events/Divination/chest messages to 6 members (`FIELD145`), and replaced `0xE320F000` NOPs with `mov r0, r0` for 64-bit ARM JIT. |
@@ -331,6 +332,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 148 | Avec cinq personnages, la barre des noms hors combat occupe toute la largeur de l’écran. À cinq ou six, les barres de PV et de PM sont celles du jeu d’origine, bleue pour les PV et orange pour les PM. |
 | 147 | Intégration de la PR #21 (`@simplysanatori`) : ajout du menu optionnel Modificateurs (Normal par défaut) sous Transmog dans `Divers` (`source/native/modifiers147.c`, `source/modifiers.py`) pour les Gains (Exp./Or/Objets %/#), la Vitesse (Combat 1x–3x, Marche, Messages) et le Combat (Difficulté Auto/Origine/Difficile, Rencontres), sauvegardé dans `DQ9W6SV1` `0x74B8–0x74C0`, masqué/normal en multijoueur, sans agrandir `autoload[7]`. |
 | 146 | Intégration de la PR #19 (`@simplysanatori`) : intégration de la page `SELECT` au menu de combat dans la police du jeu (`source/native/effects146.c`, `source/battle_popup.py`), cadres d’équipe conservés avec statistiques, Tension et tours en petits chiffres, cadres ennemis sur fond bois (et `Ennemis 2` au-delà de six), ouverture en une pression pendant le tour et fermeture automatique aux ordres suivants. |
 | 145 | Intégration des PR #17 et #18 (`@simplysanatori`) : correction du menu de combat et de `SELECT` après changement d’arme, refonte des cadres de combat (`source/battle_cards.py`, taille d’origine jusqu’à 4) et des 12 icônes de vocation en couleur, correction du plantage post-victoire meneur K.O. (`0x02010848`), récupération en marchant/événements/Divination/coffre à 6 (`FIELD145`) et remplacement des NOP `0xE320F000` par `mov r0, r0` pour le JIT ARM 64 bits. |
