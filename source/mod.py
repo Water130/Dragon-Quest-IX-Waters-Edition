@@ -12,6 +12,7 @@ import ndspy.rom
 from ndspy import codeCompression
 
 import battle_cards
+import battle_icons
 import battle_popup
 from formats import LANGS, SIG, Reader, archive, fetch, parts, rows, tagged, u32 as U
 
@@ -3034,4 +3035,18 @@ def apply148(source, zig, work):
     for lang in ("fr", "en"):
         name = f"water/btl5_{lang}.bin"
         rom.setFileByName(name, battle_cards.equipment_list(rom.getFileByName(name), asm))
+    rom.saveToFile(str(source))
+
+
+# Build 149: the effect icons on the battle cards, see battle_icons.py.
+def apply149(source, zig, work):
+    code, syms = _compile_zig137(
+        zig, work, "battle_icons149", NATIVE / "battle_icons149.c", "battle_icons149_api",
+        battle_icons.BASE + battle_icons.CODE, battle_icons.BASE + battle_icons.PALETTES, 0x39343149,
+        battle_icons.API)
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    for lang in ("fr", "en"):
+        for n in range(1, 7):
+            name = f"water/btl{n}_{lang}.bin"
+            rom.setFileByName(name, battle_icons.hook(rom.getFileByName(name), n, code, syms, asm))
     rom.saveToFile(str(source))
