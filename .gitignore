@@ -62,6 +62,7 @@
 !/source/FRANCAIS.md
 !/source/README.md
 !/source/battle_cards.py
+!/source/battle_icons.py
 !/source/battle_popup.py
 !/source/build.py
 !/source/customize.py
@@ -357,6 +358,7 @@
 !/source/native/bars110.c
 !/source/native/battle142.c
 !/source/native/battle_buff_speed134.c
+!/source/native/battle_icons149.c
 !/source/native/combat79.inc
 !/source/native/dual79.c
 !/source/native/effects146.c
