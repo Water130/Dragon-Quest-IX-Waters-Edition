@@ -65,6 +65,7 @@
 !/source/battle_popup.py
 !/source/build.py
 !/source/customize.py
+!/source/descriptions.py
 !/source/formats.py
 !/source/history/README.md
 !/source/history/actions67.py
