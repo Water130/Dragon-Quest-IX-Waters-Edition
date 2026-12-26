@@ -1,12 +1,18 @@
-# Water’s Edition · v0.11.15
+# Water’s Edition · v0.11.16
 
-[English](#english) · [Français](#français) · **Build 147** · Builds 70–147
+[English](#english) · [Français](#français) · **Build 148** · Builds 70–148
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.16 · Build 148 · Full-Width 5-Member Name Bar, Original HP/MP Bars, 10 Party Checks & SELECT Polish (PR #22, #23 & #24)
+
+- **Full-Width 5-Member Name Bar & Original HP/MP Bars (PR #22, `source/name_bar.py` & `source/native/name_bar148.c`)** — Unified all four non-battle name bars (`FIELD` in `ov002`, `RAISED` in `water/qmark.bin`, and the walking bars in `ov003` and `water/walk6.bin`) through shared Thumb code inside `RAISED` (zero extra memory). Five-member name cards now fill the full 256 px screen width (51/52 px each) and five/six-member HP and MP bars use the original game’s exact blue and orange palettes.
+- **Ten More 6-Member Parity Fixes (PR #23, `source/party_checks.py`)** — Fixed poison/marsh/damage-floor step damage across all six members (including fixing 2–3× excess marsh damage on chars 5 & 6); fixed camp-menu heal/revive name colour and healer MP refresh (`ov002`); extended held/worn item counts, Krak Pot ingredient consumption, quest equipped-item removal, found/quest item distribution, shop & DQVC buy limits (`ov004`), and pre-emptive strike Deftness (`ov017`) to all six members; extended Alltrades Abbey Revocation level-99 checks and fixed an out-of-bounds vocation-menu write (`ov003`); and updated Zoom/Evac/chimaera wing light animations (`ov017`) so all five or six members vanish cleanly.
+- **Battle `SELECT` Zero-Flash Updates & 5-Member Equipment List (PR #24, `source/native/effects148.c` & `source/battle_cards.py`)** — Switched `SELECT` redraws to direct tile diffing (`change()`) so battle menu tiles no longer flash for 1 frame; hooked `ov000 @ 0x02176458` (`new_orders()`) to restore card tiles and close `SELECT` before the next turn’s command menu writes VRAM; and centred the 5-member battle `Misc. → Equipment` list (`water/btl5_{fr,en}.bin`) so all five names fit cleanly inside the window. Credit to [@simplysanatori](https://github.com/simplysanatori) for PR #22, #23 & #24! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.15 · Build 147 · Optional Modifiers Menu in Misc. (PR #21)
 
@@ -121,6 +127,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 148 | Integrated PR #22, PR #23 & PR #24 (`@simplysanatori`): full-width 5-member field/menu/raised name bar & original blue/orange HP/MP bars (`source/name_bar.py`, `source/native/name_bar148.c`), 10 more 6-member parity fixes across floors/camp heal/Krak Pot/shops/DQVC/quests/pre-emptive/Abbey/Zoom & Evac (`source/party_checks.py`), zero-flash `SELECT` updates & clean round-end close (`source/native/effects148.c`), and 5-member battle Equipment list height (`source/battle_cards.py`). |
 | 147 | Integrated PR #21 (`@simplysanatori`): added optional, defaults-to-Normal Modifiers menu under Transmog in `Misc.` (`source/native/modifiers147.c`, `source/modifiers.py`) for Rewards (EXP/Gold/Drops %/#), Speed (Battle 1x–3x, Walking, Messages), and Battle (Difficulty Auto/Original/Hard, Encounters), persisted in `DQ9W6SV1` `0x74B8–0x74C0`, hidden/normal in multiplayer, zero `autoload[7]` growth. |
 | 146 | Integrated PR #19 (`@simplysanatori`): turned the battle `SELECT` page into part of the battle menu in the game’s own font (`source/native/effects146.c`, `source/battle_popup.py`), keeping party cards in place with stats, Tension & small-digit turns, adding enemy cards on wood background (and `Foes 2` over six), and adding single-press mid-round open with auto-close when orders resume. |
 | 145 | Integrated PR #17 & PR #18 (`@simplysanatori`): fixed battle menu & `SELECT` after weapon changes, redrew party battle frames (`source/battle_cards.py`, original 40/72 px up to 4) & all 12 coloured vocation icons, fixed post-victory leader-down crash (`0x02010848`), extended walking recovery/events/Divination/chest messages to 6 members (`FIELD145`), and replaced `0xE320F000` NOPs with `mov r0, r0` for 64-bit ARM JIT. |
@@ -217,6 +224,12 @@ This archive describes earlier releases. See the current compatibility notes and
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
+
+### v0.11.16 · Version 148 · Barre des noms à 5, barres PV/PM d’origine, 10 correctifs 5/6 et finition SELECT (PR #22, #23 & #24)
+
+- **Barre des noms pleine largeur à 5 et barres PV/PM d’origine (PR #22, `source/name_bar.py` et `source/native/name_bar148.c`)** — Unification des quatre barres hors combat (`FIELD` dans `ov002`, `RAISED` dans `water/qmark.bin`, et les petites barres dans `ov003` et `water/walk6.bin`) via un code Thumb partagé dans `RAISED` (sans mémoire supplémentaire). Les cinq cartes remplissent toute la largeur de `256 px` (`51/52 px` chacune) et les barres PV/PM à cinq et six reprennent exactement les couleurs bleu/orange du jeu d’origine.
+- **Dix nouveaux correctifs de parité à 6 membres (PR #23, `source/party_checks.py`)** — Correction des dégâts de poison, marais et sols blessants pour tous les membres (dont la correction des dégâts doublés/triplés en marais sur les personnages 5 et 6) ; rafraîchissement immédiat de la couleur du nom et des PM après un soin/rappel en menu (`ov002`) ; extension du comptage d’objets portés/équipés, consommation à l’Alchimarmite, retrait d’équipement de quête, distribution des objets, limites d’achat boutiques/VPC (`ov004`) et Adresse d’attaque préemptive (`ov017`) aux six héros ; détection du niveau 99 pour la renouvocation et correctif hors limites à l’Abbaye (`ov003`) ; et disparition dans la lumière de tout le groupe avec Téléportation, Évac’ et Ailes de chimère (`ov017`).
+- **Page `SELECT` sans flash et liste Équipement à 5 (PR #24, `source/native/effects148.c` et `source/battle_cards.py`)** — Mise à jour différentielle directe des tuiles (`change()`) supprimant le flash d’une image sur les transitions ; liaison `ov000 @ 0x02176458` (`new_orders()`) fermant proprement `SELECT` et restaurant les cartes avant le tracé du menu d’ordres suivant ; et centrage de la liste `Divers → Équipement` en combat à cinq (`water/btl5_{fr,en}.bin`) pour que les cinq noms tiennent dans la fenêtre. Merci à [@simplysanatori](https://github.com/simplysanatori) pour les PR #22, #23 et #24 ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.15 · Version 147 · Menu Modificateurs optionnel dans Divers (PR #21)
 
@@ -331,6 +344,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 148 | Intégration des PR #22, #23 et #24 (`@simplysanatori`) : barre des noms pleine largeur à 5 et barres PV/PM bleu/orange d’origine (`source/name_bar.py`, `source/native/name_bar148.c`), 10 nouveaux correctifs à 6 membres sur sols/soins en menu/Alchimarmite/boutiques/VPC/quêtes/attaque préemptive/Abbaye/Téléportation & Évac’ (`source/party_checks.py`), page `SELECT` sans flash avec fermeture propre en fin de tour (`source/native/effects148.c`) et hauteur de la liste Équipement à cinq (`source/battle_cards.py`). |
 | 147 | Intégration de la PR #21 (`@simplysanatori`) : ajout du menu optionnel Modificateurs (Normal par défaut) sous Transmog dans `Divers` (`source/native/modifiers147.c`, `source/modifiers.py`) pour les Gains (Exp./Or/Objets %/#), la Vitesse (Combat 1x–3x, Marche, Messages) et le Combat (Difficulté Auto/Origine/Difficile, Rencontres), sauvegardé dans `DQ9W6SV1` `0x74B8–0x74C0`, masqué/normal en multijoueur, sans agrandir `autoload[7]`. |
 | 146 | Intégration de la PR #19 (`@simplysanatori`) : intégration de la page `SELECT` au menu de combat dans la police du jeu (`source/native/effects146.c`, `source/battle_popup.py`), cadres d’équipe conservés avec statistiques, Tension et tours en petits chiffres, cadres ennemis sur fond bois (et `Ennemis 2` au-delà de six), ouverture en une pression pendant le tour et fermeture automatique aux ordres suivants. |
 | 145 | Intégration des PR #17 et #18 (`@simplysanatori`) : correction du menu de combat et de `SELECT` après changement d’arme, refonte des cadres de combat (`source/battle_cards.py`, taille d’origine jusqu’à 4) et des 12 icônes de vocation en couleur, correction du plantage post-victoire meneur K.O. (`0x02010848`), récupération en marchant/événements/Divination/coffre à 6 (`FIELD145`) et remplacement des NOP `0xE320F000` par `mov r0, r0` pour le JIT ARM 64 bits. |

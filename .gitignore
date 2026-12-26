@@ -347,6 +347,8 @@
 !/source/history/vpc_catalogue121.py
 !/source/mod.py
 !/source/modifiers.py
+!/source/name_bar.py
+!/source/party_checks.py
 !/source/native/affinity81.inc
 !/source/native/alchemy136.c
 !/source/native/alchemy136_excl.h
@@ -358,9 +360,11 @@
 !/source/native/combat79.inc
 !/source/native/dual79.c
 !/source/native/effects146.c
+!/source/native/effects148.c
 !/source/native/gauges79.inc
 !/source/native/makeover139.c
 !/source/native/modifiers147.c
+!/source/native/name_bar148.c
 !/source/native/overview141.c
 !/source/native/ratio127.c
 !/source/native/transmog140.c

@@ -466,18 +466,18 @@ def _patches(out, table, size):
     assert not rows
 
 
-def _add_patch(out, table, address, old, new):
-    """One more row for overlay 0 in the patch table. new is a branch into the file, so it goes in
+def _add_patch(out, table, address, old, new, branch=True):
+    """One more row for overlay 0 in the patch table. If new is a branch into the file, it goes in
     the relocation list too. That list comes right after the table, with a 16-byte end marker."""
     list_at, count, length = struct.unpack_from("<III", out, 40)
     patches, end = _word(out, table), list_at + 4 * count
     assert table - BASE + 4 + 16 * patches == list_at == _word(out, BASE + 8)
     assert out[end:] == b"P6-BUNDLE-END!!\0" and len(out) == length
-    out[end:end] = struct.pack("<I", 2 << 30 | list_at + 12)
+    out[end:end] = struct.pack("<I", 2 << 30 | list_at + 12) if branch else b""
     out[list_at:list_at] = struct.pack("<3I", 0, address, old) + new
     struct.pack_into("<I", out, table - BASE, patches + 1)
     struct.pack_into("<I", out, 8, list_at + 16)
-    struct.pack_into("<III", out, 40, list_at + 16, count + 1, length + 20)
+    struct.pack_into("<III", out, 40, list_at + 16, count + branch, length + 16 + 4 * branch)
 
 
 def redraw(data, party, pac, asm):
@@ -528,5 +528,16 @@ def redraw(data, party, pac, asm):
     assert len(out) == length + shift
     if size:
         _add_patch(out, table + shift, DIGITS_AT, DIGITS_OLD, asm(f"bl {code}", DIGITS_AT))
+    assert len(out) <= SIZE_LIMIT
+    return bytes(out)
+
+
+def equipment_list(data, asm):
+    """Build 148: the list behind Misc., Equipment with five members. The game makes a window taller
+    if its text needs it, and if the text is centred, like in the list behind Tactics, it also
+    leaves room for the border. This list isn't centred, and five names just fit in eight rows of
+    tiles, so the last one was on the border. Centred, the game gives it nine."""
+    out = bytearray(data)
+    _add_patch(out, _word(out, BASE + 20), 0x02177CA8, 0xE1A03002, asm("mov r3,#1", 0x02177CA8), False)
     assert len(out) <= SIZE_LIMIT
     return bytes(out)
