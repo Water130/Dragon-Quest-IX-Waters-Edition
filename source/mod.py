@@ -3035,3 +3035,52 @@ def apply148(source, zig, work):
         name = f"water/btl5_{lang}.bin"
         rom.setFileByName(name, battle_cards.equipment_list(rom.getFileByName(name), asm))
     rom.saveToFile(str(source))
+
+
+# Build 149: a status ailment on a battle card, like in the original game: its icon is centred and
+# the level goes away. Build 77 kept the level, because the label is part of the card's picture,
+# and moved the icon next to it. Its two pieces of code only take care of the palette now, and take
+# the label out of the game's copy of the map (at the battle menu + 0x8D8), which is new in every
+# frame. Column 7 of the same row has nothing but the box.
+AILMENT149 = 0x168
+AILMENT_CRC149 = 0x0A6F0A4A
+AILMENT_CODE149 = """
+    push {r0-r3,r12,lr}; bl card; str r1,[sp,#4]; pop {r0-r3,r12,lr}; b first
+card:    // The actor in r6 to the palette in r1. The menu is in r7 and the level's row in r4
+    and r1,r6,#255
+    cmp r1,#206; moveq r1,#6
+    cmp r1,#233; subhs r1,r1,#229
+    add r1,r1,#68
+    ldr r0,[r7,#0x8D8]
+    mov r2,#8
+    b row
+    mov r0,r0; mov r0,r0
+first:
+    b 0x0217438C
+    push {r0-r3,r12,lr}; bl card; str r1,[sp]; cmp r1,#0; pop {r0-r3,r12,lr}; b second
+row:    // The label is in rows 3 to 8, so in one or two rows of tiles
+    add r3,r4,r2; bic r3,r3,#7; add r3,r0,r3,lsl #3
+    ldrh r12,[r3,#14]
+    strh r12,[r3,#8]; strh r12,[r3,#10]; strh r12,[r3,#12]
+    subs r2,r2,#5; bpl row
+    bx lr
+second:
+    b 0x021743D0
+"""
+
+
+def apply149(source):
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    for lang in ("fr", "en"):
+        for n in range(1, 7):
+            name = f"water/btl{n}_{lang}.bin"
+            data = bytearray(rom.getFileByName(name))
+            at = NOMINAL_BTL142 + AILMENT149
+            code = asm(AILMENT_CODE149, at)
+            old = bytes(data[AILMENT149:AILMENT149 + len(code)])
+            assert zlib.crc32(old) == AILMENT_CRC149, name
+            for jump in (64, 132):    # These two are in the file's relocation list
+                assert code[jump:jump + 4] == old[jump:jump + 4], name
+            _patch_buf142(data, NOMINAL_BTL142, at, old, code, f"{name} ailment")
+            rom.setFileByName(name, bytes(data))
+    rom.saveToFile(str(source))
