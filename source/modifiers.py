@@ -1,4 +1,5 @@
-"""Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself.
+"""Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself. Build 150 puts
+a longer version with one more row in its place.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
 game for each modifier."""
@@ -13,7 +14,7 @@ FRENCH, FRENCH_END = 0x027B8988, 0x027B9000
 MORE, MORE_END = 0x027C1168, 0x027C1400     # And the rest of the code
 # What goes into overlay 2, the menu: the page in space that nothing there uses, and the names
 # behind its end. Overlays 0 and 3 already use that memory, it's free up to overlay 7.
-PAGE, PAGE_END = 0x02181E10, 0x02182BD0
+PAGE, PAGE_END = 0x02181E10, 0x02182B90     # Build 148's party_checks.py has the rest
 NAMES, NAMES_END = 0x02183E40, 0x021842A0
 API = ("save load clear step battle_exp battle_gold drop_roll percent_roll drop_count difficulty walk letters sight "
        "touch misc_list misc_string misc_height page_open page_update").split()
@@ -41,8 +42,8 @@ def _section(arm9, base):
     raise KeyError(hex(base))
 
 
-def _build(zig, work, source, transmog, asm):
-    folder = work / "b147"
+def _build(zig, work, source, transmog, asm, build):
+    folder = work / f"b{build}"
     folder.mkdir(parents=True, exist_ok=True)
     names = "game_misc_list transmog_load transmog_string".split()
     known = dict(zip(names, (0, *transmog)))
@@ -81,7 +82,9 @@ SECTIONS {{
     return code, parts[1:], dict(zip(API, api[1:]))
 
 
-def apply(source, zig, work, mod):
+def apply(source, zig, work, mod, build=147, earlier=None):
+    """Returns everything it wrote, which is what a later build finds and replaces."""
+    written = {}
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
     fight, menu, field, battle = (bytearray(ovs[number].data) for number in (0, 2, 17, 23))
@@ -95,13 +98,15 @@ def apply(source, zig, work, mod):
                       "field": (field, ovs[17].ramAddress), "battle": (battle, ovs[23].ramAddress)}[where]
         old, new = asm(old, at), asm(new, at)
         assert len(old) == len(new), hex(at)
+        old, written[where, at] = earlier[where, at] if earlier else old, new
         mod._patch_buf142(data, base, at, old, new, f"{where} modifiers")
 
     # Transmog's two functions, found through the calls of Build 140.
     load_at, name_at = _target(word(0x020A95B4), 0x020A95B4) + 16, 0x0215F5E0
-    transmog = (_target(word(load_at), load_at),
-                _target(struct.unpack_from("<I", menu, name_at - ovs[2].ramAddress)[0], name_at))
-    code, (more, french, page, names), to = _build(zig, work, mod.NATIVE / "modifiers147.c", transmog, asm)
+    transmog = written["transmog"] = earlier["transmog"] if earlier else (
+        _target(word(load_at), load_at),
+        _target(struct.unpack_from("<I", menu, name_at - ovs[2].ramAddress)[0], name_at))
+    code, (more, french, page, names), to = _build(zig, work, mod.NATIVE / f"modifiers{build}.c", transmog, asm, build)
 
     # Small steps between the game's registers and the code above.
     stubs = {}
@@ -124,15 +129,20 @@ def apply(source, zig, work, mod):
     stub("phase", f"ldr r0,[r7,#0xea8]; push {{r1,lr}}; ldr r1,phase; strb r0,[r1]; pop {{r1,pc}}; phase: .word {STATE + 17:#x}")
     stub("sight", f"push {{r1-r3,r12,lr}}; mov r0,r5; bl {to['sight']}; pop {{r1-r3,r12,pc}}")
     stub("touch", f"push {{r1-r3,r12,lr}}; mov r0,r9; bl {to['touch']}; pop {{r1-r3,r12,pc}}")
-    for start, data, end in ((CODE, code, STATE), (MORE, more, MORE_END), (FRENCH, french, FRENCH_END), (PAGE, page, PAGE_END),
-                             (NAMES, names, NAMES_END)):
-        assert start + len(data) <= end, f"{start:#x}: {len(data)} bytes"
-    mod._patch_buf142(arm9, resident, CODE, bytes(CODE_END - CODE), code.ljust(CODE_END - CODE, b"\0"), "modifiers")
-    mod._patch_buf142(arm9, resident, MORE, bytes(len(more)), more, "more modifiers")
-    mod._patch_buf142(arm9, resident, FRENCH, bytes(len(french)), french, "modifiers in French")
-    mod._patch_buf142(menu, ovs[2].ramAddress, PAGE, bytes(len(page)), page, "modifiers page")
-    assert ovs[2].ramAddress + len(menu) == NAMES and not ovs[2].bssSize
-    menu += names
+    for where, data, start, end in (("resident", code, CODE, STATE), ("resident", more, MORE, MORE_END),
+                                    ("resident", french, FRENCH, FRENCH_END), ("menu", page, PAGE, PAGE_END),
+                                    ("menu", names, NAMES, NAMES_END)):
+        assert len(data) <= end - start, f"{start:#x}: {len(data)} bytes"
+        written[where, start] = data
+        old = earlier[where, start] if earlier else bytes(len(data) if start != CODE else CODE_END - CODE)
+        if start == NAMES:
+            assert ovs[2].ramAddress + len(menu) == NAMES + (len(old) if earlier else 0) and not ovs[2].bssSize
+            assert not earlier or menu[-len(old):] == old
+            menu[NAMES - ovs[2].ramAddress:] = data
+            continue
+        old = old.ljust(len(data), b"\0")
+        mod._patch_buf142(*((arm9, resident) if where == "resident" else (menu, ovs[2].ramAddress)), start, old,
+                          data.ljust(len(old), b"\0"), "modifiers")
 
     # The page and its row in Misc. The list has ten rows now, two bytes more than its readers left
     # room for on the stack.
@@ -179,4 +189,4 @@ def apply(source, zig, work, mod):
     rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
     rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))
-    return [len(x) for x in (code, more, french, page, names)]
+    return written

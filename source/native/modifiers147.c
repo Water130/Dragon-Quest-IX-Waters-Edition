@@ -1,4 +1,4 @@
-/* The Modifiers menu in Misc., Build 147 by @simplysanatori.
+/* The Modifiers menu in Misc., Build 147 by @simplysanatori. Build 150 adds a row to Battle.
  *
  * .text, .more and .bss.mods stay in memory: the choices, what goes into the save, and the places in
  * the game that ask for a choice. .page and .names are the page and only exist while overlay 2 is
@@ -21,12 +21,20 @@ typedef signed short s16;
 #define USED __attribute__((used))
 
 enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
-      DIFFICULTY,ENCOUNTERS,ROWS};
+      DIFFICULTY,ENCOUNTERS,
+#ifdef BUILD150
+      ICON_TIME,    /* Read by battle_icons150.c */
+#endif
+      ROWS};
 enum {PAGES=3,PAGE=0x40,MISC=0x15,TIP=0x16,CONFIRM=1};
 
 typedef struct {u8 choices,normal;} Rule;
-static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{3,0}};
-static const u8 first[PAGES+1]={0,4,7,9};
+static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{3,0},
+#ifdef BUILD150
+                              {4,2},
+#endif
+};
+static const u8 first[PAGES+1]={0,4,7,ROWS};    /* Where each page starts */
 
 __attribute__((section(".bss.mods"))) static struct {u8 choice[16],page,phase,half;} mods;
 
@@ -126,14 +134,22 @@ PART(".names") static const char names_en[]=
     "EXP\0" X5 "Gold\0" X5 "Item Drops (%)\0" "None\0" "0.5x\0" "1x\0" "2x\0" "Always\0"
     "Item Drops (#)\0" "None\0" "1x\0" "2x\0" "4x\0" "8x\0"
     "Battle Speed\0" S5 "Walking Speed\0" S5 "Message Speed\0" "Normal\0" "Fast\0" "Instant\0"
-    "Difficulty\0" "Auto\0" "Original\0" "Hard\0" "Encounters\0" "Normal\0" "No Chase\0" "Off\0";
+    "Difficulty\0" "Auto\0" "Original\0" "Hard\0" "Encounters\0" "Normal\0" "No Chase\0" "Off\0"
+#ifdef BUILD150
+    "Effect Icons\0" "Static\0" "1 sec.\0" "2 sec.\0" "3 sec.\0"
+#endif
+    ;
 PART(".names") static const char names_fr[]=
     "Modificateurs\0" "Confirmer\0" "Gains\0" "Vitesse\0" "Combat\0"
     "Exp.\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "3x\0" "Or\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "3x\0"
     "Objets (%)\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "Tout\0"
     "Objets (#)\0" "Rien\0" "1x\0" "2x\0" "4x\0" "8x\0"
     "Combat\0" S5 "Marche\0" S5 "Messages\0" "Normal\0" "Rapide\0" "Direct\0"
-    "Difficult<'e>\0" "Auto\0" "Origine\0" "Difficile\0" "Rencontres\0" "Normal\0" "Calme\0" "Non\0";
+    "Difficult<'e>\0" "Auto\0" "Origine\0" "Difficile\0" "Rencontres\0" "Normal\0" "Calme\0" "Non\0"
+#ifdef BUILD150
+    "Ic<^o>nes d<1>effet\0" "Fixes\0" "1 s\0" "2 s\0" "3 s\0"
+#endif
+    ;
 #define REWARD(q) "Battles give no " q ".\0" "Battles give half the " q ".\0" "Battles give normal " q ".\0" \
     "Battles give double " q ".\0" "Battles give triple " q ".\0"
 #define SPEED(q) q " at normal speed.\0" q " at 1.5x speed.\0" q " at 2x speed.\0" q " at 2.5x speed.\0" q " at 3x speed.\0"
@@ -147,7 +163,12 @@ PART(".tips") static const char tips_en[]=
     "Text appears at normal speed.\0" "Text appears faster.\0" "Text appears all at once.\0"
     "Enemies get stronger with a party of four or more.\0" "Enemies keep their original stats.\0"
     "Enemies are always as strong as for a party of six.\0"
-    "Monsters chase you as usual.\0" "Monsters never chase you.\0" "Monsters on the map don<1>t start battles.\0";
+    "Monsters chase you as usual.\0" "Monsters never chase you.\0" "Monsters on the map don<1>t start battles.\0"
+#ifdef BUILD150
+    "All effect icons at once, or + if there are more.\0" "Effect icons change every second.\0"
+    "Effect icons change every two seconds.\0" "Effect icons change every three seconds.\0"
+#endif
+    ;
 #undef REWARD
 #undef SPEED
 #define REWARD(q) "Les combats ne donnent pas " q ".\0" "Moiti<'e> moins " q ".\0" "Quantit<'e> normale " q ".\0" \
@@ -164,7 +185,12 @@ PART(".tips_fr") static const char tips_fr[]=
     "Les ennemis sont plus forts d<`e>s quatre h<'e>ros.\0" "Les ennemis gardent leurs stats d<1>origine.\0"
     "Les ennemis sont toujours aussi forts que pour six h<'e>ros.\0"
     "Les monstres vous poursuivent.\0" "Les monstres ne vous poursuivent pas.\0"
-    "Les monstres ne lancent plus de combat.\0";
+    "Les monstres ne lancent plus de combat.\0"
+#ifdef BUILD150
+    "Toutes les ic<^o>nes <`a> la fois, + s<1>il y en a d<1>autres.\0" "Les ic<^o>nes changent toutes les secondes.\0"
+    "Les ic<^o>nes changent toutes les deux secondes.\0" "Les ic<^o>nes changent toutes les trois secondes.\0"
+#endif
+    ;
 PART(".names") static const char menu_tip_en[]=
     "Allows you to change settings such as EXP, speed and difficulty.";
 PART(".names") static const char menu_tip_fr[]=
@@ -228,7 +254,13 @@ MENU static void cursor(u8 *manager,u32 rows,u32 at){
     FN(0x0205bb14,void*,u32)(manager+0x54,at);
 }
 /* The middle of every choice's column, and the first line of the rows. */
+#ifdef BUILD150
+static const u8 columns[4][5]={{124,182},{106,160,215},{106,142,179,215},{106,133,160,188,215}};
+#define COLUMNS(count) columns[(count)-2]
+#else
 static const u8 columns[3][5]={{124,182},{106,160,215},{106,133,160,188,215}};
+#define COLUMNS(count) columns[(count)==5?2:(count)-2]
+#endif
 enum {LEFT=8,TOP=88,WIDE=30,HIGH=12,FOOT=79};
 MENU static u32 line(void){return rows_on_page()==5?12:13;}
 MENU static u32 rows_top(void){static const u8 y[4]={36,30,23,19};return y[rows_on_page()-2];}
@@ -247,7 +279,7 @@ MENU static void write_page(char *o,u32 at){
         o=FORMAT(o,"<XY=12,%d><N=%d>%s</N>",y,i+1,s);
         for(u32 k=0;k<count;k++){
             while(*s++);
-            int x=columns[count==5?2:count-2][k]-WIDTH(s)/2;
+            int x=COLUMNS(count)[k]-WIDTH(s)/2;
             if(k==now)o=FORMAT(o,"<XY=%d,%d><tri-R><PLTT=5>",x-6,y);
             o=FORMAT(o,"<XY=%d,%d>%s<PLTT=15>",x,y,s);
         }
@@ -255,7 +287,7 @@ MENU static void write_page(char *o,u32 at){
     FORMAT(o,"<XY=12,%d><N=%d>%s</N>",FOOT+4,rows+1,string(text,1));
 }
 MENU static void write_tip(char *o,u32 at){
-    u32 rows=rows_on_page(),row=first[mods.page]+at-1;
+    u32 rows=rows_on_page(),row=at-1<rows?first[mods.page]+at-1:0;
     FORMAT(o,"%s",at-1<rows?string(TEXT(tips),place(row,0)+chosen(row)):TEXT(menu_tip));
 }
 MENU static void draw(u8 *camp,u8 *manager,u32 at){
@@ -304,7 +336,7 @@ MENU static u32 touched(u32 *row,u32 *choice,int *turn){
     *choice=chosen(first[mods.page]+*row);
     if(x<82)return 1;
     u32 count=rules[first[mods.page]+*row].choices;
-    const u8 *middle=columns[count==5?2:count-2];
+    const u8 *middle=COLUMNS(count);
     for(*choice=0;*choice<count-1&&x>(middle[*choice]+middle[*choice+1])/2;)++*choice;
     return 1;
 }

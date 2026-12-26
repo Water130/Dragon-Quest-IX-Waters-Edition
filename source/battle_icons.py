@@ -2,7 +2,9 @@
 native/battle_icons149.c for where they go.
 
 The code takes the place of the old icons' code in water/btl*.bin and of the popup that Build 146
-replaced. The pictures go where the old icons, the popup's font and its text were."""
+replaced. The pictures go where the old icons, the popup's font and its text were.
+
+Build 150: they take turns, see native/battle_icons150.c. Only the code changes."""
 import struct
 
 BASE = 0x023B0000
@@ -103,6 +105,12 @@ def _palette():
     return struct.pack("<16H", *values)
 
 
+def _start(syms, asm):
+    start = asm(f"adr r1,table; b {syms['draw']}; table:", BASE + DRAW)
+    assert len(start) == TABLE - DRAW
+    return start
+
+
 def hook(data, members, code, syms, asm):
     data = bytearray(data)
     list_at, count = struct.unpack_from("<II", data, 40)
@@ -123,8 +131,8 @@ def hook(data, members, code, syms, asm):
     table = struct.pack("<3i6B", *(place - BASE - TABLE for place in (state, order, BASE + TILES)), members,
                         *CARDS[members])
     table += bytes(STATS) + bytes(SPECIAL)
-    start = asm(f"adr r1,table; b {syms['draw']}; table:", BASE + DRAW)
-    assert len(start) == TABLE - DRAW and len(table) <= CODE - TABLE
+    start = _start(syms, asm)
+    assert len(table) <= CODE - TABLE
     new = start + table + bytes(CODE - TABLE - len(table)) + code
     assert len(new) <= PALETTES - DRAW
     data[DRAW:PALETTES] = new + bytes(PALETTES - DRAW - len(new))
@@ -137,4 +145,15 @@ def hook(data, members, code, syms, asm):
     entries = [entry for entry in entries if not DRAW <= entry & 0x3FFFFFFF < PALETTES]
     data[list_at:] = struct.pack(f"<{len(entries)}I", *entries) + end
     struct.pack_into("<II", data, 44, len(entries), len(data))
+    return bytes(data)
+
+
+def replace(data, old, new, asm):
+    """Build 150: other code in the same place. old and new are the code and where its functions are."""
+    data = bytearray(data)
+    (before, was), (after, syms) = old, new
+    assert data[DRAW:TABLE] == _start(was, asm)
+    assert data[CODE:PALETTES] == before.ljust(PALETTES - CODE, b"\0") and len(after) <= PALETTES - CODE
+    data[DRAW:TABLE] = _start(syms, asm)
+    data[CODE:PALETTES] = after.ljust(PALETTES - CODE, b"\0")
     return bytes(data)

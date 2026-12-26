@@ -3039,14 +3039,29 @@ def apply148(source, zig, work):
 
 
 # Build 149: the effect icons on the battle cards, see battle_icons.py.
-def apply149(source, zig, work):
-    code, syms = _compile_zig137(
-        zig, work, "battle_icons149", NATIVE / "battle_icons149.c", "battle_icons149_api",
+def _icons149(zig, work, build=149):
+    return _compile_zig137(
+        zig, work, f"battle_icons{build}", NATIVE / f"battle_icons{build}.c", "battle_icons149_api",
         battle_icons.BASE + battle_icons.CODE, battle_icons.BASE + battle_icons.PALETTES, 0x39343149,
         battle_icons.API)
+
+
+def _battle_files(source, change):
+    """Calls change(data, members) for each of the twelve battle files."""
     rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
     for lang in ("fr", "en"):
         for n in range(1, 7):
             name = f"water/btl{n}_{lang}.bin"
-            rom.setFileByName(name, battle_icons.hook(rom.getFileByName(name), n, code, syms, asm))
+            rom.setFileByName(name, change(rom.getFileByName(name), n))
     rom.saveToFile(str(source))
+
+
+def apply149(source, zig, work):
+    code, syms = _icons149(zig, work)
+    _battle_files(source, lambda data, n: battle_icons.hook(data, n, code, syms, asm))
+
+
+# Build 150: the effect icons take turns. How long they stay is a row in Modifiers, see modifiers.py.
+def apply150(source, zig, work):
+    old, new = _icons149(zig, work), _icons149(zig, work, 150)
+    _battle_files(source, lambda data, n: battle_icons.replace(data, old, new, asm))
