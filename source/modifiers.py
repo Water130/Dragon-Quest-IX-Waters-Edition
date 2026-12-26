@@ -1,5 +1,5 @@
-"""Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself. Build 150 puts
-a longer version with one more row in its place.
+"""Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself. Builds
+150 and 151 put a longer version with one more row in its place.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
 game for each modifier."""
@@ -64,7 +64,7 @@ def _build(zig, work, source, transmog, asm, build):
 SECTIONS {{
   . = {CODE + 8:#x}; .text : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) *(.tips) . = ALIGN(4); }}
   . = {STATE:#x}; .bss (NOLOAD) : {{ __bss_start = .; *(.bss.mods) . = ALIGN(4); __bss_end = .; }}
-  . = {MORE:#x}; .more : {{ *(.more) . = ALIGN(4); }}
+  . = {MORE:#x}; .more : {{ *(.more) *(.tips_more) . = ALIGN(4); }}
   . = {FRENCH:#x}; .french : {{ *(.tips_fr) . = ALIGN(4); }}
   . = {PAGE:#x}; .page : {{ *(.page) . = ALIGN(4); }}
   . = {NAMES:#x}; .names : {{ *(.names) . = ALIGN(16); }}

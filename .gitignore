@@ -364,10 +364,12 @@
 !/source/native/dual79.c
 !/source/native/effects146.c
 !/source/native/effects148.c
+!/source/native/effects151.c
 !/source/native/gauges79.inc
 !/source/native/makeover139.c
 !/source/native/modifiers147.c
 !/source/native/modifiers150.c
+!/source/native/modifiers151.c
 !/source/native/name_bar148.c
 !/source/native/overview141.c
 !/source/native/ratio127.c

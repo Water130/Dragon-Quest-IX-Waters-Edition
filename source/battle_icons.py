@@ -4,7 +4,8 @@ native/battle_icons149.c for where they go.
 The code takes the place of the old icons' code in water/btl*.bin and of the popup that Build 146
 replaced. The pictures go where the old icons, the popup's font and its text were.
 
-Build 150: they take turns, see native/battle_icons150.c. Only the code changes."""
+Build 150: they take turns, see native/battle_icons150.c. Only the code changes.
+Build 151: the SELECT page shows them too, see native/effects151.c."""
 import struct
 
 BASE = 0x023B0000
@@ -61,6 +62,19 @@ SPECIAL = {
     32 + 2: "..kk.... .kwck... kwccck.. kcccckk. kcccbk.. .kcckkkk ..kkkkxk ....kxxx",     # Ice Barrier
 }
 
+# Build 151: without room for an arrow, for the SELECT page. They go behind the others.
+PLAIN_AT = 72
+PLAIN = STATS | {
+    0: ".....kkk ....kwwk ...kwwsk kkkwwsk. kyywsk.. .kyyk... knkyk... kk.kk...",
+    1: ".kkkkk.. kwssssk. ksonnsk. ksonnsk. ksnnnsk. .ksnsk.. ..ksk... ...k....",
+    3: ".kk..kk. kmmkkmmk kmwmmmmk kmwmmmpk kmmmmppk .kmmppk. ..kmpk.. ...kk...",
+    6: ".kkkkkk. kmmooyyk kmkwwkyk kpwwwwgk kpkwwkgk kbwkkwgk kbbbggkk .kkkkkk.",
+    7: ".kwwwwk. kwkkkkwk wkkwwkwk wkwkkwwk wkkwwkwk kwkkkkwk .kwwwwk. ..kkkk..",
+    8: ".bbbbbb. bwsssswb bsgwggsb bsggggsb bsggggsb .bsggsb. ..bssb.. ...bb...",
+}
+# The colours of the page's second palette, see effects146.c. Similar ones share a place there.
+ON_PAGE = {".": 0} | dict(w=2, g=3, r=4, y=5, s=7, b=8, x=8, c=9, k=11, o=12, v=12, n=13, p=14, m=15)
+
 MORE = ".kkkkkk. kkkyykkk kkkyykkk kyyyyyyk kkkyykkk kkkyykkk kkkkkkkk .kkkkkk."    # Water's
 
 # The space for pictures has two parts, with the SL badge between them.
@@ -90,6 +104,27 @@ def pictures():
     fources = [FOURCE.replace("r", colour) for colour in FOURCES]
     return ([*_stats(UP_ARROW), *TENSION, MORE],
             [*_stats(DOWN_ARROW), EERIE_LIGHT, *SPECIAL.values(), *fources])
+
+
+def page_header():
+    """Where the SELECT page finds its pictures, and what their colours are in its own palette."""
+    others = {32 + 4: EERIE_LIGHT} | SPECIAL
+    first, second = pictures()
+    places = {picture: at + i for (at, _), part in zip((FIRST_PART, SECOND_PART), (first, second))
+              for i, picture in enumerate(part)}
+    fources = [FOURCE.replace("r", colour) for colour in FOURCES]
+    rows = [*TENSION, *fources, *others.values(), *(_arrows(STATS[stat], UP_ARROW, False) for stat in (0, 1, 2, 4, 5))]
+    listed = [*range(PLAIN_AT, PLAIN_AT + 10), *(places[picture] for picture in rows)]
+    colours = [0] * 16
+    for letter, index in INDEX.items():
+        colours[index] = ON_PAGE[letter]
+    arrows = ("".join(f"{sum(ON_PAGE[letter] << 4 * i for i, letter in enumerate(row)):#x}, "
+                      for row in (*arrow, "kkkk", *arrow)) for arrow in (UP_ARROW, DOWN_ARROW))
+    return (f"enum {{ PICTURE_TILES = {TILES:#x} }};\n"
+            "static const u8 PICTURES[] = { " + ", ".join(map(str, listed)) + " };\n"
+            "static const u8 ON_PAGE[16] = { " + ", ".join(map(str, colours)) + " };\n"
+            "static const u8 PICTURE_BITS[] = { " + ", ".join(map(str, others)) + " };\n"
+            "static const u16 ARROWS[][5] = { " + " ".join(f"{{ {row}}}," for row in arrows) + " };\n")
 
 
 def _picture(rows):
@@ -156,4 +191,13 @@ def replace(data, old, new, asm):
     assert data[CODE:PALETTES] == before.ljust(PALETTES - CODE, b"\0") and len(after) <= PALETTES - CODE
     data[DRAW:TABLE] = _start(syms, asm)
     data[CODE:PALETTES] = after.ljust(PALETTES - CODE, b"\0")
+    return bytes(data)
+
+
+def add_plain(data):
+    """Build 151: the pictures only the SELECT page has, in the free space behind the others."""
+    data, tiles = bytearray(data), b"".join(_picture(PLAIN[stat]) for stat in range(len(PLAIN)))
+    at = TILES + 32 * PLAIN_AT
+    assert SECOND_PART[0] + len(pictures()[1]) <= PLAIN_AT and at + len(tiles) <= STATE
+    data[at:at + len(tiles)] = tiles
     return bytes(data)

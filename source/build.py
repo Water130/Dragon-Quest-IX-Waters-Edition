@@ -41,6 +41,7 @@ BUILD147 = "7850008df8a752193c91334709583d1ad2047cdab5eeffb0e136649d35185306"
 BUILD148 = "9fd5c0d500ccec8fdc5736339ebb820f3ee13c53bf854ea8d335658fdf79d080"
 BUILD149 = "f94b52c0fd4254545ac0025f505f38af8383c701088af54a9de5cf1ad008a64a"
 BUILD150 = "8257fa953a98d85eadecc2d4727f20d29e43abcb23c07fdd2a0f3b4f1fa5b3ba"
+BUILD151 = "ccb86b47a45b62844c719f0907e475c34063437e11847af43c83219e132a578e"
 
 
 def check(path, expected=None):
@@ -136,9 +137,12 @@ def run(args):
         print("148", check(image, None if args.custom else BUILD148))
         mod.apply149(image, zig, tmp)
         print("149", check(image, None if args.custom else BUILD149))
-        modifiers.apply(image, zig, tmp, mod, 150, written)
+        written = modifiers.apply(image, zig, tmp, mod, 150, written)
         mod.apply150(image, zig, tmp)
         print("150", check(image, None if args.custom else BUILD150))
+        modifiers.apply(image, zig, tmp, mod, 151, written)
+        mod.apply151(image, zig, tmp)
+        print("151", check(image, None if args.custom else BUILD151))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -169,7 +173,7 @@ if __name__ == "__main__":
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

@@ -13,6 +13,7 @@ STATE, ORDER = 0x22D8, 0x23AC    # Where they find the popup's state and the ord
 # 72 KB more: two pages, and what was in video memory before.
 FILE_LIMIT, BUFFERS = 0xB000, 3 * 0x6000
 LOADER_SIZE = 0x023D5A3C
+EXTRA = 0x1000    # Build 151: and 4 KB for the icons and lines on the page
 
 # The code goes behind Build 142's memory. nds-bootstrap uses what comes after 0x027D8000.
 CODE, GROW = 0x027D5000, 0x3000
@@ -96,24 +97,57 @@ def hook(data, party, french, syms, asm):
     return bytes(data)
 
 
-def resident(arm9, code, asm):
-    """Adds the code to the last block the game copies into the extra memory at startup."""
-    arm9 = bytearray(arm9)
-    params = bytes(arm9).index(struct.pack("<I", 0xDEC00621)) - 0x1C
-    start, stop = struct.unpack_from("<II", arm9, params)
-    table, where = start - 0x02000000, stop - start
-    blocks = [struct.unpack_from("<3I", arm9, table + i) for i in range(0, where, 12)]
-    assert len(arm9) == stop - 0x02000000
-    base, size, bss = blocks[-1]
-    assert base + size == CODE and not bss and len(code) <= GROW
+def _loader(arm9, table, blocks):
+    """Where the loader's size is in the ARM9 file. The blocks are right before their table."""
     at = table
     for block, length, _ in reversed(blocks):
         at -= length
         if block <= LOADER_SIZE < block + length:
-            loader = at + LOADER_SIZE - block
+            return at + LOADER_SIZE - block
+    raise AssertionError("loader")
+
+
+def _table(arm9):
+    """Where the addresses of the table are, the table, and the blocks the game copies at startup."""
+    params = bytes(arm9).index(struct.pack("<I", 0xDEC00621)) - 0x1C
+    start, stop = struct.unpack_from("<II", arm9, params)
+    table = start - 0x02000000
+    return params, table, [struct.unpack_from("<3I", arm9, table + i) for i in range(0, stop - start, 12)]
+
+
+def resident(arm9, code, asm):
+    """Adds the code to the last block the game copies into the extra memory at startup."""
+    arm9 = bytearray(arm9)
+    params, table, blocks = _table(arm9)
+    start, where = table + 0x02000000, 12 * len(blocks)
+    stop = start + where
+    assert len(arm9) == stop - 0x02000000
+    base, size, bss = blocks[-1]
+    assert base + size == CODE and not bss and len(code) <= GROW
+    loader = _loader(arm9, table, blocks)
     assert arm9[loader:loader + 4] == asm(f"mov r1,#{FILE_LIMIT}", LOADER_SIZE)
     arm9[loader:loader + 4] = asm(f"mov r1,#{FILE_LIMIT + BUFFERS}", LOADER_SIZE)
     struct.pack_into("<I", arm9, table + where - 8, size + GROW)
     struct.pack_into("<II", arm9, params, start + GROW, stop + GROW)
     arm9[table:table] = code + bytes(GROW - len(code))
     return bytes(arm9)
+
+
+def more_room(arm9, asm):
+    """Build 151"""
+    arm9 = bytearray(arm9)
+    _, table, blocks = _table(arm9)
+    loader = _loader(arm9, table, blocks)
+    assert arm9[loader:loader + 4] == asm(f"mov r1,#{FILE_LIMIT + BUFFERS}", LOADER_SIZE)
+    arm9[loader:loader + 4] = asm(f"mov r1,#{FILE_LIMIT + BUFFERS + EXTRA}", LOADER_SIZE)
+    return bytes(arm9)
+
+
+def connect(data, before, after):
+    """Build 151: the battle files call the page's new code."""
+    data = bytearray(data)
+    page = struct.unpack_from("<I", data, RENDER + 8 * 4)[0] - BASE
+    for at, name in zip((page + 6 * 4, RENDER + 9 * 4), API):
+        assert struct.unpack_from("<I", data, at)[0] == before[name]
+        struct.pack_into("<I", data, at, after[name])
+    return bytes(data)

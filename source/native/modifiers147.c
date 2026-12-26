@@ -1,4 +1,4 @@
-/* The Modifiers menu in Misc., Build 147 by @simplysanatori. Build 150 adds a row to Battle.
+/* The Modifiers menu in Misc., Build 147 by @simplysanatori. Builds 150 and 151 add a row to Battle.
  *
  * .text, .more and .bss.mods stay in memory: the choices, what goes into the save, and the places in
  * the game that ask for a choice. .page and .names are the page and only exist while overlay 2 is
@@ -25,12 +25,18 @@ enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
 #ifdef BUILD150
       ICON_TIME,    /* Read by battle_icons150.c */
 #endif
+#ifdef BUILD151
+      SCROLLING,    /* Read by effects151.c */
+#endif
       ROWS};
 enum {PAGES=3,PAGE=0x40,MISC=0x15,TIP=0x16,CONFIRM=1};
 
 typedef struct {u8 choices,normal;} Rule;
 static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{3,0},
 #ifdef BUILD150
+                              {4,2},
+#endif
+#ifdef BUILD151
                               {4,2},
 #endif
 };
@@ -138,6 +144,9 @@ PART(".names") static const char names_en[]=
 #ifdef BUILD150
     "Effect Icons\0" "Static\0" "1 sec.\0" "2 sec.\0" "3 sec.\0"
 #endif
+#ifdef BUILD151
+    "Effect Scrolling\0" "Off\0" "Slow\0" "Normal\0" "Fast\0"
+#endif
     ;
 PART(".names") static const char names_fr[]=
     "Modificateurs\0" "Confirmer\0" "Gains\0" "Vitesse\0" "Combat\0"
@@ -148,6 +157,9 @@ PART(".names") static const char names_fr[]=
     "Difficult<'e>\0" "Auto\0" "Origine\0" "Difficile\0" "Rencontres\0" "Normal\0" "Calme\0" "Non\0"
 #ifdef BUILD150
     "Ic<^o>nes d<1>effet\0" "Fixes\0" "1 s\0" "2 s\0" "3 s\0"
+#endif
+#ifdef BUILD151
+    "D<'e>filement\0" "Non\0" "Lent\0" "Normal\0" "Rapide\0"
 #endif
     ;
 #define REWARD(q) "Battles give no " q ".\0" "Battles give half the " q ".\0" "Battles give normal " q ".\0" \
@@ -167,6 +179,10 @@ PART(".tips") static const char tips_en[]=
 #ifdef BUILD150
     "All effect icons at once, or + if there are more.\0" "Effect icons change every second.\0"
     "Effect icons change every two seconds.\0" "Effect icons change every three seconds.\0"
+#endif
+#ifdef BUILD151
+    "Short names on the SELECT page if they don<1>t fit.\0" "Effects scroll slowly on the SELECT page.\0"
+    "Effects scroll at normal speed on the SELECT page.\0" "Effects scroll faster on the SELECT page.\0"
 #endif
     ;
 #undef REWARD
@@ -191,6 +207,11 @@ PART(".tips_fr") static const char tips_fr[]=
     "Les ic<^o>nes changent toutes les deux secondes.\0" "Les ic<^o>nes changent toutes les trois secondes.\0"
 #endif
     ;
+#ifdef BUILD151    /* The last row's didn't fit there */
+PART(".tips_more") static const char tips_more_fr[]=
+    "Noms abr<'e>g<'e>s sur la page SELECT s<1>il le faut.\0" "Les effets d<'e>filent lentement sur la page SELECT.\0"
+    "Les effets d<'e>filent normalement sur la page SELECT.\0" "Les effets d<'e>filent plus vite sur la page SELECT.\0";
+#endif
 PART(".names") static const char menu_tip_en[]=
     "Allows you to change settings such as EXP, speed and difficulty.";
 PART(".names") static const char menu_tip_fr[]=
@@ -288,6 +309,9 @@ MENU static void write_page(char *o,u32 at){
 }
 MENU static void write_tip(char *o,u32 at){
     u32 rows=rows_on_page(),row=at-1<rows?first[mods.page]+at-1:0;
+#ifdef BUILD151
+    if(row==SCROLLING&&french()){FORMAT(o,"%s",string(tips_more_fr,chosen(row)));return;}
+#endif
     FORMAT(o,"%s",at-1<rows?string(TEXT(tips),place(row,0)+chosen(row)):TEXT(menu_tip));
 }
 MENU static void draw(u8 *camp,u8 *manager,u32 at){
@@ -340,7 +364,11 @@ MENU static u32 touched(u32 *row,u32 *choice,int *turn){
     for(*choice=0;*choice<count-1&&x>(middle[*choice]+middle[*choice+1])/2;)++*choice;
     return 1;
 }
+#ifdef BUILD151    /* The page is full */
+MORE USED void page_open(u8 *camp){
+#else
 MENU USED void page_open(u8 *camp){
+#endif
     SOUND(CONFIRM);
     B(camp,0xf80)=W(camp,0x1bb8);
     W(camp,0x247c)&=~4;
