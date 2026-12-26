@@ -38,6 +38,7 @@ typedef struct {
 #define WINOUT      0x0400104A
 #define TILES       ((volatile u32 *)0x06204000)
 #define MAP         ((volatile u16 *)0x0620B800)
+#define CARDS       ((volatile u16 *)0x06203000)    /* The cards' map */
 #define PALETTE     ((volatile u16 *)0x05000460)    /* 3, one of the old page's */
 #define SPACE       0x6000                          /* One page of tiles */
 #define BLANK       934                             /* The micro-icons' blank tile */
@@ -50,6 +51,7 @@ typedef struct {
 #define GET_GLYPH   ((const u8 *(*)(s32, s32))0x020425C4)
 #define GET_KERNING ((s32 (*)(s32, s32, s32))0x020425F4)
 #define FONT        (*(const u8 **)0x02107834)
+#define CLEAR       ((void (*)(u8 *, s32, u32))0x02001AAC)
 
 /* 10 isn't used, the game repaints that colour in this palette. */
 enum { DARK = 1, WHITE, GOOD, BAD, GOLD, GREY, LIGHT, EDGE, CARD };
@@ -145,6 +147,9 @@ static struct {
     u16 colours[16], in, out, pressed;
     u8 turn, ticks, more;        /* Effects that don't fit take turns */
     s32 french;
+#ifdef BUILD148
+    const page_t *page;          /* The open page's */
+#endif
 } my;
 
 /* ---- Drawing ---- */
@@ -528,6 +533,38 @@ static u32 values_of(const page_t *page) {
 /* The party, the enemies, and more enemies if there are over six. */
 static u32 last_tab(void) { return count_foes() > 6 ? 2 : 1; }
 
+#ifdef BUILD148
+static u32 same(const volatile u32 *a, const u32 *b) {
+    s32 k = 0;
+    while (k < 8 && a[k] == b[k]) k++;
+    return k == 8;
+}
+
+static void copy(volatile u32 *to, const volatile u32 *from) {
+    for (s32 k = 0; k < 8; k++) to[k] = from[k];
+}
+
+/* Build 146 put the menu's tiles back and then wrote the new page over them, while the screen was
+ * being drawn. This goes straight from the old page (0 when it opens) to the new one. A tile that
+ * isn't the old page's was written by the game, so that's the one to put back on closing. */
+static void change(const page_t *page, const u32 *old) {
+    const u32 *new = (const u32 *)my.shown;
+    u32 *saved = (u32 *)(page->buffers + 2 * SPACE);
+    for (s32 i = 0; i < 768; i++, new += 8, saved += 8) {
+        volatile u32 *tile = TILES + 8 * i;
+        u32 ours = old && !is_blank(old + 8 * i) && same(tile, old + 8 * i);
+        if (is_blank(new)) {
+            MAP[i] = BLANK;
+            if (ours) copy(tile, saved);
+        } else {
+            if (!ours) copy(saved, tile);
+            if (!same(tile, new)) copy(tile, new);
+            MAP[i] = 3 << 12 | i;
+        }
+    }
+}
+#endif
+
 static void show(const page_t *page) {
     state_t *state = page->state;
     u32 last = last_tab();
@@ -541,8 +578,13 @@ static void show(const page_t *page) {
     if (state->tab) foes_page(state->tab);
     else party_page(page);
 
+#ifdef BUILD148
+    const u32 *old = (const u32 *)my.shown;
+    if (!old) {
+#else
     if (my.shown) put_back(page);
     else {
+#endif
         my.in = R16(WININ);
         my.out = R16(WINOUT);
         for (s32 i = 0; i < 16; i++) my.colours[i] = PALETTE[i], PALETTE[i] = COLOURS[i];
@@ -550,6 +592,9 @@ static void show(const page_t *page) {
         R32(DISPCNT) = state->dispcnt & ~0xC00;
     }
     my.shown = my.canvas;
+#ifdef BUILD148
+    change(page, old);
+#else
     const u32 *from = (const u32 *)my.shown;
     u32 *saved = (u32 *)(page->buffers + 2 * SPACE);
     for (s32 i = 0; i < 768; i++, from += 8, saved += 8) {
@@ -557,6 +602,7 @@ static void show(const page_t *page) {
         MAP[i] = blank ? BLANK : 3 << 12 | i;
         if (!blank) for (s32 k = 0; k < 8; k++) saved[k] = TILES[8 * i + k], TILES[8 * i + k] = from[k];
     }
+#endif
     R16(BG3CNT) = 0x1704;
     if (state->tab) R32(DISPCNT) = (state->dispcnt & ~0x3400) | 0xA00;    /* No menus or sprites */
     else {
@@ -571,6 +617,9 @@ static void show(const page_t *page) {
 }
 
 static void open_page(const page_t *page) {
+#ifdef BUILD148
+    my.page = page;
+#endif
     my.shown = 0;
     my.turn = my.ticks = 0;
     page->state->tab = 0;
@@ -628,8 +677,33 @@ static u32 update(u8 *ctrl, const page_t *page) {
     return 0;
 }
 
+#ifdef BUILD148
+/* The cards wood() writes over, in the page that isn't shown. */
+static u16 *kept_cards(const page_t *page) {
+    return (u16 *)(my.shown == page->buffers ? page->buffers + SPACE : page->buffers);
+}
+
+/* At the end of a round the game clears the next command menu's text, writes its tiles over the page
+ * and doesn't draw the cards again for up to 16 pictures. So the page closes before that. The icons
+ * come back with the cards, their places are for the new orders already. */
+static void new_orders(u8 *text) {
+    if (R16(BG3CNT) == 0x1704) {
+        const u16 *kept = kept_cards(my.page);
+        if (my.page->state->tab) for (s32 i = 0; i < 768; i++) CARDS[i] = kept[i];
+        close_page(my.page, 1);
+    }
+    CLEAR(text, 0, 0x960);
+}
+#endif
+
 /* Each frame. The menu doesn't read the buttons while a round plays out, so that's done here. */
 static void render(u8 *ctrl, const page_t *page) {
+#ifdef BUILD148
+    if (!page) {    /* Called by the game instead of CLEAR, with the text and 0 */
+        new_orders(ctrl);
+        return;
+    }
+#endif
     state_t *state = page->state;
     state->ctrl = ctrl;
     if (is_hidden(ctrl)) {
@@ -643,6 +717,11 @@ static void render(u8 *ctrl, const page_t *page) {
     if (state->open) {
         if (my.more && ++my.ticks == 60) my.ticks = 0, my.turn++, my.values = ~my.values;
         if (values_of(page) != my.values) show(page);
+#ifdef BUILD148
+        const u16 *cards = *(const u16 **)(ctrl + 0x8D8);
+        u16 *kept = kept_cards(page);
+        if (state->tab) for (s32 i = 0; i < 768; i++) kept[i] = cards[i];
+#endif
         if (state->tab) wood(ctrl);
         return;
     }

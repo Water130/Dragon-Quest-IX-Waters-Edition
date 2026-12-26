@@ -2991,14 +2991,47 @@ def icons145(source):
 
 
 # Build 146: the SELECT page in battle, see battle_popup.py.
-def apply146(source, zig, work):
-    code, syms = _compile_zig137(
-        zig, work, "effects146", NATIVE / "effects146.c", "effects146_api", battle_popup.CODE,
+def _effects146(zig, work, build=146):
+    return _compile_zig137(
+        zig, work, f"effects{build}", NATIVE / f"effects{build}.c", "effects146_api", battle_popup.CODE,
         battle_popup.CODE + battle_popup.GROW, 0x36343145, battle_popup.API)
+
+
+def apply146(source, zig, work):
+    code, syms = _effects146(zig, work)
     rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
     rom.arm9 = battle_popup.resident(rom.arm9, code, asm)
     for lang in ("fr", "en"):
         for n in range(1, 7):
             name = f"water/btl{n}_{lang}.bin"
             rom.setFileByName(name, battle_popup.hook(rom.getFileByName(name), n, lang == "fr", syms, asm))
+    rom.saveToFile(str(source))
+
+
+# Build 148: two display fixes.
+# - The SELECT page showed the battle menu's tiles for one picture when a value changed or the page
+#   was switched. Its code is compiled again with the fix (native/effects148.c) and takes the place
+#   of the old code at 0x027D5000. The battle files call it, so both functions have to start where
+#   they did.
+# - At the end of a round, the next command menu's tiles covered the page for up to 16 pictures. The
+#   game calls render in the page's code before it writes them, where it cleared that menu's text.
+# - With five members, the last name in the battle's Equipment list was cut off at the bottom.
+def apply148(source, zig, work):
+    (old, before), (new, after) = _effects146(zig, work), _effects146(zig, work, 148)
+    assert before == after and len(old) <= len(new)
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9 = bytearray(rom.arm9)
+    al7, _ = _al7_file_off(arm9)
+    _patch_buf142(arm9, AUTOLOAD7_BASE142 - al7, battle_popup.CODE, old.ljust(len(new), b"\0"), new, "SELECT page")
+    rom.arm9 = bytes(arm9)
+    ovs = rom.loadArm9Overlays()
+    ov, at = ovs[0], 0x02176458
+    data = bytearray(ov.data)
+    _patch_buf142(data, ov.ramAddress, at, asm("bl 0x02001aac", at), asm(f"bl {after['render']}", at), "command menu")
+    ov.data = bytes(data)
+    rom.files[ov.fileID] = ov.save(compress=ov.compressed)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    for lang in ("fr", "en"):
+        name = f"water/btl5_{lang}.bin"
+        rom.setFileByName(name, battle_cards.equipment_list(rom.getFileByName(name), asm))
     rom.saveToFile(str(source))
