@@ -347,6 +347,7 @@
 !/source/history/vpc_catalogue121.py
 !/source/mod.py
 !/source/modifiers.py
+!/source/party_checks.py
 !/source/native/affinity81.inc
 !/source/native/alchemy136.c
 !/source/native/alchemy136_excl.h
