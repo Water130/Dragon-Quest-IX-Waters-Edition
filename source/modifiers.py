@@ -12,6 +12,10 @@ import subprocess
 CODE, STATE, CODE_END = 0x027CF1E0, 0x027CFFC0, 0x027D0000
 FRENCH, FRENCH_END = 0x027B8988, 0x027B9000
 MORE, MORE_END = 0x027C1168, 0x027C1400     # And the rest of the code
+# Build 149's looks.py uses what Build 147 left behind its code. A longer version has a part of its code
+# and the small steps between the game and that code behind Build 141's instead.
+LOOKS = 0x027CFD70
+REST, REST_END = 0x027C0D50, 0x027C0F80
 # What goes into overlay 2, the menu: the page in space that nothing there uses, and the names
 # behind its end. Overlays 0 and 3 already use that memory, it's free up to overlay 7.
 PAGE, PAGE_END = 0x02181E10, 0x02182B90     # Build 148's party_checks.py has the rest
@@ -65,6 +69,7 @@ SECTIONS {{
   . = {CODE + 8:#x}; .text : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) *(.tips) . = ALIGN(4); }}
   . = {STATE:#x}; .bss (NOLOAD) : {{ __bss_start = .; *(.bss.mods) . = ALIGN(4); __bss_end = .; }}
   . = {MORE:#x}; .more : {{ *(.more) *(.tips_more) . = ALIGN(4); }}
+  . = {REST:#x}; .rest : {{ *(.rest) . = ALIGN(4); }}
   . = {FRENCH:#x}; .french : {{ *(.tips_fr) . = ALIGN(4); }}
   . = {PAGE:#x}; .page : {{ *(.page) . = ALIGN(4); }}
   . = {NAMES:#x}; .names : {{ *(.names) . = ALIGN(16); }}
@@ -73,7 +78,7 @@ SECTIONS {{
 """, encoding="utf-8")
     run("ld.lld", "-T", folder / "modifiers.ld", folder / "modifiers.o", "-o", folder / "modifiers.elf")
     parts = []
-    for name in ("text", "more", "french", "page", "names"):
+    for name in ("text", "more", "rest", "french", "page", "names"):
         run("objcopy", "-O", "binary", f"--only-section=.{name}", folder / "modifiers.elf", folder / f"{name}.bin")
         parts.append((folder / f"{name}.bin").read_bytes())
     code = asm("push {r4-r11,lr}; b 0x02156084", CODE) + parts[0]
@@ -106,15 +111,20 @@ def apply(source, zig, work, mod, build=147, earlier=None):
     transmog = written["transmog"] = earlier["transmog"] if earlier else (
         _target(word(load_at), load_at),
         _target(struct.unpack_from("<I", menu, name_at - ovs[2].ramAddress)[0], name_at))
-    code, (more, french, page, names), to = _build(zig, work, mod.NATIVE / f"modifiers{build}.c", transmog, asm, build)
+    code, (more, rest, french, page, names), to = _build(zig, work, mod.NATIVE / f"modifiers{build}.c", transmog, asm, build)
 
-    # Small steps between the game's registers and the code above.
-    stubs = {}
+    # Small steps between the game's registers and the code above, right behind it.
+    stubs, steps = {}, REST + len(rest) if earlier else CODE + len(code)
 
     def stub(name, source):
-        nonlocal code
-        stubs[name] = CODE + len(code)
-        code += asm(source, stubs[name])
+        nonlocal code, rest, steps
+        stubs[name] = steps
+        step = asm(source, steps)
+        steps += len(step)
+        if earlier:
+            rest += step
+        else:
+            code += step
 
     stub("page", f"ldr r2,[r0,#0xbb8]; cmp r2,#0x40; bxne lr; mov r0,r5; bl {to['page_update']}; b 0x02155c84")
     stub("select", f"cmp r0,#9; beq pick; cmp r0,#8; bx lr; pick: mov r0,r8; bl {to['page_open']}; b 0x0216659c")
@@ -129,9 +139,9 @@ def apply(source, zig, work, mod, build=147, earlier=None):
     stub("phase", f"ldr r0,[r7,#0xea8]; push {{r1,lr}}; ldr r1,phase; strb r0,[r1]; pop {{r1,pc}}; phase: .word {STATE + 17:#x}")
     stub("sight", f"push {{r1-r3,r12,lr}}; mov r0,r5; bl {to['sight']}; pop {{r1-r3,r12,pc}}")
     stub("touch", f"push {{r1-r3,r12,lr}}; mov r0,r9; bl {to['touch']}; pop {{r1-r3,r12,pc}}")
-    for where, data, start, end in (("resident", code, CODE, STATE), ("resident", more, MORE, MORE_END),
-                                    ("resident", french, FRENCH, FRENCH_END), ("menu", page, PAGE, PAGE_END),
-                                    ("menu", names, NAMES, NAMES_END)):
+    for where, data, start, end in (("resident", code, CODE, LOOKS), ("resident", more, MORE, MORE_END),
+                                    ("resident", rest, REST, REST_END), ("resident", french, FRENCH, FRENCH_END),
+                                    ("menu", page, PAGE, PAGE_END), ("menu", names, NAMES, NAMES_END)):
         assert len(data) <= end - start, f"{start:#x}: {len(data)} bytes"
         written[where, start] = data
         old = earlier[where, start] if earlier else bytes(len(data) if start != CODE else CODE_END - CODE)

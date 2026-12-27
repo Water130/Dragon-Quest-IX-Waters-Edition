@@ -66,6 +66,7 @@
 !/source/battle_popup.py
 !/source/build.py
 !/source/customize.py
+!/source/descriptions.py
 !/source/formats.py
 !/source/history/README.md
 !/source/history/actions67.py
@@ -346,6 +347,8 @@
 !/source/history/vpc_catalogue119.py
 !/source/history/vpc_catalogue120.py
 !/source/history/vpc_catalogue121.py
+!/source/item_icons.py
+!/source/looks.py
 !/source/mod.py
 !/source/modifiers.py
 !/source/name_bar.py
@@ -360,16 +363,16 @@
 !/source/native/battle_buff_speed134.c
 !/source/native/battle_icons149.c
 !/source/native/battle_icons150.c
+!/source/native/effects151.c
+!/source/native/modifiers151.c
+!/source/native/modifiers150.c
 !/source/native/combat79.inc
 !/source/native/dual79.c
 !/source/native/effects146.c
 !/source/native/effects148.c
-!/source/native/effects151.c
 !/source/native/gauges79.inc
 !/source/native/makeover139.c
 !/source/native/modifiers147.c
-!/source/native/modifiers150.c
-!/source/native/modifiers151.c
 !/source/native/name_bar148.c
 !/source/native/overview141.c
 !/source/native/ratio127.c

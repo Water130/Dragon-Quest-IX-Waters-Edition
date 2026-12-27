@@ -14,6 +14,9 @@ import tempfile
 if not __debug__:
     raise SystemExit("Run Python without -O. The source checks require assertions.")
 
+import descriptions
+import item_icons
+import looks
 import mod
 import modifiers
 import name_bar
@@ -39,9 +42,9 @@ BUILD145 = "57d08ca8fb4bcf44e50cbe42c454b65552391e3b0a5ab5712699d00dd120291d"
 BUILD146 = "ac8795dfd103c9033929b1a0a382c194c351fda17fc7795c6235ac88ab92a1c1"
 BUILD147 = "7850008df8a752193c91334709583d1ad2047cdab5eeffb0e136649d35185306"
 BUILD148 = "9fd5c0d500ccec8fdc5736339ebb820f3ee13c53bf854ea8d335658fdf79d080"
-BUILD149 = "f94b52c0fd4254545ac0025f505f38af8383c701088af54a9de5cf1ad008a64a"
-BUILD150 = "44f5677a7fc8582bbf257bb396af36933801278b0a6c64ea431564d24de94993"
-BUILD151 = "3f3f29557372bf115bf14fe114f5c7bbd3d00470dcc2b3d0cf2720be51e26894"
+BUILD149 = "e21decd9622a620f73cabe2cc1d1b5c7f44698a66b96641f5092bcf6e3d4f1ba"
+BUILD150 = "7c5462981549c8722f58e887c4fd4592e011028f1d919ad0528ee934aca384b0"
+BUILD151 = "57c39d0746bc9b3e907516090629029ee338977fbd4aaddc1cde3fe58ce8fe79"
 
 
 def check(path, expected=None):
@@ -136,6 +139,9 @@ def run(args):
         mod.apply148(image, zig, tmp)
         print("148", check(image, None if args.custom else BUILD148))
         mod.apply149(image, zig, tmp)
+        descriptions.apply(image, mod)
+        item_icons.apply(image, mod)
+        looks.apply(image, mod)
         print("149", check(image, None if args.custom else BUILD149))
         written = modifiers.apply(image, zig, tmp, mod, 150, written)
         mod.apply150(image, zig, tmp)

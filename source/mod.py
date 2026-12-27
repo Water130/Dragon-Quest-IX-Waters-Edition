@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–148 edits."""
+"""Water’s Edition • native ARM modules and Build 127–149 edits."""
 from pathlib import Path
 import os
 import struct
@@ -130,7 +130,7 @@ def compile127(zig, work):
     assert names['capture127']==U(elf,24)
     return bytes(blob),names
 
-def compile110(zig, work):
+def compile110(zig, work, build=127):
     tools = NATIVE
     ENTRY = 0x027c5400
     LIMIT = 0x027c5f00
@@ -138,7 +138,7 @@ def compile110(zig, work):
 
     subprocess.run([zig,'cc','-target','arm-freestanding-eabi','-mcpu=arm946e_s','-Oz','-g','-fno-sanitize=all',
         '-ffreestanding','-fno-stack-protector','-fno-unwind-tables','-marm','-nostdlib','-fno-builtin',
-        '-ffunction-sections','-fdata-sections','-I',tools,'-I',work,'-Txp.ld','-Wl,--gc-sections,-e,init110','-o','xp.elf',str(tools/'bars110.c')],
+        '-ffunction-sections','-fdata-sections','-I',tools,'-I',work,'-Txp.ld','-Wl,--gc-sections,-e,init110',f'-DBUILD={build}','-o','xp.elf',str(tools/'bars110.c')],
         cwd=work,check=True)
     elf=(work/'xp.elf').read_bytes()
     assert elf[:6]==b'\x7fELF\x01\x01' and U(elf,24)==ENTRY
@@ -3039,7 +3039,7 @@ def apply148(source, zig, work):
     rom.saveToFile(str(source))
 
 
-# Build 149: the effect icons on the battle cards, see battle_icons.py.
+# Build 149 (PR #26): unique 8x8 pixel-art icon for every battle effect on party cards, see battle_icons.py.
 def _icons149(zig, work, build=149):
     return _compile_zig137(
         zig, work, f"battle_icons{build}", NATIVE / f"battle_icons{build}.c", "battle_icons149_api",
@@ -3057,9 +3057,160 @@ def _battle_files(source, change):
     rom.saveToFile(str(source))
 
 
+# Build 149 (PR #27): redrawn 9x9 small vocation icons for the Experience Earned window and skill point page,
+# '(Max N)' / '(Max. N)' moved above allocated points, and vanilla blue L/R buttons flanking the vocation title.
+INKS149 = dict(zip("_.kgldbtoyuvG", (0, 1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14)), r=9, p=10)
+SMALL149 = (
+    "_......._ ......gg. .....g.g. ....g.g.. .d.g.g... "    # Warrior
+    ".bdlg.... ..bd..... .d.bb.... _......._",
+    "_...v..._ ...vuv... ..vuuuv.. ...vuv... ....u.... "    # Priest
+    "..uvuvu.. .uvu.uvu. ..u...u.. _......._",
+    "_......._ ....y.... ...yoy... .yoooooy. ..yoooy.. "    # Mage
+    "..o.b.o.. ....b.... ....b.... _...b..._",
+    "_......._ ..tt.tt.. .t.t.t.t. tbtbtbtbd tbtbtbtbd "    # Martial Artist
+    "d.dbdttbd ...ddbbbd ....dddd. _......._",
+    "_......._ .....tdb. ....tdb.. ....db... ...yyo... "    # Thief
+    "..lgl.... .lgl..... .l....... _......._",
+    "_......._ ....p.... ....rp... ....rrp.. ....r.rp. "    # Minstrel
+    "..ppr..p. .prrp.p.. ..pp..... _......._",
+    "_......._ .l..k..l. .ggkkkgg. .ggkdkgg. .l..d..l. "    # Gladiator
+    "....d.... ....d.... ....d.... _......._",
+    "_..yoyy._ .yobooyy. yobyyyyyo yoo...yyy lll...uvl "    # Armamentalist
+    "vllll..uv .vuvl.uv. ..vvuuv.. _......._",
+    "_......._ .ggggggg. .gvvuuug. .gvvuuug. .gvvuuug. "    # Paladin
+    "..gvuug.. ...gug... ....g.... _......._",
+    "_......._ ..GGGGg.. .ggggGGg. .GGGGGGg. .Gl.lGGg. "    # Sage
+    ".G.b.GGg. .Gl.lGGg. .GGGGGg.. _......._",
+    "_......._ ....y.... ...yby... .yobbboy. ..ybbby.. "    # Luminary
+    "..obybo.. ..y...y.. ......... _......._",
+    "_....ll._ ....g.gy. ...g.g.o. ..g.g..o. .g.g...o. "    # Ranger
+    "lg.g..yo. .lg..yo.. .yoooy... _......._",
+)
+
+
+def small149(picture):
+    tiles = bytearray(128)    # 16x16 in four tiles, two pixels a byte
+    for y, row in enumerate(picture.split()):
+        for x, letter in enumerate(row):
+            at = (y >> 3) * 64 + (x >> 3) * 32 + (y & 7) * 4 + ((x & 7) >> 1)
+            tiles[at] |= INKS149[letter] << 4 * (x & 1)
+    return bytes(tiles)
+
+
+TITLE149 = (
+    (0x027BA56C, b"    Cap ", b"(Max \0\0\0"), (0x027BA5B2, b"    Max. ", b"(Max. \0\0\0"),
+    (0x027B936C, "strb lr,[r0]", "strb lr,[r0],#1"),
+    (0x027B93A4, """cmp r2,#100; mov r5,r2; movhs r5,#100; cmp r5,#100; bne 0x027B93D8
+        mov r2,#0; strb r2,[r0,#3]; mov r2,#0x30; strb r2,[r0,#2]; strb r2,[r0,#1]
+        mov r2,#0x31; strb r2,[r0]; b 0x027B942C; mov r3,#0x30""",
+        """cmp r2,#100; movhs r2,#100; mov r3,#0x30
+        cmp r2,#10; subhs r2,r2,#10; addhs r3,r3,#1; bhs 0x027B93B0
+        cmp r3,#0x3A; moveq r3,#0x31; strbeq r3,[r0],#1; moveq r3,#0x30; strb r3,[r0],#1
+        add r3,r2,#0x30; b 0x027B9418"""),
+    (0x027B9424, "orr r2,r5,#0x30", "mov r2,#0x29"),
+)
+DRAW149 = 0x0218544C, """mov r1,#0; mov r4,r0; bl 0x020420F8; rsb r0,r0,#0xF0; asr r1,r0,#1
+    add r0,sp,#0x14; bl 0x02041A38; mov r1,r4; add r0,sp,#0x14; bl 0x02042068"""
+PLACE149 = 0x027C5E58, """push {r4-r6,lr}; mov r4,r0; mov r5,r1; ldr r6,=0x027BB410; str r5,[r6,#0x74]; cmp r5,r6
+    mov r6,#0xF0; bne last
+    ldrb r2,[r5,#1]; cmp r2,#0x2F; addeq r5,r5,#6
+    ldr r1,=0x027AFF76; subeq r1,r1,#6; bl 0x02042068
+    mov r6,#157; bl centre
+    next: ldrb r0,[r5],#1; cmp r0,#0; bne next
+    mov r6,#344
+    last: bl centre; pop {r4-r6,pc}
+    centre: push {r4,lr}; mov r1,#0; mov r0,r5; bl 0x020420F8; sub r1,r6,r0; asr r1,r1,#1
+    mov r0,r4; bl 0x02041A38; mov r1,r5; mov r0,r4; pop {r4,lr}; b 0x02042068"""
+BUTTONS149 = 0x027AFF86, (0xB20, 0xBA0), 0x2358
+INKS149B = 0, 1, 4, 5, 7, 8, 9, 0, 11, 15, 1
+COLOURS149 = 0x027AFF50
+TAGS149 = 0x027AFF70, b"<X=B>\0<X=N>\0"
+PAINT149 = 0x027AFDA0, """ldrb ip,[r1,#1]; cmp ip,#0x58; bne 0x027902A0
+    ldrb ip,[r1,#3]; cmp ip,#0x41; blo 0x027902A0
+    push {r0-r7,lr}; mov r7,ip; ldr r4,[r0,#8]; cmp r4,#0x02000000; blo out
+    ldrh r5,[r0,#0xA8]; mov r1,#0; ldr r6,=0xEEEEEEEE; mov r2,#18
+    column: add ip,r4,r2,lsl #5; str r6,[ip,#8]!; mov r3,#5
+    upper: str r1,[ip,#4]!; subs r3,r3,#1; bne upper
+    sub ip,ip,#32; add ip,ip,r5,lsl #5; mov r3,#8
+    lower: str r1,[ip,#4]!; subs r3,r3,#1; bne lower
+    sub r2,r2,#1; cmp r2,#15; moveq r2,#2; cmp r2,#0; bne column
+    cmp r7,#0x42; bne out
+    ldr r0,[sp]; ldr r6,[sp,#12]; add r2,r6,#2; mov r1,#12; mov r3,#59; bl 0x02790940
+    ldr r0,[sp]; add r2,r6,#2; mov r1,#135; mov r3,#60; bl 0x02790940
+    out: pop {r0-r7,lr}; mov r0,r2; bx lr"""
+TILES149 = 0x027AFE80, """ldr r2,=0x027BB410; ldr r1,[r2,#0x74]; cmp r1,r2; bne 0x0205D238
+    ldrb r1,[r4,#0xEC]; cmp r1,#0; ldrne r1,[r4,#0xD4]; cmpne r1,#0; beq 0x0205D238
+    ldr r2,[r1,#0x9C]; cmp r2,#3; ldrheq r2,[r1,#0xC2]; cmpeq r2,#0; bne 0x0205D238
+    mvn r2,#0; strh r2,[r1,#0xC2]; ldr r1,[r1,#0xD4]; mov r2,#36
+    tile: ldrh ip,[r1,r2]; orr ip,ip,#0xE000; strh ip,[r1,r2]
+    add r3,r2,#60; ldrh ip,[r1,r3]; orr ip,ip,#0xE000; strh ip,[r1,r3]
+    sub r2,r2,#2; cmp r2,#30; moveq r2,#4; cmp r2,#0; bne tile
+    ldr r2,=0x04000304; ldrh r2,[r2]; tst r2,#0x8000
+    ldreq r1,=0x050001C0; ldrne r1,=0x050005C0
+    mov r3,#0; strh r3,[r1,#2]; add r1,r1,#8
+    ldr r2,=0x027AFF50; mov r3,#24
+    colour: subs r3,r3,#2; ldrh ip,[r2,r3]; strh ip,[r1,r3]; bne colour
+    b 0x0205D238"""
+
+
 def apply149(source, zig, work):
+    # PR #26: battle effect icons on cards
     code, syms = _icons149(zig, work)
     _battle_files(source, lambda data, n: battle_icons.hook(data, n, code, syms, asm))
+
+    # PR #27: redrawn small vocation icons, EXP window, skill point title & blue L/R buttons
+    (old, before), (new, after) = compile110(zig, work), compile110(zig, work, 149)
+    assert before == after
+    start, limit, place = 0x027C5400, 0x027C5F00, PLACE149[0]
+    assert len(new) <= place - start
+    new = new.ljust(place - start, b"\0") + asm(PLACE149[1], place)
+    assert len(new) <= limit - start
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9 = bytearray(rom.arm9)
+    al7, _ = _al7_file_off(arm9)
+    _patch_buf142(arm9, AUTOLOAD7_BASE142 - al7, start, old.ljust(limit - start, b"\0"),
+                  new.ljust(limit - start, b"\0"), "reward window")
+    for at, old_s, new_s in TITLE149:
+        if isinstance(old_s, str):
+            old_s, new_s = asm(old_s, at), asm(new_s, at)
+        assert len(old_s) == len(new_s)
+        _patch_buf142(arm9, AUTOLOAD7_BASE142 - al7, at, old_s, new_s, "skill point title")
+    rom.arm9 = bytes(arm9)
+    ovs = rom.loadArm9Overlays()
+    page, (at, old_s) = ovs[13], DRAW149
+    old_s = asm(old_s, at)
+    new_s = asm(f"mov r1,r0; add r0,sp,#0x14; bl {place}; b {at + len(old_s)}", at)
+    data = bytearray(page.data)
+    _patch_buf142(data, page.ramAddress, at, old_s, new_s, "ov13 skill point title")
+    _patch_buf142(data, page.ramAddress, 0x02184A98, asm("bl 0x0205D238", 0x02184A98),
+                  asm(f"bl {TILES149[0]}", 0x02184A98), "ov13 skill page frame")
+    page.data = bytes(data)
+    rom.files[page.fileID] = page.save(compress=page.compressed)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    data = bytearray(rom.getFileByName("water/qmark.bin"))
+    for number, picture in enumerate(SMALL149, 1):
+        at, icon = 0x2E800 + 128 * number, small149(picture)
+        assert any(data[at:at + 128]) and data[at:at + 128] != icon, number
+        data[at:at + 128] = icon
+    qcode = asm(PAINT149[1], PAINT149[0]).ljust(TILES149[0] - PAINT149[0], b"\0") + asm(TILES149[1], TILES149[0])
+    assert PAINT149[0] + len(qcode) <= COLOURS149
+    at, places, palette = BUTTONS149
+    cells = bytes(dict(archive(rom.getFileByName("data/ani/cell_cm.gp2"))[1])["cell_cm_en.pac"])
+    blue = struct.unpack_from("<9H", cells, palette)
+    colours = {15: 0x7FFF, 10: 0x7FFF, 6: 0x5294, 14: 0x2108, **{INKS149B[n]: blue[n] for n in (2, 3, 4, 5, 6, 8)}}
+    art = bytearray(100)
+    for button, place in enumerate(places):
+        for y in range(9):
+            for x in range(10):
+                ink = cells[place + 32 * (x >> 3) + 64 * (y >> 3) + 4 * (y & 7) + ((x & 7) >> 1)] >> 4 * (x & 1) & 15
+                art[50 * button + 5 * y + (x >> 1)] |= INKS149B[ink] << 4 * (x & 1)
+    for at_w, new_w in ((PAINT149[0], qcode), TAGS149, (at, bytes(art)),
+                        (COLOURS149, struct.pack("<12H", *(colours.get(n, 0) for n in range(4, 16))))):
+        _patch_buf142(data, 0x02780000, at_w, bytes(len(new_w)), new_w, "L and R buttons")
+    _patch_buf142(data, 0x02780000, 0x02790000, asm("b 0x027902A0", 0x02790000),
+                  asm(f"b {PAINT149[0]}", 0x02790000), "menu icons")
+    rom.setFileByName("water/qmark.bin", bytes(data))
+    rom.saveToFile(str(source))
 
 
 # Build 150: the effect icons take turns. How long they stay is a row in Modifiers, see modifiers.py.
