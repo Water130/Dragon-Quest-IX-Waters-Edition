@@ -21,6 +21,7 @@ import mod
 import modifiers
 import name_bar
 import party_checks
+import spell_icons
 import customize
 
 CLEAN = "f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f"
@@ -43,6 +44,7 @@ BUILD146 = "ac8795dfd103c9033929b1a0a382c194c351fda17fc7795c6235ac88ab92a1c1"
 BUILD147 = "7850008df8a752193c91334709583d1ad2047cdab5eeffb0e136649d35185306"
 BUILD148 = "9fd5c0d500ccec8fdc5736339ebb820f3ee13c53bf854ea8d335658fdf79d080"
 BUILD149 = "e21decd9622a620f73cabe2cc1d1b5c7f44698a66b96641f5092bcf6e3d4f1ba"
+BUILD150 = "ea0e01c2a3d385b1d16e4027b190824a9f90407c8ac4a8ac58b7a842403d7630"
 
 
 def check(path, expected=None):
@@ -130,7 +132,7 @@ def run(args):
         print("145", check(image, None if args.custom else BUILD145))
         mod.apply146(image, zig, tmp)
         print("146", check(image, None if args.custom else BUILD146))
-        modifiers.apply(image, zig, tmp, mod)
+        written = modifiers.apply(image, zig, tmp, mod)
         print("147", check(image, None if args.custom else BUILD147))
         name_bar.apply(image, zig, tmp, mod)
         party_checks.apply(image, mod)
@@ -138,9 +140,14 @@ def run(args):
         print("148", check(image, None if args.custom else BUILD148))
         mod.apply149(image, zig, tmp)
         descriptions.apply(image, mod)
-        item_icons.apply(image, mod)
+        item_icons.apply(image, mod, item_icons.FIRST)
         looks.apply(image, mod)
         print("149", check(image, None if args.custom else BUILD149))
+        modifiers.apply(image, zig, tmp, mod, 151, written)
+        mod.apply150(image, zig, tmp)
+        spell_icons.apply(image, mod)
+        item_icons.apply(image, mod, item_icons.rest())
+        print("150", check(image, None if args.custom else BUILD150))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -171,7 +178,7 @@ if __name__ == "__main__":
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

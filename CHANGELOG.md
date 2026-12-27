@@ -1,12 +1,19 @@
-# Water’s Edition · v0.11.17
+# Water’s Edition · v0.11.18
 
-[English](#english) · [Français](#français) · **Build 149** · Builds 70–149
+[English](#english) · [Français](#français) · **Build 150** · Builds 70–150
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.18 · Build 150 · Rotating Battle Effect Icons, Rebuilt SELECT Page with Icons & Scrolling, Redrawn Spell & Full Item Icons (PR #28, #29, #32 & #34)
+
+- **Rotating Battle Effect Icons (PR #28, `source/native/battle_icons150.c` & `source/native/modifiers150.c`)** — Small battle cards keep their icons fixed when all fit and cleanly cycle buffs, debuffs, then special effects when more are active; adds **Effect Icons** (`Static / 1 sec. / 2 sec. / 3 sec.`, default `2 sec.`) and **Icon Turns** (`Each Card / Together`, default `Each Card`) to the Battle page of Modifiers (relocating Modifiers’ extra stubs into `.rest` at `0x027C0D50` so Build 149’s `looks.py` at `0x027CFD70` stays completely untouched).
+- **Rebuilt Battle `SELECT` Page with Icons & Scrolling (PR #29, `source/native/effects151.c`, `source/battle_popup.py` & `source/native/modifiers151.c`)** — Recompiled `SELECT` as Thumb code inside the same `0x027D5000..0x027D8000` block (zero `autoload[7]` growth; +4 KiB battle work buffer via `0x023D5A3C` `0x1D000 -> 0x1E000`), adding battle effect icons beside headings & names on both Party and Enemies tabs, a Magical Mending column (moving Charm below), Spell/Breath Res., coups de grâce in gold first, smooth tear-free horizontal scrolling for full effect names, and **Effect Scrolling** (`Off / Slow / Normal / Fast`, default `Normal`) on the Battle page of Modifiers.
+- **Thirteen Redrawn Spell List Icons (PR #32, `source/spell_icons.py`)** — Hand-redrawn 10×10 spell icons in `water/qmark.bin` for Sizz, Whack, Squelch, Tingle, Cock-a-doodle-doo, Zing, Kerplunk, Blunt, Fuddle, Snooze, Fizzle, Dazzle, and Divine Intervention (with higher tiers & French equivalents), preserving the mod’s original icons for all other spells.
+- **Complete 232 Redrawn Item List Icons (PR #34, `source/item_icons.py`)** — Hand-redrawn 10×10 pixel-art icons for the remaining 220 items in `water/qmark.bin` (completing all 232 item icons alongside Build 149’s first 12), zero extra RAM. Credit to [@simplysanatori](https://github.com/simplysanatori) for all four PRs! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.17 · Build 149 · Battle Effect Icons, Small Vocation Icons & Skill Page Polish, Plain Descriptions, Item Icons & 15 Hair/Skin Options (PR #26, #27, #30, #31 & #33)
 
@@ -135,6 +142,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 150 | Integrated PR #28, PR #29, PR #32 & PR #34 (`@simplysanatori`): rotating small-card battle effect icons when they don’t all fit (`source/native/battle_icons150.c`), rebuilt Thumb `SELECT` page with effect icons, Magical Mending column, full scrolling names & Enemies tab (`source/native/effects151.c`, `source/battle_popup.py`), three new Modifiers Battle rows (`Effect Icons`, `Icon Turns`, `Effect Scrolling` in `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 redrawn spell icon families (`source/spell_icons.py`), and remaining 220 redrawn 10×10 item list icons completing all 232 (`source/item_icons.py`). |
 | 149 | Integrated PR #26, PR #27, PR #30, PR #31 & PR #33 (`@simplysanatori`): unique 8×8 battle effect icons on cards (`source/battle_icons.py`, `source/native/battle_icons149.c`), redrawn 9×9 small vocation icons on Experience Earned & skill point page with `(Max N)` and blue L/R buttons + field palette 14 fix (`source/native/bars110.c`, `source/mod.py`), plain-word centred line-4 EN/FR spell/ability descriptions & 4 formula fixes (`source/descriptions.py`), 12 redrawn 10×10 common item icons (`source/item_icons.py`), and 15 hair colours & 15 skin tones in Character Creator & Makeover (`source/looks.py`). |
 | 148 | Integrated PR #22, PR #23 & PR #24 (`@simplysanatori`): full-width 5-member field/menu/raised name bar & original blue/orange HP/MP bars (`source/name_bar.py`, `source/native/name_bar148.c`), 10 more 6-member parity fixes across floors/camp heal/Krak Pot/shops/DQVC/quests/pre-emptive/Abbey/Zoom & Evac (`source/party_checks.py`), zero-flash `SELECT` updates & clean round-end close (`source/native/effects148.c`), and 5-member battle Equipment list height (`source/battle_cards.py`). |
 | 147 | Integrated PR #21 (`@simplysanatori`): added optional, defaults-to-Normal Modifiers menu under Transmog in `Misc.` (`source/native/modifiers147.c`, `source/modifiers.py`) for Rewards (EXP/Gold/Drops %/#), Speed (Battle 1x–3x, Walking, Messages), and Battle (Difficulty Auto/Original/Hard, Encounters), persisted in `DQ9W6SV1` `0x74B8–0x74C0`, hidden/normal in multiplayer, zero `autoload[7]` growth. |
@@ -233,6 +241,13 @@ This archive describes earlier releases. See the current compatibility notes and
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
+
+### v0.11.18 · Version 150 · Alternance des icônes en combat, page SELECT avec icônes & défilement, 13 icônes de sorts et 232 icônes d’objets (PR #28, #29, #32 & #34)
+
+- **Alternance des icônes d’effet en combat (PR #28, `source/native/battle_icons150.c` et `source/native/modifiers150.c`)** — Les petits cadres gardent leurs icônes fixes si elles tiennent toutes et alternent proprement (bonus, malus, effets spéciaux) au-delà ; ajoute **Icônes d’effet** (`Fixes / 1 s / 2 s / 3 s`, `2 s` par défaut) et **Alternance** (`Par cadre / Ensemble`, `Par cadre` par défaut) à la page Combat des Modificateurs (avec section `.rest` à `0x027C0D50` préservant intégralement `looks.py` à `0x027CFD70`).
+- **Page `SELECT` enrichie avec icônes et défilement (PR #29, `source/native/effects151.c`, `source/battle_popup.py` et `source/native/modifiers151.c`)** — Recompilation Thumb de la page `SELECT` dans le même bloc `0x027D5000..0x027D8000` (aucune croissance d’`autoload[7]` ; +4 Kio dans le tampon de combat via `0x023D5A3C` `0x1D000 -> 0x1E000`), ajoutant les icônes devant chaque colonne et effet (Équipe et Ennemis), une colonne Soins magiques (Charme dessous), les coups de grâce en or en premier, le défilement horizontal fluide sans déchirure des noms complets et **Défilement** (`Non / Lent / Normal / Rapide`, `Normal` par défaut) dans Modificateurs.
+- **Treize familles d’icônes de sorts redessinées (PR #32, `source/spell_icons.py`)** — Icônes 10×10 redessinées dans `water/qmark.bin` pour Crame, Kill, Antipoison, Stimulation, Cocorico, Rappel, Mégaprotection, Altération, Confusion, Torpeur, Antimagie, Illusion et Intervention divine (variantes supérieures et anglaises incluses), en conservant les icônes originales du mod pour tous les autres sorts.
+- **Ensemble complet des 232 icônes d’objets 10×10 redessinées (PR #34, `source/item_icons.py`)** — Icônes 10×10 redessinées pixel par pixel pour les 220 objets restants dans `water/qmark.bin` (complétant les 12 premières de la version 149), sans mémoire supplémentaire. Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces quatre PR ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.17 · Version 149 · Icônes d’effets en combat, petites icônes de vocation & boutons L/R, descriptions claires, 12 icônes d’objets et 15 cheveux/peaux (PR #26, #27, #30, #31 & #33)
 
@@ -361,6 +376,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 150 | Intégration des PR #28, #29, #32 et #34 (`@simplysanatori`) : alternance des icônes d’effet des petits cadres lorsqu’elles ne tiennent pas toutes (`source/native/battle_icons150.c`), refonte Thumb de la page `SELECT` avec icônes, colonne Soins, noms complets défilants et onglet Ennemis (`source/native/effects151.c`, `source/battle_popup.py`), trois nouvelles lignes Combat dans Modificateurs (`Icônes d’effet`, `Alternance`, `Défilement` dans `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 familles d’icônes de sorts redessinées (`source/spell_icons.py`) et les 220 icônes d’objets 10×10 restantes complétant l’ensemble des 232 (`source/item_icons.py`). |
 | 149 | Intégration des PR #26, #27, #30, #31 et #33 (`@simplysanatori`) : icônes 8×8 dédiées à chaque effet en combat (`source/battle_icons.py`, `source/native/battle_icons149.c`), petites icônes de vocation 9×9 redessinées sur la fenêtre EXP et la page compétences avec `(Max. N)` et boutons bleus L/R + correctif palette 14 terrain (`source/native/bars110.c`, `source/mod.py`), descriptions bleues claires et centrées en 4e ligne FR/EN + 4 formules corrigées (`source/descriptions.py`), 12 icônes d’objets courants 10×10 redessinées (`source/item_icons.py`) et 15 couleurs de cheveux & 15 teintes de peau en création et Relooking (`source/looks.py`). |
 | 148 | Intégration des PR #22, #23 et #24 (`@simplysanatori`) : barre des noms pleine largeur à 5 et barres PV/PM bleu/orange d’origine (`source/name_bar.py`, `source/native/name_bar148.c`), 10 nouveaux correctifs à 6 membres sur sols/soins en menu/Alchimarmite/boutiques/VPC/quêtes/attaque préemptive/Abbaye/Téléportation & Évac’ (`source/party_checks.py`), page `SELECT` sans flash avec fermeture propre en fin de tour (`source/native/effects148.c`) et hauteur de la liste Équipement à cinq (`source/battle_cards.py`). |
 | 147 | Intégration de la PR #21 (`@simplysanatori`) : ajout du menu optionnel Modificateurs (Normal par défaut) sous Transmog dans `Divers` (`source/native/modifiers147.c`, `source/modifiers.py`) pour les Gains (Exp./Or/Objets %/#), la Vitesse (Combat 1x–3x, Marche, Messages) et le Combat (Difficulté Auto/Origine/Difficile, Rencontres), sauvegardé dans `DQ9W6SV1` `0x74B8–0x74C0`, masqué/normal en multijoueur, sans agrandir `autoload[7]`. |

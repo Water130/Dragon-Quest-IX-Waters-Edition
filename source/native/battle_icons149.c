@@ -8,6 +8,8 @@
  * - The big card shows everything, from the top right corner. What went up, what went down and the
  *   special effects each start a row of their own if there's room for that.
  *
+ * In Build 150 the small cards take turns, see battle_icons150.c.
+ *
  * This replaces the old icons' code in water/btl*.bin. Those files are loaded wherever the heap has
  * room, so nothing here may depend on its own address.
  */
@@ -21,6 +23,11 @@ typedef signed int s32;
 
 #define TILES     ((volatile u32 *)0x06208000)
 #define MAP       ((volatile u16 *)0x0620B800)
+#ifdef BUILD150
+#define FRAMES    (*(volatile u32 *)0x027FFC3C)      /* 60 every second, however fast the game runs */
+#define TIME      (*(const u8 *)(0x027CFFC0 + 9))    /* The choices in Modifiers, see modifiers147.c */
+#define TOGETHER  (*(const u8 *)(0x027CFFC0 + 10) == 1)
+#endif
 #define CARDS     ((const u8 *)0x023D7000)
 #define CARD_SIZE 0x448
 #define TEXTS     (*(const u8 *const *)0x02105244)    /* The game's text sprites */
@@ -47,7 +54,15 @@ typedef struct {
 typedef struct { u32 count; u8 icons[32]; } list_t;
 typedef struct { const u8 *status; s32 top, text; u32 split, big; } member_t;
 typedef struct { u8 icon, x, y, card; } icon_t;
-typedef struct { u32 count; icon_t icons[32 + 6 * 6]; } shown_t;
+typedef struct {
+    u32 count;
+    icon_t icons[32 + 6 * 6];
+#ifdef BUILD150
+    u32 now;           /* The turns since power on */
+    u32 kind, page;    /* For Together, which of the three lists is next, and which four of it */
+#endif
+} shown_t;
+enum { ALL = 3 };           /* As the kind: no turns, everything at once */
 
 /* Thumb code is a third smaller. Only the start is ARM, for the jump from the file. */
 #ifdef __arm__
@@ -80,6 +95,14 @@ static void find(const table_t *t, const u8 *status, list_t *lists) {
     }
 }
 
+#ifdef BUILD150
+static u32 remainder(u32 value, u32 by) {
+    while (value >= by << 8) value -= by << 8;
+    while (value >= by) value -= by;
+    return value;
+}
+#endif
+
 static u32 pages(const list_t *list, u32 places) {
     u32 count = 0;
     while (count * places < list->count) count++;
@@ -111,6 +134,17 @@ static u32 columns_for(s32 text) {
     return room > 19 ? 2 : room > 9;
 }
 
+#ifdef BUILD150
+/* The card's own turns, only through what it has. Returns which of the lists is next. */
+static u32 own_turn(const list_t *lists, u32 now, u32 places, u32 *page) {
+    u32 turns = 0, kind = 0;
+    for (u32 i = 0; i < 3; i++) turns += pages(&lists[i], places);
+    *page = remainder(now, turns);
+    while (*page >= pages(&lists[kind], places)) *page -= pages(&lists[kind++], places);
+    return kind;
+}
+#endif
+
 /* Two by two. With up to four members, a line splits the box when the text has two lines. */
 static void small_card(const table_t *t, shown_t *shown, const list_t *lists, const member_t *member, u32 card) {
     s32 room = member->text - BOX_LEFT, step = room > 20 ? STEP : STEP - 1, spare, y = member->top + t->box;
@@ -119,17 +153,35 @@ static void small_card(const table_t *t, shown_t *shown, const list_t *lists, co
     list_t all;
     if (!columns) return;
     join(lists, &all);
+#ifdef BUILD150
+    u32 kind = shown->kind, page = shown->page;
+    if (kind != ALL && !TOGETHER)    /* If everything fits, it stays */
+        kind = all.count > columns * 2 ? own_turn(lists, shown->now, columns * 2, &page) : ALL;
+    if (kind != ALL) {    /* Two rows if any of its turns has them, so the icons don't move up and down */
+        for (u32 i = 0; i < 3; i++)
+            if (lists[i].count > columns) rows = 2;
+    } else
+#endif
     rows += all.count > columns;
     spare = room - (columns > 1 ? step + 8 : 8) - 2;
     spare = spare > 3 ? 3 : spare < 1 ? 1 : spare;
     y += member->split ? 3 : (t->box_height - (rows > 1 ? STEP + 8 : 8)) >> 1;
+#ifdef BUILD150
+    if (kind != ALL) {
+        const list_t *list = &lists[kind];
+        if (list->count)
+            show(shown, list, remainder(page, pages(list, columns * 2)), columns * 2, columns, step,
+                 BOX_LEFT + spare, y, down, card);
+        return;
+    }
+#endif
     if (all.count > count) all.icons[count - 1] = MORE, all.count = count;
     show(shown, &all, 0, columns * 2, columns, step, BOX_LEFT + spare, y, down, card);
     show(shown, &all, columns, 2, 1, step, right < BESIDE ? BESIDE : right, y, down, card);
 }
 
 static void big_card(const table_t *t, shown_t *shown, const list_t *lists, u32 card, s32 top) {
-    u32 rows = 0, places = t->rows * ROW + NEXT_TO_BADGE, before = shown->count, count, last;
+    u32 rows = 0, places = t->rows * ROW + NEXT_TO_BADGE, before = shown->count, count, last, page = 0;
     s32 y = top + 6;
     list_t all;
     for (u32 i = 0; i < 3; i++) rows += pages(&lists[i], ROW);
@@ -142,8 +194,12 @@ static void big_card(const table_t *t, shown_t *shown, const list_t *lists, u32 
         return;
     }
     join(lists, &all);
+#ifdef BUILD150    /* More than fit take turns here too */
+    if (shown->kind != ALL) page = remainder(shown->now, pages(&all, places));
+    else
+#endif
     if (all.count > places) all.icons[places - 1] = MORE;
-    show(shown, &all, 0, places, ROW, STEP, BIG_LEFT, y, STEP, card);
+    show(shown, &all, page, places, ROW, STEP, BIG_LEFT, y, STEP, card);
     count = shown->count - before;
     last = count & (ROW - 1);
     if (last && count <= t->rows * ROW)    /* The last row starts from the right as well */
@@ -209,6 +265,40 @@ static void look(const table_t *t, member_t *member, const u8 *card, const u8 *a
     member->split = t->members < 5 && low > high + 4;
 }
 
+#ifdef BUILD150
+/* With Together all the cards show the same list, so this looks at everyone's effects first. */
+static void whose_turn(const table_t *t, const u8 *order, u8 *game, shown_t *shown) {
+    u32 seconds = TIME ^ 2, frames = FRAMES, turns[3] = {0, 0, 0}, turn, time;    /* 0 seconds is without turns */
+    member_t member;
+    list_t lists[3];
+    shown->kind = ALL;
+    if (!seconds) return;
+    time = 60 * (seconds > 3 ? 2 : seconds);
+    while (frames >= time << 12) frames -= time << 12;
+    shown->now = 0;
+    for (u32 bit = time << 11; bit >= time; bit >>= 1)
+        if ((shown->now <<= 1, frames >= bit)) frames -= bit, shown->now++;
+    shown->kind = 0;
+    if (!TOGETHER) return;
+
+    for (u32 i = 0; i < t->members; i++) {
+        const u8 *card = CARDS + CARD_SIZE * order[i];
+        look(t, &member, card, GET_ACTOR(game, word(card + 0x4C)));
+        u32 columns = columns_for(member.text);
+        if (!member.status || member.big || !columns) continue;
+        find(t, member.status, lists);
+        for (u32 k = 0; k < 3; k++) {
+            u32 count = pages(&lists[k], columns * 2);
+            if (count > turns[k]) turns[k] = count;
+        }
+    }
+    turn = turns[0] + turns[1] + turns[2];
+    if (turn) turn = remainder(shown->now, turn);
+    for (shown->kind = 0; shown->kind < 2 && turn >= turns[shown->kind];) turn -= turns[shown->kind++];
+    shown->page = turn;
+}
+#endif
+
 #ifdef __arm__
 #pragma clang attribute pop
 #endif
@@ -224,6 +314,9 @@ static void battle_icons(u8 *ctrl, const table_t *t) {
     (void)ctrl;
 
     shown.count = 0;
+#ifdef BUILD150
+    whose_turn(t, order, game, &shown);
+#endif
     for (u32 i = 0; i < t->members; i++) {
         const u8 *card = CARDS + CARD_SIZE * order[i];
         look(t, &member, card, GET_ACTOR(game, word(card + 0x4C)));
