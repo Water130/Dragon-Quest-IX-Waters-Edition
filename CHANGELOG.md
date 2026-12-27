@@ -1,12 +1,20 @@
-# Water’s Edition · v0.11.16
+# Water’s Edition · v0.11.17
 
-[English](#english) · [Français](#français) · **Build 148** · Builds 70–148
+[English](#english) · [Français](#français) · **Build 149** · Builds 70–149
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.17 · Build 149 · Battle Effect Icons, Small Vocation Icons & Skill Page Polish, Plain Descriptions, Item Icons & 15 Hair/Skin Options (PR #26, #27, #30, #31 & #33)
+
+- **Unique Battle Effect Icons (PR #26, `source/battle_icons.py` & `source/native/battle_icons149.c`)** — Replaced the old shared battle icons and superseded popup code/tiles in-place inside `water/btl1..6_{fr,en}.bin` (zero extra RAM) with position-independent Thumb drawing and unique hand-drawn 8×8 icons for every stat buff/debuff, Tension level, Fource, and special effect.
+- **Redrawn Small Vocation Icons & Skill Point Page Polish (PR #27, `source/native/bars110.c` & `source/mod.py`)** — Redrew all 12 small 9×9 vocation icons in `water/qmark.bin` and recompiled `bars110.c` (`-DBUILD=149`, Thumb) so both the Experience Earned window and skill point page match the coloured field icons; centred `(Max N)` / `(Max. N)` above allocated points and replaced `L/R` with the game’s blue L and R buttons flanking the vocation title (including a field Main/Sub palette 14 & transparent-background fix in `TILES149`/`PAINT149`/`COLOURS149`).
+- **Plain-Word Centred Spell & Ability Descriptions (PR #30, `source/descriptions.py`)** — Rewrote blue formula lines in `data/prm/actexp.gp2` (EN & FR) into plain words centred on line 4 and fixed formula notes for Propeller Blade, Crosscutter Throw, Miracle Moon, and Have a Ball.
+- **Twelve Redrawn Item List Icons (PR #31, `source/item_icons.py`)** — Hand-redrawn 10×10 pixel-art icons in `water/qmark.bin` for Medicinal herb, Strong/Special medicine, Antidotal herb, Moonwort bulb, Yggdrasil leaf/dew, Magic/Holy water, Chimaera wing, Mini medal, and Seed of life.
+- **15 Hair Colours & 15 Skin Tones (PR #33, `source/looks.py`)** — Added 5 new hair colours (black, white, light brown, ginger, light blonde) via runtime grey-palette recolouring and 7 new skin tones (1 lighter, 6 darker) via expanded colour tables and backward-compatible bit 7 in Character Creator, Patty’s recruit, and Makeover (`ARM9`, `ov009`, `ov015`, `ov023`, free `autoload[7]` gaps, `bg_cm_hc/sc.gp2`, `str_cm.gp2`). Credit to [@simplysanatori](https://github.com/simplysanatori) for all five PRs! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.16 · Build 148 · Full-Width 5-Member Name Bar, Original HP/MP Bars, 10 Party Checks & SELECT Polish (PR #22, #23 & #24)
 
@@ -127,8 +135,9 @@
 
 | Build | Changes |
 | --- | --- |
+| 150 | In spell lists, thirteen kinds of spell, such as Sizz and Squelch, have a new icon of their own. |
+| 149 | Integrated PR #26, PR #27, PR #30, PR #31 & PR #33 (`@simplysanatori`): unique 8×8 battle effect icons on cards (`source/battle_icons.py`, `source/native/battle_icons149.c`), redrawn 9×9 small vocation icons on Experience Earned & skill point page with `(Max N)` and blue L/R buttons + field palette 14 fix (`source/native/bars110.c`, `source/mod.py`), plain-word centred line-4 EN/FR spell/ability descriptions & 4 formula fixes (`source/descriptions.py`), 12 redrawn 10×10 common item icons (`source/item_icons.py`), and 15 hair colours & 15 skin tones in Character Creator & Makeover (`source/looks.py`). |
 | 148 | Integrated PR #22, PR #23 & PR #24 (`@simplysanatori`): full-width 5-member field/menu/raised name bar & original blue/orange HP/MP bars (`source/name_bar.py`, `source/native/name_bar148.c`), 10 more 6-member parity fixes across floors/camp heal/Krak Pot/shops/DQVC/quests/pre-emptive/Abbey/Zoom & Evac (`source/party_checks.py`), zero-flash `SELECT` updates & clean round-end close (`source/native/effects148.c`), and 5-member battle Equipment list height (`source/battle_cards.py`). |
-| 149 | In spell lists, fourteen kinds of spell, such as Sizz and Squelch, have a new icon of their own. |
 | 147 | Integrated PR #21 (`@simplysanatori`): added optional, defaults-to-Normal Modifiers menu under Transmog in `Misc.` (`source/native/modifiers147.c`, `source/modifiers.py`) for Rewards (EXP/Gold/Drops %/#), Speed (Battle 1x–3x, Walking, Messages), and Battle (Difficulty Auto/Original/Hard, Encounters), persisted in `DQ9W6SV1` `0x74B8–0x74C0`, hidden/normal in multiplayer, zero `autoload[7]` growth. |
 | 146 | Integrated PR #19 (`@simplysanatori`): turned the battle `SELECT` page into part of the battle menu in the game’s own font (`source/native/effects146.c`, `source/battle_popup.py`), keeping party cards in place with stats, Tension & small-digit turns, adding enemy cards on wood background (and `Foes 2` over six), and adding single-press mid-round open with auto-close when orders resume. |
 | 145 | Integrated PR #17 & PR #18 (`@simplysanatori`): fixed battle menu & `SELECT` after weapon changes, redrew party battle frames (`source/battle_cards.py`, original 40/72 px up to 4) & all 12 coloured vocation icons, fixed post-victory leader-down crash (`0x02010848`), extended walking recovery/events/Divination/chest messages to 6 members (`FIELD145`), and replaced `0xE320F000` NOPs with `mov r0, r0` for 64-bit ARM JIT. |
@@ -225,6 +234,14 @@ This archive describes earlier releases. See the current compatibility notes and
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
+
+### v0.11.17 · Version 149 · Icônes d’effets en combat, petites icônes de vocation & boutons L/R, descriptions claires, 12 icônes d’objets et 15 cheveux/peaux (PR #26, #27, #30, #31 & #33)
+
+- **Icônes dédiées à chaque effet en combat (PR #26, `source/battle_icons.py` et `source/native/battle_icons149.c`)** — Remplacement en place dans `water/btl1..6_{fr,en}.bin` (sans mémoire supplémentaire) par un rendu Thumb indépendant de la position et des icônes 8×8 dessinées pixel par pixel pour chaque bonus/malus, niveau de Tension, Force et effet spécial.
+- **Petites icônes de vocation redessinées et finition de la page Compétences (PR #27, `source/native/bars110.c` et `source/mod.py`)** — Refonte des 12 petites icônes 9×9 dans `water/qmark.bin` et recompilation Thumb de `bars110.c` (`-DBUILD=149`) pour la fenêtre « Expérience acquise » et la page des points de compétence ; déplacement de « (Max. N) » / « (Max N) » au-dessus des points attribués et remplacement de « L/R » par les boutons bleus L et R du jeu autour de la vocation (avec correctif de palette 14 Main/Sub et fond transparent dans `TILES149`/`PAINT149`/`COLOURS149`).
+- **Descriptions bleues claires et centrées pour les sorts et aptitudes (PR #30, `source/descriptions.py`)** — Reformulation en texte clair centré sur la 4e ligne dans `data/prm/actexp.gp2` (FR et EN) et correction des formules de Lame du vent, Tir croisé, Lame miraculeuse et Coup du sort.
+- **Douze icônes d’objets courants redessinées (PR #31, `source/item_icons.py`)** — Icônes 10×10 redessinées pixel par pixel dans `water/qmark.bin` (Herbe médicinale, Remède puissant/spécial, Herbe curative, Herbe de lune, Feuille/Rosée d’Yggdrasil, Eau magique/sacrée, Aile de chimère, Mini médaille et Graine de vie).
+- **15 couleurs de cheveux et 15 teintes de peau (PR #33, `source/looks.py`)** — Ajout de 5 couleurs de cheveux (noir, blanc, châtain clair, roux, blond clair) par recoloration dynamique de la palette grise et de 7 teintes de peau (1 plus claire, 6 plus foncées) via tables étendues et bit 7 rétrocompatible dans la création, chez Tulipe et dans le Relooking (`ARM9`, `ov009`, `ov015`, `ov023`, espaces libres d’`autoload[7]`, `bg_cm_hc/sc.gp2`, `str_cm.gp2`). Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces cinq PR ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.16 · Version 148 · Barre des noms à 5, barres PV/PM d’origine, 10 correctifs 5/6 et finition SELECT (PR #22, #23 & #24)
 
@@ -345,8 +362,9 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 150 | Dans les listes de sorts, treize types de sorts, comme Crame et Antipoison, ont leur propre nouvelle icône. |
+| 149 | Intégration des PR #26, #27, #30, #31 et #33 (`@simplysanatori`) : icônes 8×8 dédiées à chaque effet en combat (`source/battle_icons.py`, `source/native/battle_icons149.c`), petites icônes de vocation 9×9 redessinées sur la fenêtre EXP et la page compétences avec `(Max. N)` et boutons bleus L/R + correctif palette 14 terrain (`source/native/bars110.c`, `source/mod.py`), descriptions bleues claires et centrées en 4e ligne FR/EN + 4 formules corrigées (`source/descriptions.py`), 12 icônes d’objets courants 10×10 redessinées (`source/item_icons.py`) et 15 couleurs de cheveux & 15 teintes de peau en création et Relooking (`source/looks.py`). |
 | 148 | Intégration des PR #22, #23 et #24 (`@simplysanatori`) : barre des noms pleine largeur à 5 et barres PV/PM bleu/orange d’origine (`source/name_bar.py`, `source/native/name_bar148.c`), 10 nouveaux correctifs à 6 membres sur sols/soins en menu/Alchimarmite/boutiques/VPC/quêtes/attaque préemptive/Abbaye/Téléportation & Évac’ (`source/party_checks.py`), page `SELECT` sans flash avec fermeture propre en fin de tour (`source/native/effects148.c`) et hauteur de la liste Équipement à cinq (`source/battle_cards.py`). |
-| 149 | Dans les listes de sorts, quatorze sortes de sorts, comme Crame et Antipoison, ont leur propre nouvelle icône. |
 | 147 | Intégration de la PR #21 (`@simplysanatori`) : ajout du menu optionnel Modificateurs (Normal par défaut) sous Transmog dans `Divers` (`source/native/modifiers147.c`, `source/modifiers.py`) pour les Gains (Exp./Or/Objets %/#), la Vitesse (Combat 1x–3x, Marche, Messages) et le Combat (Difficulté Auto/Origine/Difficile, Rencontres), sauvegardé dans `DQ9W6SV1` `0x74B8–0x74C0`, masqué/normal en multijoueur, sans agrandir `autoload[7]`. |
 | 146 | Intégration de la PR #19 (`@simplysanatori`) : intégration de la page `SELECT` au menu de combat dans la police du jeu (`source/native/effects146.c`, `source/battle_popup.py`), cadres d’équipe conservés avec statistiques, Tension et tours en petits chiffres, cadres ennemis sur fond bois (et `Ennemis 2` au-delà de six), ouverture en une pression pendant le tour et fermeture automatique aux ordres suivants. |
 | 145 | Intégration des PR #17 et #18 (`@simplysanatori`) : correction du menu de combat et de `SELECT` après changement d’arme, refonte des cadres de combat (`source/battle_cards.py`, taille d’origine jusqu’à 4) et des 12 icônes de vocation en couleur, correction du plantage post-victoire meneur K.O. (`0x02010848`), récupération en marchant/événements/Divination/coffre à 6 (`FIELD145`) et remplacement des NOP `0xE320F000` par `mov r0, r0` pour le JIT ARM 64 bits. |

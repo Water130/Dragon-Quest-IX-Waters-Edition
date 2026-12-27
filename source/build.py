@@ -14,11 +14,14 @@ import tempfile
 if not __debug__:
     raise SystemExit("Run Python without -O. The source checks require assertions.")
 
+import descriptions
+import item_icons
+import looks
 import mod
 import modifiers
+import spell_icons
 import name_bar
 import party_checks
-import spell_icons
 import customize
 
 CLEAN = "f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f"
@@ -40,7 +43,8 @@ BUILD145 = "57d08ca8fb4bcf44e50cbe42c454b65552391e3b0a5ab5712699d00dd120291d"
 BUILD146 = "ac8795dfd103c9033929b1a0a382c194c351fda17fc7795c6235ac88ab92a1c1"
 BUILD147 = "7850008df8a752193c91334709583d1ad2047cdab5eeffb0e136649d35185306"
 BUILD148 = "9fd5c0d500ccec8fdc5736339ebb820f3ee13c53bf854ea8d335658fdf79d080"
-BUILD149 = "9a51e275ccff103214f4d55cc08aa859641301b1aa706a6f9ec727657f0c1209"
+BUILD149 = "e21decd9622a620f73cabe2cc1d1b5c7f44698a66b96641f5092bcf6e3d4f1ba"
+BUILD150 = "a45904ae1065b20101f202dbb1c5622e96ad0365e8cfb675e003a4054605fa60"
 
 
 def check(path, expected=None):
@@ -134,8 +138,13 @@ def run(args):
         party_checks.apply(image, mod)
         mod.apply148(image, zig, tmp)
         print("148", check(image, None if args.custom else BUILD148))
-        spell_icons.apply(image, mod)
+        mod.apply149(image, zig, tmp)
+        descriptions.apply(image, mod)
+        item_icons.apply(image, mod)
+        looks.apply(image, mod)
         print("149", check(image, None if args.custom else BUILD149))
+        spell_icons.apply(image, mod)
+        print("150", check(image, None if args.custom else BUILD150))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -166,7 +175,7 @@ if __name__ == "__main__":
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

@@ -1,16 +1,16 @@
-"""Build 149: fourteen new pictures in the spell lists, redrawn pixel by pixel.
+"""Build 150: thirteen new pictures in the spell lists, redrawn pixel by pixel.
 
 The lists find a picture by the spell's name (history/actions67.py). There were 27 pictures. Seven of
-the new ones take the place of an old one. The other seven are for spells that shared one, and go after
+the new ones take the place of an old one. The other six are for spells that shared one, and go after
 them in the same free space. The rest stay as they are (history/glyphs67.py)."""
 import struct
 
-PICTURES, LAST = 0x027AF400, 0x027AFFFC    # 50 bytes each, two pixels a byte
+PICTURES, LAST = 0x027AF400, 0x027AFDA0    # 50 bytes each, two pixels a byte. mod.PAINT149 is next
 NAMES = 0x02791200    # The names' checksums in order, then a byte for each: the number of its picture
 COUNT = 275
 START = 0x02780000    # Where water/qmark.bin is in memory
 OLD = range(12, 39)   # 0 to 11 are the vocations' abilities, 39 is Egg On
-NEW = range(40, 47)
+NEW = range(40, 46)
 
 # Black, dark grey, grey, green, blue, light grey, red, orange, purple, yellow and white: the colours
 # of the menu text, which the pictures share.
@@ -21,9 +21,6 @@ SPELLS = (    # The picture's number, the spells in English and French as the ga
     (40, "Sizz, Sizzle, Inferno, Crame, Supercrame, Fournaise",
      "....k..... ...krk..k. .kkrrkkrk. krkrorkrrk krrrorrrok "
      "krooyoroyk kroywyoywk kroywwyywk .koywwwyk. ..kkkkkk.."),
-    (46, "Crackle, Kacrack, Kacrackle, Superglace, M<'e>gaglace, Gigaglace",
-     "kkkkkkkkk. kwbkwbbkwk kwbkwbbkbk kwbkwbbkbk .kbkwbbkwk "
-     ".kwkwbbkk. ..kkwbbk.. ...kwbk... ....kwk... .....k...."),
     (17, "Whack, Thwack, Kathwack, Kill, Superkill, M<'e>gakill",
      "..kkkkkk.. .kwwwwwwk. kwwwwwwwwk kwkkwwkkwk kwkkwwkkwk "
      "kwwwkkwwwk .kwwwwwwk. ..kwkwkk.. ..kwkwkk.. ...kkkk..."),
