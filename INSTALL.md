@@ -36,7 +36,7 @@ Water allows you to show his contributions in [monetized installation videos and
 
 <details><summary>Manual DeSmuME installation with xdelta</summary>
 
-Download the [xdelta and SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.18). For manual patching, extract the original `.nds` first. Check the original file against the table below. Patch a copy with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) or the PowerShell example below and check the output hash. Run a separate DeSmuME 0.9.13 x64 once and close it. Set the two options shown below in the existing `[Emulation]` section of `desmume.ini`. Put your save copy in `Battery/Water.dsv` and open `Water.nds`. For melonDS, use the assistant to prepare the emulator as well.
+Download the [xdelta and SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.18). For manual patching, extract the original `.nds` first. v0.11.18 needs the European game. Later patches also work on the original North American version (YDQE, revision 0), but the assistant only takes the European one. Check the original file against the table below. Patch a copy with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) or the PowerShell example below and check the output hash. Run a separate DeSmuME 0.9.13 x64 once and close it. Set the two options shown below in the existing `[Emulation]` section of `desmume.ini`. Put your save copy in `Battery/Water.dsv` and open `Water.nds`. For melonDS, use the assistant to prepare the emulator as well.
 
 </details>
 
@@ -76,7 +76,7 @@ Water t’autorise à montrer ses contributions dans tes [tutoriels vidéo et di
 
 <details><summary>Installation manuelle de DeSmuME avec xdelta</summary>
 
-Télécharge [le patch xdelta et SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.18). Pour appliquer le patch manuellement, extrais d’abord le `.nds` d’origine. Vérifie l’empreinte du fichier d’origine dans le tableau ci-dessous. Applique le patch sur une copie avec [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) ou la commande PowerShell ci-dessous, puis vérifie le résultat. Lance une copie séparée de DeSmuME 0.9.13 x64 et ferme-la. Modifie les deux réglages indiqués dans la section `[Emulation]` existante de `desmume.ini`. Place une copie de ta partie dans `Battery/Water.dsv` et ouvre `Water.nds`. Pour melonDS, passe par l’assistant afin de préparer aussi l’émulateur.
+Télécharge [le patch xdelta et SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.18). Pour appliquer le patch manuellement, extrais d’abord le `.nds` d’origine. La v0.11.18 demande le jeu européen. Les patchs suivants fonctionnent aussi avec la version nord-américaine d’origine (YDQE, révision 0), mais l’assistant n’accepte que le jeu européen. Vérifie l’empreinte du fichier d’origine dans le tableau ci-dessous. Applique le patch sur une copie avec [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) ou la commande PowerShell ci-dessous, puis vérifie le résultat. Lance une copie séparée de DeSmuME 0.9.13 x64 et ferme-la. Modifie les deux réglages indiqués dans la section `[Emulation]` existante de `desmume.ini`. Place une copie de ta partie dans `Battery/Water.dsv` et ouvre `Water.nds`. Pour melonDS, passe par l’assistant afin de préparer aussi l’émulateur.
 
 </details>
 
@@ -90,6 +90,7 @@ Télécharge [le patch xdelta et SHA256SUMS.txt](https://github.com/Water130/Dra
 | --- | ---: | --- |
 | Assistant / Setup HTML | 4109042 | `19fc6cc3c4a5da0edde011d4f1b7414c255e75d13c8dfab0606db6714bf1429a` |
 | Original | 268435456 | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Original (North America / Amérique du Nord, YDQE, after / après v0.11.18) | 268435456 | `a5bbe96f69256d973c145d92e69bb8813b6f07edf28abfd9d69b9c2c75599b32` |
 | Patch | 2584220 | `d0299be12305ea4acc96cc1ccf23132a39c72dc4536564da33513e98b6f87e71` |
 | Water's Edition | 259955336 | `ea0e01c2a3d385b1d16e4027b190824a9f90407c8ac4a8ac58b7a842403d7630` |
 

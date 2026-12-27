@@ -25,6 +25,10 @@ import spell_icons
 import customize
 
 CLEAN = "f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f"
+# The only parts that are different in the North American version (YDQE, revision 0):
+# header, program with overlays, file table and banner. The patch never reads
+# them, so the same one works on both games.
+REGIONAL = ((0x0, 0x1000), (0x4000, 0x1E2400), (0x221800, 0x221A00), (0x230400, 0x230C00))
 PATCH = "6b6adb9f2b1914de9d6cec3cf65d5b624ac51c7351d9ce0bdec5292a21999419"
 BUILD126 = "d7ccac857cbeb855d753bcc43b477be92171c04eed76af8616ee99952d674cee"
 BUILD127 = "64ff362eb3e2f9b0430d0a72d7f083572e433203005850b5629ca66f7544ae29"
@@ -76,6 +80,38 @@ def apply(path, changes):
             f.seek(pos)
             f.write(value)
     return len(ordered)
+
+
+def shared_copy(clean, target, seed):
+    """The clean game with noise in the parts that differ in the North American version."""
+    shutil.copyfile(clean, target)
+    with target.open("r+b") as f:
+        for start, end in REGIONAL:
+            f.seek(start)
+            f.write(hashlib.shake_256(f"{seed} {start}".encode()).digest(end - start))
+    return target
+
+
+def make_patch(xdelta, clean, image, delta):
+    """One patch for the European game and the North American version."""
+    digest = check(image)
+    shared, trial = delta.with_name("shared.nds"), delta.with_name("trial.nds")
+    for seed in range(1, 17):
+        delta.unlink(missing_ok=True)
+        trial.unlink(missing_ok=True)
+        # Omit application headers, paths and secondary compression.
+        xdelta("-e", "-9", "-D", "-S", "none", "-A", "-s", shared_copy(clean, shared, seed), image, delta)
+        # With other noise this only works when the patch reads none of it.
+        try:
+            xdelta("-d", "-D", "-R", "-s", shared_copy(clean, shared, 0), delta, trial)
+        except subprocess.CalledProcessError:
+            print("The patch used some of the noise by chance. Trying again.")
+            continue
+        check(trial, digest)
+        shared.unlink()
+        trial.unlink()
+        return
+    raise ValueError("No patch works without the parts that differ in the North American version.")
 
 
 def run(args):
@@ -152,8 +188,7 @@ def run(args):
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
         digest = check(image)
-        # Omit application headers, paths and secondary compression.
-        xdelta("-e", "-9", "-D", "-S", "none", "-A", "-s", clean, image, delta)
+        make_patch(xdelta, clean, image, delta)
         with delta.open("rb") as f:
             if f.read(5) != bytes.fromhex("d6 c3 c4 00 00"):
                 raise ValueError("Unexpected VCDIFF header")
@@ -173,7 +208,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
-    parser.add_argument("output", type=Path, help="New .xdelta against the clean game")
+    parser.add_argument("output", type=Path, help="New .xdelta for the clean European game or North American version")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")

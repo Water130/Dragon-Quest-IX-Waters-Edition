@@ -24,7 +24,10 @@ py -3.12 -m venv ../../work/venv
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
 | Jeu en version 150 | `ea0e01c2a3d385b1d16e4027b190824a9f90407c8ac4a8ac58b7a842403d7630` |
-| Patch v0.11.18 publié | `d0299be12305ea4acc96cc1ccf23132a39c72dc4536564da33513e98b6f87e71` |
+| Patch pour les deux jeux | `3927d1ae5f795678795a220cd42517dc7e2ab40b6f51d7e337352af43ef220ea` |
+| Patch v0.11.18 publié, jeu européen seulement | `d0299be12305ea4acc96cc1ccf23132a39c72dc4536564da33513e98b6f87e71` |
+
+Le patch fonctionne avec le jeu européen et la version nord-américaine (YDQE, révision 0). Tous les fichiers de données sont identiques dans les deux. Le patch ne lit jamais les parties différentes, indiquées dans `REGIONAL` dans [build.py](build.py). Le jeu européen suffit pour le compiler.
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
