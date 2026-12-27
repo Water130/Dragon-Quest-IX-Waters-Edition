@@ -125,7 +125,7 @@ Build 126 fixed a battle formation refresh that could leave the last two heroes 
 
 ## Contributors & thanks
 
-A huge thank you to **Sana** ([@simplysanatori](https://github.com/simplysanatori)) for her tremendous contributions to Water’s Edition — from six-member parity fixes across menus, battles, shops, and quests, to the Modifiers menu, the redesigned battle cards, the `SELECT` status page with effect icons and scrolling, plain-word spell and ability descriptions, 15 hair colours and 15 skin tones, and hundreds of hand-redrawn vocation, effect, spell, and item icons.
+A huge thank you to **Sana** ([@simplysanatori](https://github.com/simplysanatori)) for their tremendous contributions to Water’s Edition — from six-member parity fixes across menus, battles, shops, and quests, to the Modifiers menu, the redesigned battle cards, the `SELECT` status page with effect icons and scrolling, plain-word spell and ability descriptions, 15 hair colours and 15 skin tones, and hundreds of hand-redrawn vocation, effect, spell, and item icons.
 
 ---
 

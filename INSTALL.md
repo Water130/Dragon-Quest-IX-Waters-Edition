@@ -119,7 +119,7 @@ Projet indépendant de fans sans affiliation officielle avec Square Enix, Level-
 Independent fan project unaffiliated with Square Enix, Level-5 or Nintendo. Supply the game and emulator separately.
 
 - **Water** · Water's Edition
-- **Sana** ([@simplysanatori](https://github.com/simplysanatori)) · Collaboratrice — fonctionnalités, correctifs à six, interface et pixel art / Contributor — features, six-member fixes, UI and pixel art
+- **Sana** ([@simplysanatori](https://github.com/simplysanatori)) · Contribution — fonctionnalités, correctifs à six, interface et pixel art / Contributor — features, six-member fixes, UI and pixel art
 - **Guilde des aventuriers / Adventurers’ Guild** · Compositions originales pour l’EXP / Original EXP cues
 - [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e) · Échantillons / Samples · CC0 1.0
 - [DQIX Wiki](https://github.com/DQIX/wiki) · Documentation technique / Technical reference
