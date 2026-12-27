@@ -189,7 +189,7 @@ static const effect_t EFFECTS[] = {
 #define ROW         R16(0x04000006)                 /* Of the screen, the one being shown right now */
 #define WAIT        (15 << speed() >> 1)            /* A second before the start goes by, in pixels */
 static s32 speed(void) {
-    s32 choice = *(const u8 *)0x027CFFCA ^ 2;
+    s32 choice = *(const u8 *)(0x027CFFC0 + 11) ^ 2;
     return choice > 3 ? 2 : choice;
 }
 #endif

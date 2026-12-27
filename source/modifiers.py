@@ -1,5 +1,5 @@
 """Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself. Builds
-150 and 151 put a longer version with one more row in its place.
+150 and 151 put a longer version with three more rows in its place.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
 game for each modifier."""
