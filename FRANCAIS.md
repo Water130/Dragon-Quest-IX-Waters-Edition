@@ -123,6 +123,10 @@ La v126 a corrigé un recalcul de formation qui pouvait exclure les deux dernier
 
 [Installation et vérification des fichiers](INSTALL.md#français) · [Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Garde ta ROM et tes sauvegardes en privé.
 
+## Collaborateurs et remerciements
+
+Un immense merci à **Sana** ([@simplysanatori](https://github.com/simplysanatori)) pour son énorme contribution à Water’s Edition — des nombreux correctifs pour le groupe à six dans les menus, combats, boutiques et quêtes jusqu’au menu Modificateurs, la refonte des cadres de combat, la page `SELECT` avec icônes et défilement, les descriptions claires des sorts et aptitudes, les 15 couleurs de cheveux et 15 teintes de peau, ainsi que des centaines d’icônes de vocations, d’effets, de sorts et d’objets redessinées pixel par pixel.
+
 ---
 
 Projet de fans non officiel de **Water**, sans affiliation avec Square Enix, Level-5 ou Nintendo. [Crédits](INSTALL.md)

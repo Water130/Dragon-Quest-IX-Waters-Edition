@@ -123,6 +123,10 @@ Build 126 fixed a battle formation refresh that could leave the last two heroes 
 
 [Setup and file checks](INSTALL.md#english) · [Report an issue](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Keep game files and saves private.
 
+## Contributors & thanks
+
+A huge thank you to **Sana** ([@simplysanatori](https://github.com/simplysanatori)) for her tremendous contributions to Water’s Edition — from six-member parity fixes across menus, battles, shops, and quests, to the Modifiers menu, the redesigned battle cards, the `SELECT` status page with effect icons and scrolling, plain-word spell and ability descriptions, 15 hair colours and 15 skin tones, and hundreds of hand-redrawn vocation, effect, spell, and item icons.
+
 ---
 
 An unofficial fan project by **Water**, unaffiliated with Square Enix, Level-5 or Nintendo. [Credits](INSTALL.md)
