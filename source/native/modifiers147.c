@@ -1,4 +1,4 @@
-/* The Modifiers menu in Misc., Build 147 by @simplysanatori. Build 150 adds a row to Battle.
+/* The Modifiers menu in Misc., Build 147 by @simplysanatori. Build 150 adds two rows to Battle.
  *
  * .text, .more and .bss.mods stay in memory: the choices, what goes into the save, and the places in
  * the game that ask for a choice. .page and .names are the page and only exist while overlay 2 is
@@ -23,7 +23,7 @@ typedef signed short s16;
 enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
       DIFFICULTY,ENCOUNTERS,
 #ifdef BUILD150
-      ICON_TIME,    /* Read by battle_icons150.c */
+      ICON_TIME,ICON_TURNS,    /* Read by battle_icons150.c */
 #endif
       ROWS};
 enum {PAGES=3,PAGE=0x40,MISC=0x15,TIP=0x16,CONFIRM=1};
@@ -31,7 +31,7 @@ enum {PAGES=3,PAGE=0x40,MISC=0x15,TIP=0x16,CONFIRM=1};
 typedef struct {u8 choices,normal;} Rule;
 static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{3,0},
 #ifdef BUILD150
-                              {4,2},
+                              {4,2},{2,0},
 #endif
 };
 static const u8 first[PAGES+1]={0,4,7,ROWS};    /* Where each page starts */
@@ -136,7 +136,7 @@ PART(".names") static const char names_en[]=
     "Battle Speed\0" S5 "Walking Speed\0" S5 "Message Speed\0" "Normal\0" "Fast\0" "Instant\0"
     "Difficulty\0" "Auto\0" "Original\0" "Hard\0" "Encounters\0" "Normal\0" "No Chase\0" "Off\0"
 #ifdef BUILD150
-    "Effect Icons\0" "Static\0" "1 sec.\0" "2 sec.\0" "3 sec.\0"
+    "Effect Icons\0" "Static\0" "1 sec.\0" "2 sec.\0" "3 sec.\0" "Icon Turns\0" "Each Card\0" "Together\0"
 #endif
     ;
 PART(".names") static const char names_fr[]=
@@ -147,7 +147,7 @@ PART(".names") static const char names_fr[]=
     "Combat\0" S5 "Marche\0" S5 "Messages\0" "Normal\0" "Rapide\0" "Direct\0"
     "Difficult<'e>\0" "Auto\0" "Origine\0" "Difficile\0" "Rencontres\0" "Normal\0" "Calme\0" "Non\0"
 #ifdef BUILD150
-    "Ic<^o>nes d<1>effet\0" "Fixes\0" "1 s\0" "2 s\0" "3 s\0"
+    "Ic<^o>nes d<1>effet\0" "Fixes\0" "1 s\0" "2 s\0" "3 s\0" "Alternance\0" "Par cadre\0" "Ensemble\0"
 #endif
     ;
 #define REWARD(q) "Battles give no " q ".\0" "Battles give half the " q ".\0" "Battles give normal " q ".\0" \
@@ -167,6 +167,7 @@ PART(".tips") static const char tips_en[]=
 #ifdef BUILD150
     "All effect icons at once, or + if there are more.\0" "Effect icons change every second.\0"
     "Effect icons change every two seconds.\0" "Effect icons change every three seconds.\0"
+    "Cards only take turns if their icons don<1>t fit.\0" "All cards show the same kind of effect together.\0"
 #endif
     ;
 #undef REWARD
@@ -189,6 +190,7 @@ PART(".tips_fr") static const char tips_fr[]=
 #ifdef BUILD150
     "Toutes les ic<^o>nes <`a> la fois, + s<1>il y en a d<1>autres.\0" "Les ic<^o>nes changent toutes les secondes.\0"
     "Les ic<^o>nes changent toutes les deux secondes.\0" "Les ic<^o>nes changent toutes les trois secondes.\0"
+    "Un cadre n<1>alterne que si ses ic<^o>nes ne tiennent pas.\0" "Tous les cadres montrent le m<^e>me type d<1>effet.\0"
 #endif
     ;
 PART(".names") static const char menu_tip_en[]=

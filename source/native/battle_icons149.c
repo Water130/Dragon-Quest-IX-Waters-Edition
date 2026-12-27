@@ -25,7 +25,8 @@ typedef signed int s32;
 #define MAP       ((volatile u16 *)0x0620B800)
 #ifdef BUILD150
 #define FRAMES    (*(volatile u32 *)0x027FFC3C)      /* 60 every second, however fast the game runs */
-#define TIME      (*(const u8 *)(0x027CFFC0 + 9))    /* The choice in Modifiers, see modifiers147.c */
+#define TIME      (*(const u8 *)(0x027CFFC0 + 9))    /* The choices in Modifiers, see modifiers147.c */
+#define TOGETHER  (*(const u8 *)(0x027CFFC0 + 10) == 1)
 #endif
 #define CARDS     ((const u8 *)0x023D7000)
 #define CARD_SIZE 0x448
@@ -57,7 +58,8 @@ typedef struct {
     u32 count;
     icon_t icons[32 + 6 * 6];
 #ifdef BUILD150
-    u32 now, kind, page;    /* The turns since power on, which of the three lists is next, and which four of it */
+    u32 now;           /* The turns since power on */
+    u32 kind, page;    /* For Together, which of the three lists is next, and which four of it */
 #endif
 } shown_t;
 enum { ALL = 3 };           /* As the kind: no turns, everything at once */
@@ -132,6 +134,17 @@ static u32 columns_for(s32 text) {
     return room > 19 ? 2 : room > 9;
 }
 
+#ifdef BUILD150
+/* The card's own turns, only through what it has. Returns which of the lists is next. */
+static u32 own_turn(const list_t *lists, u32 now, u32 places, u32 *page) {
+    u32 turns = 0, kind = 0;
+    for (u32 i = 0; i < 3; i++) turns += pages(&lists[i], places);
+    *page = remainder(now, turns);
+    while (*page >= pages(&lists[kind], places)) *page -= pages(&lists[kind++], places);
+    return kind;
+}
+#endif
+
 /* Two by two. With up to four members, a line splits the box when the text has two lines. */
 static void small_card(const table_t *t, shown_t *shown, const list_t *lists, const member_t *member, u32 card) {
     s32 room = member->text - BOX_LEFT, step = room > 20 ? STEP : STEP - 1, spare, y = member->top + t->box;
@@ -141,7 +154,10 @@ static void small_card(const table_t *t, shown_t *shown, const list_t *lists, co
     if (!columns) return;
     join(lists, &all);
 #ifdef BUILD150
-    if (shown->kind != ALL) {    /* Two rows if any of its turns has them, so the icons don't move up and down */
+    u32 kind = shown->kind, page = shown->page;
+    if (kind != ALL && !TOGETHER)    /* If everything fits, it stays */
+        kind = all.count > columns * 2 ? own_turn(lists, shown->now, columns * 2, &page) : ALL;
+    if (kind != ALL) {    /* Two rows if any of its turns has them, so the icons don't move up and down */
         for (u32 i = 0; i < 3; i++)
             if (lists[i].count > columns) rows = 2;
     } else
@@ -151,10 +167,10 @@ static void small_card(const table_t *t, shown_t *shown, const list_t *lists, co
     spare = spare > 3 ? 3 : spare < 1 ? 1 : spare;
     y += member->split ? 3 : (t->box_height - (rows > 1 ? STEP + 8 : 8)) >> 1;
 #ifdef BUILD150
-    if (shown->kind != ALL) {
-        const list_t *list = &lists[shown->kind];
+    if (kind != ALL) {
+        const list_t *list = &lists[kind];
         if (list->count)
-            show(shown, list, remainder(shown->page, pages(list, columns * 2)), columns * 2, columns, step,
+            show(shown, list, remainder(page, pages(list, columns * 2)), columns * 2, columns, step,
                  BOX_LEFT + spare, y, down, card);
         return;
     }
@@ -250,7 +266,7 @@ static void look(const table_t *t, member_t *member, const u8 *card, const u8 *a
 }
 
 #ifdef BUILD150
-/* All the cards change together, so this looks at everyone's effects first. */
+/* With Together all the cards show the same list, so this looks at everyone's effects first. */
 static void whose_turn(const table_t *t, const u8 *order, u8 *game, shown_t *shown) {
     u32 seconds = TIME ^ 2, frames = FRAMES, turns[3] = {0, 0, 0}, turn, time;    /* 0 seconds is without turns */
     member_t member;
@@ -262,6 +278,8 @@ static void whose_turn(const table_t *t, const u8 *order, u8 *game, shown_t *sho
     shown->now = 0;
     for (u32 bit = time << 11; bit >= time; bit >>= 1)
         if ((shown->now <<= 1, frames >= bit)) frames -= bit, shown->now++;
+    shown->kind = 0;
+    if (!TOGETHER) return;
 
     for (u32 i = 0; i < t->members; i++) {
         const u8 *card = CARDS + CARD_SIZE * order[i];
