@@ -1,8 +1,8 @@
 /* The Modifiers menu in Misc., Build 147 by @simplysanatori. Build 150 adds two rows to Battle.
  *
- * .text, .more and .bss.mods stay in memory: the choices, what goes into the save, and the places in
- * the game that ask for a choice. .page and .names are the page and only exist while overlay 2 is
- * loaded.
+ * .text, .more, .rest and .bss.mods stay in memory: the choices, what goes into the save, and the
+ * places in the game that ask for a choice. .page and .names are the page and only exist while
+ * overlay 2 is loaded.
  *
  * A choice is kept as its number XOR the number of the normal choice, so zero is always normal. */
 typedef unsigned char u8;
@@ -18,6 +18,11 @@ typedef signed short s16;
 #define MENU __attribute__((section(".page")))
 #define MORE __attribute__((section(".more")))
 #define PART(name) __attribute__((section(name)))
+#ifdef BUILD150
+#define REST PART(".rest")    /* Less room for .text since Build 149 */
+#else
+#define REST
+#endif
 #define USED __attribute__((used))
 
 enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
@@ -54,10 +59,10 @@ extern void transmog_load(const u8*);
 static u32 extended(const u8 *bank){
     return (u32)bank>=0x02000000&&W(bank,EXTENSION)==0x57395144&&W(bank,EXTENSION+4)==0x31565336;
 }
-USED void save(u8 *bank){
+USED REST void save(u8 *bank){
     if(extended(bank))for(u32 i=0;i<ROWS;i++)bank[CHOICES+i]=mods.choice[i];
 }
-USED void load(const u8 *data){
+USED REST void load(const u8 *data){
     transmog_load(data);
     const u8 *bank=data-0x88;
     u32 good=extended(bank);
@@ -190,7 +195,7 @@ PART(".tips_fr") static const char tips_fr[]=
 #ifdef BUILD150
     "Toutes les ic<^o>nes <`a> la fois, + s<1>il y en a d<1>autres.\0" "Les ic<^o>nes changent toutes les secondes.\0"
     "Les ic<^o>nes changent toutes les deux secondes.\0" "Les ic<^o>nes changent toutes les trois secondes.\0"
-    "Un cadre n<1>alterne que si ses ic<^o>nes ne tiennent pas.\0" "Tous les cadres montrent le m<^e>me type d<1>effet.\0"
+    "Un cadre n<1>alterne que si ses ic<^o>nes manquent de place.\0" "Tous les cadres montrent le m<^e>me type d<1>effet.\0"
 #endif
     ;
 PART(".names") static const char menu_tip_en[]=
