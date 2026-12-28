@@ -165,7 +165,8 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 | Build | Changes |
 | --- | --- |
 | 155 | The quest markers over people’s heads are speech bubbles now, like the game’s own, with the same colours as the markers on the maps. A blue bubble with “!” is a new quest, a purple one with “?” is one you’ve accepted and a green one with a check mark is one you can hand in. A quest you can do again has a blue bubble too, with a white “!” and a small R. |
-| 155 | The Modifiers menu has a Markers page. It turns the quest markers off on the world map, on local maps (areas, towns and dungeons) and over people’s heads, each on its own. They’re all on by default. |
+| 155 | All maps have small speech bubbles for quests now, so they cover less of the map. Where there’s more than one new quest on the world map, the bubble shows how many. |
+| 155 | The Modifiers menu has a Markers page. It turns the quest markers off on the world map, on local maps (areas, towns and dungeons) and over people’s heads, each on its own. It can also hide the quests you can do again in all three places. Everything is on by default. |
 | 154 | North American (`YDQE`) ROM support in patches and setup assistant (PR #35) and centred battle ailment icons hiding level until cured (PR #25). |
 | 153 | Full party wipe church revival and battle defeat checks fixed for members 5 and 6 across all five languages (Issue #37). |
 | 152 | Five languages and a fix for post-battle freezes with more than eight quests. |
@@ -427,7 +428,8 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 | Version | Changements |
 | --- | --- |
 | 155 | Les marqueurs de quêtes au-dessus des personnages sont maintenant des bulles, comme celles du jeu, avec les mêmes couleurs que les marqueurs des cartes. Une bulle bleue avec « ! » signale une nouvelle quête, une violette avec « ? » une quête acceptée et une verte avec une coche une quête à rendre. Une quête à refaire a aussi une bulle bleue, avec un « ! » blanc et un petit R. |
-| 155 | Le menu Modificateurs a une page Marqueurs. Elle permet de désactiver séparément les marqueurs de quêtes sur la carte du monde, sur les cartes locales (régions, villes et donjons) et au-dessus des personnages. Ils sont tous activés par défaut. |
+| 155 | Toutes les cartes ont maintenant de petites bulles pour les quêtes, qui cachent moins la carte. S’il y a plusieurs nouvelles quêtes au même endroit sur la carte du monde, la bulle indique leur nombre. |
+| 155 | Le menu Modificateurs a une page Marqueurs. Elle permet de désactiver séparément les marqueurs de quêtes sur la carte du monde, sur les cartes locales (régions, villes et donjons) et au-dessus des personnages. Elle permet aussi de masquer les quêtes à refaire aux trois endroits. Tout est activé par défaut. |
 | 154 | Compatibilité nord-américaine (`YDQE`) dans les patchs et l’assistant (PR #35) et icônes d’altérations centrées en combat (PR #25). |
 | 153 | Résurrection automatique à l’église après défaite complète et vérifications de défaite corrigées pour les membres 5 et 6 dans les cinq langues (Issue #37). |
 | 152 | Jeu et assistant en cinq langues et correction du blocage après un combat avec plus de huit quêtes. |

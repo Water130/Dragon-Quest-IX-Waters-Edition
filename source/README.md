@@ -4,7 +4,7 @@
 
 This folder contains the mod’s own code. **To reproduce Build 155, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 154 as v0.11.22. The script checks that build on the way to 155.
 
-Build 155 adds [quest_bubbles.py](quest_bubbles.py), which redraws the quest markers over people’s heads, and [quest_markers.py](quest_markers.py), which adds the Markers page to the Modifiers menu.
+Build 155 adds [quest_bubbles.py](quest_bubbles.py), which redraws the quest markers over people’s heads and on the maps, and [quest_markers.py](quest_markers.py), which adds the Markers page to the Modifiers menu.
 
 Build 154 integrates [ailment154.py](ailment154.py) (PR #25: centred battle ailment icons across all 12 battle bundles, zero extra RAM) and shared EU (`YDQP`) + US (`YDQE`) patch generation (PR #35 via `REGIONAL` in [build.py](build.py); you still only need the clean European game to build).
 
@@ -33,8 +33,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 155 game (EN / FR) | `8d2ca06655e612d0bf216b120752753748c9d9f7afea17d7fffaef962ef02421` |
-| Build 155 patch (EN / FR) | `d1cadbbc183cb4527617e6a2861f13a6e47498c851fd2df323ea12af76831c89` |
+| Build 155 game (EN / FR) | `d130680e9afd431734242545746ada03a8db3c66106be627692300262582db17` |
+| Build 155 patch (EN / FR) | `c299d7292bbfcbc846c65233d970998206284c88f48cb3cdbab2afd132dae4ba` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 

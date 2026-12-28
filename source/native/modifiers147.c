@@ -35,7 +35,7 @@ enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
       SCROLLING,    /* Read by effects151.c */
 #endif
 #ifdef BUILD155
-      WORLD_MAP,LOCAL_MAPS,PEOPLE,    /* Read by the steps in quest_markers.py */
+      WORLD_MAP,LOCAL_MAPS,PEOPLE,REPEATABLE,    /* Read by the steps in quest_markers.py */
 #endif
       ROWS};
 #ifdef BUILD155
@@ -54,7 +54,7 @@ static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{
                               {4,2},
 #endif
 #ifdef BUILD155
-                              {2,0},{2,0},{2,0},
+                              {2,0},{2,0},{2,0},{2,0},
 #endif
 };
 #ifdef BUILD155
@@ -173,6 +173,7 @@ PART(".names") static const char names_en[]=
 #endif
 #ifdef BUILD155
     "World Map\0" "On\0" "Off\0" "Local Maps\0" "On\0" "Off\0" "People\0" "On\0" "Off\0"
+    "Repeatable\0" "On\0" "Off\0"
 #endif
     ;
 PART(".names") static const char names_fr[]=
@@ -193,6 +194,7 @@ PART(".names") static const char names_fr[]=
 #endif
 #ifdef BUILD155
     "Carte du monde\0" "Oui\0" "Non\0" "Cartes locales\0" "Oui\0" "Non\0" "Personnages\0" "Oui\0" "Non\0"
+    "<`A> refaire\0" "Oui\0" "Non\0"
 #endif
     ;
 #define REWARD(q) "Battles give no " q ".\0" "Battles give half the " q ".\0" "Battles give normal " q ".\0" \
@@ -245,10 +247,11 @@ PART(".tips_fr") static const char tips_fr[]=
 #ifdef BUILD151    /* The last row's didn't fit there */
 #ifdef BUILD155
 #define MORE_TIPS PART(".old")
-MORE_TIPS static const char tips_more_en[]=
+PART(".gap") static const char tips_more_en[]=
     "The world map shows quest markers.\0" "The world map doesn<1>t show quest markers.\0"
     "Local maps show quest markers.\0" "Local maps don<1>t show quest markers.\0"
-    "Quest markers appear over people<1>s heads.\0" "Quest markers don<1>t appear over people<1>s heads.\0";
+    "Quest markers appear over people<1>s heads.\0" "Quest markers don<1>t appear over people<1>s heads.\0"
+    "Quests you can do again have markers.\0" "Quests you can do again don<1>t have markers.\0";
 #else
 #define MORE_TIPS PART(".tips_more")
 #endif
@@ -259,12 +262,17 @@ MORE_TIPS static const char tips_more_fr[]=
     "La carte du monde montre les marqueurs de qu<^e>tes.\0" "La carte du monde ne montre pas les marqueurs de qu<^e>tes.\0"
     "Les cartes locales montrent les marqueurs de qu<^e>tes.\0" "Les cartes locales ne montrent pas les marqueurs de qu<^e>tes.\0"
     "Des marqueurs de qu<^e>tes au-dessus des personnages.\0" "Pas de marqueurs de qu<^e>tes au-dessus des personnages.\0"
+    "Les qu<^e>tes <`a> refaire ont des marqueurs.\0" "Les qu<^e>tes <`a> refaire n<1>ont pas de marqueurs.\0"
 #endif
     ;
 #endif
 PART(".names") static const char menu_tip_en[]=
     "Allows you to change settings such as EXP, speed and difficulty.";
+#ifdef BUILD155    /* Doesn't fit there any more */
+MORE_TIPS static const char menu_tip_fr[]=
+#else
 PART(".names") static const char menu_tip_fr[]=
+#endif
     "Permet de r<'e>gler l<1>exp., la vitesse et la difficult<'e>.";
 #define TEXT(name) (french()?name##_fr:name##_en)
 

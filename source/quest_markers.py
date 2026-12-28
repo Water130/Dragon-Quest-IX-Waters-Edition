@@ -1,31 +1,35 @@
 """Build 155: a page in the Modifiers menu that turns the quest markers off on the world map, on the maps of
-towns and other places, and over people's heads, see native/modifiers155.c. This puts the longer menu in
-the place of Build 151's, with its German, Italian and Spanish text, and connects the three rows to the
-markers."""
+towns and other places, over people's heads, and everywhere for quests you can do again, see
+native/modifiers155.c. This puts the longer menu in the place of Build 151's, with its German, Italian and
+Spanish text, and connects the four rows to the markers."""
 import modifiers
 from euro152 import col
 from modifiers import CODE, LOADER, NAMES, OLD, OLD_END, REST, REST_END, STATE, _section
 
 QMARK, FILE = 0x02780000, "water/qmark.bin"
-WORLD_MAP, LOCAL_MAPS, PEOPLE = 12, 13, 14    # The rows' numbers in modifiers147.c
+WORLD_MAP, LOCAL_MAPS, PEOPLE, REPEATABLE = 12, 13, 14, 15    # The rows' numbers in modifiers147.c
 # The page's title, its rows and choices, and a description for each choice
 TEXT = {
-    "en": ("Markers|World Map|On|Off|Local Maps|On|Off|People|On|Off",
+    "en": ("Markers|World Map|On|Off|Local Maps|On|Off|People|On|Off|Repeatable|On|Off",
            "The world map shows quest markers.|The world map doesn<1>t show quest markers.|"
            "Local maps show quest markers.|Local maps don<1>t show quest markers.|"
-           "Quest markers appear over people<1>s heads.|Quest markers don<1>t appear over people<1>s heads."),
-    "de": ("Symbole|Weltkarte|An|Aus|Ortskarten|An|Aus|Personen|An|Aus",
+           "Quest markers appear over people<1>s heads.|Quest markers don<1>t appear over people<1>s heads.|"
+           "Quests you can do again have markers.|Quests you can do again don<1>t have markers."),
+    "de": ("Symbole|Weltkarte|An|Aus|Ortskarten|An|Aus|Personen|An|Aus|Wiederholbar|An|Aus",
            "Missionssymbole auf der Weltkarte.|Keine Missionssymbole auf der Weltkarte.|"
            "Missionssymbole auf Karten von Orten.|Keine Missionssymbole auf Karten von Orten.|"
-           "Missionssymbole über Personen.|Keine Missionssymbole über Personen."),
-    "it": ("Simboli|Mondo|Sì|No|Mappe locali|Sì|No|Persone|Sì|No",
+           "Missionssymbole über Personen.|Keine Missionssymbole über Personen.|"
+           "Wiederholbare Missionen haben Symbole.|Wiederholbare Missionen ohne Symbole."),
+    "it": ("Simboli|Mondo|Sì|No|Mappe locali|Sì|No|Persone|Sì|No|Ripetibili|Sì|No",
            "La mappa del mondo mostra le missioni.|La mappa del mondo non mostra le missioni.|"
            "Le mappe locali mostrano le missioni.|Le mappe locali non mostrano le missioni.|"
-           "Le persone hanno un simbolo.|Le persone non hanno un simbolo."),
-    "es": ("Símbolos|Mapa del mundo|Sí|No|Mapas locales|Sí|No|Personas|Sí|No",
+           "Le persone hanno un simbolo.|Le persone non hanno un simbolo.|"
+           "Le missioni ripetibili hanno un simbolo.|Le missioni ripetibili non hanno simboli."),
+    "es": ("Símbolos|Mapa del mundo|Sí|No|Mapas locales|Sí|No|Personas|Sí|No|Repetibles|Sí|No",
            "El mapa del mundo muestra las misiones.|El mapa del mundo no muestra las misiones.|"
            "Los mapas locales muestran las misiones.|Los mapas locales no muestran las misiones.|"
-           "Hay símbolos sobre las personas.|No hay símbolos sobre las personas."),
+           "Hay símbolos sobre las personas.|No hay símbolos sobre las personas.|"
+           "Hay símbolos en misiones repetibles.|No hay símbolos en misiones repetibles."),
 }
 
 
@@ -81,9 +85,11 @@ def apply(source, zig, work, mod, written, language):
         "people": "mov r3,r11; push {r3,lr}; bl BUBBLE; mov r4,r2; pop {r3,pc}",
         # How many markers a local map has, r0 at its doors and r5 at its people
         "local": f"ldr r1,rows; ldrb r1,[r1,#{LOCAL_MAPS}]; cmp r1,#1; moveq r0,#0; addsne r0,r0,r5; bx lr; rows: .word {STATE:#x}",
+        # A quest that can be done again counts as none if they're off, for all three
+        "again": f"ldr r1,rows; ldrb r1,[r1,#{REPEATABLE}]; cmp r1,#1; movne r7,#4; moveq r7,#0; bx lr; rows: .word {STATE:#x}",
         "world": f"ldr r2,rows; ldrb r2,[r2,#{WORLD_MAP}]; cmp r2,#1; bxeq lr; b 0x027899a4; rows: .word {STATE:#x}",
     }.items():
-        place = OLD if name in ("bubble", "people") else REST
+        place = OLD if name in ("bubble", "people", "again") else REST
         at = steps[name] = room[place]
         code = asm(text.replace("BUBBLE", str(steps["bubble"])), at)
         room[place] += len(code)
@@ -92,6 +98,7 @@ def apply(source, zig, work, mod, written, language):
     for data, base, place, old, new in ((markers, QMARK, 0x02780760, "ldr r2,[r3,#8]", "bubble"),
                                         (markers, QMARK, 0x0278083C, "ldr r4,[r11,#8]", "people"),
                                         (markers, QMARK, 0x02780A08, "adds r0,r0,r5", "local"),
+                                        (markers, QMARK, 0x0278A030, "mov r7,#4", "again"),
                                         (arm9, resident, 0x027CB6D8, "bl 0x027899a4", "world")):
         mod._patch_buf142(data, base, place, asm(old, place), asm(f"bl {steps[new]}", place), f"quest markers {new}")
     rom.setFileByName(FILE, bytes(markers))

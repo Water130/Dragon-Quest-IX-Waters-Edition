@@ -4,7 +4,7 @@
 
 Ce dossier contient le code du mod. **Pour reconstruire la version 155, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.22 distribue la version 154. Le script la vérifie avant de passer à la version 155.
 
-La v155 ajoute [quest_bubbles.py](quest_bubbles.py), qui redessine les marqueurs de quêtes au-dessus des personnages, et [quest_markers.py](quest_markers.py), qui ajoute la page Marqueurs au menu Modificateurs.
+La v155 ajoute [quest_bubbles.py](quest_bubbles.py), qui redessine les marqueurs de quêtes au-dessus des personnages et sur les cartes, et [quest_markers.py](quest_markers.py), qui ajoute la page Marqueurs au menu Modificateurs.
 
 La v154 intègre [ailment154.py](ailment154.py) (PR #25 : icônes d’altérations centrées sur les 12 fichiers de combat, 0 octet de RAM supplémentaire) et la génération de patchs partagés EU (`YDQP`) + US (`YDQE`, PR #35 via `REGIONAL` dans [build.py](build.py) ; seul le jeu européen reste nécessaire pour compiler).
 
@@ -33,8 +33,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Jeu en version 155 (EN / FR) | `8d2ca06655e612d0bf216b120752753748c9d9f7afea17d7fffaef962ef02421` |
-| Patch de la version 155 (EN / FR) | `d1cadbbc183cb4527617e6a2861f13a6e47498c851fd2df323ea12af76831c89` |
+| Jeu en version 155 (EN / FR) | `d130680e9afd431734242545746ada03a8db3c66106be627692300262582db17` |
+| Patch de la version 155 (EN / FR) | `c299d7292bbfcbc846c65233d970998206284c88f48cb3cdbab2afd132dae4ba` |
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
