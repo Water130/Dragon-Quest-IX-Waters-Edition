@@ -3239,14 +3239,14 @@ def apply150(source, zig, work):
     _battle_files(source, lambda data, n: battle_icons.add_plain(battle_popup.connect(data, before, after)))
 
 
-# Build 151: a status ailment on a battle card, like in the original game: its icon is centred and
+# Build 152: a status ailment on a battle card, like in the original game: its icon is centred and
 # the level goes away. Build 77 kept the level, because the label is part of the card's picture,
 # and moved the icon next to it. Its two pieces of code only take care of the palette now, and take
 # the label out of the game's copy of the map (at the battle menu + 0x8D8), which is new in every
 # frame. Column 7 of the same row has nothing but the box.
-AILMENT151 = 0x168
-AILMENT_CRC151 = 0x0A6F0A4A
-AILMENT_CODE151 = """
+AILMENT152 = 0x168
+AILMENT_CRC152 = 0x0A6F0A4A
+AILMENT_CODE152 = """
     push {r0-r3,r12,lr}; bl card; str r1,[sp,#4]; pop {r0-r3,r12,lr}; b first
 card:    // The actor in r6 to the palette in r1. The menu is in r7 and the level's row in r4
     and r1,r6,#255
@@ -3271,16 +3271,16 @@ second:
 """
 
 
-def apply151(source):
+def apply152(source):
     rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
     for lang in ("fr", "en"):
         for n in range(1, 7):
             name = f"water/btl{n}_{lang}.bin"
             data = bytearray(rom.getFileByName(name))
-            at = NOMINAL_BTL142 + AILMENT151
-            code = asm(AILMENT_CODE151, at)
-            old = bytes(data[AILMENT151:AILMENT151 + len(code)])
-            assert zlib.crc32(old) == AILMENT_CRC151, name
+            at = NOMINAL_BTL142 + AILMENT152
+            code = asm(AILMENT_CODE152, at)
+            old = bytes(data[AILMENT152:AILMENT152 + len(code)])
+            assert zlib.crc32(old) == AILMENT_CRC152, name
             for jump in (64, 132):    # These two are in the file's relocation list
                 assert code[jump:jump + 4] == old[jump:jump + 4], name
             _patch_buf142(data, NOMINAL_BTL142, at, old, code, f"{name} ailment")
