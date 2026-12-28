@@ -154,6 +154,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 153 | Allies on tactics like Focus On Healing or Fight Wisely now heal, revive, cure and buff characters 5 and 6 too, and protect them with Whipping Boy and Forbearance. Characters 5 and 6 also heal themselves and protect the others. |
 | 152 | Five languages and a fix for post-battle freezes with more than eight quests. |
 | 151 | Up to 32 simultaneous quests with automatic support for existing saves. |
 | 150 | Integrated PR #28, PR #29, PR #32 & PR #34 (`@simplysanatori`): rotating small-card battle effect icons when they don’t all fit (`source/native/battle_icons150.c`), rebuilt Thumb `SELECT` page with effect icons, Magical Mending column, full scrolling names & Enemies tab (`source/native/effects151.c`, `source/battle_popup.py`), three new Modifiers Battle rows (`Effect Icons`, `Icon Turns`, `Effect Scrolling` in `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 redrawn spell icon families (`source/spell_icons.py`), and remaining 220 redrawn 10×10 item list icons completing all 232 (`source/item_icons.py`). |
@@ -402,6 +403,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 153 | Les alliés qui suivent une tactique comme Soins avant tout ou Agir avec sagesse soignent, ressuscitent, guérissent et renforcent maintenant aussi les personnages 5 et 6, et les protègent avec Bouclier humain et Abnégation. Les personnages 5 et 6 se soignent aussi eux-mêmes et protègent les autres. |
 | 152 | Jeu et assistant en cinq langues et correction du blocage après un combat avec plus de huit quêtes. |
 | 151 | Jusqu’à 32 quêtes simultanées avec reprise automatique des sauvegardes existantes. |
 | 150 | Intégration des PR #28, #29, #32 et #34 (`@simplysanatori`) : alternance des icônes d’effet des petits cadres lorsqu’elles ne tiennent pas toutes (`source/native/battle_icons150.c`), refonte Thumb de la page `SELECT` avec icônes, colonne Soins, noms complets défilants et onglet Ennemis (`source/native/effects151.c`, `source/battle_popup.py`), trois nouvelles lignes Combat dans Modificateurs (`Icônes d’effet`, `Alternance`, `Défilement` dans `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 familles d’icônes de sorts redessinées (`source/spell_icons.py`) et les 220 icônes d’objets 10×10 restantes complétant l’ensemble des 232 (`source/item_icons.py`). |
