@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 154, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 154 as v0.11.22. Its patch is the result to compare against.
+This folder contains the mod’s own code. **To reproduce Build 155, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 155 as v0.11.23. Its patch is the result to compare against.
+
+Build 155 integrates [quest_bubbles.py](quest_bubbles.py) and [quest_markers.py](quest_markers.py) (PR #36: NPC & map quest speech bubbles plus 4th Markers page in Modifiers via `native/modifiers155.c`), [enemy_targets.py](enemy_targets.py) (PR #38: 78 enemy AI rules extended to all 6 party members), and [party_tactics.py](party_tactics.py) (PR #39: ally Tactics AI extended to characters 5 and 6).
 
 Build 154 integrates [ailment154.py](ailment154.py) (PR #25: centred battle ailment icons across all 12 battle bundles, zero extra RAM) and shared EU (`YDQP`) + US (`YDQE`) patch generation (PR #35 via `REGIONAL` in [build.py](build.py); you still only need the clean European game to build).
 
@@ -31,8 +33,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 154 game (EN / FR) | `97a93fa436aa34716abcd6c192f39dcef8ad90b11d23fcea3e90ab6ca8fbe9a9` |
-| Published v0.11.22 patch (EN / FR) | `b35bd5eeb7ce05885ee0175865470ed0cce83ee188ecc2ce8603b69d964b08ad` |
+| Build 155 game (EN / FR) | `4be2954a0be8f66b142f93570bc155f73a05af33f885b6d099c32d99b9e663eb` |
+| Published v0.11.23 patch (EN / FR) | `99f7b6322d90ddd32a10599c38b185437bed794b808ed5a12db239ce446098b4` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -52,7 +54,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the twenty-two expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153 and 154. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the twenty-three expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154 and 155. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

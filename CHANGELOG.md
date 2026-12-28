@@ -1,8 +1,14 @@
-# Water’s Edition · v0.11.22
+# Water’s Edition · v0.11.23
 
-[English](#english) · [Français](#français) · **Build 154** · Builds 70–154
+[English](#english) · [Français](#français) · **Build 155** · Builds 70–155
 
 ## English
+
+### v0.11.23 · Build 155 · Quest Speech Bubbles, Markers Switches & Full 6-Member AI (PR #36, #38 & #39)
+
+- **Quest Speech Bubbles & Modifiers `Markers` Page ([PR #36](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/36), `source/quest_bubbles.py`, `source/quest_markers.py`, `source/native/modifiers155.c`)** — Redrew NPC overhead quest markers and all map quest icons as matching speech bubbles (blue `!` new, purple `?` accepted, green check ready to turn in, blue white-`!` with small `R` repeatable, visible from afar, with quest counts on the world map while keeping recipe scrolls and loot sparkles intact), and added a 4th **Markers** page to Modifiers (`World Map`, `Local Maps`, `People`, `Repeatable`, all on by default, localized in all 5 languages, persisted in `DQ9W6SV1` bytes `0x74C4–0x74C7`).
+- **Enemies Target All Six Party Members ([PR #38](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/38), `source/enemy_targets.py`)** — Expanded the party target list from 4 to 6 across 78 enemy AI rules in `ov024` (`0x021EDB00–0x021F66C0`, zero extra RAM, identical behaviour for parties of 1–4) so monsters no longer ignore the two healthiest heroes on conditional moves.
+- **Allies on Tactics Look After Characters 5 & 6 ([PR #39](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/39), `source/party_tactics.py`)** — Extended ally AI tactics loops and working-block HP/level arrays in `ov024` (`0x021F7424–0x021FDEB0`, with small slot-mapping stubs in `0x023D9030–0x023D90C0`, zero extra RAM) so companions on *Focus on Healing*, *Fight Wisely*, etc. now heal, revive, cure, buff, and protect characters 5 and 6 (and characters 5 & 6 heal themselves and protect allies too). Credit to [@simplysanatori](https://github.com/simplysanatori) for all three PRs! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.22 · Build 154 · North American (YDQE) Support & Centred Battle Ailment Icons (PR #25 & #35)
 
@@ -164,6 +170,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 155 | Quest speech bubbles on NPCs & maps + Modifiers Markers page (PR #36), enemies choosing across all 6 heroes (PR #38), and allies on Tactics caring for characters 5 & 6 (PR #39). |
 | 154 | North American (`YDQE`) ROM support in patches and setup assistant (PR #35) and centred battle ailment icons hiding level until cured (PR #25). |
 | 153 | Full party wipe church revival and battle defeat checks fixed for members 5 and 6 across all five languages (Issue #37). |
 | 152 | Five languages and a fix for post-battle freezes with more than eight quests. |
@@ -263,6 +270,12 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.23 · Version 155 · Bulles de quêtes, page Marqueurs et IA complète à 6 membres (PR #36, #38 & #39)
+
+- **Bulles de quêtes et page `Marqueurs` dans Modificateurs ([PR #36](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/36), `source/quest_bubbles.py`, `source/quest_markers.py`, `source/native/modifiers155.c`)** — Remplacement des marqueurs au-dessus des PNJ et sur toutes les cartes par des bulles assorties (bleue `!` nouvelle, violette `?` acceptée, verte cochée à rendre, bleue `!` blanc avec petit `R` répétable, visibles de loin, avec compteur sur la carte du monde tout en laissant intacts les parchemins et scintillements) et ajout d’une 4ᵉ page **Marqueurs** dans Modificateurs (`Carte du monde`, `Cartes locales`, `Personnages`, `À refaire`, tout activé par défaut, dans les 5 langues, enregistré dans `0x74C4–0x74C7` de `DQ9W6SV1`).
+- **Les ennemis choisissent parmi les six personnages ([PR #38](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/38), `source/enemy_targets.py`)** — Extension de la liste de cibles de 4 à 6 dans les 78 règles d’IA ennemie d’`ov024` (`0x021EDB00–0x021F66C0`, aucune RAM supplémentaire, comportement identique à 1–4 membres) pour que les monstres n’ignorent plus les deux héros les plus en forme.
+- **Les alliés en Tactique s’occupent aussi des personnages 5 et 6 ([PR #39](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/39), `source/party_tactics.py`)** — Extension des boucles de Tactique alliée et des tableaux PV/niveau dans `ov024` (`0x021F7424–0x021FDEB0` + stubs dans `0x023D9030–0x023D90C0`, aucune RAM supplémentaire) afin que les alliés en *Soins avant tout*, *Agir avec sagesse*, etc. soignent, ressuscitent, guérissent, renforcent et protègent les personnages 5 et 6 (et que 5 et 6 se soignent et protègent le groupe). Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces trois PR ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.22 · Version 154 · Compatibilité nord-américaine (YDQE) et icônes d’altérations centrées en combat (PR #25 & #35)
 
@@ -424,6 +437,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 155 | Bulles de quêtes PNJ/cartes + page Marqueurs dans Modificateurs (PR #36), cibles ennemies sur les 6 héros (PR #38) et Tactiques alliées pour les personnages 5 et 6 (PR #39). |
 | 154 | Compatibilité nord-américaine (`YDQE`) dans les patchs et l’assistant (PR #35) et icônes d’altérations centrées en combat (PR #25). |
 | 153 | Résurrection automatique à l’église après défaite complète et vérifications de défaite corrigées pour les membres 5 et 6 dans les cinq langues (Issue #37). |
 | 152 | Jeu et assistant en cinq langues et correction du blocage après un combat avec plus de huit quêtes. |

@@ -21,10 +21,14 @@ import mod
 import euro152
 import wipe153
 import ailment154
+import enemy_targets
 import journal151
 import modifiers
 import name_bar
 import party_checks
+import party_tactics
+import quest_bubbles
+import quest_markers
 import spell_icons
 import customize
 
@@ -57,6 +61,7 @@ BUILD151 = "0077b96c130d0ddf01635232cf3f4750444de86bda8441461646320ced6f682f"
 BUILD152 = {'en': 'cd0af08f0f9639f537a71de885a43040074e95201467dbf3ed22e3f196162abb', 'fr': 'cd0af08f0f9639f537a71de885a43040074e95201467dbf3ed22e3f196162abb', 'de': '7a67eb17f4ed6c94d9e6b1de5c058e635a0cc552aee6f28cdbb25c0e7abb6125', 'it': '8f3f6cfc0c0c204437629956c30d0d78f78744d553d7b39a5ae0f20a3a0abaf4', 'es': '32eed2f115e7c024da6726953df64173592f45b31ea0d5500224d96d5bc7b03c'}
 BUILD153 = {'en': '512d71895b78565787fcf7ca712ab0f587222916f2811a3749773827e699566d', 'fr': '512d71895b78565787fcf7ca712ab0f587222916f2811a3749773827e699566d', 'de': '73d9309e0b084cec9489f271c693eabde70a043f21b9888c9d2a1c065a10fb39', 'it': '748c90b389fa876b34c6571ecf0bb2356cf66ace540fdd319e032e13798e30c1', 'es': 'e6b74e1415e81ee7bae800006046a8cfa1fb94f714ba021c535400fcd05ea93b'}
 BUILD154 = {'en': '97a93fa436aa34716abcd6c192f39dcef8ad90b11d23fcea3e90ab6ca8fbe9a9', 'fr': '97a93fa436aa34716abcd6c192f39dcef8ad90b11d23fcea3e90ab6ca8fbe9a9', 'de': '0cbc6e7e64a3fe67eadce84784fe52e71e1366a73edf0e878905b347cf281eb8', 'it': 'ac09fa8c405105aaf45d2e224e4ad80917de739d0f714ca262c103aefef67f81', 'es': 'ad6cff53be1d3f01fa5d9c08580dadf837632cc152a5ade01bc889078ded0ee3'}
+BUILD155 = {'en': '4be2954a0be8f66b142f93570bc155f73a05af33f885b6d099c32d99b9e663eb', 'fr': '4be2954a0be8f66b142f93570bc155f73a05af33f885b6d099c32d99b9e663eb', 'de': '833d4ec008fccb6555d1b616902543430c916481b2d5edd3808eaf2b2eb808b0', 'it': 'e5f53ba9d416bf0ed0ed1597747dff844da3e9c4b22891c36150d800d2f7c376', 'es': 'd112b864ee1e96390fad8b084018c7d44f66543f7e28db1eaba99bd18bc6e5ac'}
 
 
 def check(path, expected=None):
@@ -187,7 +192,7 @@ def run(args):
         item_icons.apply(image, mod, item_icons.FIRST)
         looks.apply(image, mod)
         print("149", check(image, None if args.custom else BUILD149))
-        modifiers.apply(image, zig, tmp, mod, 151, written)
+        written = modifiers.apply(image, zig, tmp, mod, 151, written)
         mod.apply150(image, zig, tmp)
         spell_icons.apply(image, mod)
         item_icons.apply(image, mod, item_icons.rest())
@@ -200,6 +205,11 @@ def run(args):
         print("153", args.language, check(image, None if args.custom else BUILD153[args.language]))
         ailment154.apply(image, mod.asm)
         print("154", args.language, check(image, None if args.custom else BUILD154[args.language]))
+        quest_bubbles.apply(image, mod)
+        quest_markers.apply(image, zig, tmp, mod, written, args.language)
+        enemy_targets.apply(image, mod)
+        party_tactics.apply(image, mod)
+        print("155", args.language, check(image, None if args.custom else BUILD155[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -225,12 +235,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD154), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD155), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

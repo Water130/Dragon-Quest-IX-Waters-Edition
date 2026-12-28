@@ -68,6 +68,7 @@
 !/source/build.py
 !/source/customize.py
 !/source/descriptions.py
+!/source/enemy_targets.py
 !/source/euro152.py
 !/source/formats.py
 !/source/history/README.md
@@ -357,6 +358,9 @@
 !/source/modifiers.py
 !/source/name_bar.py
 !/source/party_checks.py
+!/source/party_tactics.py
+!/source/quest_bubbles.py
+!/source/quest_markers.py
 !/source/spell_icons.py
 !/source/wipe153.py
 !/source/native/affinity81.inc
@@ -379,6 +383,7 @@
 !/source/native/modifiers147.c
 !/source/native/modifiers150.c
 !/source/native/modifiers151.c
+!/source/native/modifiers155.c
 !/source/native/name_bar148.c
 !/source/native/overview141.c
 !/source/native/ratio127.c
