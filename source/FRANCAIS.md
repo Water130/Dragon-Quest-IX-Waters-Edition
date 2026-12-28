@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 153, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.21 distribue le résultat à obtenir, la version 153.
+Ce dossier contient le code du mod. **Pour reconstruire la version 154, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.22 distribue le résultat à obtenir, la version 154.
+
+La v154 intègre [ailment154.py](ailment154.py) (PR #25 : icônes d’altérations centrées sur les 12 fichiers de combat, 0 octet de RAM supplémentaire) et la génération de patchs partagés EU (`YDQP`) + US (`YDQE`, PR #35 via `REGIONAL` dans [build.py](build.py) ; seul le jeu européen reste nécessaire pour compiler).
 
 La v153 ajoute [wipe153.py](wipe153.py) (52 octets en place, aucune mémoire supplémentaire) après la v152 pour ressusciter les personnages 5 et 6 après une défaite complète (`ARM9 @ 0x02010614`) et étendre les vérifications de défaite aux six membres (`ov023 @ 0x021ED92C`, `ov017 @ 0x021B7B18`, Issue #37).
 
@@ -29,8 +31,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Jeu en version 153 (EN / FR) | `512d71895b78565787fcf7ca712ab0f587222916f2811a3749773827e699566d` |
-| Patch v0.11.21 publié | `0d40f39576e11f62800dc59d6a9d5c0916fca20ee396c27fbd94375652b668d4` |
+| Jeu en version 154 (EN / FR) | `97a93fa436aa34716abcd6c192f39dcef8ad90b11d23fcea3e90ab6ca8fbe9a9` |
+| Patch v0.11.22 publié | `b35bd5eeb7ce05885ee0175865470ed0cce83ee188ecc2ce8603b69d964b08ad` |
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
@@ -50,7 +52,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-et-une empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152 et 153. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-deux empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153 et 154. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

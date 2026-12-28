@@ -1,8 +1,13 @@
-# Water’s Edition · v0.11.21
+# Water’s Edition · v0.11.22
 
-[English](#english) · [Français](#français) · **Build 153** · Builds 70–153
+[English](#english) · [Français](#français) · **Build 154** · Builds 70–154
 
 ## English
+
+### v0.11.22 · Build 154 · North American (YDQE) Support & Centred Battle Ailment Icons (PR #25 & #35)
+
+- **North American (`YDQE`, rev 0) Support ([PR #35](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/35), `source/build.py`)** — Every published `.xdelta` patch and the offline setup assistant now accept **both European (`YDQP`, rev 0) and North American (`YDQE`, rev 0)** clean ROMs across all five languages (and load North American saves directly), by masking the four EU/US-specific header/code/overlay-FAT/banner ranges during encoding and proving decoding against independent noise.
+- **Centred Battle Status Ailment Icons ([PR #25](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/25), `source/ailment154.py`)** — Updated the 136-byte battle-card ailment hook in all 12 `water/btl1..6_{fr,en}.bin` bundles in-place (zero extra RAM) so poison, sleep, paralysis, confusion, and other status icons appear centred under the character’s name and temporarily hide the level until cured, matching the original game. Credit to [@simplysanatori](https://github.com/simplysanatori) for both PRs! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.21 · Build 153 · Full Party Wipe Revival Fix (Issue #37)
 
@@ -159,6 +164,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 154 | North American (`YDQE`) ROM support in patches and setup assistant (PR #35) and centred battle ailment icons hiding level until cured (PR #25). |
 | 153 | Full party wipe church revival and battle defeat checks fixed for members 5 and 6 across all five languages (Issue #37). |
 | 152 | Five languages and a fix for post-battle freezes with more than eight quests. |
 | 151 | Up to 32 simultaneous quests with automatic support for existing saves. |
@@ -257,6 +263,11 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.22 · Version 154 · Compatibilité nord-américaine (YDQE) et icônes d’altérations centrées en combat (PR #25 & #35)
+
+- **Compatibilité nord-américaine (`YDQE`, rév. 0) ([PR #35](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/35), `source/build.py`)** — Chaque patch `.xdelta` publié ainsi que l’assistant hors ligne acceptent désormais **à la fois la ROM européenne (`YDQP`, rév. 0) et la ROM nord-américaine (`YDQE`, rév. 0)** dans les cinq langues (avec reprise directe des sauvegardes US), en masquant les quatre zones spécifiques EU/US lors de l’encodage et en vérifiant le décodage sur un bruit indépendant.
+- **Icônes d’altérations d’état centrées en combat ([PR #25](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/25), `source/ailment154.py`)** — Mise à jour en place (136 octets dans les 12 fichiers `water/btl1..6_{fr,en}.bin`, aucune mémoire supplémentaire) pour centrer l’icône de poison, sommeil, paralysie ou confusion sous le nom et masquer temporairement le niveau jusqu’à guérison, comme dans le jeu d’origine. Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces deux PR ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.21 · Version 153 · Résurrection après défaite complète (Issue #37)
 
@@ -413,6 +424,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 154 | Compatibilité nord-américaine (`YDQE`) dans les patchs et l’assistant (PR #35) et icônes d’altérations centrées en combat (PR #25). |
 | 153 | Résurrection automatique à l’église après défaite complète et vérifications de défaite corrigées pour les membres 5 et 6 dans les cinq langues (Issue #37). |
 | 152 | Jeu et assistant en cinq langues et correction du blocage après un combat avec plus de huit quêtes. |
 | 151 | Jusqu’à 32 quêtes simultanées avec reprise automatique des sauvegardes existantes. |
