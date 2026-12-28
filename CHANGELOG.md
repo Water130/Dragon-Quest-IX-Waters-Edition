@@ -1,12 +1,18 @@
-# Water’s Edition · v0.11.18
+# Water’s Edition · v0.11.19
 
-[English](#english) · [Français](#français) · **Build 150** · Builds 70–150
+[English](#english) · [Français](#français) · **Build 151** · Builds 70–151
 
 ## English
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
 [Loot and stealing](LOOT.md) · [Recipes](RECIPES.md) · [DQVC](DQVC.md) · [Reputation](DQVC.md#rep) · [Special guests](DQVC.md#vip)
+
+### v0.11.19 · Build 151 · 32 active quests
+
+- You can now keep **32 quests active at once**, up from 8. Regular and extra quests share those slots. Your current objectives and progress carry over automatically.
+- When the log is full, the game declines a 33rd quest. Turn one in to free a slot.
+- [The quest log](source/journal151.py) keeps the 64 KiB save size and checks the additional records on load. Keep a backup from before the update. Older builds can only read the first eight active quests, so use that backup if you go back.
 
 ### v0.11.18 · Build 150 · Rotating Battle Effect Icons, Rebuilt SELECT Page with Icons & Scrolling, Redrawn Spell & Full Item Icons (PR #28, #29, #32 & #34)
 
@@ -142,6 +148,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 151 | Up to 32 simultaneous quests with automatic support for existing saves. |
 | 150 | Integrated PR #28, PR #29, PR #32 & PR #34 (`@simplysanatori`): rotating small-card battle effect icons when they don’t all fit (`source/native/battle_icons150.c`), rebuilt Thumb `SELECT` page with effect icons, Magical Mending column, full scrolling names & Enemies tab (`source/native/effects151.c`, `source/battle_popup.py`), three new Modifiers Battle rows (`Effect Icons`, `Icon Turns`, `Effect Scrolling` in `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 redrawn spell icon families (`source/spell_icons.py`), and remaining 220 redrawn 10×10 item list icons completing all 232 (`source/item_icons.py`). |
 | 149 | Integrated PR #26, PR #27, PR #30, PR #31 & PR #33 (`@simplysanatori`): unique 8×8 battle effect icons on cards (`source/battle_icons.py`, `source/native/battle_icons149.c`), redrawn 9×9 small vocation icons on Experience Earned & skill point page with `(Max N)` and blue L/R buttons + field palette 14 fix (`source/native/bars110.c`, `source/mod.py`), plain-word centred line-4 EN/FR spell/ability descriptions & 4 formula fixes (`source/descriptions.py`), 12 redrawn 10×10 common item icons (`source/item_icons.py`), and 15 hair colours & 15 skin tones in Character Creator & Makeover (`source/looks.py`). |
 | 148 | Integrated PR #22, PR #23 & PR #24 (`@simplysanatori`): full-width 5-member field/menu/raised name bar & original blue/orange HP/MP bars (`source/name_bar.py`, `source/native/name_bar148.c`), 10 more 6-member parity fixes across floors/camp heal/Krak Pot/shops/DQVC/quests/pre-emptive/Abbey/Zoom & Evac (`source/party_checks.py`), zero-flash `SELECT` updates & clean round-end close (`source/native/effects148.c`), and 5-member battle Equipment list height (`source/battle_cards.py`). |
@@ -241,6 +248,12 @@ This archive describes earlier releases. See the current compatibility notes and
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
 
 [Butins et vol](BUTIN.md) · [Recettes](RECETTES.md) · [Boutique VPC](VPC.md) · [Réputation](VPC.md#rep) · [Invités](VPC.md#vip)
+
+### v0.11.19 · Version 151 · 32 quêtes actives
+
+- Tu peux désormais suivre **32 quêtes à la fois** au lieu de 8. Les quêtes normales et additionnelles partagent ces places. Tu gardes tes quêtes en cours et leur progression.
+- Quand le journal est plein, le jeu refuse la 33ᵉ quête. Rends une quête pour libérer une place.
+- [Le journal](source/journal151.py) conserve le format de 64 Kio et vérifie les données supplémentaires au chargement. Garde une copie de ta sauvegarde d’avant la mise à jour. Les anciennes versions ne lisent que les huit premières quêtes actives. Si tu reviens en arrière, utilise cette copie.
 
 ### v0.11.18 · Version 150 · Alternance des icônes en combat, page SELECT avec icônes & défilement, 13 icônes de sorts et 232 icônes d’objets (PR #28, #29, #32 & #34)
 
@@ -376,6 +389,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 151 | Jusqu’à 32 quêtes simultanées avec reprise automatique des sauvegardes existantes. |
 | 150 | Intégration des PR #28, #29, #32 et #34 (`@simplysanatori`) : alternance des icônes d’effet des petits cadres lorsqu’elles ne tiennent pas toutes (`source/native/battle_icons150.c`), refonte Thumb de la page `SELECT` avec icônes, colonne Soins, noms complets défilants et onglet Ennemis (`source/native/effects151.c`, `source/battle_popup.py`), trois nouvelles lignes Combat dans Modificateurs (`Icônes d’effet`, `Alternance`, `Défilement` dans `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 familles d’icônes de sorts redessinées (`source/spell_icons.py`) et les 220 icônes d’objets 10×10 restantes complétant l’ensemble des 232 (`source/item_icons.py`). |
 | 149 | Intégration des PR #26, #27, #30, #31 et #33 (`@simplysanatori`) : icônes 8×8 dédiées à chaque effet en combat (`source/battle_icons.py`, `source/native/battle_icons149.c`), petites icônes de vocation 9×9 redessinées sur la fenêtre EXP et la page compétences avec `(Max. N)` et boutons bleus L/R + correctif palette 14 terrain (`source/native/bars110.c`, `source/mod.py`), descriptions bleues claires et centrées en 4e ligne FR/EN + 4 formules corrigées (`source/descriptions.py`), 12 icônes d’objets courants 10×10 redessinées (`source/item_icons.py`) et 15 couleurs de cheveux & 15 teintes de peau en création et Relooking (`source/looks.py`). |
 | 148 | Intégration des PR #22, #23 et #24 (`@simplysanatori`) : barre des noms pleine largeur à 5 et barres PV/PM bleu/orange d’origine (`source/name_bar.py`, `source/native/name_bar148.c`), 10 nouveaux correctifs à 6 membres sur sols/soins en menu/Alchimarmite/boutiques/VPC/quêtes/attaque préemptive/Abbaye/Téléportation & Évac’ (`source/party_checks.py`), page `SELECT` sans flash avec fermeture propre en fin de tour (`source/native/effects148.c`) et hauteur de la liste Équipement à cinq (`source/battle_cards.py`). |

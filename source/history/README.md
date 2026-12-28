@@ -8,7 +8,7 @@ These files preserve earlier mod logic, including Python patch writers, inline A
 
 The older files came from a sequence of incremental builds. Some need a prior build, generated headers, private manifests, local tooling or tables derived from the developer’s own game. They are not standalone commands. Launchers, machine paths, installation scripts and test environments have been omitted or adapted. For several input checks, [preimages.py](preimages.py) expects locally supplied data by SHA-256 instead of embedding bytes.
 
-To port an older edit, start with the table examples in [customize.py](../customize.py). Verify the target field in Build 150, check for later edits at the same address, then yield a tuple of file offset, length and replacement bytes. Use `--custom` and test with a separate save.
+To port an older edit, start with the table examples in [customize.py](../customize.py). Verify the target field in Build 151, check for later edits at the same address, then yield a tuple of file offset, length and replacement bytes. Use `--custom` and test with a separate save.
 
 ## Français
 
@@ -16,7 +16,7 @@ Ces fichiers conservent le code des anciennes versions du mod, dont les scripts 
 
 Les versions précédentes se construisaient les unes sur les autres. Certains fichiers dépendent d’anciennes versions, d’en-têtes générés, de rapports privés, d’outils locaux ou de tables lues dans une copie personnelle du jeu. Ils ne se lancent pas séparément. Les lanceurs, chemins personnels, scripts d’installation et environnements de test ont été retirés ou adaptés. Pour plusieurs contrôles, [preimages.py](preimages.py) attend une entrée locale identifiée par son empreinte SHA-256.
 
-Pour adapter un ancien changement, pars des exemples de [customize.py](../customize.py). Vérifie le champ dans la version 150 et cherche les modifications plus récentes à la même adresse. Renvoie ensuite un triplet avec la position dans le fichier, la longueur et les octets à écrire. Utilise `--custom` et une sauvegarde de test.
+Pour adapter un ancien changement, pars des exemples de [customize.py](../customize.py). Vérifie le champ dans la version 151 et cherche les modifications plus récentes à la même adresse. Renvoie ensuite un triplet avec la position dans le fichier, la longueur et les octets à écrire. Utilise `--custom` et une sauvegarde de test.
 
 ## Code
 
@@ -30,6 +30,7 @@ Pour adapter un ancien changement, pars des exemples de [customize.py](../custom
 | Passives · Passifs | [Combat](../native/combat79.inc) · [Armamentalist 141](../native/arm141.c) · [Affinities](../native/affinity81.inc) · [Shared healing](build_v101.py) · [Cloud](cloud104.c) |
 | Weapons · Armes | [Choices](choices81.py) · [Equipment](build_v81.py) · [Automatic switching](party6_weapon_auto_swap.py) |
 | Skill points · Compétences | [Progression](build_v83.py) · [Refund](refund84.c) · [Cap](build_v89.py) · [Menus](menu86.c) |
+| Quest log · Journal des quêtes | [32 active quests · 32 quêtes actives](../journal151.py) |
 | Spells · Sorts | [Charm](build_v70.py) · [Lightning](build_v96.py) · [Fire](build_v97.py) · [Learning](../mod.py) · [Descriptions 149](../descriptions.py) · [Spell Icons 150](../spell_icons.py) |
 | Dynamic difficulty · Difficulté dynamique | [Build 129 · edits129, WEIGHTS](../mod.py) · [EN](../../CHANGELOG.md#enemy-balance) · [FR](../../CHANGELOG.md#équilibrage-des-ennemis) |
 | Modifiers · Modificateurs | [Menu and rows 147 · Menu et lignes](../native/modifiers147.c) · [Hooks · Liaisons](../modifiers.py) · [Battle Rows 150](../native/modifiers151.c) |
