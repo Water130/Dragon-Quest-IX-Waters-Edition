@@ -67,6 +67,7 @@
 !/source/build.py
 !/source/customize.py
 !/source/descriptions.py
+!/source/euro152.py
 !/source/formats.py
 !/source/history/README.md
 !/source/history/actions67.py
@@ -348,12 +349,15 @@
 !/source/history/vpc_catalogue120.py
 !/source/history/vpc_catalogue121.py
 !/source/item_icons.py
+!/source/journal151.py
+!/source/locale152.py
 !/source/looks.py
 !/source/mod.py
 !/source/modifiers.py
 !/source/name_bar.py
 !/source/party_checks.py
 !/source/spell_icons.py
+!/source/wipe153.py
 !/source/native/affinity81.inc
 !/source/native/alchemy136.c
 !/source/native/alchemy136_excl.h
