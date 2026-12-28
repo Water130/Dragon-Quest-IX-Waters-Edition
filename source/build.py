@@ -18,6 +18,7 @@ import descriptions
 import item_icons
 import looks
 import mod
+import enemy_targets
 import euro152
 import wipe153
 import ailment154
@@ -57,6 +58,7 @@ BUILD151 = "0077b96c130d0ddf01635232cf3f4750444de86bda8441461646320ced6f682f"
 BUILD152 = {'en': 'cd0af08f0f9639f537a71de885a43040074e95201467dbf3ed22e3f196162abb', 'fr': 'cd0af08f0f9639f537a71de885a43040074e95201467dbf3ed22e3f196162abb', 'de': '7a67eb17f4ed6c94d9e6b1de5c058e635a0cc552aee6f28cdbb25c0e7abb6125', 'it': '8f3f6cfc0c0c204437629956c30d0d78f78744d553d7b39a5ae0f20a3a0abaf4', 'es': '32eed2f115e7c024da6726953df64173592f45b31ea0d5500224d96d5bc7b03c'}
 BUILD153 = {'en': '512d71895b78565787fcf7ca712ab0f587222916f2811a3749773827e699566d', 'fr': '512d71895b78565787fcf7ca712ab0f587222916f2811a3749773827e699566d', 'de': '73d9309e0b084cec9489f271c693eabde70a043f21b9888c9d2a1c065a10fb39', 'it': '748c90b389fa876b34c6571ecf0bb2356cf66ace540fdd319e032e13798e30c1', 'es': 'e6b74e1415e81ee7bae800006046a8cfa1fb94f714ba021c535400fcd05ea93b'}
 BUILD154 = {'en': '97a93fa436aa34716abcd6c192f39dcef8ad90b11d23fcea3e90ab6ca8fbe9a9', 'fr': '97a93fa436aa34716abcd6c192f39dcef8ad90b11d23fcea3e90ab6ca8fbe9a9', 'de': '0cbc6e7e64a3fe67eadce84784fe52e71e1366a73edf0e878905b347cf281eb8', 'it': 'ac09fa8c405105aaf45d2e224e4ad80917de739d0f714ca262c103aefef67f81', 'es': 'ad6cff53be1d3f01fa5d9c08580dadf837632cc152a5ade01bc889078ded0ee3'}
+BUILD155 = {'en': '095c465559e0caf5309dc046c3d6644f70c5f68e4f6ae47b7d72fa6587b18e06', 'fr': '095c465559e0caf5309dc046c3d6644f70c5f68e4f6ae47b7d72fa6587b18e06', 'de': 'f44d780b058de57a07f85326b1ff9d4be04864bce76c629c39a1c473f67c8a10', 'it': 'b4f784a04d8fae585489b017eaae945c28ebb8d3fbd6ae8be9259f664d02846e', 'es': '301e439f99cc516bce5af376edbab52c862822943ae035748e081a10ea391aa6'}
 
 
 def check(path, expected=None):
@@ -200,6 +202,8 @@ def run(args):
         print("153", args.language, check(image, None if args.custom else BUILD153[args.language]))
         ailment154.apply(image, mod.asm)
         print("154", args.language, check(image, None if args.custom else BUILD154[args.language]))
+        enemy_targets.apply(image, mod)
+        print("155",args.language, check(image, None if args.custom else BUILD155[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -225,12 +229,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD154), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD155), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

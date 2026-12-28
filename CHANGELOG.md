@@ -164,6 +164,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 155 | Enemies choose between all six party members now. With five or six, many of their spells and abilities only went for the four with the lowest HP. |
 | 154 | North American (`YDQE`) ROM support in patches and setup assistant (PR #35) and centred battle ailment icons hiding level until cured (PR #25). |
 | 153 | Full party wipe church revival and battle defeat checks fixed for members 5 and 6 across all five languages (Issue #37). |
 | 152 | Five languages and a fix for post-battle freezes with more than eight quests. |
@@ -424,6 +425,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 155 | Les ennemis choisissent maintenant leur cible parmi les six personnages. À cinq ou six, beaucoup de leurs sorts et aptitudes ne visaient que les quatre qui avaient le moins de PV. |
 | 154 | Compatibilité nord-américaine (`YDQE`) dans les patchs et l’assistant (PR #35) et icônes d’altérations centrées en combat (PR #25). |
 | 153 | Résurrection automatique à l’église après défaite complète et vérifications de défaite corrigées pour les membres 5 et 6 dans les cinq langues (Issue #37). |
 | 152 | Jeu et assistant en cinq langues et correction du blocage après un combat avec plus de huit quêtes. |
