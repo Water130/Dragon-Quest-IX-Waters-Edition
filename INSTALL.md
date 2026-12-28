@@ -1,12 +1,12 @@
-# Water’s Edition · v0.11.18 · Build 150
+# Water’s Edition · v0.11.19 · Build 151
 
-[English](#english) · [Français](#français) · [Release / Publication](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.18) · [Bug report / Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md)
+[English](#english) · [Français](#français) · [Release / Publication](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.19) · [Bug report / Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md)
 
 ## English
 
-**Windows x64 · [Download the setup assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.18/Waters-Edition-Setup-v0.11.18.html)**
+**Windows x64 · [Download the setup assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.19/Waters-Edition-Setup-v0.11.19.html)**
 
-**Updating from Build 149 or earlier?** Build 150 integrates PR #28, PR #29, PR #32, and PR #34 to rotate small battle card effect icons when they don’t all fit, rebuild the battle `SELECT` page with icons, Magical Mending & full scrolling names (plus three new Modifiers Battle rows), redraw 13 chosen spell icon families, and finish all 232 hand-redrawn 10×10 item list icons ([details](CHANGELOG.md#english)). Start with your original European game, import a backup of your in-game save and extract into a new folder. Choose **Continue** to pick up where you left off.
+**Updating an existing game?** You can now keep **32 quests active at once**, up from 8. Regular and extra quests share those slots. Your current objectives and progress carry over automatically. Save in game, close the emulator and import a copy of your save into the setup assistant. Start the updated game and choose **Continue**. Avoid emulator save states from older builds. Keep a backup from before the update. Older builds can only read the first eight active quests, so use that backup if you go back.
 
 Choose either column. Both use the same game patch and **8 MiB** of emulated RAM. The HTML file runs locally in Chrome or Edge and includes the patch. Your game and save stay on your computer.
 
@@ -18,7 +18,7 @@ Choose either column. Both use the same game patch and **8 MiB** of emulated RAM
 | Drop `Water.nds` onto | `DeSmuME.exe` | `melonDS.exe` |
 | Save location | `Battery/Water.dsv` | `Water.sav` beside `Water.nds` |
 
-1. **Open the assistant.** Download [Waters-Edition-Setup-v0.11.18.html](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.18/Waters-Edition-Setup-v0.11.18.html) and open it in Chrome or Edge. Choose **EN** for English or **FR** for French, then select your emulator.
+1. **Open the assistant.** Download [Waters-Edition-Setup-v0.11.19.html](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.19/Waters-Edition-Setup-v0.11.19.html) and open it in Chrome or Edge. Choose **EN** for English or **FR** for French, then select your emulator.
 2. **Add the game and emulator.** In File Explorer, select the two ZIP files and drop them together onto the page. You can also click each box separately.
    - **Box 1 · Game** — Use your own original European Dragon Quest IX (YDQP, revision 0). Select either the extracted `.nds` or a standard ZIP containing exactly one `.nds`. The uncompressed game must be **256 MiB** (268,435,456 bytes).
    - **Box 2 · Emulator** — Use the official Windows x64 ZIP linked in the table or its original `.exe`. Leave the ZIP intact.
@@ -36,7 +36,7 @@ Water allows you to show his contributions in [monetized installation videos and
 
 <details><summary>Manual DeSmuME installation with xdelta</summary>
 
-Download the [xdelta and SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.18). For manual patching, extract the original `.nds` first. v0.11.18 needs the European game. Later patches also work on the original North American version (YDQE, revision 0), but the assistant only takes the European one. Check the original file against the table below. Patch a copy with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) or the PowerShell example below and check the output hash. Run a separate DeSmuME 0.9.13 x64 once and close it. Set the two options shown below in the existing `[Emulation]` section of `desmume.ini`. Put your save copy in `Battery/Water.dsv` and open `Water.nds`. For melonDS, use the assistant to prepare the emulator as well.
+Download the [xdelta and SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.19). For manual patching, extract the original `.nds` first. Check the original file against the table below. Patch a copy with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) or the PowerShell example below and check the output hash. Run a separate DeSmuME 0.9.13 x64 once and close it. Set the two options shown below in the existing `[Emulation]` section of `desmume.ini`. Put your save copy in `Battery/Water.dsv` and open `Water.nds`. For melonDS, use the assistant to prepare the emulator as well.
 
 </details>
 
@@ -44,9 +44,9 @@ Download the [xdelta and SHA256SUMS.txt](https://github.com/Water130/Dragon-Ques
 
 ## Français
 
-**Windows x64 · [Télécharger l’assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.18/Waters-Edition-Setup-v0.11.18.html)**
+**Windows x64 · [Télécharger l’assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.19/Waters-Edition-Setup-v0.11.19.html)**
 
-**Tu viens de la v149 ou d’une version antérieure ?** La v150 intègre les PR #28, #29, #32 et #34 pour faire alterner les icônes d’effet des petits cadres lorsqu’elles ne tiennent pas toutes, enrichir la page `SELECT` avec icônes, colonne Soins et noms complets défilants (plus trois réglages Combat dans Modificateurs), redessiner 13 familles d’icônes de sorts et achever les 232 icônes d’objets 10×10 redessinées ([détails](CHANGELOG.md#français)). Repars du jeu européen d’origine, importe une copie de ton journal et extrais le résultat dans un nouveau dossier. Choisis **Continuer** pour reprendre ta partie.
+**Tu as déjà une partie en cours ?** Tu peux désormais suivre **32 quêtes à la fois** au lieu de 8. Les quêtes normales et additionnelles partagent ces places. Tu gardes tes quêtes en cours et leur progression. Sauvegarde en jeu, ferme l’émulateur et importe une copie de ta sauvegarde dans l’assistant. Lance le jeu mis à jour et choisis **Continuer**. Évite les sauvegardes instantanées des anciennes versions. Garde une copie de ta sauvegarde d’avant la mise à jour. Les anciennes versions ne lisent que les huit premières quêtes actives. Si tu reviens en arrière, utilise cette copie.
 
 Les deux émulateurs utilisent le même patch et **8 Mio** de mémoire émulée. Le fichier HTML inclut le patch et fonctionne localement dans Chrome ou Edge. Ton jeu et ta sauvegarde restent sur ton PC.
 
@@ -58,7 +58,7 @@ Les deux émulateurs utilisent le même patch et **8 Mio** de mémoire émulée.
 | Glisse `Water.nds` sur | `DeSmuME.exe` | `melonDS.exe` |
 | Emplacement du journal | `Battery/Water.dsv` | `Water.sav` à côté de `Water.nds` |
 
-1. **Ouvre l’assistant.** Télécharge [Waters-Edition-Setup-v0.11.18.html](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.18/Waters-Edition-Setup-v0.11.18.html) et ouvre-le dans Chrome ou Edge. Choisis **FR** pour jouer en français ou **EN** pour jouer en anglais, puis sélectionne ton émulateur.
+1. **Ouvre l’assistant.** Télécharge [Waters-Edition-Setup-v0.11.19.html](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.19/Waters-Edition-Setup-v0.11.19.html) et ouvre-le dans Chrome ou Edge. Choisis **FR** pour jouer en français ou **EN** pour jouer en anglais, puis sélectionne ton émulateur.
 2. **Ajoute le jeu et l’émulateur.** Dans l’Explorateur de fichiers, sélectionne les deux ZIP et glisse-les ensemble sur la page. Tu peux aussi cliquer sur chaque case séparément.
    - **Case 1 · Jeu** — Utilise ta copie européenne d’origine de Dragon Quest IX (YDQP, révision 0). Sélectionne le fichier `.nds` extrait ou un ZIP standard contenant un seul `.nds`. Une fois décompressé, le jeu doit peser **256 Mio** (268 435 456 octets).
    - **Case 2 · Émulateur** — Utilise le ZIP officiel Windows x64 du tableau ou son `.exe` d’origine. Tu peux laisser le ZIP fermé.
@@ -76,7 +76,7 @@ Water t’autorise à montrer ses contributions dans tes [tutoriels vidéo et di
 
 <details><summary>Installation manuelle de DeSmuME avec xdelta</summary>
 
-Télécharge [le patch xdelta et SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.18). Pour appliquer le patch manuellement, extrais d’abord le `.nds` d’origine. La v0.11.18 demande le jeu européen. Les patchs suivants fonctionnent aussi avec la version nord-américaine d’origine (YDQE, révision 0), mais l’assistant n’accepte que le jeu européen. Vérifie l’empreinte du fichier d’origine dans le tableau ci-dessous. Applique le patch sur une copie avec [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) ou la commande PowerShell ci-dessous, puis vérifie le résultat. Lance une copie séparée de DeSmuME 0.9.13 x64 et ferme-la. Modifie les deux réglages indiqués dans la section `[Emulation]` existante de `desmume.ini`. Place une copie de ta partie dans `Battery/Water.dsv` et ouvre `Water.nds`. Pour melonDS, passe par l’assistant afin de préparer aussi l’émulateur.
+Télécharge [le patch xdelta et SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.19). Pour appliquer le patch manuellement, extrais d’abord le `.nds` d’origine. Vérifie l’empreinte du fichier d’origine dans le tableau ci-dessous. Applique le patch sur une copie avec [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) ou la commande PowerShell ci-dessous, puis vérifie le résultat. Lance une copie séparée de DeSmuME 0.9.13 x64 et ferme-la. Modifie les deux réglages indiqués dans la section `[Emulation]` existante de `desmume.ini`. Place une copie de ta partie dans `Battery/Water.dsv` et ouvre `Water.nds`. Pour melonDS, passe par l’assistant afin de préparer aussi l’émulateur.
 
 </details>
 
@@ -88,11 +88,14 @@ Télécharge [le patch xdelta et SHA256SUMS.txt](https://github.com/Water130/Dra
 
 | Fichier / File | Octets / Bytes | SHA-256 |
 | --- | ---: | --- |
-| Assistant / Setup HTML | 4109042 | `19fc6cc3c4a5da0edde011d4f1b7414c255e75d13c8dfab0606db6714bf1429a` |
+| Assistant / Setup HTML | 4109394 | `1d6147b7f45a7e5172220b69d371075fd721cab6dea9817080d3f0bb64085d31` |
 | Original | 268435456 | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Original (North America / Amérique du Nord, YDQE, after / après v0.11.18) | 268435456 | `a5bbe96f69256d973c145d92e69bb8813b6f07edf28abfd9d69b9c2c75599b32` |
-| Patch | 2584220 | `d0299be12305ea4acc96cc1ccf23132a39c72dc4536564da33513e98b6f87e71` |
-| Water's Edition | 259955336 | `ea0e01c2a3d385b1d16e4027b190824a9f90407c8ac4a8ac58b7a842403d7630` |
+| Patch | 2584483 | `8b301ba7736d10378244b59b49c39fcac7db797d916c8b7e0c8aa6264ef6a703` |
+| Water's Edition | 259955336 | `0077b96c130d0ddf01635232cf3f4750444de86bda8441461646320ced6f682f` |
+
+**North America / Amérique du Nord · YDQE · Rev 0** · SHA-256 `a5bbe96f69256d973c145d92e69bb8813b6f07edf28abfd9d69b9c2c75599b32`
+
+The patch also works on this game. Use the manual steps, because the assistant only takes the European one. / Le patch fonctionne aussi avec ce jeu. Passe par l’installation manuelle, car l’assistant n’accepte que le jeu européen.
 
 **melonDS 1.1 x64** · [Upstream source / Sources du projet](https://github.com/melonDS-emu/melonDS/tree/1.1) · [License / Licence](https://github.com/melonDS-emu/melonDS/blob/1.1/LICENSE)
 
@@ -100,8 +103,8 @@ Télécharge [le patch xdelta et SHA256SUMS.txt](https://github.com/Water130/Dra
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath 'DQIX-EU.nds'
-Get-FileHash -Algorithm SHA256 -LiteralPath 'DQIX-Waters-Edition-v0.11.18.xdelta'
-xdelta3 -d -s "DQIX-EU.nds" "DQIX-Waters-Edition-v0.11.18.xdelta" "Water.nds"
+Get-FileHash -Algorithm SHA256 -LiteralPath 'DQIX-Waters-Edition-v0.11.19.xdelta'
+xdelta3 -d -s "DQIX-EU.nds" "DQIX-Waters-Edition-v0.11.19.xdelta" "Water.nds"
 Get-FileHash -Algorithm SHA256 -LiteralPath 'Water.nds'
 ```
 
