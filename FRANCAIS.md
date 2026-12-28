@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.19">v0.11.19 · Build 151</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.20">v0.11.20 · Build 152</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.19/Waters-Edition-Setup-v0.11.19.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.20/Waters-Edition-Setup-v0.11.20.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,13 +13,17 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.19/Waters-Edition-Setup-v0.11.19.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.20/Waters-Edition-Setup-v0.11.20.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
-**Nouveauté de la v151** · Tu peux désormais suivre **32 quêtes à la fois** au lieu de 8. Les quêtes normales et additionnelles partagent ces places. Tu gardes tes quêtes en cours et leur progression.
+**Nouveauté de la v152** · Joue en **français, anglais, allemand, italien ou espagnol**. La langue choisie dans l’assistant détermine aussi celle du jeu. Pour en changer, relance l’assistant avec le jeu européen d’origine et une copie de ta sauvegarde en jeu.
 
-**Tu as déjà une partie en cours ?** Sauvegarde en jeu, ferme l’émulateur et conserve une copie du journal. Relance l’assistant avec ton jeu européen d’origine, importe la copie de ta sauvegarde et extrais le nouveau ZIP dans un dossier séparé. Lance `Water.nds` et choisis *Continuer*. Évite les anciens états instantanés de l’émulateur. Garde une copie de ta sauvegarde d’avant la mise à jour. Les anciennes versions ne lisent que les huit premières quêtes actives. Si tu reviens en arrière, utilise cette copie.
+[Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
-[Voir tous les changements de la v70 à la v151 →](CHANGELOG.md#français)
+**Tu as déjà une partie en cours ?** Sauvegarde en jeu, ferme l’émulateur et conserve une copie du journal. Relance l’assistant avec ton jeu européen d’origine, importe la copie de ta sauvegarde et extrais le nouveau ZIP dans un dossier séparé. Lance `Water.nds` et choisis *Continuer*. Évite les anciens états instantanés de l’émulateur. Garde une copie de ta sauvegarde d’avant la mise à jour. Les versions antérieures à la v151 ne lisent que les huit premières quêtes actives. Si tu reviens en arrière, utilise cette copie.
+
+Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152 corrige un écran noir après la victoire quand le journal contient beaucoup de quêtes. Le français et l’anglais partagent un nouveau patch. Les trois autres langues ont chacune le leur. Changer uniquement la langue de l’émulateur risque de mélanger les langues.
+
+[Voir tous les changements de la v70 à la v152 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -31,7 +35,7 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 151](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 152](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage
@@ -107,7 +111,7 @@ Le héros et ses équipiers permanents engagés dans le combat comptent, même K
 
 Une quête terminée rapporte **3 points**, une nouvelle espèce au bestiaire **1 point** et une recette enregistrée **1 point**. Avec ces trois découvertes, tu peux passer de 100 à **105 points** et ouvrir le rang 2 de la VPC. [Voir le calcul et les paliers →](VPC.md#rep)
 
-1. **Consulte la carte.** Retrouve les quêtes disponibles, acceptées et prêtes à rendre dans les lieux visités. Un **R rouge** signale les quêtes répétables après leur première réussite. Les **64 quêtes additionnelles** conservent leurs prérequis.
+1. **Consulte la carte.** Tu peux suivre **32 quêtes à la fois**, quêtes additionnelles comprises. Retrouve les quêtes disponibles, acceptées et prêtes à rendre dans les lieux visités. Un **R rouge** signale les quêtes répétables après leur première réussite. Les **64 quêtes additionnelles** conservent leurs prérequis.
 2. **Place le curseur sur Divers → Paramètres de profil.** Tu y verras ton score et ta progression vers le rang suivant. Parle aux voyageurs pour obtenir des cartes au trésor sans les recruter. Prends l’ascenseur à gauche du comptoir pour rencontrer les **23 invités spéciaux** au fil de leur déblocage.
 3. **Parle à Vanda.** Refuse le Wi-Fi et accepte la vente hors ligne. Les **512 articles répartis sur 12 rangs** restent au catalogue une fois débloqués. Utilise X/Y pour les catégories et L/R pour les pages. Dès le rang 11, tu profites de 10 % de réduction.
 

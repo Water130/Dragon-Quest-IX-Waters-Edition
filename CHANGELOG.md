@@ -1,8 +1,14 @@
-# Water’s Edition · v0.11.19
+# Water’s Edition · v0.11.20
 
-[English](#english) · [Français](#français) · **Build 151** · Builds 70–151
+[English](#english) · [Français](#français) · **Build 152** · Builds 70–152
 
 ## English
+
+### v0.11.20 · Build 152 · Five European languages
+
+Play in **English, French, German, Italian or Spanish**. The language you pick in the setup assistant also sets the game language. To switch later, run setup again with the clean European game and a copy of your in-game save.
+
+Update even if you already play in English or French. Build 152 fixes a black screen after victory with a large quest log. English and French share one new patch. German, Italian and Spanish each have their own. Changing only the emulator language can mix languages.
 
 [Overview](README.md) · [Setup](INSTALL.md#english) · [Vocations and spells](VOCATIONS-EN.md)
 
@@ -148,6 +154,7 @@
 
 | Build | Changes |
 | --- | --- |
+| 152 | Five languages and a fix for post-battle freezes with more than eight quests. |
 | 151 | Up to 32 simultaneous quests with automatic support for existing saves. |
 | 150 | Integrated PR #28, PR #29, PR #32 & PR #34 (`@simplysanatori`): rotating small-card battle effect icons when they don’t all fit (`source/native/battle_icons150.c`), rebuilt Thumb `SELECT` page with effect icons, Magical Mending column, full scrolling names & Enemies tab (`source/native/effects151.c`, `source/battle_popup.py`), three new Modifiers Battle rows (`Effect Icons`, `Icon Turns`, `Effect Scrolling` in `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 redrawn spell icon families (`source/spell_icons.py`), and remaining 220 redrawn 10×10 item list icons completing all 232 (`source/item_icons.py`). |
 | 149 | Integrated PR #26, PR #27, PR #30, PR #31 & PR #33 (`@simplysanatori`): unique 8×8 battle effect icons on cards (`source/battle_icons.py`, `source/native/battle_icons149.c`), redrawn 9×9 small vocation icons on Experience Earned & skill point page with `(Max N)` and blue L/R buttons + field palette 14 fix (`source/native/bars110.c`, `source/mod.py`), plain-word centred line-4 EN/FR spell/ability descriptions & 4 formula fixes (`source/descriptions.py`), 12 redrawn 10×10 common item icons (`source/item_icons.py`), and 15 hair colours & 15 skin tones in Character Creator & Makeover (`source/looks.py`). |
@@ -244,6 +251,12 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.20 · Version 152 · Cinq langues européennes
+
+Joue en **français, anglais, allemand, italien ou espagnol**. La langue choisie dans l’assistant détermine aussi celle du jeu. Pour en changer, relance l’assistant avec le jeu européen d’origine et une copie de ta sauvegarde en jeu.
+
+Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152 corrige un écran noir après la victoire quand le journal contient beaucoup de quêtes. Le français et l’anglais partagent un nouveau patch. Les trois autres langues ont chacune le leur. Changer uniquement la langue de l’émulateur risque de mélanger les langues.
 
 [Accueil](FRANCAIS.md) · [Installation](INSTALL.md#français) · [Vocations et sorts](VOCATIONS.md)
 
@@ -389,6 +402,7 @@ This archive describes earlier releases. See the current compatibility notes and
 
 | Version | Changements |
 | --- | --- |
+| 152 | Jeu et assistant en cinq langues et correction du blocage après un combat avec plus de huit quêtes. |
 | 151 | Jusqu’à 32 quêtes simultanées avec reprise automatique des sauvegardes existantes. |
 | 150 | Intégration des PR #28, #29, #32 et #34 (`@simplysanatori`) : alternance des icônes d’effet des petits cadres lorsqu’elles ne tiennent pas toutes (`source/native/battle_icons150.c`), refonte Thumb de la page `SELECT` avec icônes, colonne Soins, noms complets défilants et onglet Ennemis (`source/native/effects151.c`, `source/battle_popup.py`), trois nouvelles lignes Combat dans Modificateurs (`Icônes d’effet`, `Alternance`, `Défilement` dans `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 familles d’icônes de sorts redessinées (`source/spell_icons.py`) et les 220 icônes d’objets 10×10 restantes complétant l’ensemble des 232 (`source/item_icons.py`). |
 | 149 | Intégration des PR #26, #27, #30, #31 et #33 (`@simplysanatori`) : icônes 8×8 dédiées à chaque effet en combat (`source/battle_icons.py`, `source/native/battle_icons149.c`), petites icônes de vocation 9×9 redessinées sur la fenêtre EXP et la page compétences avec `(Max. N)` et boutons bleus L/R + correctif palette 14 terrain (`source/native/bars110.c`, `source/mod.py`), descriptions bleues claires et centrées en 4e ligne FR/EN + 4 formules corrigées (`source/descriptions.py`), 12 icônes d’objets courants 10×10 redessinées (`source/item_icons.py`) et 15 couleurs de cheveux & 15 teintes de peau en création et Relooking (`source/looks.py`). |
