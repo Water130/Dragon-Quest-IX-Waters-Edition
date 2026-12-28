@@ -1,5 +1,5 @@
 """Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself. Builds
-150 and 151 put a longer version with three more rows in its place, and 153 one with a page for the quest
+150 and 151 put a longer version with three more rows in its place, and 155 one with a page for the quest
 markers, see quest_markers.py.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
@@ -21,7 +21,7 @@ REST, REST_END = 0x027C0D50, 0x027C0F80
 # behind its end. Overlays 0 and 3 already use that memory, it's free up to overlay 7.
 PAGE, PAGE_END = 0x02181E10, 0x02182B90     # Build 148's party_checks.py has the rest
 NAMES, NAMES_END = 0x02183E40, 0x021842A0
-OLD, OLD_END = 0x027B20F8, 0x027B2454       # For Build 153. Drew the EXP bars after a battle, until Build 108 replaced it
+OLD, OLD_END = 0x027B20F8, 0x027B2454       # For Build 155. Drew the EXP bars after a battle, until Build 108 replaced it
 API = ("save load clear step battle_exp battle_gold drop_roll percent_roll drop_count difficulty walk letters sight "
        "touch misc_list misc_string misc_height page_open page_update").split()
 CHECKSUM = 0x023DA600                      # Of the longer save, called with its start + 0x88
@@ -181,7 +181,7 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
           f"bl {stubs['height']}; mov r0,r0; mov r0,r0; mov r0,r0; mov r0,r0")
 
     # The save
-    if build < 153:
+    if build < 155:
         patch("arm9", 0x020AACD4, f"bl {CHECKSUM}", f"bl {stubs['save']}")
     else:       # Build 151's journal151.py saves the quests there, then goes on to the menu's step
         old = earlier["arm9", 0x020AACD4]

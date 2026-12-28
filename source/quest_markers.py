@@ -1,5 +1,5 @@
-"""Build 153: a page in the Modifiers menu that turns the quest markers off on the world map, on the maps of
-towns and other places, and over people's heads, see native/modifiers153.c. This puts the longer menu in
+"""Build 155: a page in the Modifiers menu that turns the quest markers off on the world map, on the maps of
+towns and other places, and over people's heads, see native/modifiers155.c. This puts the longer menu in
 the place of Build 151's, with its German, Italian and Spanish text, and connects the three rows to the
 markers."""
 import modifiers
@@ -69,7 +69,7 @@ def apply(source, zig, work, mod, written, language):
     written, translate = dict(written), bytes
     if language in ("de", "it", "es"):
         translate = _translation(load(str(source)), written, language)
-    written = modifiers.apply(source, zig, work, mod, 153, written, translate)
+    written = modifiers.apply(source, zig, work, mod, 155, written, translate)
 
     rom = load(str(source))
     arm9, markers = bytearray(rom.arm9), bytearray(rom.getFileByName(FILE))

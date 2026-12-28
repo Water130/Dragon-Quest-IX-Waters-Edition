@@ -1,10 +1,9 @@
-"""Build 153: the quest markers over people's heads are speech bubbles now, all new.
+"""Build 155: the quest markers over people's heads are speech bubbles now, all new.
 
-The game shows a small speech bubble with a smile over people you can talk to. These look like that one.
-A new quest is purple with a gold sign, like in Dragon Quest XI. Only the four markers in quest_mk.spr
-change. The other five pictures there, the scroll for recipes and the sparkle for loot, stay as they are,
-but all nine share one set of colours, so three of theirs are now the closest new one. The maps have
-their own pictures and stay the same."""
+The game shows a small speech bubble with a smile over people you can talk to. These look like that one, and
+have the same colours and signs as the markers on the maps. A quest you can do again has a new quest's bubble,
+but its sign is white and there's a small R. Only the four markers in quest_mk.spr change. The other five
+pictures there, the scroll for recipes and the sparkle for loot, stay exactly as they are."""
 import struct
 
 import ndspy.narc
@@ -40,31 +39,37 @@ BUBBLE = """
 NEW = "gggo gggo gggo gggo .go. .go. .... gggo gggo"
 ACCEPTED = ".gggggo. ggo..ggo ggo..ggo ....ggo. ...ggo.. ...go... ........ ...ggo.. ...ggo.."
 READY = ".......ggo ......ggo. go...ggo.. ggo.ggo... .ggggo.... ..ggo..... ...o......"
+# The badge in the corner for a quest you can do again, "r" is red. Its column and row in the picture.
+AGAIN, CORNER = ".kkkkkk. krrrrrrk krwwwrrk krwrrwrk krwwwrrk krwrwrrk krwrrwrk krrrrrrk .kkkkkk.", (16, 0)
 
 COLOURS = (    # Red, green and blue from 0 to 31. The first is see-through.
-    (31, 0, 31), (2, 2, 4), (31, 31, 31), (31, 28, 12), (30, 20, 5), (11, 26, 31),
-    (23, 15, 31), (17, 7, 25), (11, 3, 18), (5, 15, 28), (2, 8, 20),
-    (16, 28, 14), (5, 20, 8), (1, 12, 5), (29, 13, 3), (24, 5, 1))
-TONES = {"k": 1, "w": 2, "g": 3, "o": 4}
+    (31, 0, 31), (2, 2, 4), (31, 31, 31), (31, 28, 12), (4, 18, 31), (11, 26, 31),
+    (22, 30, 31), (30, 20, 5), (23, 15, 31), (17, 7, 25), (11, 3, 18), (2, 9, 25),
+    (16, 28, 14), (5, 20, 8), (1, 12, 5), (31, 4, 5))
+TONES = {"k": 1, "w": 2, "g": 3, "o": 7, "r": 15}
 STATES = (    # In the order of quest_mk.spr: the sign, its column and row, and the light, normal and dark tone
-    (NEW, 10, 4, (6, 7, 8)),            # A new quest
-    (ACCEPTED, 8, 4, (5, 9, 10)),       # One you've accepted
-    (READY, 7, 5, (11, 12, 13)),        # One you can hand in
-    (NEW, 10, 4, (4, 14, 15)))          # One you can do again
-OTHERS = {4: 9, 6: 2}    # The scroll's blue and a very light blue of the sparkles. The scroll's red is 15 in both.
+    (NEW, 10, 4, (5, 4, 11)),           # A new quest
+    (ACCEPTED, 8, 4, (8, 9, 10)),       # One you've accepted
+    (READY, 7, 5, (12, 13, 14)),        # One you can hand in
+    (NEW.replace("g", "w").replace("o", "w"), 10, 4, (5, 4, 11), AGAIN))     # One you can do again
 
 
-def picture(sign, left, top, tones):
+def picture(sign, left, top, tones, badge=""):
     tones = TONES | dict(zip("123", tones))
     rows = [[tones.get(dot, 0) for dot in row] for row in BUBBLE]
     dots = {(left + x, top + y): dot for y, row in enumerate(sign.split()) for x, dot in enumerate(row) if dot != "."}
     for x, y in dots:
         for a, b in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1), (x + 1, y + 1)):
-            rows[b][a] = tones["3"]
+            if BUBBLE[b][a] in "123":
+                rows[b][a] = tones["3"]
     for (x, y), dot in dots.items():
         rows[y][x] = tones[dot]
-    empty = [[0] * SIZE]
-    rows = empty * TOP + rows + empty * (SIZE - TOP - len(rows))
+    rows = [[0] * SIZE for _ in range(TOP)] + rows
+    rows += [[0] * SIZE for _ in range(SIZE - len(rows))]
+    for y, row in enumerate(badge.split()):
+        for x, dot in enumerate(row):
+            if dot != ".":
+                rows[CORNER[1] + y][CORNER[0] + x] = tones[dot]
     assert len(rows) == SIZE and all(len(row) == SIZE for row in rows)
     return rows
 
@@ -85,10 +90,7 @@ def markers(old):
             for y in range(high):
                 for x in range(0, wide, 2):
                     if new:
-                        first, second = new[top + y][left + x:left + x + 2]
-                    else:
-                        first, second = (OTHERS.get(dot, dot) for dot in (data[at] & 15, data[at] >> 4))
-                    data[at] = first | second << 4
+                        data[at] = new[top + y][left + x] | new[top + y][left + x + 1] << 4
                     at += 1
     assert struct.unpack_from("<I", data, at)[0] == len(COLOURS)
     struct.pack_into("<16H", data, at + 4, *(r | g << 5 | b << 10 for r, g, b in COLOURS))

@@ -2,9 +2,13 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 153, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 152 as v0.11.20. The script checks that build on the way to 153.
+This folder contains the mod’s own code. **To reproduce Build 155, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 154 as v0.11.22. The script checks that build on the way to 155.
 
-Build 153 adds [quest_bubbles.py](quest_bubbles.py), which redraws the quest markers over people’s heads, and [quest_markers.py](quest_markers.py), which adds the Markers page to the Modifiers menu.
+Build 155 adds [quest_bubbles.py](quest_bubbles.py), which redraws the quest markers over people’s heads, and [quest_markers.py](quest_markers.py), which adds the Markers page to the Modifiers menu.
+
+Build 154 integrates [ailment154.py](ailment154.py) (PR #25: centred battle ailment icons across all 12 battle bundles, zero extra RAM) and shared EU (`YDQP`) + US (`YDQE`) patch generation (PR #35 via `REGIONAL` in [build.py](build.py); you still only need the clean European game to build).
+
+Build 153 adds [wipe153.py](wipe153.py) (52 bytes in-place, zero extra RAM) after Build 152 to revive characters 5 and 6 automatically on full party wipe (`ARM9 @ 0x02010614`) and extend battle wipeout checks to all six members (`ov023 @ 0x021ED92C`, `ov017 @ 0x021B7B18`, Issue #37).
 
 Build 152 corrects the post-victory quest lookup and allows up to 32 entries in the battle objective list. It adds [the localisation step](euro152.py) and [translation tables](locale152.py). Append `--language de`, `--language it` or `--language es` to the command. The `en` (default) and `fr` options produce the same patch. Set firmware to match. See the [per-language hashes](../INSTALL.md#english).
 
@@ -29,8 +33,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 153 game (EN / FR) | `2805cc645e6b6aedae9147249062b4f0fc7eebfd52cec294112c1fdd30d49c05` |
-| Build 153 patch (EN / FR) | `364c6772ad76a0e502698ce708b99357599ac8899e5fd7a82d69e285a154aa0c` |
+| Build 155 game (EN / FR) | `8d2ca06655e612d0bf216b120752753748c9d9f7afea17d7fffaef962ef02421` |
+| Build 155 patch (EN / FR) | `d1cadbbc183cb4527617e6a2861f13a6e47498c851fd2df323ea12af76831c89` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -50,7 +54,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the twenty-one expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152 and 153. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the twenty-three expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154 and 155. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
