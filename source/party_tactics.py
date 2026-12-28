@@ -1,4 +1,4 @@
-"""Build 153: allies on tactics also look after characters 5 and 6.
+"""Build 155: allies on tactics also look after characters 5 and 6.
 
 The game's AI goes over party members 0 to 3 when it heals, revives, cures or buffs somebody, and keeps
 their HP in lists with four places. Each loop now does six, where places 4 and 5 are characters 233 and

@@ -1,8 +1,18 @@
-# Water’s Edition · v0.11.20
+# Water’s Edition · v0.11.22
 
-[English](#english) · [Français](#français) · **Build 152** · Builds 70–152
+[English](#english) · [Français](#français) · **Build 154** · Builds 70–154
 
 ## English
+
+### v0.11.22 · Build 154 · North American (YDQE) Support & Centred Battle Ailment Icons (PR #25 & #35)
+
+- **North American (`YDQE`, rev 0) Support ([PR #35](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/35), `source/build.py`)** — Every published `.xdelta` patch and the offline setup assistant now accept **both European (`YDQP`, rev 0) and North American (`YDQE`, rev 0)** clean ROMs across all five languages (and load North American saves directly), by masking the four EU/US-specific header/code/overlay-FAT/banner ranges during encoding and proving decoding against independent noise.
+- **Centred Battle Status Ailment Icons ([PR #25](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/25), `source/ailment154.py`)** — Updated the 136-byte battle-card ailment hook in all 12 `water/btl1..6_{fr,en}.bin` bundles in-place (zero extra RAM) so poison, sleep, paralysis, confusion, and other status icons appear centred under the character’s name and temporarily hide the level until cured, matching the original game. Credit to [@simplysanatori](https://github.com/simplysanatori) for both PRs! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
+
+### v0.11.21 · Build 153 · Full Party Wipe Revival Fix (Issue #37)
+
+- **Full Party Wipe Automatic Revival (`ARM9 @ 0x02010614`, `source/wipe153.py`)** — Fixed [Issue #37](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/37) across all five European languages: when the whole party falls and returns to church, members 5 and 6 (IDs `233` and `234`) now automatically revive to full HP and MP alongside members 1–4 instead of staying dead.
+- **6-Member Battle Wipeout & Defeat Checks (`ov023 @ 0x021ED92C`, `ov017 @ 0x021B7B18`)** — Extended the in-battle whole-party-dead check and post-battle defeat counter to iterate over all six party members (with multiplayer 4-member fallback via `0x023D53E8`), preventing false wipeouts when members 1–4 fall while members 5 or 6 survive (52 bytes in-place, zero extra RAM). Thanks to [@rocketzxgamer](https://github.com/rocketzxgamer) for the report! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.20 · Build 152 · Five European languages
 
@@ -154,7 +164,9 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
-| 153 | Allies on tactics like Focus On Healing or Fight Wisely now heal, revive, cure and buff characters 5 and 6 too, and protect them with Whipping Boy and Forbearance. Characters 5 and 6 also heal themselves and protect the others. |
+| 155 | Allies on tactics like Focus On Healing or Fight Wisely now heal, revive, cure and buff characters 5 and 6 too, and protect them with Whipping Boy and Forbearance. Characters 5 and 6 also heal themselves and protect the others. |
+| 154 | North American (`YDQE`) ROM support in patches and setup assistant (PR #35) and centred battle ailment icons hiding level until cured (PR #25). |
+| 153 | Full party wipe church revival and battle defeat checks fixed for members 5 and 6 across all five languages (Issue #37). |
 | 152 | Five languages and a fix for post-battle freezes with more than eight quests. |
 | 151 | Up to 32 simultaneous quests with automatic support for existing saves. |
 | 150 | Integrated PR #28, PR #29, PR #32 & PR #34 (`@simplysanatori`): rotating small-card battle effect icons when they don’t all fit (`source/native/battle_icons150.c`), rebuilt Thumb `SELECT` page with effect icons, Magical Mending column, full scrolling names & Enemies tab (`source/native/effects151.c`, `source/battle_popup.py`), three new Modifiers Battle rows (`Effect Icons`, `Icon Turns`, `Effect Scrolling` in `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 redrawn spell icon families (`source/spell_icons.py`), and remaining 220 redrawn 10×10 item list icons completing all 232 (`source/item_icons.py`). |
@@ -252,6 +264,16 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.22 · Version 154 · Compatibilité nord-américaine (YDQE) et icônes d’altérations centrées en combat (PR #25 & #35)
+
+- **Compatibilité nord-américaine (`YDQE`, rév. 0) ([PR #35](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/35), `source/build.py`)** — Chaque patch `.xdelta` publié ainsi que l’assistant hors ligne acceptent désormais **à la fois la ROM européenne (`YDQP`, rév. 0) et la ROM nord-américaine (`YDQE`, rév. 0)** dans les cinq langues (avec reprise directe des sauvegardes US), en masquant les quatre zones spécifiques EU/US lors de l’encodage et en vérifiant le décodage sur un bruit indépendant.
+- **Icônes d’altérations d’état centrées en combat ([PR #25](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/25), `source/ailment154.py`)** — Mise à jour en place (136 octets dans les 12 fichiers `water/btl1..6_{fr,en}.bin`, aucune mémoire supplémentaire) pour centrer l’icône de poison, sommeil, paralysie ou confusion sous le nom et masquer temporairement le niveau jusqu’à guérison, comme dans le jeu d’origine. Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces deux PR ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
+
+### v0.11.21 · Version 153 · Résurrection après défaite complète (Issue #37)
+
+- **Résurrection automatique des personnages 5 et 6 à l’église (`ARM9 @ 0x02010614`, `source/wipe153.py`)** — Correction de l’[issue #37](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/37) dans les cinq langues européennes : après une défaite complète du groupe, les membres 5 et 6 (ID `233` et `234`) ressuscitent désormais automatiquement avec tous leurs PV et PM comme les membres 1 à 4.
+- **Vérifications de défaite à 6 membres (`ov023 @ 0x021ED92C`, `ov017 @ 0x021B7B18`)** — Extension de la vérification de groupe K.O. en combat et du compteur de défaites après combat aux six membres (avec repli à 4 membres en multijoueur via `0x023D53E8`), évitant toute fausse défaite si les membres 1 à 4 tombent alors que 5 ou 6 survivent (52 octets en place, aucune mémoire supplémentaire). Merci à [@rocketzxgamer](https://github.com/rocketzxgamer) pour le signalement ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.20 · Version 152 · Cinq langues européennes
 
@@ -403,7 +425,9 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
-| 153 | Les alliés qui suivent une tactique comme Soins avant tout ou Agir avec sagesse soignent, ressuscitent, guérissent et renforcent maintenant aussi les personnages 5 et 6, et les protègent avec Bouclier humain et Abnégation. Les personnages 5 et 6 se soignent aussi eux-mêmes et protègent les autres. |
+| 155 | Les alliés qui suivent une tactique comme Soins avant tout ou Agir avec sagesse soignent, ressuscitent, guérissent et renforcent maintenant aussi les personnages 5 et 6, et les protègent avec Bouclier humain et Abnégation. Les personnages 5 et 6 se soignent aussi eux-mêmes et protègent les autres. |
+| 154 | Compatibilité nord-américaine (`YDQE`) dans les patchs et l’assistant (PR #35) et icônes d’altérations centrées en combat (PR #25). |
+| 153 | Résurrection automatique à l’église après défaite complète et vérifications de défaite corrigées pour les membres 5 et 6 dans les cinq langues (Issue #37). |
 | 152 | Jeu et assistant en cinq langues et correction du blocage après un combat avec plus de huit quêtes. |
 | 151 | Jusqu’à 32 quêtes simultanées avec reprise automatique des sauvegardes existantes. |
 | 150 | Intégration des PR #28, #29, #32 et #34 (`@simplysanatori`) : alternance des icônes d’effet des petits cadres lorsqu’elles ne tiennent pas toutes (`source/native/battle_icons150.c`), refonte Thumb de la page `SELECT` avec icônes, colonne Soins, noms complets défilants et onglet Ennemis (`source/native/effects151.c`, `source/battle_popup.py`), trois nouvelles lignes Combat dans Modificateurs (`Icônes d’effet`, `Alternance`, `Défilement` dans `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 familles d’icônes de sorts redessinées (`source/spell_icons.py`) et les 220 icônes d’objets 10×10 restantes complétant l’ensemble des 232 (`source/item_icons.py`). |
