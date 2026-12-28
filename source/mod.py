@@ -1,4 +1,4 @@
-"""Water’s Edition • native ARM modules and Build 127–149 edits."""
+"""Water’s Edition • native ARM modules and Build 127–150 edits."""
 from pathlib import Path
 import os
 import struct
@@ -912,7 +912,7 @@ STEP137_ARM9_R4 = 0x027CC970
 CODE2_TAIL_END137 = 0x027CCA00
 
 
-def _compile_zig137(zig, work, name, src_path, entry_sym, base_addr, limit_addr, magic, sym_names):
+def _compile_zig137(zig, work, name, src_path, entry_sym, base_addr, limit_addr, magic, sym_names, flags=()):
     ld_file = work / f"{name}.ld"
     elf_file = work / f"{name}.elf"
     bin_file = work / f"{name}.bin"
@@ -943,6 +943,7 @@ def _compile_zig137(zig, work, name, src_path, entry_sym, base_addr, limit_addr,
             f"-I{NATIVE}",
             f"-T{ld_file.name}",
             f"-Wl,-e,{entry_sym}",
+            *flags,
             "-o", elf_file.name,
             str(src_path),
         ],
@@ -2992,10 +2993,10 @@ def icons145(source):
 
 
 # Build 146: the SELECT page in battle, see battle_popup.py.
-def _effects146(zig, work, build=146):
+def _effects146(zig, work, build=146, flags=()):
     return _compile_zig137(
         zig, work, f"effects{build}", NATIVE / f"effects{build}.c", "effects146_api", battle_popup.CODE,
-        battle_popup.CODE + battle_popup.GROW, 0x36343145, battle_popup.API)
+        battle_popup.CODE + battle_popup.GROW, 0x36343145, battle_popup.API, flags)
 
 
 def apply146(source, zig, work):
@@ -3212,14 +3213,40 @@ def apply149(source, zig, work):
     rom.saveToFile(str(source))
 
 
-# Build 150: a status ailment on a battle card, like in the original game: its icon is centred and
+# Build 150 (PR #28 & PR #29): battle effect icons take turns on small cards when they don't all fit,
+# and a rebuilt Thumb SELECT page in the same 0x027D5000..0x027D8000 block adds icons, Magical Mending,
+# full scrolling names, and Enemies tab icons & full names.
+def apply150(source, zig, work):
+    old_bi, new_bi = _icons149(zig, work), _icons149(zig, work, 150)
+    _battle_files(source, lambda data, n: battle_icons.replace(data, old_bi, new_bi, asm))
+
+    (work / "page_icons.h").write_text(battle_icons.page_header(), encoding="ascii")
+    (old, before), (new, after) = _effects146(zig, work, 148), _effects146(zig, work, 151, ["-I."])
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9 = bytearray(rom.arm9)
+    al7, _ = _al7_file_off(arm9)
+    _patch_buf142(arm9, AUTOLOAD7_BASE142 - al7, battle_popup.CODE, old.ljust(len(new), b"\0"), new, "SELECT page")
+    rom.arm9 = battle_popup.more_room(arm9, asm)
+    ovs = rom.loadArm9Overlays()
+    ov, at = ovs[0], 0x02176458
+    data = bytearray(ov.data)
+    _patch_buf142(data, ov.ramAddress, at, asm(f"bl {before['render']}", at), asm(f"blx {after['render'] & ~1}", at),
+                  "command menu")
+    ov.data = bytes(data)
+    rom.files[ov.fileID] = ov.save(compress=ov.compressed)
+    rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
+    rom.saveToFile(str(source))
+    _battle_files(source, lambda data, n: battle_icons.add_plain(battle_popup.connect(data, before, after)))
+
+
+# Build 151: a status ailment on a battle card, like in the original game: its icon is centred and
 # the level goes away. Build 77 kept the level, because the label is part of the card's picture,
 # and moved the icon next to it. Its two pieces of code only take care of the palette now, and take
 # the label out of the game's copy of the map (at the battle menu + 0x8D8), which is new in every
 # frame. Column 7 of the same row has nothing but the box.
-AILMENT150 = 0x168
-AILMENT_CRC150 = 0x0A6F0A4A
-AILMENT_CODE150 = """
+AILMENT151 = 0x168
+AILMENT_CRC151 = 0x0A6F0A4A
+AILMENT_CODE151 = """
     push {r0-r3,r12,lr}; bl card; str r1,[sp,#4]; pop {r0-r3,r12,lr}; b first
 card:    // The actor in r6 to the palette in r1. The menu is in r7 and the level's row in r4
     and r1,r6,#255
@@ -3244,16 +3271,16 @@ second:
 """
 
 
-def apply150(source):
+def apply151(source):
     rom = ndspy.rom.NintendoDSRom.fromFile(str(source))
     for lang in ("fr", "en"):
         for n in range(1, 7):
             name = f"water/btl{n}_{lang}.bin"
             data = bytearray(rom.getFileByName(name))
-            at = NOMINAL_BTL142 + AILMENT150
-            code = asm(AILMENT_CODE150, at)
-            old = bytes(data[AILMENT150:AILMENT150 + len(code)])
-            assert zlib.crc32(old) == AILMENT_CRC150, name
+            at = NOMINAL_BTL142 + AILMENT151
+            code = asm(AILMENT_CODE151, at)
+            old = bytes(data[AILMENT151:AILMENT151 + len(code)])
+            assert zlib.crc32(old) == AILMENT_CRC151, name
             for jump in (64, 132):    # These two are in the file's relocation list
                 assert code[jump:jump + 4] == old[jump:jump + 4], name
             _patch_buf142(data, NOMINAL_BTL142, at, old, code, f"{name} ailment")

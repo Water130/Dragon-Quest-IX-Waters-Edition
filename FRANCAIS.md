@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.17">v0.11.17 · Build 149</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.18">v0.11.18 · Build 150</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.17/Waters-Edition-Setup-v0.11.17.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.18/Waters-Edition-Setup-v0.11.18.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,13 +13,13 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.17/Waters-Edition-Setup-v0.11.17.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.18/Waters-Edition-Setup-v0.11.18.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis **FR** et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu européen d’origine (YDQP, révision 0) et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
-**Nouveauté de la v149 · Icônes d’effets en combat, petites icônes de vocation & boutons L/R, descriptions claires, 12 icônes d’objets et 15 couleurs de cheveux / teintes de peau (PR #26, #27, #30, #31 & #33).** Ajoute une icône dédiée à chaque effet en combat, redessine les petites icônes de vocation (fenêtre EXP & compétences avec boutons bleus L/R et `(Max. N)`), reformule les formules bleues des sorts/aptitudes centrées sur la 4e ligne, redessine 12 icônes d’objets courants et étend la création/Relooking à 15 cheveux et 15 peaux. Vérifié sur **DeSmuME et melonDS 1.1**. [Voir les changements →](CHANGELOG.md#français)
+**Nouveauté de la v150 · Alternance des icônes en combat, page `SELECT` avec icônes & défilement, 13 icônes de sorts et 232 icônes d’objets redessinées (PR #28, #29, #32 & #34).** Fait alterner les icônes d’effet des petits cadres lorsqu’elles ne tiennent pas toutes (réglable dans Modificateurs), enrichit la page `SELECT` (icônes, colonne Soins, noms complets défilants, onglet Ennemis), redessine 13 familles d’icônes de sorts choisies et achève la refonte des 232 icônes d’objets 10×10. Vérifié sur **DeSmuME et melonDS 1.1**. [Voir les changements →](CHANGELOG.md#français)
 
 **Tu as déjà une partie en cours ?** Sauvegarde en jeu, ferme l’émulateur et conserve une copie du journal. Relance l’assistant avec ton jeu européen d’origine, importe la copie de ta sauvegarde et extrais le nouveau ZIP dans un dossier séparé. Lance `Water.nds` et choisis *Continuer*. Évite les anciens états instantanés de l’émulateur.
 
-[Voir tous les changements de la v70 à la v149 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v150 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -31,7 +31,7 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 149](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 150](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage
@@ -122,6 +122,10 @@ Tu peux modifier Water’s Edition et partager gratuitement ton patch en crédit
 La v126 a corrigé un recalcul de formation qui pouvait exclure les deux derniers héros du combat. Le problème a été reproduit et le correctif vérifié sur les deux émulateurs. Le parcours guidé réalisé précédemment sous **melonDS 1.1 Water 8 Mio** a couvert **56 cartes, 61 visites et 122 ouvertures et fermetures du menu** à six avec un invité, en rendu logiciel et JIT désactivé. Certaines séquences de l’histoire et les antres générés restent à tester.
 
 [Installation et vérification des fichiers](INSTALL.md#français) · [Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Garde ta ROM et tes sauvegardes en privé.
+
+## Collaborateurs et remerciements
+
+Un immense merci à **Sana** ([@simplysanatori](https://github.com/simplysanatori)) pour son énorme contribution à Water’s Edition — des nombreux correctifs pour le groupe à six dans les menus, combats, boutiques et quêtes jusqu’au menu Modificateurs, la refonte des cadres de combat, la page `SELECT` avec icônes et défilement, les descriptions claires des sorts et aptitudes, les 15 couleurs de cheveux et 15 teintes de peau, ainsi que des centaines d’icônes de vocations, d’effets, de sorts et d’objets redessinées pixel par pixel.
 
 ---
 
