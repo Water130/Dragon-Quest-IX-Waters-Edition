@@ -1,5 +1,6 @@
 """Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself. Builds
-150 and 151 put a longer version with three more rows in its place.
+150 and 151 put a longer version with three more rows in its place, and 153 one with a page for the quest
+markers, see quest_markers.py.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
 game for each modifier."""
@@ -20,9 +21,11 @@ REST, REST_END = 0x027C0D50, 0x027C0F80
 # behind its end. Overlays 0 and 3 already use that memory, it's free up to overlay 7.
 PAGE, PAGE_END = 0x02181E10, 0x02182B90     # Build 148's party_checks.py has the rest
 NAMES, NAMES_END = 0x02183E40, 0x021842A0
+OLD, OLD_END = 0x027B20F8, 0x027B2454       # For Build 153. Drew the EXP bars after a battle, until Build 108 replaced it
 API = ("save load clear step battle_exp battle_gold drop_roll percent_roll drop_count difficulty walk letters sight "
        "touch misc_list misc_string misc_height page_open page_update").split()
 CHECKSUM = 0x023DA600                      # Of the longer save, called with its start + 0x88
+JOURNAL = 0x027B2DE0                       # Where journal151.py's save step goes on to this one
 LOADER, SCALING = 0x027B0000, 0x023D2000    # Parts of the ARM9 file that go to their own address
 
 
@@ -70,6 +73,7 @@ SECTIONS {{
   . = {STATE:#x}; .bss (NOLOAD) : {{ __bss_start = .; *(.bss.mods) . = ALIGN(4); __bss_end = .; }}
   . = {MORE:#x}; .more : {{ *(.more) *(.tips_more) . = ALIGN(4); }}
   . = {REST:#x}; .rest : {{ *(.rest) . = ALIGN(4); }}
+  . = {OLD:#x}; .old : {{ *(.old) . = ALIGN(4); }}
   . = {FRENCH:#x}; .french : {{ *(.tips_fr) . = ALIGN(4); }}
   . = {PAGE:#x}; .page : {{ *(.page) . = ALIGN(4); }}
   . = {NAMES:#x}; .names : {{ *(.names) . = ALIGN(16); }}
@@ -78,7 +82,7 @@ SECTIONS {{
 """, encoding="utf-8")
     run("ld.lld", "-T", folder / "modifiers.ld", folder / "modifiers.o", "-o", folder / "modifiers.elf")
     parts = []
-    for name in ("text", "more", "rest", "french", "page", "names"):
+    for name in ("text", "more", "rest", "french", "page", "names", "old"):
         run("objcopy", "-O", "binary", f"--only-section=.{name}", folder / "modifiers.elf", folder / f"{name}.bin")
         parts.append((folder / f"{name}.bin").read_bytes())
     code = asm("push {r4-r11,lr}; b 0x02156084", CODE) + parts[0]
@@ -87,7 +91,7 @@ SECTIONS {{
     return code, parts[1:], dict(zip(API, api[1:]))
 
 
-def apply(source, zig, work, mod, build=147, earlier=None):
+def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
     """Returns everything it wrote, which is what a later build finds and replaces."""
     written = {}
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
@@ -111,7 +115,8 @@ def apply(source, zig, work, mod, build=147, earlier=None):
     transmog = written["transmog"] = earlier["transmog"] if earlier else (
         _target(word(load_at), load_at),
         _target(struct.unpack_from("<I", menu, name_at - ovs[2].ramAddress)[0], name_at))
-    code, (more, rest, french, page, names), to = _build(zig, work, mod.NATIVE / f"modifiers{build}.c", transmog, asm, build)
+    code, parts, to = _build(zig, work, mod.NATIVE / f"modifiers{build}.c", transmog, asm, build)
+    code, more, rest, french, page, names, texts = map(translate, (code, *parts))
 
     # Small steps between the game's registers and the code above, right behind it.
     stubs, steps = {}, REST + len(rest) if earlier else CODE + len(code)
@@ -154,6 +159,12 @@ def apply(source, zig, work, mod, build=147, earlier=None):
         mod._patch_buf142(*((arm9, resident) if where == "resident" else (menu, ovs[2].ramAddress)), start, old,
                           data.ljust(len(old), b"\0"), "modifiers")
 
+    if texts:
+        assert len(texts) <= OLD_END - OLD
+        at = OLD - resident
+        assert arm9[at:at + 8] == asm("push {r4-r7,r11,lr}; ldr r7,[pc,#0x58]", OLD)
+        arm9[at:at + len(texts)] = written["resident", OLD] = texts
+
     # The page and its row in Misc. The list has ten rows now, two bytes more than its readers left
     # room for on the stack.
     patch("menu", 0x02155C34, "ldr r2,[r0,#0xbb8]", f"bl {stubs['page']}")
@@ -170,7 +181,12 @@ def apply(source, zig, work, mod, build=147, earlier=None):
           f"bl {stubs['height']}; mov r0,r0; mov r0,r0; mov r0,r0; mov r0,r0")
 
     # The save
-    patch("arm9", 0x020AACD4, f"bl {CHECKSUM}", f"bl {stubs['save']}")
+    if build < 153:
+        patch("arm9", 0x020AACD4, f"bl {CHECKSUM}", f"bl {stubs['save']}")
+    else:       # Build 151's journal151.py saves the quests there, then goes on to the menu's step
+        old = earlier["arm9", 0x020AACD4]
+        old = asm(f"b {_target(struct.unpack('<I', old)[0], 0x020AACD4)}", JOURNAL)
+        mod._patch_buf142(arm9, resident, JOURNAL, old, asm(f"b {stubs['save']}", JOURNAL), "journal modifiers")
     patch("resident", load_at, f"bl {transmog[0]}", f"bl {to['load']}")
 
     patch("arm9", 0x02000EA4, "bl 0x0208661c", f"bl {stubs['clear']}")

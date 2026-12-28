@@ -23,6 +23,8 @@ import journal151
 import modifiers
 import name_bar
 import party_checks
+import quest_bubbles
+import quest_markers
 import spell_icons
 import customize
 
@@ -49,6 +51,7 @@ BUILD149 = "e21decd9622a620f73cabe2cc1d1b5c7f44698a66b96641f5092bcf6e3d4f1ba"
 BUILD150 = "ea0e01c2a3d385b1d16e4027b190824a9f90407c8ac4a8ac58b7a842403d7630"
 BUILD151 = "0077b96c130d0ddf01635232cf3f4750444de86bda8441461646320ced6f682f"
 BUILD152 = {'en': 'cd0af08f0f9639f537a71de885a43040074e95201467dbf3ed22e3f196162abb', 'fr': 'cd0af08f0f9639f537a71de885a43040074e95201467dbf3ed22e3f196162abb', 'de': '7a67eb17f4ed6c94d9e6b1de5c058e635a0cc552aee6f28cdbb25c0e7abb6125', 'it': '8f3f6cfc0c0c204437629956c30d0d78f78744d553d7b39a5ae0f20a3a0abaf4', 'es': '32eed2f115e7c024da6726953df64173592f45b31ea0d5500224d96d5bc7b03c'}
+BUILD153 = {'en': '2805cc645e6b6aedae9147249062b4f0fc7eebfd52cec294112c1fdd30d49c05', 'fr': '2805cc645e6b6aedae9147249062b4f0fc7eebfd52cec294112c1fdd30d49c05', 'de': 'a3eacd2fd4f4ee7dda453d35689dc12a7def26ea6ea0535c51ee4e95c643d7d8', 'it': '3843f126350f8ff5acb43db208e06a2757b028f0850cdf27af7a962ca92011b2', 'es': '27f50b84ee1d8f02f460d84539fbee84e83ecb317d2fd3e3e4921c2b8cbd761d'}
 
 
 def check(path, expected=None):
@@ -147,7 +150,7 @@ def run(args):
         item_icons.apply(image, mod, item_icons.FIRST)
         looks.apply(image, mod)
         print("149", check(image, None if args.custom else BUILD149))
-        modifiers.apply(image, zig, tmp, mod, 151, written)
+        written = modifiers.apply(image, zig, tmp, mod, 151, written)
         mod.apply150(image, zig, tmp)
         spell_icons.apply(image, mod)
         item_icons.apply(image, mod, item_icons.rest())
@@ -156,6 +159,9 @@ def run(args):
         print("151", check(image, None if args.custom else BUILD151))
         euro152.apply(image,args.language)
         print("152",args.language, check(image, None if args.custom else BUILD152[args.language]))
+        quest_bubbles.apply(image, mod)
+        quest_markers.apply(image, zig, tmp, mod, written, args.language)
+        print("153",args.language, check(image, None if args.custom else BUILD153[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -187,7 +193,7 @@ if __name__ == "__main__":
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

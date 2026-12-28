@@ -353,6 +353,8 @@
 !/source/modifiers.py
 !/source/name_bar.py
 !/source/party_checks.py
+!/source/quest_bubbles.py
+!/source/quest_markers.py
 !/source/spell_icons.py
 !/source/native/affinity81.inc
 !/source/native/alchemy136.c
@@ -374,6 +376,7 @@
 !/source/native/modifiers147.c
 !/source/native/modifiers150.c
 !/source/native/modifiers151.c
+!/source/native/modifiers153.c
 !/source/native/name_bar148.c
 !/source/native/overview141.c
 !/source/native/ratio127.c

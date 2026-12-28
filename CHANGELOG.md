@@ -154,6 +154,8 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 153 | The quest markers over people’s heads are speech bubbles now, like the game’s own. A purple “!” is a new quest, a blue “?” one you’ve accepted, a green check mark one you can hand in and an orange “!” one you can do again. |
+| 153 | The Modifiers menu has a Markers page. It turns the quest markers off on the world map, on local maps (areas, towns and dungeons) and over people’s heads, each on its own. They’re all on by default. |
 | 152 | Five languages and a fix for post-battle freezes with more than eight quests. |
 | 151 | Up to 32 simultaneous quests with automatic support for existing saves. |
 | 150 | Integrated PR #28, PR #29, PR #32 & PR #34 (`@simplysanatori`): rotating small-card battle effect icons when they don’t all fit (`source/native/battle_icons150.c`), rebuilt Thumb `SELECT` page with effect icons, Magical Mending column, full scrolling names & Enemies tab (`source/native/effects151.c`, `source/battle_popup.py`), three new Modifiers Battle rows (`Effect Icons`, `Icon Turns`, `Effect Scrolling` in `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 redrawn spell icon families (`source/spell_icons.py`), and remaining 220 redrawn 10×10 item list icons completing all 232 (`source/item_icons.py`). |
@@ -402,6 +404,8 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 153 | Les marqueurs de quêtes au-dessus des personnages sont maintenant des bulles, comme celles du jeu. Un « ! » violet signale une nouvelle quête, un « ? » bleu une quête acceptée, une coche verte une quête à rendre et un « ! » orange une quête à refaire. |
+| 153 | Le menu Modificateurs a une page Marqueurs. Elle permet de désactiver séparément les marqueurs de quêtes sur la carte du monde, sur les cartes locales (régions, villes et donjons) et au-dessus des personnages. Ils sont tous activés par défaut. |
 | 152 | Jeu et assistant en cinq langues et correction du blocage après un combat avec plus de huit quêtes. |
 | 151 | Jusqu’à 32 quêtes simultanées avec reprise automatique des sauvegardes existantes. |
 | 150 | Intégration des PR #28, #29, #32 et #34 (`@simplysanatori`) : alternance des icônes d’effet des petits cadres lorsqu’elles ne tiennent pas toutes (`source/native/battle_icons150.c`), refonte Thumb de la page `SELECT` avec icônes, colonne Soins, noms complets défilants et onglet Ennemis (`source/native/effects151.c`, `source/battle_popup.py`), trois nouvelles lignes Combat dans Modificateurs (`Icônes d’effet`, `Alternance`, `Défilement` dans `source/modifiers.py`, `source/native/modifiers150.c`, `source/native/modifiers151.c`), 13 familles d’icônes de sorts redessinées (`source/spell_icons.py`) et les 220 icônes d’objets 10×10 restantes complétant l’ensemble des 232 (`source/item_icons.py`). |

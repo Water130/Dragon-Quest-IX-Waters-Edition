@@ -1,4 +1,5 @@
-/* The Modifiers menu in Misc., Build 147 by @simplysanatori. Builds 150 and 151 add three rows to Battle.
+/* The Modifiers menu in Misc., Build 147 by @simplysanatori. Builds 150 and 151 add three rows to Battle,
+ * Build 153 a page for the quest markers.
  *
  * .text, .more, .rest and .bss.mods stay in memory: the choices, what goes into the save, and the
  * places in the game that ask for a choice. .page and .names are the page and only exist while
@@ -33,8 +34,16 @@ enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
 #ifdef BUILD151
       SCROLLING,    /* Read by effects151.c */
 #endif
+#ifdef BUILD153
+      WORLD_MAP,LOCAL_MAPS,PEOPLE,    /* Read by the steps in quest_markers.py */
+#endif
       ROWS};
-enum {PAGES=3,PAGE=0x40,MISC=0x15,TIP=0x16,CONFIRM=1};
+#ifdef BUILD153
+enum {PAGES=4};
+#else
+enum {PAGES=3};
+#endif
+enum {PAGE=0x40,MISC=0x15,TIP=0x16,CONFIRM=1};
 
 typedef struct {u8 choices,normal;} Rule;
 static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{3,0},
@@ -44,8 +53,15 @@ static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{
 #ifdef BUILD151
                               {4,2},
 #endif
+#ifdef BUILD153
+                              {2,0},{2,0},{2,0},
+#endif
 };
+#ifdef BUILD153
+static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,ROWS};
+#else
 static const u8 first[PAGES+1]={0,4,7,ROWS};    /* Where each page starts */
+#endif
 
 __attribute__((section(".bss.mods"))) static struct {u8 choice[16],page,phase,half;} mods;
 
@@ -142,6 +158,9 @@ USED u32 touch(const u8 *monster){
 #define S5 "1x\0" "1.5x\0" "2x\0" "2.5x\0" "3x\0"
 PART(".names") static const char names_en[]=
     "Modifiers\0" "Confirm\0" "Rewards\0" "Speed\0" "Battle\0"
+#ifdef BUILD153
+    "Markers\0"
+#endif
     "EXP\0" X5 "Gold\0" X5 "Item Drops (%)\0" "None\0" "0.5x\0" "1x\0" "2x\0" "Always\0"
     "Item Drops (#)\0" "None\0" "1x\0" "2x\0" "4x\0" "8x\0"
     "Battle Speed\0" S5 "Walking Speed\0" S5 "Message Speed\0" "Normal\0" "Fast\0" "Instant\0"
@@ -152,9 +171,15 @@ PART(".names") static const char names_en[]=
 #ifdef BUILD151
     "Effect Scrolling\0" "Off\0" "Slow\0" "Normal\0" "Fast\0"
 #endif
+#ifdef BUILD153
+    "World Map\0" "On\0" "Off\0" "Local Maps\0" "On\0" "Off\0" "People\0" "On\0" "Off\0"
+#endif
     ;
 PART(".names") static const char names_fr[]=
     "Modificateurs\0" "Confirmer\0" "Gains\0" "Vitesse\0" "Combat\0"
+#ifdef BUILD153
+    "Marqueurs\0"
+#endif
     "Exp.\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "3x\0" "Or\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "3x\0"
     "Objets (%)\0" "Rien\0" "0.5x\0" "1x\0" "2x\0" "Tout\0"
     "Objets (#)\0" "Rien\0" "1x\0" "2x\0" "4x\0" "8x\0"
@@ -165,6 +190,9 @@ PART(".names") static const char names_fr[]=
 #endif
 #ifdef BUILD151
     "D<'e>filement\0" "Non\0" "Lent\0" "Normal\0" "Rapide\0"
+#endif
+#ifdef BUILD153
+    "Carte du monde\0" "Oui\0" "Non\0" "Cartes locales\0" "Oui\0" "Non\0" "Personnages\0" "Oui\0" "Non\0"
 #endif
     ;
 #define REWARD(q) "Battles give no " q ".\0" "Battles give half the " q ".\0" "Battles give normal " q ".\0" \
@@ -215,9 +243,24 @@ PART(".tips_fr") static const char tips_fr[]=
 #endif
     ;
 #ifdef BUILD151    /* The last row's didn't fit there */
-PART(".tips_more") static const char tips_more_fr[]=
+#ifdef BUILD153
+#define MORE_TIPS PART(".old")
+MORE_TIPS static const char tips_more_en[]=
+    "The world map shows quest markers.\0" "The world map doesn<1>t show quest markers.\0"
+    "Local maps show quest markers.\0" "Local maps don<1>t show quest markers.\0"
+    "Quest markers appear over people<1>s heads.\0" "Quest markers don<1>t appear over people<1>s heads.\0";
+#else
+#define MORE_TIPS PART(".tips_more")
+#endif
+MORE_TIPS static const char tips_more_fr[]=
     "Noms abr<'e>g<'e>s sur la page SELECT s<1>il le faut.\0" "Les effets d<'e>filent lentement sur la page SELECT.\0"
-    "Les effets d<'e>filent normalement sur la page SELECT.\0" "Les effets d<'e>filent plus vite sur la page SELECT.\0";
+    "Les effets d<'e>filent normalement sur la page SELECT.\0" "Les effets d<'e>filent plus vite sur la page SELECT.\0"
+#ifdef BUILD153
+    "La carte du monde montre les marqueurs de qu<^e>tes.\0" "La carte du monde ne montre pas les marqueurs de qu<^e>tes.\0"
+    "Les cartes locales montrent les marqueurs de qu<^e>tes.\0" "Les cartes locales ne montrent pas les marqueurs de qu<^e>tes.\0"
+    "Des marqueurs de qu<^e>tes au-dessus des personnages.\0" "Pas de marqueurs de qu<^e>tes au-dessus des personnages.\0"
+#endif
+    ;
 #endif
 PART(".names") static const char menu_tip_en[]=
     "Allows you to change settings such as EXP, speed and difficulty.";
@@ -240,7 +283,11 @@ MENU static u32 place(u32 row,u32 heading){
 /* Misc.: the same list as before in a new order, with this page (9) under Transmog (8). In
  * multiplayer 8 is the game's own entry and the list stays as it is. */
 extern void game_misc_list(void*,s16*,s16*);
+#ifdef BUILD153    /* The page is full */
+MORE USED void misc_list(void *camp,s16 *out,s16 *count){
+#else
 MENU USED void misc_list(void *camp,s16 *out,s16 *count){
+#endif
     static const u8 order[10]={0,1,2,3,6,8,9,4,5,7};
     s16 list[10],n;
     game_misc_list(camp,list,&n);
@@ -316,7 +363,12 @@ MENU static void write_page(char *o,u32 at){
 }
 MENU static void write_tip(char *o,u32 at){
     u32 rows=rows_on_page(),row=at-1<rows?first[mods.page]+at-1:0;
-#ifdef BUILD151
+#ifdef BUILD153
+    if(at-1<rows&&row>=(french()?SCROLLING:WORLD_MAP)){    /* These have their own lists */
+        FORMAT(o,"%s",string(TEXT(tips_more),place(row,0)-place(french()?SCROLLING:WORLD_MAP,0)+chosen(row)));
+        return;
+    }
+#elif defined(BUILD151)
     if(row==SCROLLING&&french()){FORMAT(o,"%s",string(tips_more_fr,chosen(row)));return;}
 #endif
     FORMAT(o,"%s",at-1<rows?string(TEXT(tips),place(row,0)+chosen(row)):TEXT(menu_tip));
