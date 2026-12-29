@@ -177,6 +177,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 157 | Buying no longer freezes the game in Italian, or in some shops in Spanish and German, and selling works there too. The shopkeeper’s lines didn’t fit in the shop’s memory. |
 | 156 | New Game speed & difficulty pages with live previews (PR #41), Item Sparkles toggle + wall occlusion & wardrobe alignment (PR #44), second vocations kept at Patty’s (PR #40), and level-up L/R skill title bar fill (PR #43). |
 | 155 | Quest speech bubbles on NPCs & maps + Modifiers Markers page (PR #36), enemies choosing across all 6 heroes (PR #38), and allies on Tactics caring for characters 5 & 6 (PR #39). |
 | 154 | North American (`YDQE`) ROM support in patches and setup assistant (PR #35) and centred battle ailment icons hiding level until cured (PR #25). |
@@ -452,6 +453,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 157 | Acheter ne bloque plus le jeu en italien, ni dans certaines boutiques en espagnol et en allemand, et on peut aussi y vendre. Les phrases du marchand ne tenaient pas dans la mémoire de la boutique. |
 | 156 | Écrans de réglages en nouvelle partie avec aperçus animés (PR #41), option Scintillement + profondeur murs et armoires (PR #44), secondes vocations gardées chez Tulipe (PR #40) et barre L/R remplie après niveau (PR #43). |
 | 155 | Bulles de quêtes PNJ/cartes + page Marqueurs dans Modificateurs (PR #36), cibles ennemies sur les 6 héros (PR #38) et Tactiques alliées pour les personnages 5 et 6 (PR #39). |
 | 154 | Compatibilité nord-américaine (`YDQE`) dans les patchs et l’assistant (PR #35) et icônes d’altérations centrées en combat (PR #25). |
