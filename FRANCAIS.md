@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.23">v0.11.23 · Build 155</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.24">v0.11.24 · Build 156</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.23/Waters-Edition-Setup-v0.11.23.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.24/Waters-Edition-Setup-v0.11.24.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,9 +13,9 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.23/Waters-Edition-Setup-v0.11.23.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.24/Waters-Edition-Setup-v0.11.24.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
-**Nouveauté de la v155** · **Bulles de quêtes, page Marqueurs dans Modificateurs et IA complète à 6 membres** ([PR #36](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/36), [PR #38](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/38) & [PR #39](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/39) par [@simplysanatori](https://github.com/simplysanatori)) : les marqueurs de quêtes au-dessus des PNJ et sur toutes les cartes sont désormais des bulles assorties (bleue `!` nouvelle, violette `?` acceptée, verte cochée à rendre, bleue `!` blanc + `R` répétable, visibles de loin, avec compteur sur la carte du monde) accompagnées d’une page **Marqueurs** dans Modificateurs (`Carte du monde`, `Cartes locales`, `Personnages`, `À refaire`, tout activé par défaut) ; **les ennemis choisissent désormais leurs cibles parmi les six héros** dans les 78 règles d’IA ; et **les alliés en Tactique** (`Soins avant tout`, `Agir avec sagesse`, etc.) soignent, ressuscitent, guérissent, renforcent et protègent enfin aussi les personnages 5 et 6. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
+**Nouveauté de la v156** · **Réglages au début d’une nouvelle partie, option Scintillement corrigée, secondes vocations conservées chez Tulipe et barre de compétences après montée de niveau** ([PR #40](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/40), [PR #41](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/41), [PR #43](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/43) & [PR #44](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/44) par [@simplysanatori](https://github.com/simplysanatori)) : une nouvelle partie propose désormais **Vitesse des combats**, **Vitesse de marche**, **Vitesse des messages** et **Difficulté** juste après le nom du héros avec aperçus animés (épée, course, texte) ; la page **Marqueurs** des Modificateurs gagne une ligne **Scintillement** (`Oui` par défaut), et les scintillements sont désormais masqués derrière les murs et le bouton `X Menu` et mieux alignés sur les armoires ; **les personnages conservent leur seconde vocation** lorsqu’on les laisse puis les rappelle chez Tulipe ; et la barre de titre derrière les boutons `L`/`R` des compétences est correctement remplie après une montée de niveau tout en restant transparente dans le menu `Divers`. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
@@ -23,7 +23,7 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 
 Le français et l’anglais partagent un patch ; l’allemand, l’italien et l’espagnol ont chacun le leur. Changer uniquement la langue de l’émulateur risque de mélanger les langues.
 
-[Voir tous les changements de la v70 à la v155 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v156 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -35,7 +35,7 @@ Le français et l’anglais partagent un patch ; l’allemand, l’italien et l�
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 155](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 156](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage

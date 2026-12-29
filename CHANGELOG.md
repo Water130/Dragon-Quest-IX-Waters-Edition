@@ -1,8 +1,15 @@
-# Water’s Edition · v0.11.23
+# Water’s Edition · v0.11.24
 
-[English](#english) · [Français](#français) · **Build 155** · Builds 70–155
+[English](#english) · [Français](#français) · **Build 156** · Builds 70–156
 
 ## English
+
+### v0.11.24 · Build 156 · New Game Settings, Item Sparkles & Patty’s Fix (PR #40, #41, #43 & #44)
+
+- **New Game Speeds & Difficulty Questions ([PR #41](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/41), `source/new_game.py`, `source/hero_moves.py`, `source/native/new_game156.c`)** — Right after confirming your character’s name in a new game, four touch- and D-pad-friendly pages let you choose **Battle Speed**, **Walking Speed**, **Message Speed**, and **Difficulty** (starting on normal so pressing A matches defaults, with live animated copper-sword swing, running, and message-speed previews; recruiting at Patty’s stays unchanged; code reuses dead Build 79 / pre-141 slots at `0x027B04E4` and `0x027B1AF4` with zero extra RAM).
+- **Item Sparkles Switch, Wall Occlusion & Wardrobe Alignment ([PR #44](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/44), `source/item_sparkles.py`, `source/native/modifiers156.c`)** — Added a 5th row (**Item Sparkles**, on by default, saved at `0x74C8`) to the Modifiers **Markers** page across all 5 languages, while updating the sparkle renderer in-place (`0x02788800–0x02788A00`) so sparkles respect room depth (hidden behind walls and the `X Menu` button) and align cleanly onto side/floor wardrobes.
+- **Keep Second Vocations at Patty’s ([PR #40](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/40), `source/patty.py`)** — Widened the 16-bit copy at `0x02086900` to 32 bits in-place so dropping off and calling back party members (including characters 5 and 6) preserves their second vocation.
+- **Level-Up Skill Point Title Bar Fix ([PR #43](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/43), `source/skill_title.py`)** — Updated `PAINT149` to check the active DS graphics engine (`0x04000304`), filling the two squares behind `L`/`R` with the solid window colour after a battle level-up while keeping the field `Misc.` menu see-through. Credit to [@simplysanatori](https://github.com/simplysanatori) for all four PRs! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.23 · Build 155 · Quest Speech Bubbles, Markers Switches & Full 6-Member AI (PR #36, #38 & #39)
 
@@ -170,6 +177,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 156 | New Game speed & difficulty pages with live previews (PR #41), Item Sparkles toggle + wall occlusion & wardrobe alignment (PR #44), second vocations kept at Patty’s (PR #40), and level-up L/R skill title bar fill (PR #43). |
 | 155 | Quest speech bubbles on NPCs & maps + Modifiers Markers page (PR #36), enemies choosing across all 6 heroes (PR #38), and allies on Tactics caring for characters 5 & 6 (PR #39). |
 | 154 | North American (`YDQE`) ROM support in patches and setup assistant (PR #35) and centred battle ailment icons hiding level until cured (PR #25). |
 | 153 | Full party wipe church revival and battle defeat checks fixed for members 5 and 6 across all five languages (Issue #37). |
@@ -270,6 +278,13 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.24 · Version 156 · Réglages nouvelle partie, Scintillement et correctif chez Tulipe (PR #40, #41, #43 & #44)
+
+- **Réglages de vitesses et difficulté en nouvelle partie ([PR #41](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/41), `source/new_game.py`, `source/hero_moves.py`, `source/native/new_game156.c`)** — Juste après le nom du personnage en nouvelle partie, quatre écrans (tactile et croix) permettent de choisir **Vitesse des combats**, **Vitesse de marche**, **Vitesse des messages** et **Difficulté** (tout sur normal par défaut, avec aperçus animés d’attaque à l’épée, de course et de vitesse du texte ; le recrutement chez Tulipe reste inchangé ; le code réutilise d’anciennes zones mortes en `0x027B04E4` et `0x027B1AF4` sans RAM supplémentaire).
+- **Ligne Scintillement, profondeur derrière les murs et alignement des armoires ([PR #44](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/44), `source/item_sparkles.py`, `source/native/modifiers156.c`)** — Ajout d’une 5ᵉ ligne (**Scintillement**, activée par défaut, enregistrée à `0x74C8`) sur la page **Marqueurs** des Modificateurs dans les 5 langues, avec mise à jour sur place (`0x02788800–0x02788A00`) pour masquer le scintillement derrière les murs et le bouton `X Menu` et le centrer correctement sur les armoires.
+- **Secondes vocations conservées chez Tulipe ([PR #40](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/40), `source/patty.py`)** — Passage en 32 bits sur place de la copie en `0x02086900` pour que les personnages (y compris 5 et 6) gardent leur seconde vocation lorsqu’on les dépose et rappelle chez Tulipe.
+- **Fond de barre de titre L/R après montée de niveau ([PR #43](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/43), `source/skill_title.py`)** — Mise à jour de `PAINT149` pour vérifier le moteur graphique actif (`0x04000304`), remplissant les deux carrés derrière `L`/`R` après un combat tout en gardant la transparence du menu `Divers`. Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces quatre PR ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.23 · Version 155 · Bulles de quêtes, page Marqueurs et IA complète à 6 membres (PR #36, #38 & #39)
 
@@ -437,6 +452,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 156 | Écrans de réglages en nouvelle partie avec aperçus animés (PR #41), option Scintillement + profondeur murs et armoires (PR #44), secondes vocations gardées chez Tulipe (PR #40) et barre L/R remplie après niveau (PR #43). |
 | 155 | Bulles de quêtes PNJ/cartes + page Marqueurs dans Modificateurs (PR #36), cibles ennemies sur les 6 héros (PR #38) et Tactiques alliées pour les personnages 5 et 6 (PR #39). |
 | 154 | Compatibilité nord-américaine (`YDQE`) dans les patchs et l’assistant (PR #35) et icônes d’altérations centrées en combat (PR #25). |
 | 153 | Résurrection automatique à l’église après défaite complète et vérifications de défaite corrigées pour les membres 5 et 6 dans les cinq langues (Issue #37). |

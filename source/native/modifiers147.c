@@ -1,5 +1,5 @@
 /* The Modifiers menu in Misc., Build 147 by @simplysanatori. Builds 150 and 151 add three rows to Battle,
- * Build 155 a page for the quest markers.
+ * Build 155 a page for the quest markers, and Build 156 a row there for the sparkle over items.
  *
  * .text, .more, .rest and .bss.mods stay in memory: the choices, what goes into the save, and the
  * places in the game that ask for a choice. .page and .names are the page and only exist while
@@ -37,6 +37,9 @@ enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
 #ifdef BUILD155
       WORLD_MAP,LOCAL_MAPS,PEOPLE,REPEATABLE,    /* Read by the steps in quest_markers.py */
 #endif
+#ifdef BUILD156
+      SPARKLES,    /* Read by the loop in item_sparkles.py */
+#endif
       ROWS};
 #ifdef BUILD155
 enum {PAGES=4};
@@ -56,6 +59,9 @@ static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{
 #ifdef BUILD155
                               {2,0},{2,0},{2,0},{2,0},
 #endif
+#ifdef BUILD156
+                              {2,0},
+#endif
 };
 #ifdef BUILD155
 static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,ROWS};
@@ -63,7 +69,11 @@ static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,ROWS};
 static const u8 first[PAGES+1]={0,4,7,ROWS};    /* Where each page starts */
 #endif
 
+#ifdef BUILD156    /* The phase stays where the battle writes it, see modifiers.py */
+__attribute__((section(".bss.mods"))) static struct {u8 choice[17],phase,page,half;} mods;
+#else
 __attribute__((section(".bss.mods"))) static struct {u8 choice[16],page,phase,half;} mods;
+#endif
 
 /* The choices of a row. In multiplayer every row is on its normal choice. */
 static u32 multiplayer(void){return FN(0x0202b7e8,u32)(FN(0x0202ae28,void)());}
@@ -175,6 +185,9 @@ PART(".names") static const char names_en[]=
     "World Map\0" "On\0" "Off\0" "Local Maps\0" "On\0" "Off\0" "People\0" "On\0" "Off\0"
     "Repeatable\0" "On\0" "Off\0"
 #endif
+#ifdef BUILD156
+    "Item Sparkles\0" "On\0" "Off\0"
+#endif
     ;
 PART(".names") static const char names_fr[]=
     "Modificateurs\0" "Confirmer\0" "Gains\0" "Vitesse\0" "Combat\0"
@@ -195,6 +208,9 @@ PART(".names") static const char names_fr[]=
 #ifdef BUILD155
     "Carte du monde\0" "Oui\0" "Non\0" "Cartes locales\0" "Oui\0" "Non\0" "Personnages\0" "Oui\0" "Non\0"
     "<`A> refaire\0" "Oui\0" "Non\0"
+#endif
+#ifdef BUILD156
+    "Scintillement\0" "Oui\0" "Non\0"
 #endif
     ;
 #define REWARD(q) "Battles give no " q ".\0" "Battles give half the " q ".\0" "Battles give normal " q ".\0" \
@@ -251,7 +267,11 @@ PART(".gap") static const char tips_more_en[]=
     "The world map shows quest markers.\0" "The world map doesn<1>t show quest markers.\0"
     "Local maps show quest markers.\0" "Local maps don<1>t show quest markers.\0"
     "Quest markers appear over people<1>s heads.\0" "Quest markers don<1>t appear over people<1>s heads.\0"
-    "Quests you can do again have markers.\0" "Quests you can do again don<1>t have markers.\0";
+    "Quests you can do again have markers.\0" "Quests you can do again don<1>t have markers.\0"
+#ifdef BUILD156
+    "Pots, barrels and wardrobes with an item sparkle.\0" "Pots, barrels and wardrobes don<1>t sparkle.\0"
+#endif
+    ;
 #else
 #define MORE_TIPS PART(".tips_more")
 #endif
@@ -264,11 +284,16 @@ MORE_TIPS static const char tips_more_fr[]=
     "Des marqueurs de qu<^e>tes au-dessus des personnages.\0" "Pas de marqueurs de qu<^e>tes au-dessus des personnages.\0"
     "Les qu<^e>tes <`a> refaire ont des marqueurs.\0" "Les qu<^e>tes <`a> refaire n<1>ont pas de marqueurs.\0"
 #endif
+#ifdef BUILD156
+    "Les jarres, tonneaux et armoires avec un objet scintillent.\0" "Les jarres, tonneaux et armoires ne scintillent pas.\0"
+#endif
     ;
 #endif
 PART(".names") static const char menu_tip_en[]=
     "Allows you to change settings such as EXP, speed and difficulty.";
-#ifdef BUILD155    /* Doesn't fit there any more */
+#ifdef BUILD156    /* Doesn't fit there any more */
+PART(".tips_page") static const char menu_tip_fr[]=
+#elif defined(BUILD155)
 MORE_TIPS static const char menu_tip_fr[]=
 #else
 PART(".names") static const char menu_tip_fr[]=
