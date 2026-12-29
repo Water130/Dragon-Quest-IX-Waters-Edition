@@ -170,6 +170,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 156 | A new game asks how fast battles, walking and messages should be, and which difficulty you want, right after the character’s name. The character shows each speed. You can change all of it later in Modifiers. |
 | 155 | Quest speech bubbles on NPCs & maps + Modifiers Markers page (PR #36), enemies choosing across all 6 heroes (PR #38), and allies on Tactics caring for characters 5 & 6 (PR #39). |
 | 154 | North American (`YDQE`) ROM support in patches and setup assistant (PR #35) and centred battle ailment icons hiding level until cured (PR #25). |
 | 153 | Full party wipe church revival and battle defeat checks fixed for members 5 and 6 across all five languages (Issue #37). |
@@ -437,6 +438,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 156 | Une nouvelle partie demande la vitesse des combats, de la marche et des messages, ainsi que la difficulté, juste après le nom du personnage. Le personnage montre chaque vitesse. Tout se change ensuite dans Modificateurs. |
 | 155 | Bulles de quêtes PNJ/cartes + page Marqueurs dans Modificateurs (PR #36), cibles ennemies sur les 6 héros (PR #38) et Tactiques alliées pour les personnages 5 et 6 (PR #39). |
 | 154 | Compatibilité nord-américaine (`YDQE`) dans les patchs et l’assistant (PR #35) et icônes d’altérations centrées en combat (PR #25). |
 | 153 | Résurrection automatique à l’église après défaite complète et vérifications de défaite corrigées pour les membres 5 et 6 dans les cinq langues (Issue #37). |

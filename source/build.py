@@ -25,6 +25,7 @@ import enemy_targets
 import journal151
 import modifiers
 import name_bar
+import new_game
 import party_checks
 import party_tactics
 import quest_bubbles
@@ -62,6 +63,7 @@ BUILD152 = {'en': 'cd0af08f0f9639f537a71de885a43040074e95201467dbf3ed22e3f196162
 BUILD153 = {'en': '512d71895b78565787fcf7ca712ab0f587222916f2811a3749773827e699566d', 'fr': '512d71895b78565787fcf7ca712ab0f587222916f2811a3749773827e699566d', 'de': '73d9309e0b084cec9489f271c693eabde70a043f21b9888c9d2a1c065a10fb39', 'it': '748c90b389fa876b34c6571ecf0bb2356cf66ace540fdd319e032e13798e30c1', 'es': 'e6b74e1415e81ee7bae800006046a8cfa1fb94f714ba021c535400fcd05ea93b'}
 BUILD154 = {'en': '97a93fa436aa34716abcd6c192f39dcef8ad90b11d23fcea3e90ab6ca8fbe9a9', 'fr': '97a93fa436aa34716abcd6c192f39dcef8ad90b11d23fcea3e90ab6ca8fbe9a9', 'de': '0cbc6e7e64a3fe67eadce84784fe52e71e1366a73edf0e878905b347cf281eb8', 'it': 'ac09fa8c405105aaf45d2e224e4ad80917de739d0f714ca262c103aefef67f81', 'es': 'ad6cff53be1d3f01fa5d9c08580dadf837632cc152a5ade01bc889078ded0ee3'}
 BUILD155 = {'en': '4be2954a0be8f66b142f93570bc155f73a05af33f885b6d099c32d99b9e663eb', 'fr': '4be2954a0be8f66b142f93570bc155f73a05af33f885b6d099c32d99b9e663eb', 'de': '833d4ec008fccb6555d1b616902543430c916481b2d5edd3808eaf2b2eb808b0', 'it': 'e5f53ba9d416bf0ed0ed1597747dff844da3e9c4b22891c36150d800d2f7c376', 'es': 'd112b864ee1e96390fad8b084018c7d44f66543f7e28db1eaba99bd18bc6e5ac'}
+BUILD156 = {'en': 'b3f69177de2283c6eadd863d06a634857e510d62c412d7f7c22378806f7eccba', 'fr': 'b3f69177de2283c6eadd863d06a634857e510d62c412d7f7c22378806f7eccba', 'de': 'c4799da6190a0a07d933c46da5a504c10dedc1a1e6ee521c9e68e3ee350e1360', 'it': '988407a46f9e914a7cb9a158b276dcee7f3d36730237a387612e0bbeedaefc51', 'es': 'e8a8f9ad19d4bd9c9891371e62778bf22827f081f665c658de18ed549f3f43a5'}
 
 
 def check(path, expected=None):
@@ -210,6 +212,8 @@ def run(args):
         enemy_targets.apply(image, mod)
         party_tactics.apply(image, mod)
         print("155", args.language, check(image, None if args.custom else BUILD155[args.language]))
+        new_game.apply(image, zig, tmp, mod, args.language)
+        print("156", args.language, check(image, None if args.custom else BUILD156[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -235,12 +239,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD155), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD156), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

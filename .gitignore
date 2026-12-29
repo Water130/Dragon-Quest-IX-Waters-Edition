@@ -357,6 +357,8 @@
 !/source/mod.py
 !/source/modifiers.py
 !/source/name_bar.py
+!/source/new_game.py
+!/source/hero_moves.py
 !/source/party_checks.py
 !/source/party_tactics.py
 !/source/quest_bubbles.py
@@ -385,6 +387,7 @@
 !/source/native/modifiers151.c
 !/source/native/modifiers155.c
 !/source/native/name_bar148.c
+!/source/native/new_game156.c
 !/source/native/overview141.c
 !/source/native/ratio127.c
 !/source/native/transmog140.c
