@@ -1,8 +1,14 @@
-# Water’s Edition · v0.11.24
+# Water’s Edition · v0.11.25
 
-[English](#english) · [Français](#français) · **Build 156** · Builds 70–156
+[English](#english) · [Français](#français) · **Build 157** · Builds 70–157
 
 ## English
+
+### v0.11.25 · Build 157 · 7-Enemy Battle Fix, Multilingual Shop Fix & Sparkle Depth (PR #45, #46 & #47)
+
+- **Fix Freeze in Battles with Seven Enemies ([PR #45](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/45), `source/battle_squares.py`)** — Relocated the combatant square list in `ov025` (`0x021E08DC`, `0x021E08F8`) from `sp+0xC0` (12 slots) to `sp+0xE4` (16 free stack bytes, zero extra RAM) so 6 heroes + 7 enemies (13 combatants) no longer overwrite the battle grid pointer and freeze Turn 1.
+- **Fix Shop Buy/Sell Freezes in Italian, Spanish & German ([PR #46](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/46), `source/shop_texts.py`)** — Expanded the shopkeeper text buffer in `ov003` (`0x02180A90`) from `0x1A00` (6.5 KiB) to `0x2000` (8 KiB, using existing spare headroom inside the 162 KiB shop pool) so all Italian, Spanish, and German shop dialogue loads cleanly (up to 7.5 KiB) without freezing on purchase or closing on sale.
+- **Hide Item Sparkles Behind Pots, Furniture & Low Walls ([PR #47](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/47), `source/sparkle_depth.py`)** — Refined 9 instructions in the `water/qmark.bin` sparkle loop (`0x02788800–0x02788A00`) so pots/barrels use natural room depth (`0` bias), wardrobes use `0xE00` (`0.875` unit) bias, and side-wall wardrobes place the sparkle cleanly on their top edge. Credit to [@simplysanatori](https://github.com/simplysanatori) for all three PRs! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.24 · Build 156 · New Game Settings, Item Sparkles & Patty’s Fix (PR #40, #41, #43 & #44)
 
@@ -177,6 +183,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 157 | Fixed freeze in 6-hero vs 7-enemy battles (PR #45), expanded shop text buffer to 8 KiB fixing IT/ES/DE shop buy/sell freezes (PR #46), and refined item sparkle depth behind pots, furniture & low walls (PR #47). |
 | 156 | New Game speed & difficulty pages with live previews (PR #41), Item Sparkles toggle + wall occlusion & wardrobe alignment (PR #44), second vocations kept at Patty’s (PR #40), and level-up L/R skill title bar fill (PR #43). |
 | 155 | Quest speech bubbles on NPCs & maps + Modifiers Markers page (PR #36), enemies choosing across all 6 heroes (PR #38), and allies on Tactics caring for characters 5 & 6 (PR #39). |
 | 154 | North American (`YDQE`) ROM support in patches and setup assistant (PR #35) and centred battle ailment icons hiding level until cured (PR #25). |
@@ -278,6 +285,12 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.25 · Version 157 · Correctif 7 ennemis, boutiques IT/ES/DE et profondeur des scintillements (PR #45, #46 & #47)
+
+- **Correction du gel en combat contre sept ennemis ([PR #45](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/45), `source/battle_squares.py`)** — Déplacement de la liste des cases occupées dans `ov025` (`0x021E08DC`, `0x021E08F8`) de `sp+0xC0` (12 places) vers `sp+0xE4` (16 octets libres sur la pile, aucune RAM supplémentaire) pour que 6 héros + 7 ennemis (13 combattants) n’écrasent plus le pointeur de grille au tour 1.
+- **Correction des blocages en boutique en italien, espagnol et allemand ([PR #46](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/46), `source/shop_texts.py`)** — Agrandissement du tampon des textes marchands dans `ov003` (`0x02180A90`) de `0x1A00` (6,5 Kio) à `0x2000` (8 Kio, dans la marge libre du pool boutique de 162 Kio) afin que tous les textes italiens, espagnols et allemands (jusqu’à 7,5 Kio) se chargent sans bloquer l’achat ni fermer la vente.
+- **Scintillements masqués derrière les pots, meubles et murets ([PR #47](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/47), `source/sparkle_depth.py`)** — Ajustement de 9 instructions dans la boucle de scintillement de `water/qmark.bin` (`0x02788800–0x02788A00`) : profondeur naturelle (`0`) pour les pots/tonneaux, décalage réduit à `0xE00` (`0,875` unité) pour les armoires, et placement plus haut sur le bord supérieur des armoires contre un mur latéral. Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces trois PR ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.24 · Version 156 · Réglages nouvelle partie, Scintillement et correctif chez Tulipe (PR #40, #41, #43 & #44)
 
@@ -452,6 +465,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 157 | Correction du blocage à 6 contre 7 ennemis (PR #45), tampon textes boutiques élargi à 8 Kio corrigeant achats/ventes en IT/ES/DE (PR #46) et scintillements cachés derrière pots, meubles et murets (PR #47). |
 | 156 | Écrans de réglages en nouvelle partie avec aperçus animés (PR #41), option Scintillement + profondeur murs et armoires (PR #44), secondes vocations gardées chez Tulipe (PR #40) et barre L/R remplie après niveau (PR #43). |
 | 155 | Bulles de quêtes PNJ/cartes + page Marqueurs dans Modificateurs (PR #36), cibles ennemies sur les 6 héros (PR #38) et Tactiques alliées pour les personnages 5 et 6 (PR #39). |
 | 154 | Compatibilité nord-américaine (`YDQE`) dans les patchs et l’assistant (PR #35) et icônes d’altérations centrées en combat (PR #25). |

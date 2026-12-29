@@ -2,9 +2,9 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.24">v0.11.24 · Build 156</a>　·　Windows x64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.25">v0.11.25 · Build 157</a>　·　Windows x64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.24/Waters-Edition-Setup-v0.11.24.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.25/Waters-Edition-Setup-v0.11.25.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six heroes. Twelve vocations.
 
@@ -13,9 +13,9 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.24/Waters-Edition-Setup-v0.11.24.html)** · Open the downloaded HTML file in Chrome or Edge. Choose your language and emulator. Drop **both ZIPs** onto the page together, one containing your original European (YDQP) or North American (YDQE) DQIX game (revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.25/Waters-Edition-Setup-v0.11.25.html)** · Open the downloaded HTML file in Chrome or Edge. Choose your language and emulator. Drop **both ZIPs** onto the page together, one containing your original European (YDQP) or North American (YDQE) DQIX game (revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
 
-**New in Build 156** · **New Game settings screens, Item Sparkles toggle & depth/wardrobe fix, Patty’s second-vocation preservation & level-up skill bar fix** ([PR #40](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/40), [PR #41](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/41), [PR #43](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/43) & [PR #44](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/44) by [@simplysanatori](https://github.com/simplysanatori)): a new game now lets you pick **Battle Speed**, **Walking Speed**, **Message Speed**, and **Difficulty** right after naming your hero with live sword-swing, running, and text previews; the Modifiers **Markers** page adds an **Item Sparkles** switch (`On` by default) while sparkles are now properly occluded behind walls and the `X Menu` button and aligned on wardrobes; **characters keep their second vocation** when dropped off and called back at Patty’s; and the skill point title bar behind `L`/`R` now fills cleanly after a level-up while staying transparent in the `Misc.` menu. Play in **English, French, German, Italian or Spanish** using a clean European (`YDQP`) or North American (`YDQE`) game.
+**New in Build 157** · **7-enemy battle freeze fix, Italian/Spanish/German shop freeze fix & tighter item sparkle occlusion** ([PR #45](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/45), [PR #46](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/46) & [PR #47](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/47) by [@simplysanatori](https://github.com/simplysanatori)): **battles with six party members against seven enemies no longer freeze** (`ov025` combatant square list moved to 16 free stack bytes); **buying and selling in Italian, Spanish, and German shops no longer freezes or closes without a sale** (shopkeeper text buffer expanded from 6.5 KiB to 8 KiB within existing shop memory); and **item sparkles are now hidden behind foreground pots, furniture, and low walls too** while sitting higher on side-wall wardrobes. Play in **English, French, German, Italian or Spanish** using a clean European (`YDQP`) or North American (`YDQE`) game.
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
@@ -23,7 +23,7 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 
 English and French share one patch; German, Italian and Spanish each have their own. Changing only the emulator language can mix languages.
 
-[Read the full Build 70–156 changelog →](CHANGELOG.md#english)
+[Read the full Build 70–157 changelog →](CHANGELOG.md#english)
 
 ## Player guides
 
@@ -35,7 +35,7 @@ English and French share one patch; German, Italian and Spanish each have their 
 | Sellma’s stock | [512 items, ranks and prices](DQVC.md#catalogue) |
 | Inn upgrades | [Reputation points](DQVC.md#rep) · [All 23 special guests](DQVC.md#vip) |
 | A vocation pairing | [Weapons, passives, skills, spells and stats](VOCATIONS-EN.md) |
-| Editing the mod | [Build 156 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
+| Editing the mod | [Build 157 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
 | Making a video, livestream or modified version | [Terms and sample credit](LICENSE.md#english) |
 
 ## Two vocations, one character
