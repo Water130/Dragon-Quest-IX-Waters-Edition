@@ -359,6 +359,7 @@
 !/source/name_bar.py
 !/source/party_checks.py
 !/source/party_tactics.py
+!/source/patty.py
 !/source/quest_bubbles.py
 !/source/quest_markers.py
 !/source/spell_icons.py
