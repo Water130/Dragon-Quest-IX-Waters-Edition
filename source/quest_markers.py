@@ -38,8 +38,9 @@ TRANSLATED = ((("menu", NAMES), "Modifiers", "Fast"), (("resident", CODE), "Batt
               (("menu", NAMES), "Allows you to change settings such as EXP, speed and difficulty.", None))
 
 
-def _translation(rom, written, language):
-    """Puts the text of Build 152 into what Build 151 wrote, and returns a function that puts it into the new menu."""
+def _texts(rom, written, language):
+    """Puts the text of Build 152 into what Build 151 wrote, and returns the new menu's texts in English and in this
+    language."""
     names, tips = (col(part.split("|")) for part in TEXT[language])
     title, rows = names.split(b"\0", 1)
     arm9, menu = bytes(rom.arm9), rom.loadArm9Overlays([2])[2]
@@ -58,7 +59,11 @@ def _translation(rom, written, language):
             old, new = (b"\0".join((*text.split(b"\0")[:5], a, *text.split(b"\0")[5:])) + b
                         for text, a, b in ((old, english_title, english_rows), (new, title, rows)))
         pairs.append((old, new))
+    return pairs
 
+
+def translator(pairs, language):
+    """A function that puts the texts of a language into a part of the menu."""
     def translate(part):
         for old, new in pairs:
             if old in part:
@@ -69,13 +74,18 @@ def _translation(rom, written, language):
 
 
 def apply(source, zig, work, mod, written, language):
-    asm, load = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile
-    written, translate = dict(written), bytes
+    load = mod.ndspy.rom.NintendoDSRom.fromFile
+    written, pairs = dict(written), []
     if language in ("de", "it", "es"):
-        translate = _translation(load(str(source)), written, language)
-    written = modifiers.apply(source, zig, work, mod, 155, written, translate)
+        pairs = _texts(load(str(source)), written, language)
+    written = modifiers.apply(source, zig, work, mod, 155, written, translator(pairs, language))
+    written["texts"] = pairs
+    return connect(source, mod, written)
 
-    rom = load(str(source))
+
+def connect(source, mod, written, earlier=None):
+    """The small steps between the menu's rows and the markers. `earlier` is what the menu before this one wrote."""
+    asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, markers = bytearray(rom.arm9), bytearray(rom.getFileByName(FILE))
     resident, steps = LOADER - _section(arm9, LOADER), {}
     room = {start: start + len(written["resident", start]) for start in (OLD, REST)}    # Behind the menu's own parts
@@ -100,7 +110,13 @@ def apply(source, zig, work, mod, written, language):
                                         (markers, QMARK, 0x02780A08, "adds r0,r0,r5", "local"),
                                         (markers, QMARK, 0x0278A030, "mov r7,#4", "again"),
                                         (arm9, resident, 0x027CB6D8, "bl 0x027899a4", "world")):
-        mod._patch_buf142(data, base, place, asm(old, place), asm(f"bl {steps[new]}", place), f"quest markers {new}")
+        mod._patch_buf142(data, base, place, asm(f"bl {earlier['markers'][new]}" if earlier else old, place),
+                          asm(f"bl {steps[new]}", place), f"quest markers {new}")
     rom.setFileByName(FILE, bytes(markers))
     rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))
+    # Another menu in this one's place has to find the steps too
+    for start in (OLD, REST):
+        written["resident", start] = bytes(arm9[start - resident:room[start] - resident])
+    written["markers"] = steps
+    return written

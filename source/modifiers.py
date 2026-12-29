@@ -1,6 +1,7 @@
 """Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself. Builds
 150 and 151 put a longer version with three more rows in its place, and 155 one with a page for the quest
 markers, see quest_markers.py.
+Build 156 has one more row on that page, for the sparkle over items, see item_sparkles.py.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
 game for each modifier."""
@@ -77,7 +78,7 @@ SECTIONS {{
   . = {REST:#x}; .rest : {{ *(.rest) . = ALIGN(4); }}
   . = {OLD:#x}; .old : {{ *(.old) . = ALIGN(4); }}
   . = {FRENCH:#x}; .french : {{ *(.tips_fr) . = ALIGN(4); }}
-  . = {PAGE:#x}; .page : {{ *(.page) . = ALIGN(4); }}
+  . = {PAGE:#x}; .page : {{ *(.page) *(.tips_page) . = ALIGN(4); }}
   . = {NAMES:#x}; .names : {{ *(.names) . = ALIGN(16); }}
   /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}
 }}
@@ -164,10 +165,13 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
     if texts:
         assert len(texts) <= OLD_END - OLD
         at = OLD - resident
-        assert arm9[at:at + 8] == asm("push {r4-r7,r11,lr}; ldr r7,[pc,#0x58]", OLD)
+        old = earlier.get(("resident", OLD)) or asm("push {r4-r7,r11,lr}; ldr r7,[pc,#0x58]", OLD)
+        assert arm9[at:at + len(old)] == old
         arm9[at:at + len(texts)] = written["resident", OLD] = texts
         assert len(gap) <= GAP_END - GAP
-        mod._patch_buf142(arm9, resident, GAP, bytes(len(gap)), gap, "modifiers")
+        old = earlier.get(("resident", GAP), b"")
+        mod._patch_buf142(arm9, resident, GAP, old.ljust(len(gap), b"\0"), gap.ljust(len(old), b"\0"), "modifiers")
+        written["resident", GAP] = gap
 
     # The page and its row in Misc. The list has ten rows now, two bytes more than its readers left
     # room for on the stack.
@@ -188,9 +192,10 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
     if build < 155:
         patch("arm9", 0x020AACD4, f"bl {CHECKSUM}", f"bl {stubs['save']}")
     else:       # Build 151's journal151.py saves the quests there, then goes on to the menu's step
-        old = earlier["arm9", 0x020AACD4]
-        old = asm(f"b {_target(struct.unpack('<I', old)[0], 0x020AACD4)}", JOURNAL)
-        mod._patch_buf142(arm9, resident, JOURNAL, old, asm(f"b {stubs['save']}", JOURNAL), "journal modifiers")
+        old = earlier.get("journal") or _target(struct.unpack("<I", earlier["arm9", 0x020AACD4])[0], 0x020AACD4)
+        mod._patch_buf142(arm9, resident, JOURNAL, asm(f"b {old}", JOURNAL), asm(f"b {stubs['save']}", JOURNAL), "journal modifiers")
+        written["journal"] = stubs["save"]
+        written["arm9", 0x020AACD4] = earlier["arm9", 0x020AACD4]
     patch("resident", load_at, f"bl {transmog[0]}", f"bl {to['load']}")
 
     patch("arm9", 0x02000EA4, "bl 0x0208661c", f"bl {stubs['clear']}")

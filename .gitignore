@@ -351,6 +351,7 @@
 !/source/history/vpc_catalogue120.py
 !/source/history/vpc_catalogue121.py
 !/source/item_icons.py
+!/source/item_sparkles.py
 !/source/journal151.py
 !/source/locale152.py
 !/source/looks.py
@@ -384,6 +385,7 @@
 !/source/native/modifiers150.c
 !/source/native/modifiers151.c
 !/source/native/modifiers155.c
+!/source/native/modifiers156.c
 !/source/native/name_bar148.c
 !/source/native/overview141.c
 !/source/native/ratio127.c
