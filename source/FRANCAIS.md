@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 155, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.23 distribue le résultat à obtenir, la version 155.
+Ce dossier contient le code du mod. **Pour reconstruire la version 156, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.23 distribue la version 155. Le script la vérifie avant de passer à la version 156.
+
+La v156 ajoute [skill_title.py](skill_title.py), qui remplit la barre de titre derrière les boutons L et R après une montée de niveau.
 
 La v155 intègre [quest_bubbles.py](quest_bubbles.py) et [quest_markers.py](quest_markers.py) (PR #36 : bulles de quêtes PNJ/cartes et 4ᵉ page Marqueurs dans Modificateurs via `native/modifiers155.c`), [enemy_targets.py](enemy_targets.py) (PR #38 : 78 règles d’IA ennemie étendues à 6 membres) et [party_tactics.py](party_tactics.py) (PR #39 : IA Tactique alliée étendue aux personnages 5 et 6).
 
@@ -33,8 +35,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Jeu en version 155 (EN / FR) | `4be2954a0be8f66b142f93570bc155f73a05af33f885b6d099c32d99b9e663eb` |
-| Patch v0.11.23 publié | `99f7b6322d90ddd32a10599c38b185437bed794b808ed5a12db239ce446098b4` |
+| Jeu en version 156 (EN / FR) | `df186734fc4c334feba902b0c19fe13ca10a0fb8eaf98bdd6952ec22fc1ca430` |
+| Patch de la version 156 (EN / FR) | `d78b3b8f36af7456e604f4ed1d7c983722e32587f239bc714a3a1f7d6d4e28cf` |
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
@@ -54,7 +56,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-trois empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154 et 155. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-quatre empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155 et 156. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds
