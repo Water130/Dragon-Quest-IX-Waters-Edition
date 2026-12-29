@@ -366,6 +366,7 @@
 !/source/quest_bubbles.py
 !/source/quest_markers.py
 !/source/skill_title.py
+!/source/sparkle_depth.py
 !/source/spell_icons.py
 !/source/wipe153.py
 !/source/native/affinity81.inc
