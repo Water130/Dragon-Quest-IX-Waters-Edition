@@ -65,6 +65,7 @@
 !/source/battle_cards.py
 !/source/battle_icons.py
 !/source/battle_popup.py
+!/source/battle_squares.py
 !/source/build.py
 !/source/customize.py
 !/source/descriptions.py
