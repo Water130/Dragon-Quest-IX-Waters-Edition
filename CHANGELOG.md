@@ -183,6 +183,24 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 158 | Difficulty in Modifiers has four choices: Original, Rebal. (Rebalanced), Rebal.+ (Rebalanced+) and Reimag. (Reimagined). Older saves are on Rebal.+, also if they had Original, or on Reimag. if they had Hard. You can switch any time. [What each one does](#four-difficulties) |
+| 158 | Rebal. is the DQ9 Balance Update Patch (2.2) by Einlanzer0, with a few of its errors corrected, like Paladins learning Buff at level 50. It’s for up to four members with one vocation each. |
+| 158 | Rebal.+ starts from that patch too and has Water’s weapons, skill points, EXP, drops, passives and ten new spells on top, for six members with two vocations. Natural stats, most MP costs, some skills and the levels of most spells are the patch’s. Minstrels and Luminaries have more Strength than there. Treasure Eye Land comes at 42 points in Acquisitiveness instead of Nose for Treasure. |
+| 158 | Bosses in Rebal.+ have improved stats with four or more members (but not Attack), extra turns and improved AI. The first five have [numbers of their own](#story-bosses-in-rebal-and-reimagined) and can hit harder. Allies on tactics have improved AI too. |
+| 158 | Reimag. is Rebal.+ with stronger bosses. Most have 15 to 25% more Attack and Defence, also against one to three members. Six story bosses have other moves and a second half: Garth Goyle, the Dreadmaster, Goreham-Hogg, King Godwyn, Barbarus and Corvus. The first five only have other numbers so far. |
+| 158 | Some [passives](VOCATIONS-EN.md#passives) are different: Warriors take hits for allies in danger, Gladiators deal and take 10% more damage, and a Minstrel’s buffs reach a second ally. |
+| 158 | Dual wielding in Rebal.+ and Reimagined: a second weapon goes in the shield’s place and hits too, for about half the damage. Thieves learn Dually Deadly at 100 points in Acquisitiveness, which makes that full damage while Thief is one of their two vocations. A save with a second weapon equipped doesn’t load in older versions, so take it off before going back. |
+| 158 | Two shields in Rebal.+ and Reimagined: a Paladin can hold a second one instead of a weapon. |
+| 158 | On the Equip and Attributes screens, the first icon shows the kind of weapon someone holds, like a knife, a fan or a bow, instead of always a sword. The shield icon does the same while a second weapon is there. The 11 icons are all new. |
+| 158 | When the difficulty changes, everything someone can’t use any more goes in the bag. |
+| 158 | The settings of a new game have the new Difficulty choices, and the character shows two swords for Rebal.+ and Reimagined. |
+| 158 | The first page of those settings, Battle Speed, says what your choice does as soon as it opens, not only after a change. |
+| 158 | Modifiers has an Alchemy page. Ingredients is how many items a twinkly spot gives: 1x, 2x, 4x or 8x. The bag still holds up to 99 of each. |
+| 158 | All Recipes on the same page lets the Krak Pot use every recipe, even ones you don’t know. With Off you only have your own again, and the ones you made. |
+| 158 | Spells only count while their vocation is one someone has now, in all four difficulties. In Rebal.+ and Reimagined so do a Mage’s critical spells, a Minstrel’s Spry in a Crisis, a Sage’s 25% lower MP costs and a Thief’s Dually Deadly. They’re back when you equip the vocation again. Natural stats, moves and everything from weapon trees stay. |
+| 158 | In Rebal., Rebal.+ and Reimagined, the names of traits have the right numbers, like Natural Magical Mending +60 instead of +100. The Luminary’s trait at 32 points raises max. MP there, not max. HP. |
+| 158 | In Attributes, the Traits page has the same margins as Abilities, so names don’t touch the frame any more. Long names are shorter there, like Natural Mag. Might. |
+| 158 | In Attributes, the pages for abilities and traits have each vocation’s icon beside the name of its own tree, like the Warrior’s sword beside Courage. Weapons, Shield and Fisticuffs have none. |
 | 157 | Fixed freeze in 6-hero vs 7-enemy battles (PR #45), expanded shop text buffer to 8 KiB fixing IT/ES/DE shop buy/sell freezes (PR #46), and refined item sparkle depth behind pots, furniture & low walls (PR #47). |
 | 156 | New Game speed & difficulty pages with live previews (PR #41), Item Sparkles toggle + wall occlusion & wardrobe alignment (PR #44), second vocations kept at Patty’s (PR #40), and level-up L/R skill title bar fill (PR #43). |
 | 155 | Quest speech bubbles on NPCs & maps + Modifiers Markers page (PR #36), enemies choosing across all 6 heroes (PR #38), and allies on Tactics caring for characters 5 & 6 (PR #39). |
@@ -234,27 +252,134 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 ### Enemy balance
 
-**Difficulty adjusts to your party at the start of each battle.** In affected areas, enemies use their original stats against one to three party members. Four members get 15% of the Build 128 boost, five get 50%, and six get 100%. Scaling is automatic.
+These are the numbers of Rebal.+ and Reimagined. The [other two difficulties](#four-difficulties) don’t change enemies with the party size.
+
+**Difficulty adjusts to your party at the start of each battle.** In affected areas, enemies use their normal stats against one to three party members and get stronger from four on. Scaling is automatic.
 
 - The game counts the hero and permanent party members taking part in the fight, including fallen allies. Story guests are excluded. Four permanent members plus a guest still use the four-member tier.
 - A knockout or revival leaves the tier in place. Summoned enemies and transformed bosses use that same tier. Change your lineup and the next battle uses the new party size.
-- Scaling starts in the Stornway region and applies in dungeons and after reloading. The opening, Angel Falls, its surrounding region and the Hexagon keep their original values, even on return visits. Grottoes use their own maps wherever the entrance lies.
+- Scaling starts in the Stornway region and applies in dungeons and after reloading. The opening, Angel Falls, its surrounding region and the Hexagon keep their normal values, even on return visits. Only the Hexagoon has numbers of his own there. Grottoes use their own maps wherever the entrance lies.
 
-**Take a boss with 1,000 HP.** The full boost adds 1,500 HP. A party of four gets 15% of that extra 1,500, or 225 HP. That gives the boss **1,225 HP against four members**, **1,750 against five** and **2,500 against six**, before the usual HP variation.
+**Take a boss with 1,000 HP.** It has **2,000 HP against four members**, **2,600 against five** and **3,200 against six**, before the usual HP variation.
 
 | Party size | Enemy | HP | Attack | Defence | Spell base | Agility | Finite MP |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1–3 | All | ×1 | ×1 | ×1 | ×1 | ×1 | ×1 |
 | 4 | Regular | ×1.075 | ×1.06 | ×1.0375 | ×1.06 | ×1.045 | ×1.03 |
-| 4 | Boss | ×1.225 | ×1.15 | ×1.15 | ×1.075 | ×1.045 | ×1.03 |
+| 4 | Boss | ×2 | ×1 | ×1 | ×1 | ×1.045 | ×1.03 |
 | 5 | Regular | ×1.25 | ×1.2 | ×1.125 | ×1.2 | ×1.15 | ×1.1 |
-| 5 | Boss | ×1.75 | ×1.5 | ×1.5 | ×1.25 | ×1.15 | ×1.1 |
+| 5 | Boss | ×2.6 | ×1 | ×1.05 | ×1 | ×1.15 | ×1.1 |
 | 6 | Regular | ×1.5 | ×1.4 | ×1.25 | ×1.4 | ×1.3 | ×1.2 |
-| 6 | Boss | ×2.5 | ×2 | ×2 | ×1.5 | ×1.3 | ×1.2 |
+| 6 | Boss | ×3.2 | ×1 | ×1.1 | ×1 | ×1.3 | ×1.2 |
 
-Multipliers apply to the original values. Stats are rounded once and the game’s caps still apply. The spell column scales base damage for eligible spells. Final damage also depends on the target. Unlimited MP stays unlimited.
+The first five story bosses and Corvus have [their own numbers](#story-bosses-in-rebal-and-reimagined), and some [legacy bosses](#legacy-bosses-in-rebal-and-reimagined) have less HP.
+
+**In Reimagined, bosses have more Attack and Defence on top.** It’s 15% with one to four members, 20% with five and 25% with six. The first five story bosses don’t get this, their own numbers are higher instead. It doesn’t count in Angel Falls, its region and the Hexagon, or in multiplayer.
+
+18 of the strongest monsters in the grottoes have 1.2 times the HP of the table with four members, 1.3 times with five and 1.4 times with six.
+
+Multipliers apply to the values of the Balance Update Patch, which has a few enemies changed. Stats are rounded once and the game’s caps still apply. The spell column scales base damage for eligible spells. Final damage also depends on the target. Unlimited MP stays unlimited.
 
 **All eleven metal slime entries keep their original HP.** The new tiers leave loot rates and EXP multipliers unchanged. Metal slimes still give roughly **3× EXP** for the same party split, counting their higher base EXP and the individual battle multiplier.
+
+### Four difficulties
+
+They’re under Difficulty in Modifiers, and a new game asks for one. All four keep the quality-of-life features.
+
+| | Original | Rebal. | Rebal.+ | Reimag. |
+| --- | --- | --- | --- | --- |
+| What it is | The original game | The DQ9 Balance Update Patch (2.2) by Einlanzer0, with a few of its errors corrected | The patch with Water’s changes, balanced for six members and dual vocations | Rebal.+ with stronger bosses, six of them with other moves and a second half |
+| Party | Up to 6 | Up to 4 | Up to 6 | Up to 6 |
+| Dual vocations | Yes | No | Yes | Yes |
+| The ten new spells | No | No | Yes | Yes |
+| Skill points per vocation at level 99 | 200 | 200 | 450 | 450 |
+| EXP and drops | Original | Original | Water’s | Water’s |
+| Learned spells | Stay with their vocation | Stay with their vocation | Stay with their vocation | Stay with their vocation |
+| Critical spells, Spry in a Crisis and lower MP costs | Always count | Always count | Only with that vocation | Only with that vocation |
+| Passives | None | None | [Water’s](VOCATIONS-EN.md#passives) | Water’s |
+| Dual wielding | No | No | Yes | Yes |
+| Bosses with 4 or more | Original | The patch’s | [More HP](#enemy-balance) and [extra turns](#bosses-and-allies-in-rebal-and-reimagined) | More Attack and Defence too |
+
+With Rebal., members in places 5 and 6 go to Patty in Stornway and second vocations are hidden. Their levels, EXP and skill points stay and come back with another difficulty.
+
+Nobody has the spells of a vocation they’re not in. Equip it again and they’re back.
+
+#### Bosses and allies in Rebal.+ and Reimagined
+
+| Party size | Extra turns in 12 rounds |
+| ---: | --- |
+| 1–3 | 0 to 3 |
+| 4 | 0 to 4 |
+| 5 | 4 to 6 |
+| 6 | 6 to 9 |
+
+The extra turns are a chance, so these are averages. The first number is for a party without second vocations, the last one for a party where everyone has one. Bosses that already have three turns can get a fourth.
+
+- Most bosses don’t use Disruptive Wave when there’s nothing to remove, don’t put the whole party to sleep or stun it two rounds in a row, and mix their moves more below half of their HP.
+- Most of them hurt the whole party only once in a round, don’t use the same special move twice in a row, and don’t waste tension. When the party has raised a lot of stats they use Disruptive Wave more often.
+- Allies on tactics go for enemies they can knock out, and raise Attack and Defence to the second stage against bosses.
+
+#### Story bosses in Rebal.+ and Reimagined
+
+- Morag, the Ragin’ Contagion, the Master of Nu’un, Lleviathan, Garth Goyle, Gadrongo, Goresby-Purrvis, Barbarus, and King Godwyn and Corvus in their second battles have a lower base HP than in Rebal. The Hexagoon, the Wight Knight, and King Godwyn in his first battle have more. The party size still multiplies it, as in the table above. For Corvus in his second battle it’s ×2, ×2.3 and ×2.6.
+- The first five have numbers of their own for each party size:
+
+  | Boss | Base HP | Difficulty | HP with 1–3, 4, 5 and 6 | How hard they hit | Rounds of 12 with two turns |
+  | --- | ---: | --- | --- | --- | --- |
+  | Hexagoon | 230 | Rebal.+ | ×1 | 100% | 0 |
+  | | | Reimag. | ×1.15 | 108% | 0 |
+  | Wight Knight | 400 | Rebal.+ | ×1, ×2.8, ×3.45, ×4.1 | 92%, then 94% | 0, 7, 10, 12 |
+  | | | Reimag. | ×1.2, ×3.6, ×4.6, ×5.6 | 94% | 2, 8, 11, 12 |
+  | Morag | 440 | Rebal.+ | ×1, ×3, ×4.1, ×5.2 | 100%, then 116% | 0, 10, 11, 12 |
+  | | | Reimag. | ×1.1, ×3.4, ×4.8, ×6.1 | 100%, then 116% | 0, 10, 11, 12 |
+  | Ragin’ Contagion | 540 | Rebal.+ | ×1, ×3.6, ×4.75, ×5.9 | 100%, then 114% | 12 |
+  | | | Reimag. | ×1.2, ×5, ×6.5, ×7.8 | 112%, then 132% | 12 |
+  | Master of Nu’un | 560 | Rebal.+ | ×1, ×3.4, ×4.1, ×4.9 | 100%, then 132% | 6, then 9.5 |
+  | | | Reimag. | ×1.2, ×4.7, ×5.9, ×7.2 | 112%, then 136% | 7, then 9.5 |
+
+  “Then” is for four members and more, and the rounds are averages. The Hexagoon fights the Hero alone, so the party size doesn’t matter. Apart from him they have more Defence than in Rebal., and lowering it works twice as often. The Hexagoon has more Attack and the Master of Nu’un less. Morag’s evil eyes paralyse 15% of the time instead of 25%. So far all five have the same moves as in Rebal., also in Reimagined.
+- Only in Reimagined, Garth Goyle, the Dreadmaster, Goreham-Hogg, King Godwyn in his second battle, Barbarus and Corvus in his second battle have other moves, and a second half. At half of their HP or less they go on to another list of moves. Five of them psyche up first, and Corvus only gets to Magic Burst there. All of these moves are already in the game.
+
+#### Legacy bosses in Rebal.+ and Reimagined
+
+- Some have less HP between level 75 and 99 than in the table above. At level 99 with four it’s ×1.48 for Zoma, ×1.75 for Psaro, ×1.81 for Dragonlord and ×1.99 for Malroth. With five it’s ×1.9 for Dragonlord, ×2.47 for Nimzo and ×2.49 for Rhapthorne. With six it’s ×2 for Dragonlord, ×2.38 for Nimzo, ×2.66 for Rhapthorne and ×3.11 for Dhoulmagus.
+
+#### Dual wielding in Rebal.+ and Reimagined
+
+- The main hand holds a weapon the vocation has a skill tree for. The off hand can hold the same kind if it suits the vocation, or any other kind they have 100 points in. Someone with two vocations has the weapons of both. Spears, staves and bows can’t be dual wielded.
+
+  | Two of | Vocations |
+  | --- | --- |
+  | Swords | Minstrel |
+  | Knives | Thief |
+  | Axes, hammers | Gladiator |
+  | Wands | Priest, Sage |
+  | Fans | Minstrel, Luminary |
+  | Boomerangs | Ranger, Luminary |
+
+- The off hand hits with its own Attack for about half the damage, and never more than half of what the main hand does. With Dually Deadly, and Thief as the main or second vocation, it does full damage, but never more than the main hand.
+- Each weapon’s effects only count for its own hits. A Falcon blade in each hand makes four hits.
+- With two swords or knives, both hands cut in turns, with a cut for every hit.
+- Behind a boomerang or a whip, most off-hand weapons only hit the first enemy.
+- Only Paladins can hold two shields, with Paladin as the main or second vocation. Both count in full for Defence and Block Chance, and shield skills give twice as much Block Chance. Normal attacks only have Strength then, and hit once.
+- Blockenspiel uses a Paladin’s Defence instead of Attack. It does three quarters of a normal hit with one shield and a full one with two.
+
+#### Vocations
+
+| Vocation | Rebal. | Rebal.+ and Reimagined on top |
+| --- | --- | --- |
+| Warrior | Less Strength and Resilience | 35% chance to take a hit for an ally below a quarter of their HP |
+| Priest | More Magical Mending, learns Kazing | A healing spell on one ally also heals a second one for a third. Learns Zap, Zapple, Kazap and Emerald Gale |
+| Mage | More Magical Might, learns Magic Burst | 10% chance for 50% more spell damage, stronger Magic Burst. Learns Sizz, Sizzle and Inferno |
+| Martial Artist | Less Strength, more MP | Can counter after a dodge |
+| Thief | More Deftness and Charm, no spells | Ailments land more often, Persecutter uses Deftness, Squelch at level 4 and Evac at 12 |
+| Minstrel | Learns Acceleratle, Multiheal and Kacrack | More Strength, Buff at level 6 and Oomph at 40, and buffs for one ally reach a second one |
+| Gladiator | Less Strength and Resilience, more Agility | Deals and takes 10% more damage |
+| Armamentalist | Learns Bang, Boom and Kaboom, loses most ailment spells | Physical attacks add 20% of Magical Might. Learns Kasap at level 22 and Oomph at 34 |
+| Paladin | Less Resilience, more Magical Mending | The party takes 15% less damage from area spells and breath |
+| Sage | More Magical Might and Mending, Caster Sugar for the whole party, no Magic Burst | Half the risk of fizzle and confusion. Learns Meteor Shower and Meteor |
+| Luminary | A lot more Magical Might and a lot less Magical Mending, learns Multiheal, Omniheal and ailment spells, loses Heal and Midheal | More Strength, more attraction with Charm. Learns Multiheal at level 38 instead of 22, and Water’s Kaswooshle at 64 |
+| Ranger | Learns most spells earlier | 20% more damage to enemies with an ailment or a lowered stat |
 
 <details>
 <summary>Archive · v0.10.0-beta.4 and earlier · builds 57–69</summary>
@@ -465,6 +590,24 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 158 | La difficulté des Modificateurs a quatre choix : Origine, Équil. (Équilibré), Équil.+ (Équilibré+) et Reimag. (Reimagined). Les anciennes sauvegardes sont sur Équil.+, même si elles étaient sur Origine, ou sur Reimag. si elles étaient sur Difficile. On peut changer à tout moment. [Ce que fait chacun](#quatre-difficultés) |
+| 158 | Équil. est le DQ9 Balance Update Patch (2.2) d’Einlanzer0, sans quelques erreurs, comme Protection au niveau 50 pour les paladins. Il est fait pour quatre héros au plus avec une seule vocation. |
+| 158 | Équil.+ part aussi de ce patch, avec en plus les armes, les points de compétence, l’EXP, les butins, les talents passifs et les dix nouveaux sorts de Water, pour six héros avec deux vocations. Les statistiques naturelles, la plupart des coûts en PM, certaines aptitudes et le niveau de la plupart des sorts sont ceux du patch. Le troubadour et la sommité ont plus de force que dans celui-ci. Marque-magot s’apprend avec 42 points dans l’arbre du voleur, à la place de Détectrésor. |
+| 158 | Les boss d’Équil.+ ont de meilleures stats dès quatre héros (sauf l’attaque), des tours en plus et une IA améliorée. Les cinq premiers ont [leurs propres chiffres](#les-boss-de-lhistoire-dans-équil-et-reimagined) et peuvent frapper plus fort. Les alliés qui suivent une tactique ont aussi une meilleure IA. |
+| 158 | Reimag. est Équil.+ avec des boss plus forts. La plupart ont 15 à 25 % d’attaque et de défense en plus, même face à un, deux ou trois héros. Six boss de l’histoire ont d’autres techniques et une seconde moitié de combat : le garde Gouille, le Directueur, le général Mac Assin, le roi Govin, Barbarus et Corvus. Les cinq premiers n’ont pour l’instant que d’autres chiffres. |
+| 158 | Certains [talents passifs](VOCATIONS.md#passifs) changent : le guerrier encaisse des coups pour un allié en danger, le gladiateur inflige et subit 10 % de dégâts en plus, et les bonus du troubadour touchent un deuxième allié. |
+| 158 | Deux armes dans Équil.+ et Reimagined : la deuxième prend la place du bouclier et frappe aussi, pour environ la moitié des dégâts. Les voleurs apprennent Ambidextrie avec 100 points dans leur propre aptitude. La deuxième fait alors tous ses dégâts tant que voleur est l’une de leurs deux vocations. Une sauvegarde avec une deuxième arme équipée ne se charge pas dans les anciennes versions. Retire-la avant d’y revenir. |
+| 158 | Deux boucliers dans Équil.+ et Reimagined : un paladin peut en tenir un deuxième à la place de l’arme. |
+| 158 | Dans les écrans Équiper et Caractéristiques, la première icône montre le type d’arme tenue, comme un poignard, un éventail ou un arc, au lieu de toujours une épée. L’icône du bouclier fait de même tant qu’une deuxième arme est à cette place. Les 11 icônes sont toutes nouvelles. |
+| 158 | Quand la difficulté change, tout ce qu’un héros ne peut plus porter va dans le sac. |
+| 158 | Les réglages d’une nouvelle partie ont les nouveaux choix de difficulté, et le personnage montre deux épées pour Équil.+ et Reimagined. |
+| 158 | La première page de ces réglages, Vitesse des combats, explique le choix dès son ouverture, et plus seulement après un changement. |
+| 158 | Les Modificateurs ont une page Alchimie. Ingrédients règle combien d’objets donne un endroit lumineux : 1x, 2x, 4x ou 8x. Le sac contient toujours 99 exemplaires au plus. |
+| 158 | Ttes recettes, sur la même page, permet d’utiliser toutes les recettes dans l’Alchimarmite, même inconnues. Avec Non, on retrouve seulement les siennes et celles qu’on a faites. |
+| 158 | Les sorts ne comptent que si leur vocation est l’une de celles du moment, dans les quatre difficultés. Dans Équil.+ et Reimagined, c’est pareil pour les sorts critiques du mage, Vivacité du désespoir du troubadour, les 25 % de PM en moins du sage et Ambidextrie du voleur. Tout revient quand on reprend la vocation. Les statistiques naturelles, les techniques et tout ce que donnent les arbres d’armes restent. |
+| 158 | Dans Équil., Équil.+ et Reimagined, les noms des attributs ont les bons chiffres, comme Soins magiques naturels + 60 au lieu de + 100. L’attribut de la sommité à 32 points y augmente les PM max., pas les PV max. |
+| 158 | Dans Caractéristiques, la page Attributs a les mêmes marges que la page Aptitudes, et les noms ne touchent plus le cadre. Les plus longs y sont abrégés, comme Puiss. mag. naturelle. |
+| 158 | Dans Caractéristiques, les pages Aptitudes et Attributs ont l’icône de chaque vocation à côté du nom de son propre arbre, comme l’épée du Guerrier à côté de Courage. Les armes, Bouclier et Poings n’en ont pas. |
 | 157 | Correction du blocage à 6 contre 7 ennemis (PR #45), tampon textes boutiques élargi à 8 Kio corrigeant achats/ventes en IT/ES/DE (PR #46) et scintillements cachés derrière pots, meubles et murets (PR #47). |
 | 156 | Écrans de réglages en nouvelle partie avec aperçus animés (PR #41), option Scintillement + profondeur murs et armoires (PR #44), secondes vocations gardées chez Tulipe (PR #40) et barre L/R remplie après niveau (PR #43). |
 | 155 | Bulles de quêtes PNJ/cartes + page Marqueurs dans Modificateurs (PR #36), cibles ennemies sur les 6 héros (PR #38) et Tactiques alliées pour les personnages 5 et 6 (PR #39). |
@@ -516,27 +659,134 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 ### Équilibrage des ennemis
 
-**La difficulté s’adapte à ton groupe au début de chaque combat.** Dans les zones concernées, les ennemis gardent leurs statistiques d’origine face à un groupe d’un à trois personnages. Les ennemis reçoivent 15 % du renforcement de la v128 à quatre, 50 % à cinq et 100 % à six. Aucune option à activer.
+Ce sont les chiffres d’Équil.+ et de Reimagined. Dans les [deux autres difficultés](#quatre-difficultés), les ennemis ne changent pas avec l’effectif.
+
+**La difficulté s’adapte à ton groupe au début de chaque combat.** Dans les zones concernées, les ennemis gardent leurs statistiques normales face à un groupe d’un à trois personnages et deviennent plus forts dès quatre. Aucune option à activer.
 
 - Le jeu compte le héros et les équipiers permanents qui participent au combat, même K.O. Les invités du scénario sont exclus. Un groupe de quatre accompagné d’un invité reste donc au palier de quatre.
 - Si un personnage tombe ou revient à la vie, le palier reste le même. Les ennemis invoqués et les transformations gardent aussi ce palier. Une modification du groupe prend effet au combat suivant.
-- Le renforcement commence dans la région d’Ablithia et reste actif dans les donjons et après rechargement. L’introduction, Chérubelle, sa région et l’Hexatère conservent leurs valeurs d’origine, même au retour. Chaque antre utilise sa propre carte, quel que soit l’emplacement de son entrée.
+- Le renforcement commence dans la région d’Ablithia et reste actif dans les donjons et après rechargement. L’introduction, Chérubelle, sa région et l’Hexatère conservent leurs valeurs normales, même au retour. Seul l’hexacorne y a ses propres chiffres. Chaque antre utilise sa propre carte, quel que soit l’emplacement de son entrée.
 
-**Exemple pour un boss de 1 000 PV.** À six, le bonus complet ajoute 1 500 PV. À quatre, 15 % de ces 1 500 PV donnent 225 PV supplémentaires. Le boss passe donc à **1 225 PV à quatre**, **1 750 à cinq** et **2 500 à six**, avant la variation habituelle des PV.
+**Exemple pour un boss de 1 000 PV.** Il a **2 000 PV à quatre**, **2 600 à cinq** et **3 200 à six**, avant la variation habituelle des PV.
 
 | Effectif | Ennemi | PV | Attaque | Défense | Base des sorts | Agilité | PM limités |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 à 3 | Tous | ×1 | ×1 | ×1 | ×1 | ×1 | ×1 |
 | 4 | Ordinaire | ×1,075 | ×1,06 | ×1,0375 | ×1,06 | ×1,045 | ×1,03 |
-| 4 | Boss | ×1,225 | ×1,15 | ×1,15 | ×1,075 | ×1,045 | ×1,03 |
+| 4 | Boss | ×2 | ×1 | ×1 | ×1 | ×1,045 | ×1,03 |
 | 5 | Ordinaire | ×1,25 | ×1,2 | ×1,125 | ×1,2 | ×1,15 | ×1,1 |
-| 5 | Boss | ×1,75 | ×1,5 | ×1,5 | ×1,25 | ×1,15 | ×1,1 |
+| 5 | Boss | ×2,6 | ×1 | ×1,05 | ×1 | ×1,15 | ×1,1 |
 | 6 | Ordinaire | ×1,5 | ×1,4 | ×1,25 | ×1,4 | ×1,3 | ×1,2 |
-| 6 | Boss | ×2,5 | ×2 | ×2 | ×1,5 | ×1,3 | ×1,2 |
+| 6 | Boss | ×3,2 | ×1 | ×1,1 | ×1 | ×1,3 | ×1,2 |
 
-Le tableau donne les multiplicateurs appliqués aux valeurs d’origine. Le jeu arrondit les caractéristiques une fois et respecte les plafonds du moteur. La colonne « Base des sorts » indique le multiplicateur des dégâts de base pour les sorts qui bénéficient du bonus. Les dégâts finaux dépendent aussi de la cible. Les PM illimités restent illimités.
+Les cinq premiers boss de l’histoire et Corvus ont [leurs propres chiffres](#les-boss-de-lhistoire-dans-équil-et-reimagined), et certains [boss des cartes aux trésors](#les-boss-des-cartes-aux-trésors-dans-équil-et-reimagined) ont moins de PV.
+
+**Dans Reimagined, les boss ont en plus davantage d’attaque et de défense.** C’est 15 % d’un à quatre héros, 20 % à cinq et 25 % à six. Les cinq premiers boss de l’histoire n’ont pas ce bonus, leurs propres chiffres sont plus élevés à la place. Il ne compte pas à Chérubelle, dans sa région et dans l’Hexatère, ni en multijoueur.
+
+18 des monstres les plus forts des antres ont 1,2 fois les PV du tableau à quatre héros, 1,3 fois à cinq et 1,4 fois à six.
+
+Le tableau donne les multiplicateurs appliqués aux valeurs du Balance Update Patch, qui change quelques ennemis. Le jeu arrondit les caractéristiques une fois et respecte les plafonds du moteur. La colonne « Base des sorts » indique le multiplicateur des dégâts de base pour les sorts qui bénéficient du bonus. Les dégâts finaux dépendent aussi de la cible. Les PM illimités restent illimités.
 
 **Les onze fiches de gluants métalliques gardent leurs PV d’origine.** Ces paliers ne modifient ni les taux de butin ni les multiplicateurs d’EXP. À partage identique, le bonus de base des gluants métalliques et le multiplicateur individuel de combat donnent toujours environ **×3 d’EXP**.
+
+### Quatre difficultés
+
+Elles sont sous Difficulté dans Modificateurs, et une nouvelle partie en demande une. Les quatre gardent tout ce qui rend le jeu plus confortable.
+
+| | Origine | Équil. | Équil.+ | Reimag. |
+| --- | --- | --- | --- | --- |
+| Ce que c’est | Le jeu d’origine | Le DQ9 Balance Update Patch (2.2) d’Einlanzer0, sans quelques erreurs | Ce patch avec les changements de Water, équilibré pour six héros et deux vocations | Équil.+ avec des boss plus forts, dont six avec d’autres techniques et une seconde moitié de combat |
+| Groupe | Jusqu’à 6 | Jusqu’à 4 | Jusqu’à 6 | Jusqu’à 6 |
+| Deux vocations | Oui | Non | Oui | Oui |
+| Les dix nouveaux sorts | Non | Non | Oui | Oui |
+| Points de compétence par vocation au niveau 99 | 200 | 200 | 450 | 450 |
+| EXP et butins | D’origine | D’origine | Ceux de Water | Ceux de Water |
+| Sorts appris | Liés à leur vocation | Liés à leur vocation | Liés à leur vocation | Liés à leur vocation |
+| Sorts critiques, Vivacité du désespoir et PM réduits | Comptent toujours | Comptent toujours | Seulement avec cette vocation | Seulement avec cette vocation |
+| Talents passifs | Aucun | Aucun | [Ceux de Water](VOCATIONS.md#passifs) | Ceux de Water |
+| Deux armes | Non | Non | Oui | Oui |
+| Boss à 4 ou plus | D’origine | Ceux du patch | [Plus de PV](#équilibrage-des-ennemis) et [des tours de plus](#boss-et-alliés-dans-équil-et-reimagined) | Aussi plus d’attaque et de défense |
+
+Avec Équil., les héros 5 et 6 vont chez Tulipe à Ablithia et les vocations secondaires sont masquées. Leurs niveaux, leur expérience et leurs points restent et reviennent avec une autre difficulté.
+
+Personne n’a les sorts d’une vocation qui n’est pas la sienne. Ils reviennent quand on la reprend.
+
+#### Boss et alliés dans Équil.+ et Reimagined
+
+| Effectif | Tours de plus en 12 tours |
+| ---: | --- |
+| 1 à 3 | 0 à 3 |
+| 4 | 0 à 4 |
+| 5 | 4 à 6 |
+| 6 | 6 à 9 |
+
+Ces tours sont une probabilité, donc une moyenne. Le premier chiffre vaut pour un groupe sans vocation secondaire, le dernier pour un groupe où tout le monde en a une. Les boss qui jouent déjà trois fois peuvent jouer une quatrième fois.
+
+- La plupart des boss n’utilisent pas Perturbonde quand il n’y a rien à enlever, n’endorment ou n’étourdissent pas tout le groupe deux tours de suite, et varient plus leurs techniques sous la moitié de leurs PV.
+- La plupart ne blessent tout le groupe qu’une fois par tour, n’utilisent pas deux fois de suite la même technique spéciale et ne gaspillent pas leur tension. Quand le groupe a beaucoup augmenté ses statistiques, ils utilisent plus souvent Perturbonde.
+- Les alliés qui suivent une tactique visent les ennemis qu’ils peuvent achever, et montent l’attaque et la défense jusqu’au deuxième niveau contre les boss.
+
+#### Les boss de l’histoire dans Équil.+ et Reimagined
+
+- Sylvane, l’Épidémon, Blaisephème, Moby Pick, le garde Gouille, Gadrongo, le général Mac Léo, Barbarus, ainsi que le roi Govin et Corvus à leur second combat ont moins de PV de base qu’avec Équil. L’hexacorne, le chevalier Karbon et le roi Govin à son premier combat en ont plus. L’effectif les multiplie toujours, comme dans le tableau plus haut. Pour Corvus à son second combat, c’est ×2, ×2,3 et ×2,6.
+- Les cinq premiers ont leurs propres chiffres pour chaque effectif :
+
+  | Boss | PV de base | Difficulté | PV à 1–3, 4, 5 et 6 | Force des coups | Tours sur 12 avec deux actions |
+  | --- | ---: | --- | --- | --- | --- |
+  | Hexacorne | 230 | Équil.+ | ×1 | 100 % | 0 |
+  | | | Reimag. | ×1,15 | 108 % | 0 |
+  | Chevalier Karbon | 400 | Équil.+ | ×1 ; ×2,8 ; ×3,45 ; ×4,1 | 92 %, puis 94 % | 0, 7, 10, 12 |
+  | | | Reimag. | ×1,2 ; ×3,6 ; ×4,6 ; ×5,6 | 94 % | 2, 8, 11, 12 |
+  | Sylvane | 440 | Équil.+ | ×1 ; ×3 ; ×4,1 ; ×5,2 | 100 %, puis 116 % | 0, 10, 11, 12 |
+  | | | Reimag. | ×1,1 ; ×3,4 ; ×4,8 ; ×6,1 | 100 %, puis 116 % | 0, 10, 11, 12 |
+  | Épidémon | 540 | Équil.+ | ×1 ; ×3,6 ; ×4,75 ; ×5,9 | 100 %, puis 114 % | 12 |
+  | | | Reimag. | ×1,2 ; ×5 ; ×6,5 ; ×7,8 | 112 %, puis 132 % | 12 |
+  | Blaisephème | 560 | Équil.+ | ×1 ; ×3,4 ; ×4,1 ; ×4,9 | 100 %, puis 132 % | 6, puis 9,5 |
+  | | | Reimag. | ×1,2 ; ×4,7 ; ×5,9 ; ×7,2 | 112 %, puis 136 % | 7, puis 9,5 |
+
+  « Puis » vaut dès quatre héros, et les tours sont des moyennes. L’hexacorne affronte le héros seul, donc l’effectif ne compte pas. À part lui, ils ont plus de défense qu’avec Équil., et la réduire réussit deux fois plus souvent. L’hexacorne a plus d’attaque et Blaisephème moins. Le regard maléfique de Sylvane paralyse dans 15 % des cas au lieu de 25 %. Pour l’instant, les cinq ont les mêmes techniques qu’avec Équil., aussi dans Reimagined.
+- Seulement dans Reimagined, le garde Gouille, le Directueur, le général Mac Assin, le roi Govin à son second combat, Barbarus et Corvus à son second combat ont d’autres techniques et une seconde moitié de combat. À la moitié de leurs PV ou moins, ils passent à une autre liste de techniques. Cinq d’entre eux font d’abord grimper leur tension, et Corvus n’arrive à l’Explosion magique qu’à ce moment-là. Toutes ces techniques existent déjà dans le jeu.
+
+#### Les boss des cartes aux trésors dans Équil.+ et Reimagined
+
+- Entre les niveaux 75 et 99, certains ont moins de PV que dans le tableau plus haut. Au niveau 99, à quatre, c’est ×1,48 pour Zoma, ×1,75 pour Psaro, ×1,81 pour Lordragon et ×1,99 pour Malroth. À cinq, c’est ×1,9 pour Lordragon, ×2,47 pour Nimzo et ×2,49 pour Rhapthorne. À six, c’est ×2 pour Lordragon, ×2,38 pour Nimzo, ×2,66 pour Rhapthorne et ×3,11 pour Dhoulmagus.
+
+#### Deux armes dans Équil.+ et Reimagined
+
+- La main principale tient une arme dont la vocation a l’arbre. L’autre peut tenir le même type si cela convient à la vocation, ou tout autre type avec 100 points. Un héros avec deux vocations a les armes des deux. Les lances, les bâtons et les arcs ne vont pas par deux.
+
+  | Deux | Vocations |
+  | --- | --- |
+  | Épées | Troubadour |
+  | Poignards | Voleur |
+  | Haches, marteaux | Gladiateur |
+  | Baguettes | Prêtre, sage |
+  | Éventails | Troubadour, sommité |
+  | Boomerangs | Ranger, sommité |
+
+- L’autre main frappe avec sa propre attaque pour environ la moitié des dégâts, et jamais plus de la moitié de ceux de la main principale. Avec Ambidextrie, et voleur comme vocation principale ou secondaire, elle fait tous ses dégâts, mais jamais plus que la main principale.
+- Les effets d’une arme ne comptent que pour ses propres coups. Une lame du Faucon dans chaque main frappe quatre fois.
+- Avec deux épées ou deux poignards, les deux mains frappent tour à tour, avec un coup visible pour chaque dégât.
+- Derrière un boomerang ou un fouet, la plupart des deuxièmes armes ne touchent que le premier ennemi.
+- Seuls les paladins peuvent tenir deux boucliers, que ce soit leur vocation principale ou secondaire. Les deux comptent entièrement pour la défense et le taux de parade, et les aptitudes de bouclier donnent deux fois plus de taux de parade. Les attaques normales n’ont alors que la force et ne touchent qu’une fois.
+- Contre-offensive utilise la défense du paladin au lieu de l’attaque. Elle fait les trois quarts d’un coup normal avec un bouclier et un coup entier avec deux.
+
+#### Vocations
+
+| Vocation | Équil. | Équil.+ et Reimagined en plus |
+| --- | --- | --- |
+| Guerrier | Moins de force et de vitalité | 35 % de chances d’encaisser un coup pour un allié sous le quart de ses PV |
+| Prêtre | Plus de soins magiques, apprend Résurrection | Un soin sur un allié en soigne aussi un deuxième, d’un tiers. Apprend Éclair, Superéclair, Mégaéclair et Vent émeraude |
+| Mage | Plus de puissance magique, apprend Explosion magique | 10 % de chances d’un sort à 50 % de dégâts en plus, Explosion magique plus forte. Apprend Crame, Supercrame et Fournaise |
+| Artiste martial | Moins de force, plus de PM | Peut riposter après une esquive |
+| Voleur | Plus d’adresse et de charme, aucun sort | Ses altérations réussissent plus souvent, Persécutter utilise l’adresse, Antipoison au niveau 4 et Évac’ au 12 |
+| Troubadour | Apprend Superaccéléro, Multisoin et Mégaglace | Plus de force, Protection au niveau 6 et Décuplo au 40, et ses bonus pour un allié en touchent un deuxième |
+| Gladiateur | Moins de force et de vitalité, plus d’agilité | Inflige et subit 10 % de dégâts en plus |
+| Armagicien | Apprend Bang, Superbang et Mégabang, perd la plupart des sorts d’altération | Ses attaques physiques ajoutent 20 % de la puissance magique. Apprend Mégaltération au niveau 22 et Décuplo au 34 |
+| Paladin | Moins de vitalité, plus de soins magiques | Le groupe subit 15 % de dégâts en moins des sorts et souffles de zone |
+| Sage | Plus de puissance magique et de soins magiques, Médecine douce pour tout le groupe, plus d’Explosion magique | Risque d’Antimagie et de Confusion divisé par deux. Apprend Pluie de météorites et Météore |
+| Sommité | Beaucoup plus de puissance magique et beaucoup moins de soins magiques, apprend Multisoin, Omnisoin et des sorts d’altération, perd Premiers secours et Soins partiels | Plus de force, plus de séduction avec le charme. Apprend Multisoin au niveau 38 au lieu de 22, et Ultratornade au 64 |
+| Ranger | Apprend la plupart de ses sorts plus tôt | 20 % de dégâts en plus aux ennemis avec une altération ou une statistique réduite |
 
 <details>
 <summary>Archives · v0.10.0-beta.4 et versions antérieures · versions 57 à 69</summary>

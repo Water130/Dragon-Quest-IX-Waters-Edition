@@ -4,7 +4,9 @@
 
 # The twelve vocations · Water’s Edition
 
-**v0.11.25 · Build 157**
+**Build 158**
+
+These are the numbers of Rebal.+ and Reimagined. [Original and Rebal.](CHANGELOG.md#four-difficulties) have their own stats, spells and passives.
 
 A character with two vocations counts as **one party member**. Only permanent members taking part in battle determine the [difficulty tier](CHANGELOG.md#enemy-balance). Story guests are excluded.
 
@@ -22,7 +24,7 @@ Use **Jack’s Knack** and select a character, then **Change vocation**. Jack of
 - **Secondary vocation** lets you assign one or select it again to remove it.
 - **Reset a vocation** refunds a single tree for free. Choose it with **← / →**. A shared tree resets for all of that character’s vocations. Unequip any gear that depends on its mastery first. The reserve cannot exceed 2,600 points. Spells and scroll abilities stay learned.
 
-**What happens to HP and MP when you swap?** Jack’s Knack keeps the fraction remaining in each pool. In one test, a Warrior with 87/96 HP and 22/45 MP became a Paladin with 52/57 HP and 13/26 MP. Switching back restored 87 HP and 22 MP, even after saving and reloading. Damage taken and MP spent still count.
+**What happens to HP and MP when you swap?** Jack’s Knack keeps the fraction remaining in each pool, so a Warrior with half of their HP becomes a Paladin with half of theirs. Switching back gives the same numbers again, even after saving and reloading. Damage taken and MP spent still count.
 
 ### Six pairs that cover all twelve vocations
 
@@ -34,8 +36,8 @@ Each pair can finish every tree with the **900 points** earned by two level 99 v
 | Thief / Ranger | Open fights as a fast Thief to secure loot. Switch to Ranger for higher Strength and the highest Deftness of all twelve vocations. | 700 |
 | Martial Artist / Gladiator | The Martial Artist acts fast and can counter after a dodge. The Gladiator leads in Strength and breaks through tough single targets. | 800 |
 | Mage / Armamentalist | The Mage still leads in Magical Might. The Armamentalist turns spell power into physical damage and exploits elemental weaknesses. | 900 |
-| Priest / Sage | The Priest is still the strongest healer. Equal Magical Might and Magical Mending let the Sage alternate between damage and healing. | 800 |
-| Minstrel / Luminary | The Minstrel keeps party buffs going. The Luminary’s Charm strengthens performance skills and can cost enemies a turn. | 700 |
+| Priest / Sage | The Priest is still the strongest healer. High Magical Might and Magical Mending let the Sage alternate between damage and healing. | 800 |
+| Minstrel / Luminary | The Minstrel’s buffs reach two allies at once. The Luminary’s Charm strengthens performance skills and can cost enemies a turn. | 700 |
 
 ## Passives
 
@@ -43,20 +45,24 @@ Both passives apply. When a coup de grâce becomes available, choose either voca
 
 | Vocation | Battle effect |
 | --- | --- |
-| Warrior | +20% targeting weight. Takes 10% less physical damage. |
-| Paladin | While a Paladin lives, the party takes 8% less damage from area spells and breath attacks. Multiple Paladins do not stack this protection. |
-| Thief | −15% targeting weight. Half-Inch success chance ×1.25 for each item, capped at 100%. |
-| Ranger | Bows and boomerangs bypass natural evasion. Blocks and immunities still apply. Only bows get the Ranger’s damage bonus. |
+| Warrior | +20% targeting weight. When an enemy’s physical attack goes for one ally below a quarter of their HP, a Warrior with more HP takes it instead 35% of the time. |
+| Paladin | While a Paladin lives, the party takes 15% less damage from area spells and breath attacks. Multiple Paladins do not stack this protection. |
+| Thief | −15% targeting weight. Half-Inch success chance ×1.25 for each item, capped at 100%. Ailments and lowered stats land 1.15 times as often. Persecutter also uses Deftness and Agility. |
+| Ranger | Bows and boomerangs bypass natural evasion. Blocks and immunities still apply. Only bows get the Ranger’s damage bonus. 20% more damage to enemies with an ailment or a lowered stat. |
 | Martial Artist | +5 percentage points to evasion. Dodging a single-target melee attack triggers a half-power counter up to once per round. |
-| Gladiator | Single-target physical strikes ignore 10% of Defence. Metal enemies keep their special rules. |
-| Mage | Each offensive spell has a 15% chance to deal 50% extra damage on the same hit. One roll per cast, disabled during Twocus Pocus. |
+| Gladiator | Deals and takes 10% more damage. Metal enemies keep their special rules. |
+| Mage | Each offensive spell has a 10% chance to deal 50% extra damage on the same hit. One roll per cast, disabled during Twocus Pocus. |
 | Armamentalist | Physical attacks add 20% of Magical Might, divided across the intended hits. A miss forfeits that hit’s share. |
-| Priest | Single-target healing spells also heal the other living ally with the lowest HP percentage for half the amount. Fullheal uses half the HP actually restored. |
+| Priest | Single-target healing spells also heal the other living ally with the lowest HP percentage for a third of the amount. Fullheal uses a third of the HP actually restored. |
 | Sage | Halves the risk of spell sealing and confusion. |
-| Minstrel | Temporary stat buffs on allies last an extra turn. Recasting refreshes the duration. |
+| Minstrel | Stat buffs for one ally, or for themselves, also go to the ally with the lowest level of the same buff. |
 | Luminary | Attraction starts at 10%. Above 100 Charm, it rises smoothly by 3 percentage points per 100 Charm to 25% at 600. Each extra point bypasses 0.1% of resistance. Immunities still apply. |
 
 Targeting weight applies when an enemy picks one target at random. A Warrior/Thief has a weight of 105 against a baseline of 100. Taunts and area attacks keep their usual rules.
+
+### Two weapons or shields
+
+A second weapon can go in the shield’s place and hits for about half the damage. Paladins can hold two shields. [Who can hold what](CHANGELOG.md#dual-wielding-in-rebal-and-reimagined)
 
 ### Stealing and drops
 
@@ -107,7 +113,7 @@ Each affinity adds **5% damage** to attacks and techniques with the matching wea
 
 ## Skills
 
-Each of the twelve weapon families is taught by three vocations. Each vocation adds Shield or Fisticuffs and a unique tree to its three weapons. Original MP costs apply again. Half-Inch and Jack’s Knack remain free. Autograph still costs gold. Psyche Up and Egg On remain at 0 MP.
+Each of the twelve weapon families is taught by three vocations. Each vocation adds Shield or Fisticuffs and a unique tree to its three weapons. MP costs are the ones of the Balance Update Patch, apart from Oomph (10), Victimiser (6), Hustle Dance (8) and Caster Sugar (24). Half-Inch and Jack’s Knack remain free. Autograph still costs gold. Psyche Up and Egg On remain at 0 MP.
 
 | Vocation | Fourth tree | Unique tree | First active skill | SP | MP |
 | --- | --- | --- | --- | --- | --- |
@@ -117,7 +123,7 @@ Each of the twelve weapon families is taught by three vocations. Each vocation a
 | Ranger | Fisticuffs | Ruggedness | Soothe Sayer | 4 | 2 |
 | Martial Artist | Fisticuffs | Focus | War Cry | 4 | 0 |
 | Gladiator | Fisticuffs | Guts | Clap Trap | 10 | 1 |
-| Mage | Shield | Spellcraft | Wizard Ward | 8 | 5 |
+| Mage | Shield | Spellcraft | Wizard Ward | 8 | 4 |
 | Armamentalist | Shield | Force | Fire Fource | 4 | 4 |
 | Priest | Shield | Faith | Divination | 8 | 0 |
 | Sage | Shield | Enlightenment | Jack’s Knack | 10 | 0 |
@@ -147,17 +153,17 @@ The value below feeds the damage curve. Tension, resistances and random variatio
 
 | Ability | Stat input | MP |
 | --- | --- | --- |
-| Shining Shot | Deftness | 14 |
+| Shining Shot | Deftness | 16 |
 | Starburst Throw | Deftness + ½ Magical Might | 6 |
-| Hand of God | Strength + ½ Agility | 14 |
-| Hot Lick | Charm ×1.1 | 0 |
+| Hand of God | Strength + ½ Agility | 8 |
+| Hot Lick | Charm ×1.1 | 2 |
 | Disco Stew | Charm ×1.1 | 15 |
 
 Hot Lick reaches its maximum base damage of 250 at 655 Charm. Disco Stew reaches 700 at 682 Charm. Magical Might no longer affects either calculation.
 
 ## Spells
 
-Learned spells carry over when you change vocation. Each vocation teaches spells at its own level. The primary and secondary slots use the same level requirements. On older saves, equip the teaching vocation as your secondary to catch up on spells you missed.
+Everyone has the spells of their two vocations, up to their level in each. Equip another one again and its spells are back. Each vocation teaches spells at its own level. The primary and secondary slots use the same level requirements. On older saves, spells you missed come by themselves while the teaching vocation is one of the two. Accelerate and Decelerate aren’t taught any more, so nobody has them in Rebal.+ and Reimagined.
 
 ### Ten additional spells
 
@@ -174,40 +180,40 @@ Learned spells carry over when you change vocation. Each vocation teaches spells
 | Meteor | Sage 72 | All enemies | 44 | Magical Might + ½ Magical Mending |
 | Kaswooshle | Luminary 64 | All enemies | 38 | Magical Might + ½ Magical Mending |
 
-The two English spells named **Kaswooshle** have different costs. Minstrel learns the 36 MP version at 54 and Luminary at 58. Only Luminary learns the new 38 MP version at 64. Ranger no longer teaches the Woosh line.
+The two English spells named **Kaswooshle** have different costs. Luminary learns the 32 MP version at 55 and the new 38 MP version at 64. Minstrel and Ranger teach neither.
 
 ### Every level-up spell by vocation
 
-Each entry gives the **level**, spell and base MP cost in parentheses. “All” means all remaining MP. Every vocation can use spells learned elsewhere.
+Each entry gives the **level**, spell and base MP cost in parentheses. “All” means all remaining MP. Everyone has the lists of their two vocations.
 
 | Vocation | Level and spell (MP) |
 | --- | --- |
 | Warrior | No level-up spells |
-| Paladin | **2** Buff (3) · **7** Heal (2) · **10** Spell Checker (3) · **20** Midheal (4) · **26** Kabuff (6) · **28** Magic Barrier (6) · **33** Kamikazee (1) · **46** Kerplunk (All) |
-| Thief | **4** Squelch (2) · **9** Heal (2) · **12** Evac (3) · **16** Accelerate (2) |
-| Ranger | **3** Safe Passage (2) · **4** Squelch (2) · **7** Evac (3) · **10** Heal (2) · **12** Insulate (4) · **16** Tingle (2) · **18** Cock-a-doodle-doo (2) · **22** Midheal (4) · **24** Zing (8) · **26** Insulatle (8) · **34** Moreheal (8) |
+| Paladin | **2** Heal (3) · **2** Buff (3) · **7** Spell Checker (3) · **10** Midheal (6) · **20** Kabuff (8) · **26** Magic Barrier (8) · **28** Kamikazee (1) · **33** Kerplunk (All) |
+| Thief | **4** Squelch (2) · **12** Evac (3) |
+| Ranger | **2** Safe Passage (2) · **3** Squelch (2) · **4** Evac (3) · **7** Heal (3) · **10** Insulate (3) · **12** Tingle (2) · **18** Cock-a-doodle-doo (2) · **22** Midheal (6) · **24** Zing (8) · **26** Insulatle (8) · **34** Moreheal (12) |
 | Martial Artist | No level-up spells |
 | Gladiator | No level-up spells |
-| Mage | **1** Frizz (2) · **4** Acceleratle (4) · **6** Crack (3) · **7** Sap (4) · **8** Evac (3) · **10** Sizz (6) · **11** Bang (5) · **13** Safe Passage (2) · **16** Crackle (8) · **19** Fuddle (5) · **21** Bounce (4) · **25** Kasap (8) · **28** Boom (10) · **30** Frizzle (6) · **33** Oomph (8) · **34** Sizzle (16) · **40** Kacrack (20) · **42** Blunt (8) · **47** Kaboom (24) · **53** Kafrizz (18) · **64** Kafrizzle (34) · **66** Inferno (38) · **68** Kacrackle (36) |
-| Armamentalist | **2** Dazzle (5) · **5** Sap (4) · **8** Snooze (3) · **10** Decelerate (3) · **12** Acceleratle (4) · **14** Fizzle (3) · **16** Kasap (8) · **20** Fuddle (5) · **24** Deceleratle (5) · **28** Kasnooze (8) · **31** Kafuddle (10) · **39** Oomph (8) |
-| Priest | **1** Heal (2) · **3** Squelch (2) · **6** Snooze (3) · **8** Buff (3) · **8** Zap (5) · **11** Cock-a-doodle-doo (2) · **14** Insulate (4) · **16** Midheal (4) · **18** Zing (8) · **20** Whack (5) · **22** Tingle (2) · **30** Zapple (14) · **31** Moreheal (8) · **34** Thwack (10) · **38** Multiheal (16) · **43** Insulatle (8) · **47** Fullheal (24) · **55** Kathwack (20) · **55** Kazap (32) · **65** Omniheal (128) · **68** Emerald Gale (40) |
-| Sage | **2** Heal (2) · **2** Zam (3) · **5** Squelch (2) · **5** Evac (3) · **8** Bang (5) · **13** Divine Intervention (4) · **15** Zammle (7) · **16** Midheal (4) · **20** Zing (8) · **24** Multiheal (16) · **27** Boom (10) · **30** Kabuff (6) · **33** Moreheal (8) · **38** Magic Barrier (6) · **43** Kazam (20) · **45** Kazing (15) · **46** Meteor Shower (26) · **48** Kaboom (24) · **66** Kaboomle (38) · **70** Kazammle (34) · **72** Meteor (44) · **78** Magic Burst (All) |
-| Minstrel | **3** Heal (2) · **8** Crack (3) · **10** Evac (3) · **12** Woosh (3) · **16** Crackle (8) · **21** Midheal (4) · **24** Zing (8) · **30** Swoosh (8) · **36** Kaswoosh (22) · **54** Kaswooshle (36) |
-| Luminary | **4** Heal (2) · **11** Woosh (3) · **18** Bounce (4) · **23** Midheal (4) · **36** Swoosh (8) · **45** Kaswoosh (22) · **58** Kaswooshle (36) · **64** Kaswooshle (38) |
+| Mage | **1** Frizz (2) · **3** Deceleratle (5) · **5** Crack (3) · **6** Sap (3) · **8** Evac (3) · **9** Bang (5) · **10** Sizz (6) · **13** Crackle (8) · **16** Fuddle (4) · **20** Bounce (6) · **22** Frizzle (6) · **24** Kasap (8) · **26** Boom (10) · **32** Oomph (10) · **34** Sizzle (16) · **37** Kacrack (18) · **40** Kafrizz (16) · **42** Blunt (12) · **47** Kaboom (22) · **60** Kafrizzle (30) · **62** Kacrackle (35) · **66** Inferno (38) · **70** Magic Burst (All) |
+| Armamentalist | **5** Snooze (3) · **12** Sap (3) · **13** Bang (5) · **15** Fizzle (3) · **22** Kasap (8) · **28** Kasnooze (8) · **29** Boom (10) · **34** Oomph (10) · **50** Kaboom (22) |
+| Priest | **1** Heal (3) · **3** Squelch (2) · **6** Snooze (3) · **8** Buff (3) · **8** Zap (5) · **9** Cock-a-doodle-doo (2) · **10** Insulate (3) · **14** Midheal (6) · **16** Zing (8) · **18** Whack (5) · **22** Tingle (2) · **27** Moreheal (12) · **30** Zapple (14) · **33** Thwack (10) · **36** Multiheal (18) · **41** Insulatle (8) · **45** Fullheal (24) · **48** Kazing (15) · **53** Kathwack (20) · **55** Kazap (32) · **65** Omniheal (72) · **68** Emerald Gale (40) |
+| Sage | **1** Heal (3) · **2** Zam (3) · **3** Squelch (2) · **4** Safe Passage (2) · **6** Evac (3) · **8** Zammle (8) · **8** Bang (5) · **13** Divine Intervention (4) · **16** Midheal (6) · **20** Zing (8) · **24** Multiheal (18) · **27** Boom (10) · **30** Kabuff (8) · **33** Moreheal (12) · **38** Magic Barrier (8) · **42** Kazam (18) · **45** Kazing (15) · **46** Meteor Shower (26) · **48** Kaboom (22) · **60** Kazammle (32) · **64** Kaboomle (40) · **72** Meteor (44) |
+| Minstrel | **3** Heal (3) · **5** Woosh (2) · **6** Buff (3) · **7** Crack (3) · **10** Evac (3) · **12** Acceleratle (5) · **14** Swoosh (7) · **19** Crackle (8) · **21** Midheal (6) · **24** Zing (8) · **34** Kaswoosh (15) · **40** Multiheal (18) · **40** Oomph (10) · **45** Kacrack (18) |
+| Luminary | **1** Dazzle (5) · **2** Woosh (2) · **3** Fuddle (4) · **7** Swoosh (7) · **11** Bounce (6) · **34** Kaswoosh (15) · **38** Multiheal (18) · **38** Kafuddle (10) · **55** Kaswooshle (32) · **64** Kaswooshle (38) · **68** Omniheal (72) |
 
 ### Zam or Zap
 
-Sage teaches dark magic and Priest teaches lightning. All seven spells use Magical Might alone. These are base damage estimates **per enemy** for a level 99 Priest / 99 Sage with 345 Magical Might and 475 Magical Mending, before equipment, skill bonuses, resistance, tension and random variation.
+Sage teaches dark magic and Priest teaches lightning. All seven spells use Magical Might alone. These are base damage estimates **per enemy** for someone with 345 Magical Might, before resistance, tension and random variation.
 
 | Spell | Vocation and level | Target | MP | Damage |
 | --- | --- | --- | --- | --- |
 | Zam | Sage 2 | One enemy | 3 | 58 |
 | Zap | Priest 8 | One enemy | 5 | 85 |
-| Zammle | Sage 15 | One enemy | 7 | 118 |
+| Zammle | Sage 8 | One enemy | 8 | 118 |
 | Zapple | Priest 30 | One group | 14 | 159 |
-| Kazam | Sage 43 | One enemy | 20 | 244 |
+| Kazam | Sage 42 | One enemy | 18 | 244 |
 | Kazap | Priest 55 | All enemies | 32 | 273 |
-| Kazammle | Sage 70 | One enemy | 34 | 389 |
+| Kazammle | Sage 60 | One enemy | 32 | 389 |
 
 Against two equally resistant enemies, Kazap deals around 546 total damage. Kazammle leads against a single target.
 
@@ -219,18 +225,18 @@ Natural stats at **level 99** before equipment, seeds, tree bonuses and secondar
 
 | Vocation | HP | MP | Strength | Resilience | Agility | Deftness | Charm | Might | Mending |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Warrior | 570 | 325 | 404 | 400 | 78 | 111 | 89 | 0 | 0 |
-| Paladin | 600 | 410 | 354 | 360 | 73 | 9 | 116 | 270 | 164 |
-| Thief | 510 | 350 | 299 | 241 | 470 | 460 | 58 | 0 | 81 |
-| Ranger | 510 | 374 | 340 | 241 | 264 | 520 | 61 | 0 | 200 |
-| Martial Artist | 540 | 285 | 399 | 245 | 500 | 255 | 120 | 0 | 0 |
-| Gladiator | 540 | 310 | 500 | 322 | 124 | 256 | 90 | 0 | 0 |
-| Mage | 390 | 579 | 176 | 162 | 401 | 304 | 155 | 440 | 0 |
-| Armamentalist | 540 | 400 | 385 | 243 | 173 | 110 | 185 | 320 | 0 |
-| Priest | 420 | 540 | 285 | 204 | 312 | 206 | 146 | 270 | 400 |
-| Sage | 480 | 700 | 243 | 202 | 218 | 57 | 235 | 300 | 300 |
-| Minstrel | 480 | 450 | 360 | 237 | 400 | 350 | 300 | 230 | 195 |
-| Luminary | 510 | 478 | 320 | 205 | 361 | 259 | 420 | 270 | 318 |
+| Warrior | 570 | 96 | 354 | 300 | 98 | 111 | 89 | 0 | 0 |
+| Paladin | 600 | 175 | 314 | 280 | 73 | 82 | 116 | 0 | 224 |
+| Thief | 510 | 132 | 269 | 201 | 410 | 452 | 168 | 0 | 0 |
+| Ranger | 510 | 229 | 285 | 211 | 264 | 500 | 61 | 0 | 260 |
+| Martial Artist | 540 | 68 | 349 | 215 | 500 | 255 | 120 | 0 | 0 |
+| Gladiator | 540 | 71 | 400 | 262 | 224 | 256 | 90 | 0 | 0 |
+| Mage | 390 | 444 | 156 | 152 | 381 | 304 | 155 | 500 | 0 |
+| Armamentalist | 540 | 226 | 311 | 223 | 173 | 160 | 185 | 342 | 0 |
+| Priest | 420 | 365 | 191 | 174 | 312 | 206 | 146 | 0 | 500 |
+| Sage | 440 | 500 | 182 | 182 | 218 | 57 | 235 | 377 | 348 |
+| Minstrel | 480 | 209 | 295 | 197 | 359 | 334 | 245 | 221 | 255 |
+| Luminary | 510 | 220 | 262 | 205 | 361 | 259 | 300 | 378 | 137 |
 
 ### Original European game
 

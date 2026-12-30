@@ -65,7 +65,7 @@ You can mix the pairs freely. **Weapon bonuses stack.** Try a Mage/Sage with a w
 
 Your primary keeps **100% of its EXP**. The secondary earns another **50%** and adds **25% of its natural stats** at its own level. Green and blue bars show every level crossed. Each vocation earns **450 skill points** by level 99. Press **L/R** to switch trees between vocations. A level 10 vocation can put 28 points into one tree and a level 50 vocation can reach 100. Reset a single tree for free to try another build.
 
-Learned spells carry over. The ten added spells include **Kazap**, **Meteor Shower** and **Meteor**. The battle menu sorts attacks before debuffs, healing and buffs. Seven abilities fit on each page, with coloured icons for their origin.
+Both vocations bring their spells. The ten added spells include **Kazap**, **Meteor Shower** and **Meteor**. The battle menu sorts attacks before debuffs, healing and buffs. Seven abilities fit on each page, with coloured icons for their origin.
 
 > **Returning players** · If you missed a spell, equip its vocation as your secondary. The game checks levels you have already reached. [All spells by vocation →](VOCATIONS-EN.md#spells)
 
@@ -83,24 +83,30 @@ Learned spells carry over. The ten added spells include **Kazap**, **Meteor Show
 | | Original | Water’s Edition |
 | --- | --- | --- |
 | Skills | 200 points per vocation at 99 | 450 per vocation, 900 per pair |
-| Spells | Tied to the current vocation | Keep learned spells when switching |
+| Spells | Tied to the current vocation | From both vocations |
 | Battle EXP | Standard share | Double the individual reward, about triple for metal slimes |
 | Half-Inch | 50% cap | Separate chances for both slots, up to 100% each |
 | Inn and shopping | Local encounters and Wi-Fi | Solo reputation, visitors and a permanent offline catalogue |
 | Alchemy | Return to the inn | Open the Krak Pot in the field once unlocked |
 
+### Four difficulties
+
+A new game asks for **Original**, **Rebal.**, **Rebal.+** or **Reimag.**, and you can switch any time under Difficulty in Modifiers. Older saves are on Rebal.+, also if they had Original, or on Reimag. if they had Hard.
+
+The numbers on this page are the ones of **Rebal.+**. Original has the original game’s stats, spells, skill points, EXP, drops and enemies. Rebal. is the DQ9 Balance Update Patch (2.2) by Einlanzer0, for up to four members with one vocation each. Reimag. is Rebal.+ with stronger bosses. [What each one does](CHANGELOG.md#four-difficulties)
+
 ### Battles and loot
 
 The hero and permanent allies in battle count, even when knocked out. Story guests are excluded. A new lineup takes effect in the next fight.
 
-| Party size | Share of boost | Regular enemy HP | Boss HP | Boss Attack and Defence |
+| Party size | Regular enemy HP | Boss HP | Boss Defence | Extra boss turns in 12 rounds |
 | --- | ---: | ---: | ---: | ---: |
-| 1–3 | 0% | +0% | +0% | +0% |
-| 4 | 15% | +7.5% | +22.5% | +15% |
-| 5 | 50% | +25% | +75% | +50% |
-| 6 | 100% | +50% | +150% | +100% |
+| 1–3 | +0% | +0% | +0% | 0 to 3 |
+| 4 | +7.5% | +100% | +0% | 0 to 4 |
+| 5 | +25% | +160% | +5% | 4 to 6 |
+| 6 | +50% | +220% | +10% | 6 to 9 |
 
-Against four party members, a 1,000 HP boss has **1,225 HP** before variation. The 15% applies to the extra HP from Build 128. A full party of six keeps the Build 128 challenge. Angel Falls, its region and the Hexagon keep their original difficulty. Metal slimes always keep their original HP. [All multipliers and exceptions](CHANGELOG.md#enemy-balance)
+Against four party members, a 1,000 HP boss has **2,000 HP** before variation. Bosses keep their Attack in Rebal.+, and Reimagined gives most of them 15 to 25% more Attack and Defence. The first five story bosses have numbers of their own. In Angel Falls, its region and the Hexagon, other enemies don’t grow with the party. Metal slimes always keep their original HP. [All multipliers and exceptions](CHANGELOG.md#enemy-balance)
 
 **Half-Inch** rolls separately for common and rare items. Miss one and you can try again for that item. Each eligible defeated regular enemy still gets a drop roll, even if you stole both items. Base chances for drops, Half-Inch and the Thief’s scroll are doubled. A **funghoul** can now drop a **belle cap** instead of a medicinal herb. [See both items and drop rates for every updated monster →](LOOT.md#monstres)
 

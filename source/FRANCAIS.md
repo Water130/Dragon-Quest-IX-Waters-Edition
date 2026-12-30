@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 157, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.25 distribue le résultat à obtenir, la version 157.
+Ce dossier contient le code du mod. **Pour reconstruire la version 158, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.25 distribue la version 157. Le script la vérifie avant de passer à la version 158.
+
+La v158 ajoute les quatre difficultés : leurs tables viennent de [difficulties.py](difficulties.py) et [balance_patch.py](balance_patch.py), et [difficulty156.c](native/difficulty156.c) passe de l’une à l’autre. [rebalance.py](rebalance.py) et [rebalance156.c](native/rebalance156.c) contiennent les boss, les talents passifs et l’IA d’Équil.+ et de Reimagined, et [two_weapons.py](two_weapons.py), [two_weapons156.c](native/two_weapons156.c) et [left_hand.py](left_hand.py) les deux armes ou boucliers ; [dual_others.py](dual_others.py) donne aux haches, marteaux, baguettes, éventails, griffes et boomerangs leur second coup de la main gauche, à chaque coup son propre impact et son nombre, et, après un boomerang ou un fouet, fait avancer le personnage vers l’ennemi pour le coup de l’autre arme. [boss_brain.py](boss_brain.py) et [boss_brain156.c](native/boss_brain156.c) contiennent le choix des techniques des boss d’Équil.+ et de Reimagined, [boss_story.py](boss_story.py) les PV et la seconde moitié de combat des boss de l’histoire, et [boss_endgame.py](boss_endgame.py) et [boss_endgame.c](native/boss_endgame.c) les PV des boss venus des autres jeux. La page Alchimie des Modificateurs est dans [modifiers147.c](native/modifiers147.c) et [modifiers.py](modifiers.py), avec ses textes allemands, italiens et espagnols dans [alchemy_page.py](alchemy_page.py). [new_game.py](new_game.py), [new_game158.c](native/new_game158.c) et [hero_moves.py](hero_moves.py) demandent les vitesses et la difficulté dans une nouvelle partie. [traits_page.py](traits_page.py) donne à la page Attributs les marges de la page Aptitudes, avec des noms plus courts là où il le faut. [tree_icons.py](tree_icons.py) met l’icône d’une vocation à côté du nom de son propre arbre sur les deux pages. Les mouvements et les chiffres du jeu d’origine sont créés à partir du jeu du joueur pendant la compilation.
 
 La v157 intègre [battle_squares.py](battle_squares.py) (PR #45 : correction du blocage à 6 héros contre 7 ennemis dans `ov025`), [shop_texts.py](shop_texts.py) (PR #46 : tampon textes boutique élargi à 8 Kio dans `ov003` pour IT/ES/DE) et [sparkle_depth.py](sparkle_depth.py) (PR #47 : profondeur des scintillements affinée derrière les pots, meubles et murets).
 
@@ -37,6 +39,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Jeu en version 158 (EN / FR) | `715fe23d6f8087a4a50f8902360e980ca77dbae7af57b4a02d0f58c2882431a0` |
+| Patch de la version 158 (EN / FR) | `5c697bef2aeae5d4c7ae13c69034fd1a2f57f83f3077558748807fc21778ae68` |
 | Jeu en version 157 (EN / FR) | `7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a3e5` |
 | Patch v0.11.25 publié | `1d5900fbc7807621963884da52865700a122f8a8121747dbebd20480163ef3ff` |
 
@@ -58,7 +62,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-cinq empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156 et 157. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-six empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157 et 158. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds
@@ -66,7 +70,7 @@ xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai
 
 ## Difficulté dynamique
 
-Dans [mod.py](mod.py), `edits129` applique six modifications à taille fixe après la version 128. Les six entrées de `WEIGHTS = [0, 0, 0, 15, 50, 100]` donnent le pourcentage du bonus pour un à six membres. Les trois premières restent à zéro. Pour ajuster les paliers de quatre et cinq, modifie les entrées 4 et 5, puis compile avec `--custom`. [Règles et coefficients](../CHANGELOG.md#équilibrage-des-ennemis)
+Dans [mod.py](mod.py), `edits129` applique six modifications à taille fixe après la version 128. Les six entrées de `WEIGHTS = [0, 0, 0, 15, 50, 100]` donnent le pourcentage du bonus pour un à six membres. Les trois premières restent à zéro. Pour ajuster les paliers de quatre et cinq, modifie les entrées 4 et 5, puis compile avec `--custom`. Les chiffres des boss de la v158 sont dans `rates`, dans [rebalance156.c](native/rebalance156.c). [Règles et coefficients](../CHANGELOG.md#équilibrage-des-ennemis)
 
 ## Partager
 

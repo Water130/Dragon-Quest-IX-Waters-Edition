@@ -4,7 +4,9 @@
 
 # Les douze vocations · Water’s Edition
 
-**v0.11.25 · Build 157**
+**Build 158**
+
+Ce sont les chiffres d’Équil.+ et de Reimagined. [Origine et Équil.](CHANGELOG.md#quatre-difficultés) ont leurs propres statistiques, sorts et talents passifs.
 
 Une double vocation compte pour **un seul personnage**. Seuls les membres permanents qui participent au combat déterminent le [palier de difficulté](CHANGELOG.md#équilibrage-des-ennemis). Les invités sont exclus.
 
@@ -22,7 +24,7 @@ Dans **Sorts et aptitudes → Reconversion**, choisis le personnage, puis **Chan
 - **Vocation secondaire** permet d’en choisir une ou de la retirer en la sélectionnant à nouveau.
 - **Réinitialiser une vocation** rend gratuitement les points d’un arbre choisi avec **← / →**. Un arbre commun est réinitialisé pour toutes les vocations du personnage. Retire d’abord les équipements qui dépendent de sa maîtrise. La réserve ne peut pas dépasser 2 600 points. Les sorts et les aptitudes des parchemins restent acquis.
 
-**Que deviennent les PV et les PM lors d’une permutation ?** Reconversion conserve la proportion restante de chaque jauge. En test, un Guerrier à 87/96 PV et 22/45 PM est passé à 52/57 PV et 13/26 PM en Paladin. En redevenant Guerrier, il a retrouvé ses 87 PV et 22 PM, même après avoir sauvegardé et rechargé sa partie. Les dégâts reçus et les PM dépensés restent pris en compte.
+**Que deviennent les PV et les PM lors d’une permutation ?** Reconversion conserve la proportion restante de chaque jauge. Un Guerrier à la moitié de ses PV devient donc un Paladin à la moitié des siens. En revenant, il retrouve les mêmes chiffres, même après avoir sauvegardé et rechargé sa partie. Les dégâts reçus et les PM dépensés restent pris en compte.
 
 ### Six idées pour jouer les douze vocations
 
@@ -34,8 +36,8 @@ Chaque duo peut maximiser ses arbres avec les **900 points** des deux vocations 
 | Voleur / Ranger | Le Voleur agit tôt pour dérober le butin. Passe au Ranger pour gagner en force et profiter de la meilleure adresse du jeu à distance. | 700 |
 | Artiste martial / Gladiateur | L’Artiste martial est le plus rapide et peut riposter après une esquive. Le Gladiateur reste le plus fort pour frapper une cible lourdement protégée. | 800 |
 | Mage / Armagicien | Le Mage conserve la meilleure puissance magique. L’Armagicien exploite cette magie au corps à corps et joue sur les faiblesses élémentaires. | 900 |
-| Prêtre / Sage | Le Prêtre reste le meilleur soigneur. Avec autant de magie offensive que de soins magiques, le Sage peut attaquer et soigner à tour de rôle. | 800 |
-| Troubadour / Sommité | Le Troubadour prolonge les améliorations du groupe. Le charme de la Sommité augmente les dégâts de ses spectacles et peut faire perdre un tour aux ennemis. | 700 |
+| Prêtre / Sage | Le Prêtre reste le meilleur soigneur. Fort en magie offensive et en soins magiques, le Sage peut attaquer et soigner à tour de rôle. | 800 |
+| Troubadour / Sommité | Les bonus du Troubadour touchent deux alliés à la fois. Le charme de la Sommité augmente les dégâts de ses spectacles et peut faire perdre un tour aux ennemis. | 700 |
 
 ## Passifs
 
@@ -43,20 +45,24 @@ Les deux passifs sont actifs. Si un coup de grâce devient disponible, choisis c
 
 | Vocation | Effet en combat |
 | --- | --- |
-| Guerrier | Poids de ciblage +20 %. Dégâts physiques reçus −10 %. |
-| Paladin | Tant qu’un Paladin est en vie, les sorts et souffles de zone infligent 8 % de dégâts en moins à toute l’équipe. Plusieurs Paladins ne cumulent pas cet effet. |
-| Voleur | Poids de ciblage −15 %. Chances de Fauche ×1,25 par objet, plafonnées à 100 %. |
-| Ranger | L’arc et le boomerang ignorent l’esquive naturelle. Les parades et les immunités restent possibles. Seul l’arc reçoit le bonus de dégâts du Ranger. |
+| Guerrier | Poids de ciblage +20 %. Quand l’attaque physique d’un ennemi vise un seul allié sous le quart de ses PV, un Guerrier qui a plus de PV l’encaisse à sa place 35 % du temps. |
+| Paladin | Tant qu’un Paladin est en vie, les sorts et souffles de zone infligent 15 % de dégâts en moins à toute l’équipe. Plusieurs Paladins ne cumulent pas cet effet. |
+| Voleur | Poids de ciblage −15 %. Chances de Fauche ×1,25 par objet, plafonnées à 100 %. Les altérations et les baisses de statistiques réussissent 1,15 fois plus souvent. Persécutter utilise aussi l’adresse et l’agilité. |
+| Ranger | L’arc et le boomerang ignorent l’esquive naturelle. Les parades et les immunités restent possibles. Seul l’arc reçoit le bonus de dégâts du Ranger. 20 % de dégâts en plus aux ennemis avec une altération ou une statistique réduite. |
 | Artiste martial | Esquive +5 points de pourcentage. Après avoir esquivé une attaque individuelle au contact, riposte à demi-puissance une fois par tour au maximum. |
-| Gladiateur | Les attaques physiques individuelles ignorent 10 % de la défense. Les métaux gardent leurs règles spéciales. |
-| Mage | Chaque sort offensif a 15 % de chances d’infliger 50 % de dégâts supplémentaires sur le même impact. Un seul tirage par sort, hors Abracadoubla. |
+| Gladiateur | Inflige et subit 10 % de dégâts en plus. Les métaux gardent leurs règles spéciales. |
+| Mage | Chaque sort offensif a 10 % de chances d’infliger 50 % de dégâts supplémentaires sur le même impact. Un seul tirage par sort, hors Abracadoubla. |
 | Armagicien | Les attaques physiques ajoutent 20 % de la puissance magique, répartis entre les coups prévus. Un coup manqué perd sa part. |
-| Prêtre | Un soin individuel rend aussi la moitié du montant à l’autre allié vivant au plus faible pourcentage de PV. Pour Soins complets, le calcul se fait sur les PV réellement rendus. |
+| Prêtre | Un soin individuel rend aussi un tiers du montant à l’autre allié vivant au plus faible pourcentage de PV. Pour Soins complets, le calcul se fait sur les PV réellement rendus. |
 | Sage | Risque de subir Antimagie ou Confusion divisé par deux. |
-| Troubadour | Les bonus temporaires de caractéristiques sur les alliés durent un tour de plus. Les relancer renouvelle leur durée. |
+| Troubadour | Un bonus de caractéristique pour un seul allié, ou pour lui-même, touche aussi l’allié chez qui ce bonus est au plus bas. |
 | Sommité | Séduction de base de 10 %. Au-delà de 100 de charme, gain progressif de 3 points par tranche de 100, jusqu’à 25 % à 600. Chaque point au-delà ignore 0,1 % de résistance. Les immunités restent en vigueur. |
 
 Le poids de ciblage intervient quand l’ennemi choisit au hasard une cible individuelle. Un Guerrier/Voleur a un poids de 105 pour une base de 100. Les provocations et les attaques de zone conservent leurs règles.
+
+### Deux armes ou deux boucliers
+
+Une deuxième arme peut prendre la place du bouclier et frappe pour environ la moitié des dégâts. Un Paladin peut tenir deux boucliers. [Qui peut tenir quoi](CHANGELOG.md#deux-armes-dans-équil-et-reimagined)
 
 ### Vol et butin
 
@@ -107,7 +113,7 @@ Chaque affinité ajoute **5 % de dégâts** aux attaques et techniques de l’ar
 
 ## Compétences
 
-Chaque famille d’armes figure dans les arbres de trois vocations. À ses trois armes, chaque vocation ajoute le bouclier ou les mains nues et un arbre unique. Les coûts d’origine s’appliquent à nouveau. Fauche et Reconversion restent gratuites. Autographe demande de l’or. Tension et Accompagnement restent à 0 PM.
+Chaque famille d’armes figure dans les arbres de trois vocations. À ses trois armes, chaque vocation ajoute le bouclier ou les mains nues et un arbre unique. Les coûts en PM sont ceux du Balance Update Patch, à part Décuplo (10), Coupe franche (6), Danse des soins (8) et Médecine douce (24). Fauche et Reconversion restent gratuites. Autographe demande de l’or. Tension et Accompagnement restent à 0 PM.
 
 | Vocation | 4ᵉ arbre | Arbre unique | Première aptitude | Points | PM |
 | --- | --- | --- | --- | --- | --- |
@@ -117,7 +123,7 @@ Chaque famille d’armes figure dans les arbres de trois vocations. À ses trois
 | Ranger | Mains nues | Robustesse | Mot juste | 4 | 2 |
 | Artiste martial | Mains nues | Concentration | Cri de guerre | 4 | 0 |
 | Gladiateur | Mains nues | Cran | Grosse claque | 10 | 1 |
-| Mage | Bouclier | Sorcellerie | Antisort | 8 | 5 |
+| Mage | Bouclier | Sorcellerie | Antisort | 8 | 4 |
 | Armagicien | Bouclier | Puissance | Pyroforce | 4 | 4 |
 | Prêtre | Bouclier | Foi | Divination | 8 | 0 |
 | Sage | Bouclier | Instruction | Reconversion | 10 | 0 |
@@ -147,17 +153,17 @@ La valeur ci-dessous alimente la courbe de dégâts. La tension, les résistance
 
 | Technique | Valeur utilisée | PM |
 | --- | --- | --- |
-| Tir de lumière | Adresse | 14 |
+| Tir de lumière | Adresse | 16 |
 | Lancer étoilé | Adresse + ½ puissance magique | 6 |
-| Main de dieu | Force + ½ agilité | 14 |
-| Solo d’enfer | Charme ×1,1 | 0 |
+| Main de dieu | Force + ½ agilité | 8 |
+| Solo d’enfer | Charme ×1,1 | 2 |
 | Soirée disco | Charme ×1,1 | 15 |
 
 Solo d’enfer atteint sa base maximale de 250 à 655 de charme. Soirée disco atteint 700 à 682 de charme. La puissance magique n’intervient plus dans ces deux calculs.
 
 ## Sorts
 
-Un sort appris reste disponible quand tu changes de vocation. Chaque vocation enseigne ses sorts à son propre niveau. La principale et la secondaire utilisent les mêmes seuils. Si le niveau requis a déjà été dépassé sur une ancienne partie, équipe la vocation en secondaire pour récupérer les sorts manquants.
+Chacun a les sorts de ses deux vocations, selon son niveau dans chacune. Ceux d’une autre reviennent quand tu la reprends. Chaque vocation enseigne ses sorts à son propre niveau. La principale et la secondaire utilisent les mêmes seuils. Sur une ancienne partie, les sorts manquants s’apprennent tout seuls tant que la vocation est l’une des deux. Accéléro et Décéléro ne sont plus enseignés, donc personne ne les a dans Équil.+ et Reimagined.
 
 ### Les dix sorts ajoutés
 
@@ -174,40 +180,40 @@ Un sort appris reste disponible quand tu changes de vocation. Chaque vocation en
 | Météore | Sage 72 | Tous | 44 | Magie offensive + ½ soins magiques |
 | Ultratornade | Sommité 64 | Tous | 38 | Magie offensive + ½ soins magiques |
 
-En anglais, Gigatornade et Ultratornade s’appellent toutes deux **Kaswooshle**. Le Troubadour apprend Gigatornade au niveau 54 et la Sommité au niveau 58 pour 36 PM. Seule la Sommité apprend Ultratornade au niveau 64 pour 38 PM. Le Ranger n’enseigne plus la famille Tornade.
+En anglais, Gigatornade et Ultratornade s’appellent toutes deux **Kaswooshle**. La Sommité apprend Gigatornade au niveau 55 pour 32 PM et Ultratornade au niveau 64 pour 38 PM. Le Troubadour et le Ranger n’enseignent ni l’une ni l’autre.
 
 ### Tous les sorts par vocation
 
-Chaque entrée indique le **niveau** suivi du sort et du coût de base en PM entre parenthèses. « Tous » signifie tous les PM restants. Toutes les vocations peuvent utiliser les sorts appris ailleurs.
+Chaque entrée indique le **niveau** suivi du sort et du coût de base en PM entre parenthèses. « Tous » signifie tous les PM restants. Chacun a les listes de ses deux vocations.
 
 | Vocation | Niveau et sort (PM) |
 | --- | --- |
 | Guerrier | Aucun sort par niveau |
-| Paladin | **2** Protection (3) · **7** Premiers secours (2) · **10** Sortallège (3) · **20** Soins partiels (4) · **26** Mégaprotection (6) · **28** Barrière magique (6) · **33** Kamikaze (1) · **46** Conjuration (Tous) |
-| Voleur | **4** Antipoison (2) · **9** Premiers secours (2) · **12** Évac’ (3) · **16** Accéléro (2) |
-| Ranger | **3** Passage sûr (2) · **4** Antipoison (2) · **7** Évac’ (3) · **10** Premiers secours (2) · **12** Isolation (4) · **16** Stimulation (2) · **18** Cocorico (2) · **22** Soins partiels (4) · **24** Rappel (8) · **26** Superisolation (8) · **34** Soins avancés (8) |
+| Paladin | **2** Premiers secours (3) · **2** Protection (3) · **7** Sortallège (3) · **10** Soins partiels (6) · **20** Mégaprotection (8) · **26** Barrière magique (8) · **28** Kamikaze (1) · **33** Conjuration (Tous) |
+| Voleur | **4** Antipoison (2) · **12** Évac’ (3) |
+| Ranger | **2** Passage sûr (2) · **3** Antipoison (2) · **4** Évac’ (3) · **7** Premiers secours (3) · **10** Isolation (3) · **12** Stimulation (2) · **18** Cocorico (2) · **22** Soins partiels (6) · **24** Rappel (8) · **26** Superisolation (8) · **34** Soins avancés (12) |
 | Artiste martial | Aucun sort par niveau |
 | Gladiateur | Aucun sort par niveau |
-| Mage | **1** Flamme (2) · **4** Superaccéléro (4) · **6** Glace (3) · **7** Altération (4) · **8** Évac’ (3) · **10** Crame (6) · **11** Bang (5) · **13** Passage sûr (2) · **16** Superglace (8) · **19** Confusion (5) · **21** Réflexion (4) · **25** Mégaltération (8) · **28** Superbang (10) · **30** Superflamme (6) · **33** Décuplo (8) · **34** Supercrame (16) · **40** Mégaglace (20) · **42** Ramollo (8) · **47** Mégabang (24) · **53** Mégaflamme (18) · **64** Gigaflamme (34) · **66** Fournaise (38) · **68** Gigaglace (36) |
-| Armagicien | **2** Illusion (5) · **5** Altération (4) · **8** Torpeur (3) · **10** Décéléro (3) · **12** Superaccéléro (4) · **14** Antimagie (3) · **16** Mégaltération (8) · **20** Confusion (5) · **24** Superdécéléro (5) · **28** Mégatorpeur (8) · **31** Superconfusion (10) · **39** Décuplo (8) |
-| Prêtre | **1** Premiers secours (2) · **3** Antipoison (2) · **6** Torpeur (3) · **8** Protection (3) · **8** Éclair (5) · **11** Cocorico (2) · **14** Isolation (4) · **16** Soins partiels (4) · **18** Rappel (8) · **20** Kill (5) · **22** Stimulation (2) · **30** Superéclair (14) · **31** Soins avancés (8) · **34** Superkill (10) · **38** Multisoin (16) · **43** Superisolation (8) · **47** Soins complets (24) · **55** Mégakill (20) · **55** Mégaéclair (32) · **65** Omnisoin (128) · **68** Vent émeraude (40) |
-| Sage | **2** Premiers secours (2) · **2** Élec (3) · **5** Antipoison (2) · **5** Évac’ (3) · **8** Bang (5) · **13** Intervention divine (4) · **15** Superélec (7) · **16** Soins partiels (4) · **20** Rappel (8) · **24** Multisoin (16) · **27** Superbang (10) · **30** Mégaprotection (6) · **33** Soins avancés (8) · **38** Barrière magique (6) · **43** Mégaélec (20) · **45** Résurrection (15) · **46** Pluie de météorites (26) · **48** Mégabang (24) · **66** Gigabang (38) · **70** Gigaélec (34) · **72** Météore (44) · **78** Explosion magique (Tous) |
-| Troubadour | **3** Premiers secours (2) · **8** Glace (3) · **10** Évac’ (3) · **12** Tornade (3) · **16** Superglace (8) · **21** Soins partiels (4) · **24** Rappel (8) · **30** Supertornade (8) · **36** Mégatornade (22) · **54** Gigatornade (36) |
-| Sommité | **4** Premiers secours (2) · **11** Tornade (3) · **18** Réflexion (4) · **23** Soins partiels (4) · **36** Supertornade (8) · **45** Mégatornade (22) · **58** Gigatornade (36) · **64** Ultratornade (38) |
+| Mage | **1** Flamme (2) · **3** Superdécéléro (5) · **5** Glace (3) · **6** Altération (3) · **8** Évac’ (3) · **9** Bang (5) · **10** Crame (6) · **13** Superglace (8) · **16** Confusion (4) · **20** Réflexion (6) · **22** Superflamme (6) · **24** Mégaltération (8) · **26** Superbang (10) · **32** Décuplo (10) · **34** Supercrame (16) · **37** Mégaglace (18) · **40** Mégaflamme (16) · **42** Ramollo (12) · **47** Mégabang (22) · **60** Gigaflamme (30) · **62** Gigaglace (35) · **66** Fournaise (38) · **70** Explosion magique (Tous) |
+| Armagicien | **5** Torpeur (3) · **12** Altération (3) · **13** Bang (5) · **15** Antimagie (3) · **22** Mégaltération (8) · **28** Mégatorpeur (8) · **29** Superbang (10) · **34** Décuplo (10) · **50** Mégabang (22) |
+| Prêtre | **1** Premiers secours (3) · **3** Antipoison (2) · **6** Torpeur (3) · **8** Protection (3) · **8** Éclair (5) · **9** Cocorico (2) · **10** Isolation (3) · **14** Soins partiels (6) · **16** Rappel (8) · **18** Kill (5) · **22** Stimulation (2) · **27** Soins avancés (12) · **30** Superéclair (14) · **33** Superkill (10) · **36** Multisoin (18) · **41** Superisolation (8) · **45** Soins complets (24) · **48** Résurrection (15) · **53** Mégakill (20) · **55** Mégaéclair (32) · **65** Omnisoin (72) · **68** Vent émeraude (40) |
+| Sage | **1** Premiers secours (3) · **2** Élec (3) · **3** Antipoison (2) · **4** Passage sûr (2) · **6** Évac’ (3) · **8** Superélec (8) · **8** Bang (5) · **13** Intervention divine (4) · **16** Soins partiels (6) · **20** Rappel (8) · **24** Multisoin (18) · **27** Superbang (10) · **30** Mégaprotection (8) · **33** Soins avancés (12) · **38** Barrière magique (8) · **42** Mégaélec (18) · **45** Résurrection (15) · **46** Pluie de météorites (26) · **48** Mégabang (22) · **60** Gigaélec (32) · **64** Gigabang (40) · **72** Météore (44) |
+| Troubadour | **3** Premiers secours (3) · **5** Tornade (2) · **6** Protection (3) · **7** Glace (3) · **10** Évac’ (3) · **12** Superaccéléro (5) · **14** Supertornade (7) · **19** Superglace (8) · **21** Soins partiels (6) · **24** Rappel (8) · **34** Mégatornade (15) · **40** Multisoin (18) · **40** Décuplo (10) · **45** Mégaglace (18) |
+| Sommité | **1** Illusion (5) · **2** Tornade (2) · **3** Confusion (4) · **7** Supertornade (7) · **11** Réflexion (6) · **34** Mégatornade (15) · **38** Multisoin (18) · **38** Superconfusion (10) · **55** Gigatornade (32) · **64** Ultratornade (38) · **68** Omnisoin (72) |
 
 ### Élec ou Éclair
 
-Le Sage enseigne les ténèbres et le Prêtre la foudre. Les sept sorts utilisent uniquement la puissance magique offensive. Voici les dégâts de base **par ennemi** pour un Prêtre 99 / Sage 99 avec 345 en magie et 475 en soins, avant équipement, bonus d’arbre, résistances, tension et variation aléatoire.
+Le Sage enseigne les ténèbres et le Prêtre la foudre. Les sept sorts utilisent uniquement la puissance magique offensive. Voici les dégâts de base **par ennemi** pour un personnage avec 345 en magie, avant résistances, tension et variation aléatoire.
 
 | Sort | Vocation et niveau | Cible | PM | Dégâts |
 | --- | --- | --- | --- | --- |
 | Élec | Sage 2 | Un ennemi | 3 | 58 |
 | Éclair | Prêtre 8 | Un ennemi | 5 | 85 |
-| Superélec | Sage 15 | Un ennemi | 7 | 118 |
+| Superélec | Sage 8 | Un ennemi | 8 | 118 |
 | Superéclair | Prêtre 30 | Un groupe | 14 | 159 |
-| Mégaélec | Sage 43 | Un ennemi | 20 | 244 |
+| Mégaélec | Sage 42 | Un ennemi | 18 | 244 |
 | Mégaéclair | Prêtre 55 | Tous | 32 | 273 |
-| Gigaélec | Sage 70 | Un ennemi | 34 | 389 |
+| Gigaélec | Sage 60 | Un ennemi | 32 | 389 |
 
 Face à deux ennemis de même résistance, Mégaéclair atteint environ 546 dégâts cumulés. Sur une seule cible, Gigaélec reste le plus puissant.
 
@@ -219,18 +225,18 @@ Valeurs naturelles au **niveau 99** avant équipement, graines, bonus d’arbre 
 
 | Vocation | PV | PM | Force | Résistance | Agilité | Adresse | Charme | Magie | Soins |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Guerrier | 570 | 325 | 404 | 400 | 78 | 111 | 89 | 0 | 0 |
-| Paladin | 600 | 410 | 354 | 360 | 73 | 9 | 116 | 270 | 164 |
-| Voleur | 510 | 350 | 299 | 241 | 470 | 460 | 58 | 0 | 81 |
-| Ranger | 510 | 374 | 340 | 241 | 264 | 520 | 61 | 0 | 200 |
-| Artiste martial | 540 | 285 | 399 | 245 | 500 | 255 | 120 | 0 | 0 |
-| Gladiateur | 540 | 310 | 500 | 322 | 124 | 256 | 90 | 0 | 0 |
-| Mage | 390 | 579 | 176 | 162 | 401 | 304 | 155 | 440 | 0 |
-| Armagicien | 540 | 400 | 385 | 243 | 173 | 110 | 185 | 320 | 0 |
-| Prêtre | 420 | 540 | 285 | 204 | 312 | 206 | 146 | 270 | 400 |
-| Sage | 480 | 700 | 243 | 202 | 218 | 57 | 235 | 300 | 300 |
-| Troubadour | 480 | 450 | 360 | 237 | 400 | 350 | 300 | 230 | 195 |
-| Sommité | 510 | 478 | 320 | 205 | 361 | 259 | 420 | 270 | 318 |
+| Guerrier | 570 | 96 | 354 | 300 | 98 | 111 | 89 | 0 | 0 |
+| Paladin | 600 | 175 | 314 | 280 | 73 | 82 | 116 | 0 | 224 |
+| Voleur | 510 | 132 | 269 | 201 | 410 | 452 | 168 | 0 | 0 |
+| Ranger | 510 | 229 | 285 | 211 | 264 | 500 | 61 | 0 | 260 |
+| Artiste martial | 540 | 68 | 349 | 215 | 500 | 255 | 120 | 0 | 0 |
+| Gladiateur | 540 | 71 | 400 | 262 | 224 | 256 | 90 | 0 | 0 |
+| Mage | 390 | 444 | 156 | 152 | 381 | 304 | 155 | 500 | 0 |
+| Armagicien | 540 | 226 | 311 | 223 | 173 | 160 | 185 | 342 | 0 |
+| Prêtre | 420 | 365 | 191 | 174 | 312 | 206 | 146 | 0 | 500 |
+| Sage | 440 | 500 | 182 | 182 | 218 | 57 | 235 | 377 | 348 |
+| Troubadour | 480 | 209 | 295 | 197 | 359 | 334 | 245 | 221 | 255 |
+| Sommité | 510 | 220 | 262 | 205 | 361 | 259 | 300 | 378 | 137 |
 
 ### Jeu européen d’origine
 

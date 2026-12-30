@@ -65,7 +65,7 @@ Les associations sont libres. **Les bonus d’armes se cumulent.** Un Mage/Sage 
 
 La principale garde **100 % de son EXP**. La secondaire en reçoit **50 % en plus** et apporte **25 % de ses caractéristiques naturelles** à son niveau actuel. Les barres verte et bleue montrent chaque niveau franchi. Chaque vocation gagne **450 points de compétence** au niveau 99. Utilise **L/R** pour passer d’une vocation à l’autre. Tu peux consacrer 28 points à un arbre au niveau 10, puis 100 au niveau 50. Pour essayer une autre spécialisation, réinitialise gratuitement un arbre au choix.
 
-Les sorts appris restent disponibles après une reconversion. **Mégaéclair**, **Pluie de météorites** et **Météore** figurent parmi les dix sorts ajoutés. En combat, les sorts offensifs précèdent les malus, les soins puis les améliorations. Le menu des aptitudes affiche sept techniques par page avec leurs icônes en couleur.
+Les deux vocations apportent leurs sorts. **Mégaéclair**, **Pluie de météorites** et **Météore** figurent parmi les dix sorts ajoutés. En combat, les sorts offensifs précèdent les malus, les soins puis les améliorations. Le menu des aptitudes affiche sept techniques par page avec leurs icônes en couleur.
 
 > **Sur une ancienne partie** · S’il te manque un sort, équipe la vocation qui l’enseigne en secondaire. Le jeu tient compte des niveaux déjà atteints. [Tous les sorts par vocation →](VOCATIONS.md#sorts)
 
@@ -83,24 +83,30 @@ Les sorts appris restent disponibles après une reconversion. **Mégaéclair**, 
 | | Jeu d’origine | Water’s Edition |
 | --- | --- | --- |
 | Compétences | 200 points par vocation au niveau 99 | 450 par vocation, 900 par duo |
-| Sorts | Liés à la vocation active | Conservés après un changement de vocation |
+| Sorts | Liés à la vocation active | Ceux des deux vocations |
 | EXP de combat | Part habituelle | Gain individuel doublé, environ triplé sur les gluants de métal |
 | Fauche | Plafond de 50 % | Deux essais indépendants, jusqu’à 100 % chacun |
 | Auberge et boutique | Rencontres locales et Wi-Fi | Réputation, voyageurs et catalogue permanent en solo |
 | Alchimie | Retour à l’auberge | Accès depuis le menu une fois l’Alchimarmite débloquée |
 
+### Quatre difficultés
+
+Une nouvelle partie propose **Origine**, **Équil.**, **Équil.+** ou **Reimag.**, et tu peux changer à tout moment sous Difficulté dans Modificateurs. Les anciennes sauvegardes sont sur Équil.+, même si elles étaient sur Origine, ou sur Reimag. si elles étaient sur Difficile.
+
+Les chiffres de cette page sont ceux d’**Équil.+**. Origine a les statistiques, les sorts, les points de compétence, l’EXP, les butins et les ennemis du jeu d’origine. Équil. est le DQ9 Balance Update Patch (2.2) d’Einlanzer0, pour quatre héros au plus avec une seule vocation. Reimag. est Équil.+ avec des boss plus forts. [Ce que fait chacun](CHANGELOG.md#quatre-difficultés)
+
 ### Combats et butin
 
 Le héros et ses équipiers permanents engagés dans le combat comptent, même K.O. Les invités du scénario sont exclus. Un changement de groupe s’applique au prochain combat.
 
-| Effectif | Part du bonus | PV des ennemis ordinaires | PV des boss | Attaque et défense des boss |
+| Effectif | PV des ennemis ordinaires | PV des boss | Défense des boss | Tours de plus des boss en 12 tours |
 | --- | ---: | ---: | ---: | ---: |
-| 1 à 3 | 0 % | +0 % | +0 % | +0 % |
-| 4 | 15 % | +7,5 % | +22,5 % | +15 % |
-| 5 | 50 % | +25 % | +75 % | +50 % |
-| 6 | 100 % | +50 % | +150 % | +100 % |
+| 1 à 3 | +0 % | +0 % | +0 % | 0 à 3 |
+| 4 | +7,5 % | +100 % | +0 % | 0 à 4 |
+| 5 | +25 % | +160 % | +5 % | 4 à 6 |
+| 6 | +50 % | +220 % | +10 % | 6 à 9 |
 
-À quatre, un boss de 1 000 PV passe à **1 225 PV** avant variation. Les 15 % portent sur les PV supplémentaires de la v128. À six, tu retrouves toute la difficulté de la v128. Chérubelle, sa région et l’Hexatère gardent leurs valeurs d’origine. Les gluants métalliques conservent toujours leurs PV d’origine. [Toutes les statistiques et les exceptions](CHANGELOG.md#équilibrage-des-ennemis)
+À quatre, un boss de 1 000 PV passe à **2 000 PV** avant variation. Les boss gardent leur attaque dans Équil.+, et Reimagined donne à la plupart 15 à 25 % d’attaque et de défense en plus. Les cinq premiers boss de l’histoire ont leurs propres chiffres. À Chérubelle, dans sa région et dans l’Hexatère, les autres ennemis ne changent pas avec l’effectif. Les gluants métalliques conservent toujours leurs PV d’origine. [Toutes les statistiques et les exceptions](CHANGELOG.md#équilibrage-des-ennemis)
 
 **Fauche** tente séparément l’objet commun et l’objet rare. Si l’un des deux t’échappe, tu peux réessayer pour celui-ci. Chaque ennemi ordinaire vaincu qui peut lâcher du butin conserve son propre tirage, même si tu as volé les deux objets. Les chances de base du butin, de Fauche et du parchemin du Voleur sont doublées. Le **champigoule** peut par exemple lâcher une **russule jolie** à la place de l’herbe médicinale. [Voir les deux objets de chaque monstre modifié et leurs chances de butin →](BUTIN.md#monstres)
 

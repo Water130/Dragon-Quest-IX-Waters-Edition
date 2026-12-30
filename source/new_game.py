@@ -1,5 +1,6 @@
 """Build 156: a new game asks for the speeds and the difficulty after the character's name, on four more
-pages of the character creator. See native/new_game156.c for how they work.
+pages of the character creator. See native/new_game156.c for how they work. Build 158 puts a version with four
+difficulties in its place, native/new_game158.c.
 
 The pages are put together here, from the creator's own pictures and the game's fonts in the player's
 copy of the game: the paper, the windows, the numbers, the pointing finger and the letters. hero_moves.py makes
@@ -9,10 +10,12 @@ import struct
 import subprocess
 import zlib
 
+import difficulties
 import hero_moves
 import looks
 from euro152 import enc
 from modifiers import LOADER, STATE, _section
+from rebalance import expand
 
 # The page's name in the list, its heading, and every choice with what it does. The names are the Modifiers menu's.
 SPEEDS = ("1x", "1.5x", "2x", "2.5x", "3x")
@@ -79,10 +82,86 @@ TEXT = {
           "Atributos originales de los rivales.",
           "Rivales como para 6 héroes."]))),
 }
+# Build 158 has more settings in that menu than these pages.
+NOTES = {
+    "en": "You can change these and other settings any time under Modifiers in the Misc. menu.",
+    "fr": "Vous pouvez changer ces r<'e>glages, et d<1>autres, <`a> tout moment dans Modificateurs, au menu Divers.",
+    "de": "Du kannst diese und andere Einstellungen unter Optionen im Menü Versch. jederzeit ändern.",
+    "it": "Puoi cambiare queste e altre opzioni quando vuoi nella voce Opzioni del menu Varie.",
+    "es": "Puedes cambiar estos y otros ajustes cuando quieras en Ajustes, en el menú Misc.",
+}
+# Build 158 has four difficulties, see difficulties.py for their full names.
+DIFFICULTIES = {
+    "en": ("Difficulty", "Difficulty", ("Original", "Rebal.", "Rebal.+", "Reimag."),
+           ["The original game<1>s levels, skills, spells and enemies, with any party size.",
+            "The DQ9 Balance Update Patch by Einlanzer0 (2.2), with a few of its errors corrected, like Paladins "
+            "learning Buff at level 50. It only fixes "
+            "balance issues in the original game, for up to four members with one vocation each.",
+            "The Balance Update Patch and Water<1>s changes together, for up to six members. Everyone can have a second "
+            "vocation, with the passives, spells and weapons of both. Each vocation has a passive of its own, three "
+            "weapons, and changed stats, skills and spells. There are ten new spells. Most weapons can be dual wielded, "
+            "and Paladins can hold two shields. Bosses have improved stats, extra turns and improved AI.",
+            "Dragon Quest IX<1>s bosses, reimagined. They have new move sets and abilities, and some battles have several "
+            "phases, so you have to plan for each boss. Everything else is the same as in Rebalanced+. For players who<1>ve "
+            "played the original game and want something new."]),
+    "fr": ("Difficult<'e>", "Difficult<'e>", ("Origine", "<'E>quil.", "<'E>quil.+", "Reimag."),
+           ["Les niveaux, comp<'e>tences, sorts et ennemis du jeu original, quelle que soit la taille du groupe.",
+            "Le DQ9 Balance Update Patch d<1>Einlanzer0 (2.2), sans quelques erreurs, comme Protection au niveau 50 "
+            "pour les paladins. Il corrige l<1><'e>quilibre du jeu original, pour quatre h<'e>ros au plus avec une "
+            "seule vocation.",
+            "Le Balance Update Patch et les changements de Water r<'e>unis, pour six h<'e>ros au plus. Chacun peut avoir "
+            "une seconde vocation, avec les passifs, les sorts et les armes des deux. Chaque vocation a son propre "
+            "passif, trois armes, et des stats, comp<'e>tences et sorts modifi<'e>s. Il y a dix nouveaux sorts. La "
+            "plupart des armes se manient aussi par deux, et les paladins peuvent porter deux boucliers. Les boss ont "
+            "de meilleures stats, des tours en plus et une IA am<'e>lior<'e>e.",
+            "Les boss de Dragon Quest IX, r<'e>invent<'e>s. Ils ont de nouvelles techniques et aptitudes, et certains "
+            "combats ont plusieurs phases, il faut donc se pr<'e>parer <`a> chaque boss. Le reste est comme dans "
+            "<'E>quilibr<'e>+. Pour ceux qui ont d<'e>j<`a> jou<'e> au jeu original et veulent du nouveau."]),
+    "de": ("Schwere", "Schwere", ("Original", "Rebal.", "Rebal.+", "Reimag."),
+           ["Stufen, Fähigkeiten, Zauber und Gegner des Originals, mit jeder Gruppengröße.",
+            "Der DQ9 Balance Update Patch von Einlanzer0 (2.2), ohne einige Fehler, etwa Stärkung erst auf Stufe 50 "
+            "für Paladine. Er verbessert nur die Balance, für höchstens vier Helden mit einer Berufung.",
+            "Der Balance Update Patch und Waters Änderungen zusammen, für bis zu sechs Helden. Jeder kann eine zweite "
+            "Berufung haben, mit den Passiven, Zaubern und Waffen von beiden. Jede Berufung hat eine eigene Passive, "
+            "drei Waffen und geänderte Werte, Fähigkeiten und Zauber. Es gibt zehn neue Zauber. Die meisten Waffen kann "
+            "man auch paarweise führen, und Paladine können zwei Schilde tragen. Bosse haben bessere Werte, "
+            "zusätzliche Züge und eine bessere KI.",
+            "Die Bosse von Dragon Quest IX, neu erdacht. Sie haben neue Aktionen und Fähigkeiten, und manche Kämpfe haben "
+            "mehrere Phasen, also muss man sich auf jeden Boss vorbereiten. Alles andere ist wie in Rebalanciert+. Für alle, "
+            "die das Original schon gespielt haben und etwas Neues wollen."]),
+    "it": ("Difficoltà", "Difficoltà", ("Base", "Equil.", "Equil.+", "Reimag."),
+           ["Livelli, abilità, incantesimi e nemici originali, con qualsiasi gruppo.",
+            "Il DQ9 Balance Update Patch di Einlanzer0 (2.2), senza alcuni errori della patch, come i paladini che "
+            "imparano Mono superdifesa al livello 50. Corregge solo "
+            "l<1>equilibrio del gioco originale, per un massimo di quattro eroi con una sola vocazione.",
+            "Il Balance Update Patch e le modifiche di Water insieme, per un massimo di sei eroi. Tutti possono avere una "
+            "seconda vocazione, con le passive, gli incantesimi e le armi di entrambe. Ogni vocazione ha una sua passiva, "
+            "tre armi e statistiche, abilità e incantesimi modificati. Ci sono dieci nuovi incantesimi. La maggior parte "
+            "delle armi si può usare in coppia, e i paladini possono portare due scudi. I boss hanno statistiche "
+            "migliori, turni extra e un<1>IA migliore.",
+            "I boss di Dragon Quest IX, reinventati. Hanno nuove mosse e abilità, e alcune battaglie hanno più fasi, quindi "
+            "bisogna prepararsi per ogni boss. Tutto il resto è come in Equilibrata+. Per chi ha già giocato all<1>originale "
+            "e vuole qualcosa di nuovo."]),
+    "es": ("Dificultad", "Dificultad", ("Original", "Equil.", "Equil.+", "Reimag."),
+           ["Los niveles, habilidades, conjuros y rivales originales, con cualquier grupo.",
+            "El DQ9 Balance Update Patch de Einlanzer0 (2.2), sin algunos errores, como Fortalecimiento en el nivel 50 "
+            "para los paladines. Solo corrige el equilibrio, para un máximo de cuatro héroes con una vocación.",
+            "El Balance Update Patch y los cambios de Water juntos, para un máximo de seis héroes. Todos pueden tener una "
+            "segunda vocación, con las pasivas, los conjuros y las armas de ambas. Cada vocación tiene una pasiva propia, "
+            "tres armas y atributos, habilidades y conjuros modificados. Hay diez conjuros nuevos. La mayoría de las armas "
+            "se pueden llevar de dos en dos, y los paladines pueden llevar dos escudos. Los jefes tienen mejores "
+            "atributos, turnos extra y una IA mejorada.",
+            "Los jefes de Dragon Quest IX, reinventados. Tienen acciones y habilidades nuevas, y algunos combates tienen "
+            "varias fases, así que hay que prepararse para cada jefe. Todo lo demás es como en Equilibrada+. Para quienes ya "
+            "han jugado al original y quieren algo nuevo."]),
+}
 LINE = 13
 # The descriptions have their own layer: tiles from the left edge, how far down the first line is, and how far
-# apart the lines are. Three lines show at a time, new_game156.c moves the rest up slowly.
+# apart the lines are. Three lines show at a time, the code moves the rest up slowly.
 ABOUT_WIDE, ABOUT_Y, ABOUT_LINE, ABOUT_ROWS = 28, 4, 14, 11
+# Build 158 draws only the lines that show, so its tiles are for this many rows and come again and again in the map. The
+# descriptions are kept line by line, each with as many rows of pixels as the letters have.
+RING, LETTERS = 8, 10
 
 
 class Font:
@@ -228,7 +307,7 @@ OWN = 5                                     # Palettes for what the game's own d
 class Pages:
     """Both screens in one language."""
 
-    def __init__(self, read, archive, language):
+    def __init__(self, read, archive, language, build=156):
         def member(name, end=""):
             return bytes(dict(archive(read(ANI.format(name)))[1])[f"bg_cm_{name}{end}.pac"])
 
@@ -238,7 +317,12 @@ class Pages:
             return looks._Page(raw, archive, names.index(f"bg_cm_{name}{end}.pac"))
 
         coded = lambda text: enc(text) if isinstance(text, str) else type(text)(coded(part) for part in text)
-        self.title, self.note, self.pages = coded(TEXT[language])
+        title, note, choices = TEXT[language]
+        if build > 156:
+            note, choices = NOTES[language], (*choices[:-1], DIFFICULTIES[language])
+        self.title, self.note, self.pages = coded((title, note, choices))
+        self.about_wide = 208 if build == 156 else 216
+        self.names = coded(difficulties.NAMES[language]) if build > 156 else ()
         self.colon = " :" if language == "fr" else ":"
         self.sans, self.serif = (Font(read(f"data/pack_lv5/fi_{font}.bin"), read(f"data/pack_lv5/fd_{font}.bin"))
                                  for font in ("s7", "me"))
@@ -328,13 +412,27 @@ class Pages:
 
     def about(self, number, value):
         """A description: how many lines it has, and one bit for each pixel, tile by tile."""
-        lines = self.sans.lines(self.pages[number][3][value], 208)
+        lines = self.sans.lines(self.pages[number][3][value], self.about_wide)
+        if self.names:
+            return self.listed([self.names[value], *lines] if number == ROWS - 1 else lines, number == ROWS - 1)
         dots = {(ABOUT_WIDE * 4 - self.sans.lay(line)[0] // 2 + x, ABOUT_Y + ABOUT_LINE * n + y)
                 for n, line in enumerate(lines) for x, y in self.sans.lay(line)[1]}
         rows = max(y for _, y in dots) // 8 + 1
         assert rows <= ABOUT_ROWS, lines
         return len(lines), bytes(sum(((8 * u + x, 8 * v + y) in dots) << x for x in range(8))
                                  for v in range(rows) for u in range(ABOUT_WIDE) for y in range(8))
+
+    def listed(self, lines, named):
+        """The same line by line. A difficulty's full name is the first one, and only those can have more than three."""
+        assert len(lines) <= (15 if named else 3), lines
+        bits = b""
+        for line in lines:
+            wide, dots = self.sans.lay(line)
+            left = ABOUT_WIDE * 4 - wide // 2
+            assert wide <= self.about_wide and all(y < LETTERS for _, y in dots), line
+            bits += bytes(sum(((8 * u + x - left, y) in dots) << x for x in range(8))
+                          for y in range(LETTERS) for u in range(ABOUT_WIDE))
+        return len(lines), bits + bytes(-len(bits) % 16)
 
 
 def _apart(a, b):
@@ -437,7 +535,7 @@ def _file(pages):
     colours, colours2 = (b"".join(struct.pack("<16H", behind, *palette, *[0] * (15 - len(palette))) for palette in one.palettes)
                          for one, behind in ((top, 0), (bottom, BODY)))
     # The descriptions go into two gaps. For each choice there's where its description is, and in the lowest three
-    # bits how many lines it has. The layer's tiles are in order, and new_game156.c draws them from the bits.
+    # bits (four in Build 158) how many lines it has. The layer's tiles are in order, and the code draws them from the bits.
     gaps, places, about = [[0x0600A400, 0x0600C000, b""], [0x0620D800, 0x0620E800, b""]], {}, {}
     texts = {state: pages.about(*state) for state in states}
     for count, bits in sorted(set(texts.values()), key=lambda text: (-len(text[1]), text)):
@@ -446,9 +544,9 @@ def _file(pages):
         gap[2] += bits
     white = next(n for n, palette in enumerate(bottom.palettes) if WHITE in palette)
     layer = [ABOUT_TILE - 1] * 0x3D0
-    for at in range(ABOUT_WIDE * ABOUT_ROWS):
-        layer[at // ABOUT_WIDE * 32 + at % ABOUT_WIDE] = ABOUT_TILE + at | white << 12
-    layer = struct.pack("<976H17I", *layer, *(places[texts[state]] for state in states),
+    for at in range(ABOUT_WIDE * (2 * RING if pages.names else ABOUT_ROWS)):
+        layer[at // ABOUT_WIDE * 32 + at % ABOUT_WIDE] = ABOUT_TILE + (at % (ABOUT_WIDE * RING) if pages.names else at) | white << 12
+    layer = struct.pack(f"<976H{len(states) + 1}I", *layer, *(places[texts[state]] for state in states),
                         bottom.palettes[white].index(WHITE) + 1)
     blank = 0x06210000 + 32 * (ABOUT_TILE - 1)
     # Where each part goes, and how much fits there. All of this is free while the creator is open.
@@ -475,11 +573,12 @@ def _archive(name, data):
 
 CODE, CODE_END = 0x027B04E4, 0x027B0B78     # Build 79's code for a second vocation, which later builds replaced
 MORE, MORE_END, MORE_OLD = 0x027B1AF4, 0x027B1EE4, 0xB2152020     # An old damage function, which Build 141 replaced
+MORE158, MORE158_END = 0x026FFA00, 0x02700000   # The end of the extra memory, behind what two_weapons.py puts there
 
 
-def _build(zig, work, source, choice):
+def _build(zig, work, source, choice, place):
     """The code, in the short form of instructions (Thumb), its second part, and where its three functions are."""
-    folder = work / "b156"
+    folder = work / source.stem
     folder.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
@@ -494,7 +593,7 @@ def _build(zig, work, source, choice):
     (folder / "new_game.ld").write_text(f"""choice = {choice:#x};
 SECTIONS {{
   . = {CODE:#x}; .text : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) *(.data .data.*) *(.bss .bss.*) . = ALIGN(4); }}
-  . = {MORE:#x}; .more : {{ *(.more) . = ALIGN(4); }}
+  . = {place:#x}; .more : {{ *(.more) *(.more.data) . = ALIGN(4); }}
   /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}
 }}
 """, encoding="utf-8")
@@ -507,7 +606,8 @@ SECTIONS {{
     return code, more, [entry - 1 for entry in entries]
 
 
-def apply(source, zig, work, mod, language):
+def apply(source, zig, work, mod, language, build=156, earlier=None):
+    """Returns the code it wrote and its places, which Build 158 finds and replaces."""
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
     resident, creator = LOADER - _section(arm9, LOADER), bytearray(ovs[9].data)
@@ -515,21 +615,28 @@ def apply(source, zig, work, mod, language):
     files = {}
     # The game reads the French file in French and the English one in any other language.
     for slot, own in (("en", language if language != "fr" else "en"), ("fr", "fr")):
-        files[slot] = _file(Pages(rom.getFileByName, mod.archive, own))
+        files[slot] = _file(Pages(rom.getFileByName, mod.archive, own, build))
         packed = _archive("pages.pac", files[slot])
         # The game reads the file into one buffer and unpacks it right behind. It can be this small.
         assert len(packed) + len(files[slot]) <= 0x28000, (len(packed), len(files[slot]))
         assert mod.archive(packed) == (0, [("pages.pac", files[slot])])
         files[slot] = packed
     water = next(folder for name, folder in rom.filenames.folders if name == "water")
-    for slot, moves in zip(("female", "male"), hero_moves.files(rom.getFileByName, mod.archive, mod.ndspy)):
+    people = "female male" if build == 156 else "female male female2 male2"
+    for slot, moves in zip(people.split(), hero_moves.files(rom.getFileByName, mod.archive, mod.ndspy, build), strict=True):
         files[slot] = _archive("hero.pac", moves)
     folder, name = FILE.split("/")[1:]
-    water.folders.append((folder, mod.ndspy.fnt.Folder(files=[name.format(slot) for slot in files],
-                                                       firstID=len(rom.files))))
-    rom.files += files.values()
+    names = [name.format(slot) for slot in files]
+    if earlier:
+        place = next(place for title, place in water.folders if title == folder)
+        assert place.files == names[:len(place.files)] and place.firstID + len(place.files) == len(rom.files)
+        place.files, rom.files[place.firstID:] = names, files.values()
+    else:
+        water.folders.append((folder, mod.ndspy.fnt.Folder(files=names, firstID=len(rom.files))))
+        rom.files += files.values()
 
-    code, more, (start, step, closed) = _build(zig, work, mod.NATIVE / "new_game156.c", STATE + 4)
+    code, more, (start, step, closed) = _build(zig, work, mod.NATIVE / f"new_game{build}.c", STATE + 4,
+                                              MORE158 if earlier else MORE)
     at = CODE + len(code)
     code += asm(f"cmp r0,#0x10; bne 0x02187b00; mov r0,sl; blx {step}; b 0x02187b00", at)
     before = CODE + len(code)
@@ -537,18 +644,28 @@ def apply(source, zig, work, mod, language):
     assert len(code) <= CODE_END - CODE, len(code)
     # The function before ends with this address, and Build 79's next one that's still in use starts at the end.
     assert arm9[CODE - 4 - resident:][:4] == struct.pack("<I", 0x02083CB0)
+    if earlier:
+        code = code.ljust(len(earlier["code"]), b"\0")
+        for place, old in ((CODE, earlier["code"]), (MORE, earlier["more"])):
+            assert arm9[place - resident:place - resident + len(old)] == old
+        # The second part has a new place, rebalance.py uses the old one
+        arm9[MORE - resident:MORE_END - resident] = bytes(MORE_END - MORE)
+        assert len(more) <= MORE158_END - MORE158, len(more)
+        expand(arm9, MORE158, more, 0)
+    else:
+        assert len(more) <= MORE_END - MORE, len(more)
+        assert arm9[MORE - 8 - resident:][:4] == asm("b 0x027B4000", MORE - 8) and zlib.crc32(arm9[MORE - resident:MORE_END - resident]) == MORE_OLD
+        arm9[MORE - resident:MORE - resident + len(more)] = more
     arm9[CODE - resident:CODE - resident + len(code)] = code
-    assert len(more) <= MORE_END - MORE, len(more)
-    assert arm9[MORE - 8 - resident:][:4] == asm("b 0x027B4000", MORE - 8) and zlib.crc32(arm9[MORE - resident:MORE_END - resident]) == MORE_OLD
-    arm9[MORE - resident:MORE - resident + len(more)] = more
 
     # After Yes, every frame from then on, and right before the empty background
-    for place, old, new in ((0x0218769C, "bl 0x021855dc", f"blx {start}"), (0x02187A3C, "bne 0x02187b00", f"bne {at}"),
-                            (0x02184F60, "bl 0x0202fed8", f"bl {before}")):
-        mod._patch_buf142(creator, ovs[9].ramAddress, place, asm(old, place), asm(new, place), "new game questions")
+    calls = {0x0218769C: f"blx {start}", 0x02187A3C: f"bne {at}", 0x02184F60: f"bl {before}"}
+    before = earlier["calls"] if earlier else {0x0218769C: "bl 0x021855dc", 0x02187A3C: "bne 0x02187b00", 0x02184F60: "bl 0x0202fed8"}
+    for place, new in calls.items():
+        mod._patch_buf142(creator, ovs[9].ramAddress, place, asm(before[place], place), asm(new, place), "new game questions")
     ovs[9].data = bytes(creator)
     rom.files[ovs[9].fileID] = ovs[9].save(compress=ovs[9].compressed)
     rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
     rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))
-    return len(code) + len(more), [len(data) for data in files.values()]
+    return {"code": bytes(code), "more": more, "calls": calls}
