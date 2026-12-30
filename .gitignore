@@ -372,6 +372,8 @@
 !/source/german_pictures.py
 !/source/reputation_box.py
 !/source/native/reputation_box158.c
+!/source/reputation_badges.py
+!/source/reputation_badge_art.py
 !/source/shop_texts.py
 !/source/skill_title.py
 !/source/sparkle_depth.py

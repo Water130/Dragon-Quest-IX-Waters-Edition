@@ -183,6 +183,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 159 | The twelve ranks have new medals in the Reputation box, bigger and with more colours. |
 | 158 | Fixed the freeze when the list in Sellma’s shop opens. L and R change the category there, and LEFT and RIGHT turn the page. The 10% discount is next to the total under “How many?”. Item pictures are back with four party members, and the categories are in German, Italian and Spanish too. Your reputation score no longer depends on where you are, the bar fits the numbers, and it says “Rank” everywhere. The Reputation box is complete in Italian and Spanish. In German, 72 more items have their picture. |
 | 157 | Fixed freeze in 6-hero vs 7-enemy battles (PR #45), expanded shop text buffer to 8 KiB fixing IT/ES/DE shop buy/sell freezes (PR #46), and refined item sparkle depth behind pots, furniture & low walls (PR #47). |
 | 156 | New Game speed & difficulty pages with live previews (PR #41), Item Sparkles toggle + wall occlusion & wardrobe alignment (PR #44), second vocations kept at Patty’s (PR #40), and level-up L/R skill title bar fill (PR #43). |
@@ -466,6 +467,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 159 | Les douze rangs ont de nouveaux insignes dans la fenêtre Réputation, plus grands et avec plus de couleurs. |
 | 158 | La liste de la boutique de Vanda ne bloque plus le jeu à l’ouverture. L et R y changent la catégorie, GAUCHE et DROITE la page. Les 10 % de réduction sont à côté du total, sous « Combien ? ». Les images des objets sont de retour à quatre, et les catégories sont aussi en allemand, en italien et en espagnol. Ton score de réputation ne dépend plus de l’endroit où tu es, la jauge correspond aux chiffres, et le mot « Rang » est utilisé partout. La fenêtre Réputation est complète en italien et en espagnol. En allemand, 72 objets de plus ont leur image. |
 | 157 | Correction du blocage à 6 contre 7 ennemis (PR #45), tampon textes boutiques élargi à 8 Kio corrigeant achats/ventes en IT/ES/DE (PR #46) et scintillements cachés derrière pots, meubles et murets (PR #47). |
 | 156 | Écrans de réglages en nouvelle partie avec aperçus animés (PR #41), option Scintillement + profondeur murs et armoires (PR #44), secondes vocations gardées chez Tulipe (PR #40) et barre L/R remplie après niveau (PR #43). |
