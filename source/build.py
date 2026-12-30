@@ -35,6 +35,7 @@ import patty
 import quest_bubbles
 import quest_markers
 import reputation_box
+import reputation_discount
 import reputation_score
 import reputation_shop
 import shop_texts
@@ -76,6 +77,7 @@ BUILD155 = {'en': '4be2954a0be8f66b142f93570bc155f73a05af33f885b6d099c32d99b9e66
 BUILD156 = {'en': '2180d97c0f3fdec5b9b483317625eea48167d1b6053c153bf38ae6bf1cf2b591', 'fr': '2180d97c0f3fdec5b9b483317625eea48167d1b6053c153bf38ae6bf1cf2b591', 'de': 'd59e442316fb61bcbd8e0b317ca82a73021b3a2c1b046faf8cb11fc081e3541c', 'it': 'cc2c061ae25759e81bc73b5ad701bdf9e73ea10328e35a427008a998d9c6615d', 'es': 'a1eef251ff6b83b459b57a2b2c325a1ee943046e379fe435295fde8f8a615715'}
 BUILD157 = {'en': '7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a3e5', 'fr': '7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a3e5', 'de': '41db83126cb865bafb990060f689b8c2e226af61a14b4aee24075a97af0c3a19', 'it': '35eb3dc7e3031e7bdb07d38e848059c5278e71375cfbb34ac034e4977f4c16cb', 'es': '6c60f8bacf555b83753910cc73c2cd04be8295df296eca087f06775b943d5f64'}
 BUILD158 = {'en': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'fr': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'de': 'de4fcd7d583f753cc6a8c979c4570f4c88e10912c1db46dffb59ecde75c644c2', 'it': '8cae7ca43b83325035994fb546ecde73f7531b0af1f9b42330ddf76dee5b2418', 'es': '7868360f0d80d79ef80ef10fb1dd1f33d84e2d3b14840b7baf926c7e41cb82a8'}
+BUILD159 = {'en': '159b870e7ef0627d718639830b86bd04112d522867bc642e894e69ba35dd8ff9', 'fr': '159b870e7ef0627d718639830b86bd04112d522867bc642e894e69ba35dd8ff9', 'de': 'a175bf7ef7898b9eca722d6189f8cc50a2ab970b048d02c234e74747377e0c2b', 'it': '7fccceb9c8aa253521003a0c788981c7ffd7f00c5deafecaf3b61a595b1721c3', 'es': 'afdbcc23b3dfa16bee2c7f9543d31db1a0a8781a1b759720c75d7cddebe9e1e7'}
 
 
 def check(path, expected=None):
@@ -238,6 +240,8 @@ def run(args):
         reputation_box.apply(image, zig, tmp, mod, args.language)
         german_pictures.apply(image, mod, args.language)
         print("158", args.language, check(image, None if args.custom else BUILD158[args.language]))
+        reputation_discount.apply(image, zig, tmp, mod)
+        print("159", args.language, check(image, None if args.custom else BUILD159[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -263,12 +267,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD158), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD159), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

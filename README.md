@@ -115,7 +115,7 @@ Completing a quest earns **3 points**. Recording a new monster species and addin
 
 1. **Check the map.** You can keep **32 quests active at once**, including extra quests. Track available, accepted and turn-in quests in places you’ve visited. A red **R** marks a repeatable quest after the first completion. The **64 extra quests** retain their story requirements.
 2. **Highlight Misc. → Profile Settings.** Check your score and progress towards the next rank here. Talk to travellers for treasure maps without recruiting them. Take the lift left of the inn counter to meet the **23 special guests** as they unlock.
-3. **Talk to Sellma.** Decline Wi-Fi, then accept offline shopping. Unlock **512 items over 12 ranks**. Each rank keeps the items of the ranks before it. Use L and R for categories and LEFT and RIGHT for pages. From rank 11, prices drop by 10%.
+3. **Talk to Sellma.** Decline Wi-Fi, then accept offline shopping. Unlock **512 items over 12 ranks**. Each rank keeps the items of the ranks before it. Use L and R for categories and LEFT and RIGHT for pages. From rank 3 everything is cheaper, up to 30% at rank 12.
 
 Look for scrolls on bookshelves with new recipes and sparkles on containers with loot. Save on the road and use **Misc. → Alchemy** after unlocking the Krak Pot. Monsters leave the party alone while you craft.
 

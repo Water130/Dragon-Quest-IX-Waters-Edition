@@ -115,7 +115,7 @@ Une quête terminée rapporte **3 points**, une nouvelle espèce au bestiaire **
 
 1. **Consulte la carte.** Tu peux suivre **32 quêtes à la fois**, quêtes additionnelles comprises. Retrouve les quêtes disponibles, acceptées et prêtes à rendre dans les lieux visités. Un **R rouge** signale les quêtes répétables après leur première réussite. Les **64 quêtes additionnelles** conservent leurs prérequis.
 2. **Place le curseur sur Divers → Paramètres de profil.** Tu y verras ton score et ta progression vers le rang suivant. Parle aux voyageurs pour obtenir des cartes au trésor sans les recruter. Prends l’ascenseur à gauche du comptoir pour rencontrer les **23 invités spéciaux** au fil de leur déblocage.
-3. **Parle à Vanda.** Refuse le Wi-Fi et accepte la vente hors ligne. Les **512 articles sont répartis sur 12 rangs**. Chaque rang garde les articles des précédents. Utilise L et R pour les catégories et GAUCHE et DROITE pour les pages. Dès le rang 11, tu profites de 10 % de réduction.
+3. **Parle à Vanda.** Refuse le Wi-Fi et accepte la vente hors ligne. Les **512 articles sont répartis sur 12 rangs**. Chaque rang garde les articles des précédents. Utilise L et R pour les catégories et GAUCHE et DROITE pour les pages. Dès le rang 3, tu profites d’une réduction, jusqu’à 30 % au rang 12.
 
 Un parchemin signale les bibliothèques qui ont encore des recettes à t’apprendre. Un scintillement attire ton attention sur les contenants à fouiller. Sauvegarde en chemin et ouvre l’Alchimarmite depuis le menu après son déblocage. Les monstres te laissent tranquille pendant la fabrication.
 
