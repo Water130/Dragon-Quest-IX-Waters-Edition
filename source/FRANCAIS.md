@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 158, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.26 distribue le résultat à obtenir, la version 158.
+Ce dossier contient le code du mod. **Pour reconstruire la version 159, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.27 distribue le résultat à obtenir, la version 159.
+
+La v159 intègre la PR #51 : [reputation_badges.py](reputation_badges.py) et [reputation_badge_art.py](reputation_badge_art.py) (douze insignes 24×20 avec leurs propres couleurs dans la fenêtre Réputation, stockés en place dans `ov002` ; les images sont en texte dans le second fichier).
 
 La v158 intègre la PR #49 : [reputation_shop.py](reputation_shop.py) et [reputation_shop158.c](native/reputation_shop158.c) (nouvelle page de la boutique de réputation dans `ov004`, catégories L/R, pages GAUCHE/DROITE, réduction `(-10%)` sous « Combien ? », icônes à 4 et couleurs bleu/violet), [reputation_score.py](reputation_score.py) (points de l’histoire principale partout), [reputation_box.py](reputation_box.py) et [reputation_box158.c](native/reputation_box158.c) (fenêtre Réputation complète dans les cinq langues), et [german_pictures.py](german_pictures.py) (72 icônes d’objets allemands).
 
@@ -39,8 +41,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Jeu en version 158 (EN / FR) | `15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a` |
-| Patch v0.11.26 publié | `ae61f3122f0b298fe953af92a6c1987143693d5eee406d4b115563726a163a6f` |
+| Jeu en version 159 (EN / FR) | `45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85` |
+| Patch v0.11.27 publié | `56fc0093a5285bc35e73443f70cf01e9ef46cf15ddc9858fc5d259de0fd5a81e` |
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
@@ -60,7 +62,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-six empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157 et 158. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-sept empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158 et 159. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

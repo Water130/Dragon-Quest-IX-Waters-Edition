@@ -58,7 +58,7 @@ COLOURS_FILE, BLUE, PURPLE = "data/menu/bdqas.gp2", 7, 12
 COLOURS = {0x60BC: (0x7F0B, 0x6031), 0x60DC: (0x5E28, 0x6031)}
 
 
-def build(zig, work, source, start, words, count, places=""):
+def build(zig, work, source, start, words, count, places="", number=158):
     """The code for that place in memory, which begins with the addresses of its `count` functions and the words"""
     folder, name = work / "b158", Path(source).stem
     folder.mkdir(parents=True, exist_ok=True)
@@ -71,7 +71,7 @@ def build(zig, work, source, start, words, count, places=""):
 
     run("cc", "-target", "arm-freestanding-eabi", "-mcpu=arm946e_s", "-marm", "-Os", "-fno-builtin", "-ffreestanding",
         "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables", "-fno-jump-tables",
-        "-fno-sanitize=all", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / f"{name}.o")
+        "-fno-sanitize=all", f"-DBUILD={number}", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / f"{name}.o")
     (folder / f"{name}.ld").write_text(f"""SECTIONS {{
   {places}. = {start:#x}; .text : {{ KEEP(*(.start)) words = .; . += {len(words)}; *(.text .text.*) *(.rodata .rodata.*) *(.data .data.*) *(.bss .bss.* COMMON) . = ALIGN(4); }} =0
   /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}

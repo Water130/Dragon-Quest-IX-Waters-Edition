@@ -1,5 +1,6 @@
 /* The Reputation box under Misc., next to Profile Settings: the texts, the medal, the rank and the bar. It replaces
- * ../history/repui118.c in the same place in overlay 2 and draws the same picture, see ../reputation_box.py. */
+ * ../history/repui118.c in the same place in overlay 2 and draws the same picture, see ../reputation_box.py.
+ * Build 159 has bigger badges with their own colours in place of the medals, see ../reputation_badges.py. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -19,7 +20,12 @@ typedef unsigned int u32;
 
 /* Texts, in English (or the game's third language) and French: the rank's word, the title and the three lines */
 extern const char words[2][5][16];
+#if BUILD >= 159
+extern const u8 shapes[12], runs[];         /* The shape of each rank's badge, and all shapes */
+extern const u16 colours[12][14];           /* and what a badge's inks 1 to 14 are */
+#else
 extern const u8 medals[12][128];            /* 16x16, still in the place where Build 118 put them */
+#endif
 
 enum {MISC = 0x16, TEXT_ID = 4024, RANKS = 12};         /* The window, and the text that it had before Build 58 */
 static const u16 goals[RANKS - 1] = {105, 195, 285, 375, 450, 500, 750, 1000, 1500, 2000, 3000};
@@ -83,7 +89,13 @@ static const struct {char letter; u8 width, rows[6];} small[] = {
     {'4', 4, {9, 9, 15, 1, 1}}, {'5', 4, {15, 8, 14, 1, 14}}, {'6', 4, {7, 8, 14, 9, 6}}, {'7', 4, {15, 1, 2, 4, 4}},
     {'8', 4, {6, 9, 6, 9, 6}}, {'9', 4, {6, 9, 7, 1, 14}}, {'M', 5, {17, 27, 21, 17, 17}}, {'A', 4, {6, 9, 15, 9, 9}},
     {'X', 4, {9, 9, 6, 9, 9}}, {'R', 4, {14, 9, 14, 10, 9}}, {'a', 4, {0, 6, 10, 10, 7}}, {'n', 3, {0, 6, 5, 5, 5}},
-    {'k', 3, {4, 5, 6, 6, 5}}, {'g', 3, {0, 7, 5, 7, 1, 6}}, {'o', 3, {0, 2, 5, 5, 2}}, {' ', 1, {0}},
+    {'k', 3, {4, 5, 6, 6, 5}},
+#if BUILD >= 159
+    {'g', 3, {7, 5, 7, 1, 6}},      /* One row higher, because the text is right above the bar now */
+#else
+    {'g', 3, {0, 7, 5, 7, 1, 6}},
+#endif
+    {'o', 3, {0, 2, 5, 5, 2}}, {' ', 1, {0}},
 };
 /* Where the text would end. It's only drawn with an ink: digits in yellow, letters in that one. */
 static __attribute__((noinline)) u32 small_text(u32 x, u32 y, const char *string, u32 ink) {
@@ -98,9 +110,49 @@ static __attribute__((noinline)) u32 small_text(u32 x, u32 y, const char *string
     return x;
 }
 
-enum {BAR_X = 7, BAR_Y = 30, BAR_WIDE = 80, FULL = 76, MEDAL_X = 70, MEDAL_Y = 5, LABEL_Y = 22};
+enum {BAR_X = 7, BAR_Y = 30, BAR_WIDE = 80, FULL = 76};
+#if BUILD >= 159
+enum {BADGE_X = 64, BADGE_Y = 3, BADGE_WIDE = 24, BADGE_HIGH = 20, MIDDLE = BADGE_X + BADGE_WIDE / 2, LABEL_Y = 24};
+enum {KEEP = 15};
+/* Two sets of colours that nothing on the touch screen uses with this menu open. The game loads all sets again for
+ * the next page and for the field. */
+enum {COLOURS = 12, TOP_COLOURS = 13, EACH_TILE = 0xffff};
+#define SCREEN_COLOURS ((volatile u16 *)0x05000000)
+#define SCREEN_MAP ((u16 *)(0x06000000 + (*(volatile u16 *)0x0400000c >> 8 & 31) * 0x800))     /* Background 2 */
+
+/* Which colours the badge's tiles have, 3 by 3. The other texts of this window need the first set. The game copies the
+ * window's map to the background's and that one to the screen, but only one step after the picture. For that long the
+ * badge would have the wrong colours, so all three get it here. */
+static __attribute__((noinline)) void tiles(u8 *window, u32 top, u32 rest) {
+    u16 *map = (u16 *)W(window, 0xd4) + BADGE_X / 8;
+    u32 at = 32 * H(window, 0xae) + H(window, 0xac) + BADGE_X / 8;
+    u16 *background = (u16 *)W(W(window, 4), 0x14) + at, *screen = SCREEN_MAP + at;
+    for (u32 y = 0; y < 3; y++, top = rest, map += across, background += 32, screen += 32)
+        for (u32 x = 0; x < 3; x++) screen[x] = background[x] = map[x] = (map[x] & 0xfff) | top << 12;
+}
+/* The top tiles have the window's frame in them. No badge has the inks 9 and 10 there, so those are the frame's greys. */
+static void badge(u8 *window, u32 at) {
+    const u8 *run = runs;
+    for (u32 i = 0; i <= shapes[at]; i++)
+        for (u32 x = 0, y = 0; y < BADGE_HIGH; run++)
+            for (u32 n = (*run >> 4) + 1; n; n--) {
+                if ((*run & 15) != KEEP) dot(BADGE_X + x, BADGE_Y + y, *run & 15);
+                if (++x == BADGE_WIDE) x = 0, y++;
+            }
+    for (u32 x = 0; x < BADGE_WIDE; x++) dot(BADGE_X + x, 0, 9), dot(BADGE_X + x, 1, 7), dot(BADGE_X + x, 2, 10);
+    for (u32 i = 1; i < 15; i++) {
+        u32 colour = colours[at][i - 1];
+        SCREEN_COLOURS[16 * COLOURS + i] = colour;
+        SCREEN_COLOURS[16 * TOP_COLOURS + i] = i == 7 ? 0x7fff : i == 9 ? SCREEN_COLOURS[6] : i == 10 ? SCREEN_COLOURS[2] : colour;
+    }
+    tiles(window, TOP_COLOURS, COLOURS);
+    H(window, 0xc2) = EACH_TILE;
+}
+#else
+enum {MEDAL_X = 70, MEDAL_Y = 5, MIDDLE = MEDAL_X + 8, LABEL_Y = 22};
+#endif
 /* The bar has the same start as the numbers, so 1500/2000 is three quarters. It's only full with the last rank. */
-static void draw(void) {
+static void draw(u8 *window) {
     u32 at = rank(), fill = FULL;
     if (at < RANKS) {
         for (fill = 0; (fill + 1) * goals[at - 1] <= SCORE * FULL; fill++);
@@ -121,16 +173,21 @@ static void draw(void) {
             else ink = y == 5 ? 11 : 13;
             dot(BAR_X + x, BAR_Y + y, ink);
         }
+#if BUILD >= 159
+    badge(window, at - 1);
+#else
+    (void)window;
     for (u32 y = 0; y < 16; y++)
         for (u32 x = 0; x < 16; x++) {
             u32 ink = medals[at - 1][8 * y + x / 2] >> (x & 1) * 4 & 15;
             if (ink) dot(MEDAL_X + x, MEDAL_Y + y, ink);
         }
+#endif
     char label[20];
     if (at == RANKS) text(label, "MAX");
     else number(text(text(label, words[FRENCH][0]), " "), at);
-    /* In the middle under the medal if that isn't past the end of the bar */
-    u32 wide = small_text(0, 0, label, 0) - 1, x = MEDAL_X + 8 - wide / 2, last = BAR_X + BAR_WIDE - wide;
+    /* In the middle under the picture if that isn't past the end of the bar */
+    u32 wide = small_text(0, 0, label, 0) - 1, x = MIDDLE - wide / 2, last = BAR_X + BAR_WIDE - wide;
     small_text(x < last ? x : last, LABEL_Y, label, at == RANKS ? 13 : 15);
 }
 
@@ -143,12 +200,24 @@ static u32 render(u8 *windows, u32 id, const char *string, u32 a, u32 b) {
     int box = id == MISC && COUNTED && string && same(string, BOX_TEXT);
     if (box) write(), string = BOX_TEXT;                /* The map's own step writes it too, without room for the bar */
     u32 result = FN(0x0205d5e0, u32, u8 *, u32, const char *, u32, u32)(windows, id, string, a, b);
+#if BUILD >= 159
+    u8 *window = id == MISC ? FN(0x0205d82c, u8 *, u8 *, u32)(windows, MISC) : 0;
+    if (!window) return result;
+#else
     u8 *window = box ? FN(0x0205d82c, u8 *, u8 *, u32)(windows, MISC) : 0;
     if (!window) return result;
+#endif
     pixels = (u8 *)W(window, 8), across = H(window, 0xa8);
+#if BUILD >= 159
+    if (!box) {
+        u16 *map = (u16 *)W(window, 0xd4);
+        if (map && across >= 12 && map[BADGE_X / 8] >> 12 == TOP_COLOURS) tiles(window, 0, 0);
+        return result;
+    }
+#endif
     u32 high = H(window, 0xaa), size = W(window, 0xa4);
     if (!pixels || across < 12 || across > 32 || high < 10 || size != across * high * 32) return result;
-    draw();
+    draw(window);
     u8 *picture = (u8 *)W(window, 4);
     if (!picture) return result;
     void (*send)(void *, u32, u32) = FN(0x0204a5f4, void *, u32, u32)(B(picture, 0x1c) & 15, B(picture, 0x1c) >> 4);

@@ -1,8 +1,12 @@
-# Water’s Edition · v0.11.26
+# Water’s Edition · v0.11.27
 
-[English](#english) · [Français](#français) · **Build 158** · Builds 70–158
+[English](#english) · [Français](#français) · **Build 159** · Builds 70–159
 
 ## English
+
+### v0.11.27 · Build 159 · Twelve New 24×20 Reputation Medals (PR #51)
+
+- **Twelve Redrawn 24×20 Reputation Medals ([PR #51](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/51), `source/reputation_badges.py`, `source/reputation_badge_art.py`)** — Replaced Build 118’s 16×16 medals in `ov002` (`0x02182C60–0x02183E40`, zero extra RAM) with twelve larger 24×20 medals (iron/bronze/silver/gold shields, emerald/sapphire/amethyst/ruby jewels, silver & gold crowns, winged shield, winged crown), each with its own 14-colour palette (banks 12 & 13 in the Misc. menu, cleanly reset to bank 0 on all other Misc. items). Also updated the Reputation box previews (`media/en-reputation.png`, `media/fr-reputation.png`). Credit to [@simplysanatori](https://github.com/simplysanatori)! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.26 · Build 158 · Reputation Shop Fix, L/R Controls, Consistent Score & 5-Language Box (PR #49)
 
@@ -190,6 +194,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 159 | The twelve ranks have new medals in the Reputation box, bigger (24×20) and with their own colours (PR #51). |
 | 158 | Fixed the freeze when the list in Sellma’s shop opens. L and R change the category there, and LEFT and RIGHT turn the page. The 10% discount is next to the total under “How many?”. Item pictures are back with four party members, and the categories are in German, Italian and Spanish too. Your reputation score no longer depends on where you are, the bar fits the numbers, and it says “Rank” everywhere. The Reputation box is complete in Italian and Spanish. In German, 72 more items have their picture (PR #49). |
 | 157 | Fixed freeze in 6-hero vs 7-enemy battles (PR #45), expanded shop text buffer to 8 KiB fixing IT/ES/DE shop buy/sell freezes (PR #46), and refined item sparkle depth behind pots, furniture & low walls (PR #47). |
 | 156 | New Game speed & difficulty pages with live previews (PR #41), Item Sparkles toggle + wall occlusion & wardrobe alignment (PR #44), second vocations kept at Patty’s (PR #40), and level-up L/R skill title bar fill (PR #43). |
@@ -293,6 +298,10 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.27 · Version 159 · Douze nouveaux insignes de réputation 24×20 (PR #51)
+
+- **Douze insignes de réputation 24×20 redessinés ([PR #51](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/51), `source/reputation_badges.py`, `source/reputation_badge_art.py`)** — Remplacement des médailles 16×16 de la v118 dans `ov002` (`0x02182C60–0x02183E40`, 0 octet de RAM supplémentaire) par douze insignes 24×20 (écus fer/bronze/argent/or, joyaux émeraude/saphir/améthyste/rubis, couronnes d’argent et d’or, écu ailé, couronne ailée), chacun avec sa propre palette de 14 couleurs (banques 12 et 13 dans Divers, rétablies en banque 0 pour toutes les autres lignes). Aperçus `media/en-reputation.png` et `media/fr-reputation.png` mis à jour. Merci à [@simplysanatori](https://github.com/simplysanatori) ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.26 · Version 158 · Boutique de réputation, boutons L/R, score constant et fenêtre 5 langues (PR #49)
 
@@ -480,6 +489,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 159 | Les douze rangs ont de nouveaux insignes dans la fenêtre Réputation, plus grands (24×20) et avec leurs propres couleurs (PR #51). |
 | 158 | La liste de la boutique de Vanda ne bloque plus le jeu à l’ouverture. L et R y changent la catégorie, GAUCHE et DROITE la page. Les 10 % de réduction sont à côté du total, sous « Combien ? ». Les images des objets sont de retour à quatre, et les catégories sont aussi en allemand, en italien et en espagnol. Ton score de réputation ne dépend plus de l’endroit où tu es, la jauge correspond aux chiffres, et le mot « Rang » est utilisé partout. La fenêtre Réputation est complète en italien et en espagnol. En allemand, 72 objets de plus ont leur image (PR #49). |
 | 157 | Correction du blocage à 6 contre 7 ennemis (PR #45), tampon textes boutiques élargi à 8 Kio corrigeant achats/ventes en IT/ES/DE (PR #46) et scintillements cachés derrière pots, meubles et murets (PR #47). |
 | 156 | Écrans de réglages en nouvelle partie avec aperçus animés (PR #41), option Scintillement + profondeur murs et armoires (PR #44), secondes vocations gardées chez Tulipe (PR #40) et barre L/R remplie après niveau (PR #43). |

@@ -20,6 +20,15 @@ TEXTS = {
 MENU, BASE, START, MEDALS = 2, 0x021536E0, 0x02182C60, 0x02183840     # Overlay 2, and what the code has in it
 STRINGS = 0x0218373C, 0x021837DC            # Build 118's texts, which Build 152 translated
 CODE = 0xDEF26D8A   # The checksum of what was there without them
+HOOKS = 0x02182C30, 0x0215BAD0              # Where the game calls the two functions
+
+
+def words(language):
+    """The game reads the French texts in French and these in any other language."""
+    pair = language if language != "fr" else "en", "fr"
+    data = b"".join(col([word]).ljust(16, b"\0") for l in pair for word in (RANK[l], *TEXTS[l]))
+    assert len(data) == 2 * 5 * 16
+    return data
 
 
 def apply(source, zig, work, mod, language):
@@ -30,14 +39,11 @@ def apply(source, zig, work, mod, language):
     old = menu[START - BASE:STRINGS[0] - BASE] + menu[STRINGS[1] - BASE:MEDALS - BASE]
     assert zlib.crc32(old) == CODE, hex(zlib.crc32(old))
 
-    # The game reads the French texts in French and these in any other language.
-    pair = language if language != "fr" else "en", "fr"
-    words = b"".join(col([word]).ljust(16, b"\0") for l in pair for word in (RANK[l], *TEXTS[l]))
-    assert len(words) == 2 * 5 * 16
-    code, (prepare, render) = build(zig, work, mod.NATIVE / "reputation_box158.c", START, words, 2, f"medals = {MEDALS:#x}; ")
+    code, (prepare, render) = build(zig, work, mod.NATIVE / "reputation_box158.c", START, words(language), 2,
+                                    f"medals = {MEDALS:#x}; ")
     assert START + len(code) <= MEDALS, len(code)
     menu[START - BASE:MEDALS - BASE] = code.ljust(MEDALS - START, b"\0")
-    for at, old, new in ((0x02182C30, 0x02182C60, prepare), (0x0215BAD0, 0x02182D34, render)):
+    for at, old, new in zip(HOOKS, (0x02182C60, 0x02182D34), (prepare, render)):
         mod._patch_buf142(menu, BASE, at, asm(f"bl {old}", at), asm(f"bl {new}", at), "Reputation box")
 
     ovs[MENU].data = bytes(menu)
