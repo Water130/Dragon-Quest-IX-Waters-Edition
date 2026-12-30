@@ -1,8 +1,15 @@
-# Water’s Edition · v0.11.25
+# Water’s Edition · v0.11.26
 
-[English](#english) · [Français](#français) · **Build 157** · Builds 70–157
+[English](#english) · [Français](#français) · **Build 158** · Builds 70–158
 
 ## English
+
+### v0.11.26 · Build 158 · Reputation Shop Fix, L/R Controls, Consistent Score & 5-Language Box (PR #49)
+
+- **Reputation Shop Freeze Fix & Redesigned Header ([PR #49](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/49), `source/reputation_shop.py`, `source/native/reputation_shop158.c`)** — Fixed the freeze when opening Sellma’s shop list (parent window `255` instead of `1`). **L/R** now switch categories and **LEFT/RIGHT** turn pages (X/Y disabled). The 10% discount `(-10%)` appears right next to the total under “How many?”, item icons are restored with four party members, blue/purple item icon colours are fixed (`bdqas.gp2`), and categories plus “None Held” are translated cleanly across DE, IT, and ES.
+- **Same Reputation Story Score Everywhere (`source/reputation_score.py`)** — Always reads main-story chapter and part (`[0x02108844]`/`[0x02108845]`) instead of area-local copies, so your score no longer shifts by up to 50 points when visiting Alltrades, Dourbridge, Gleeba, or Swinedimples.
+- **5-Language Reputation Box & Accurate Bar (`source/reputation_box.py`, `source/native/reputation_box158.c`)** — Rewrote the Reputation box in-place in `ov002` (`0x02182C60–0x02183840`): the progress bar matches the numbers (`1500/2000` is exactly 3/4 full), “Rank / Rang / Rango” is used consistently everywhere, and Italian/Spanish (“Fama”) now display the medal, rank, and bar instead of text only.
+- **72 More German Item Icons (`source/german_pictures.py`)** — Stripped soft-hyphen `[-]` markers from 72 German item names in `water/qmark.bin` so they match list lookups and display their icons. Credit to [@simplysanatori](https://github.com/simplysanatori)! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.25 · Build 157 · 7-Enemy Battle Fix, Multilingual Shop Fix & Sparkle Depth (PR #45, #46 & #47)
 
@@ -183,6 +190,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 158 | Fixed the freeze when the list in Sellma’s shop opens. L and R change the category there, and LEFT and RIGHT turn the page. The 10% discount is next to the total under “How many?”. Item pictures are back with four party members, and the categories are in German, Italian and Spanish too. Your reputation score no longer depends on where you are, the bar fits the numbers, and it says “Rank” everywhere. The Reputation box is complete in Italian and Spanish. In German, 72 more items have their picture (PR #49). |
 | 157 | Fixed freeze in 6-hero vs 7-enemy battles (PR #45), expanded shop text buffer to 8 KiB fixing IT/ES/DE shop buy/sell freezes (PR #46), and refined item sparkle depth behind pots, furniture & low walls (PR #47). |
 | 156 | New Game speed & difficulty pages with live previews (PR #41), Item Sparkles toggle + wall occlusion & wardrobe alignment (PR #44), second vocations kept at Patty’s (PR #40), and level-up L/R skill title bar fill (PR #43). |
 | 155 | Quest speech bubbles on NPCs & maps + Modifiers Markers page (PR #36), enemies choosing across all 6 heroes (PR #38), and allies on Tactics caring for characters 5 & 6 (PR #39). |
@@ -285,6 +293,13 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.26 · Version 158 · Boutique de réputation, boutons L/R, score constant et fenêtre 5 langues (PR #49)
+
+- **Correctif du gel de la boutique de Vanda et nouvel en-tête ([PR #49](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/49), `source/reputation_shop.py`, `source/native/reputation_shop158.c`)** — Correction du blocage à l’ouverture de la liste de Vanda (fenêtre parente `255` au lieu de `1`). **L/R** changent désormais de catégorie et **GAUCHE/DROITE** de page (X/Y désactivés). La réduction `(-10%)` s’affiche à côté du total sous « Combien ? », les images des objets reviennent à quatre, les couleurs bleu/violet des icônes sont corrigées (`bdqas.gp2`), et les catégories ainsi que « Aucun » sont traduits en DE, IT et ES.
+- **Score de réputation identique partout (`source/reputation_score.py`)** — Lecture systématique du chapitre et de la partie de l’histoire principale (`[0x02108844]`/`[0x02108845]`), évitant les écarts jusqu’à 50 points à l’Abbaye des Vocations, Pontaudy, Ouadi ou Finefleur.
+- **Fenêtre Réputation en 5 langues et jauge exacte (`source/reputation_box.py`, `source/native/reputation_box158.c`)** — Réécriture en place dans `ov002` (`0x02182C60–0x02183840`) : la jauge correspond exactement aux chiffres (`1500/2000` rempli aux trois quarts), le mot « Rang / Rank / Rango » est utilisé partout, et l’italien comme l’espagnol (« Fama ») affichent enfin la médaille, le rang et la jauge.
+- **72 icônes d’objets allemands rétablies (`source/german_pictures.py`)** — Suppression des coupures `[-]` sur 72 noms d’objets allemands dans `water/qmark.bin` pour rétablir leurs icônes dans les listes. Merci à [@simplysanatori](https://github.com/simplysanatori) ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.25 · Version 157 · Correctif 7 ennemis, boutiques IT/ES/DE et profondeur des scintillements (PR #45, #46 & #47)
 
@@ -465,6 +480,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 158 | La liste de la boutique de Vanda ne bloque plus le jeu à l’ouverture. L et R y changent la catégorie, GAUCHE et DROITE la page. Les 10 % de réduction sont à côté du total, sous « Combien ? ». Les images des objets sont de retour à quatre, et les catégories sont aussi en allemand, en italien et en espagnol. Ton score de réputation ne dépend plus de l’endroit où tu es, la jauge correspond aux chiffres, et le mot « Rang » est utilisé partout. La fenêtre Réputation est complète en italien et en espagnol. En allemand, 72 objets de plus ont leur image (PR #49). |
 | 157 | Correction du blocage à 6 contre 7 ennemis (PR #45), tampon textes boutiques élargi à 8 Kio corrigeant achats/ventes en IT/ES/DE (PR #46) et scintillements cachés derrière pots, meubles et murets (PR #47). |
 | 156 | Écrans de réglages en nouvelle partie avec aperçus animés (PR #41), option Scintillement + profondeur murs et armoires (PR #44), secondes vocations gardées chez Tulipe (PR #40) et barre L/R remplie après niveau (PR #43). |
 | 155 | Bulles de quêtes PNJ/cartes + page Marqueurs dans Modificateurs (PR #36), cibles ennemies sur les 6 héros (PR #38) et Tactiques alliées pour les personnages 5 et 6 (PR #39). |
@@ -558,7 +574,7 @@ Ces archives décrivent les anciennes versions. La compatibilité actuelle et le
 | 63 | L’Eau sacrée et Invisibilité s’appliquent aux six personnages. Une seule fiole ou une seule dépense de PM suffit. |
 | 62 | Une étincelle signale le butin restant dans les pots, tonneaux et armoires. Deux compositions originales accompagnent l’EXP et les montées de niveau. |
 | 61 | De la v61 à la v127, la première aptitude active de chaque arbre de vocation coûtait 0 PM. Autographe coûte toujours de l’or. Les compagnons doivent apprendre Reconversion. |
-| 59–60 | Les six membres figurent dans les comparaisons de la VPC et le choix du porteur après achat. |
+| 59–60 | Les six membres figurent dans les comparaisons de la VPC et quand le jeu propose d’équiper l’article acheté. |
 | 58 | La réputation tient compte de la progression existante. Un voyageur arrive tous les 15 points sans devoir être recruté. La VPC renouvelle son stock toutes les 20 victoires. |
 | 57 | Ajout des quêtes additionnelles en solo, de la VPC hors ligne et du raccourci Alchimarmite. Les recettes ont leur repère et un R rouge identifie les quêtes de nouveau disponibles après réussite. Les jets admissibles de butin et de vol doublent et le plafond de Fauche passe à 100 %. |
 
