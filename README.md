@@ -2,7 +2,7 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.25">v0.11.25 · Build 157</a>　·　Windows x64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.25">v0.11.25 · Build 157</a>　·　Windows x64, Linux x86_64</p>
 
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.25/Waters-Edition-Setup-v0.11.25.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
@@ -14,6 +14,8 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
 **[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.25/Waters-Edition-Setup-v0.11.25.html)** · Open the downloaded HTML file in Chrome or Edge. Choose your language and emulator. Drop **both ZIPs** onto the page together, one containing your original European (YDQP) or North American (YDQE) DQIX game (revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
+
+It also runs on Linux, and there’s a way to [set up melonDS by hand](INSTALL.md#melonds-by-hand-on-windows-or-linux) on Windows or Linux.
 
 **New in Build 157** · **7-enemy battle freeze fix, Italian/Spanish/German shop freeze fix & tighter item sparkle occlusion** ([PR #45](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/45), [PR #46](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/46) & [PR #47](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/47) by [@simplysanatori](https://github.com/simplysanatori)): **battles with six party members against seven enemies no longer freeze** (`ov025` combatant square list moved to 16 free stack bytes); **buying and selling in Italian, Spanish, and German shops no longer freezes or closes without a sale** (shopkeeper text buffer expanded from 6.5 KiB to 8 KiB within existing shop memory); and **item sparkles are now hidden behind foreground pots, furniture, and low walls too** while sitting higher on side-wall wardrobes. Play in **English, French, German, Italian or Spanish** using a clean European (`YDQP`) or North American (`YDQE`) game.
 

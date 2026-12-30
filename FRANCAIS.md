@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.25">v0.11.25 · Build 157</a>　·　Windows x64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.25">v0.11.25 · Build 157</a>　·　Windows x64, Linux x86_64</p>
 
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.25/Waters-Edition-Setup-v0.11.25.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
@@ -14,6 +14,8 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
 **[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.25/Waters-Edition-Setup-v0.11.25.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+
+Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](INSTALL.md#melonds-à-la-main-sous-windows-ou-linux) sous Windows ou Linux.
 
 **Nouveauté de la v157** · **Correction du gel contre 7 ennemis, correction des boutiques IT/ES/DE et profondeur des scintillements affinée** ([PR #45](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/45), [PR #46](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/46) & [PR #47](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/47) par [@simplysanatori](https://github.com/simplysanatori)) : **les combats à six personnages contre sept ennemis ne bloquent plus le jeu** (liste des cases déplacée sur 16 octets libres dans `ov025`) ; **les achats et ventes dans les boutiques en italien, espagnol et allemand ne gèlent plus** (tampon des textes marchands agrandi de 6,5 Kio à 8 Kio dans la mémoire existante) ; et **les scintillements d’objets sont désormais cachés derrière les pots, meubles et murets situés devant** et placés plus haut sur les armoires latérales. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
 
