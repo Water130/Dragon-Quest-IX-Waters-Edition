@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 157, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 157 as v0.11.25. Its patch is the result to compare against.
+This folder contains the mod’s own code. **To reproduce Build 158, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 157 as v0.11.25. The script checks that build on the way to 158.
+
+Build 158 adds [reputation_shop.py](reputation_shop.py) and [reputation_shop158.c](native/reputation_shop158.c), the new page of the reputation shop with L and R for the category, and the discount next to the total under “How many?”. The C code goes behind the shop’s own in overlay 4. The words for the rank and the categories are at the top of the Python file. [reputation_score.py](reputation_score.py) takes the story’s points from the main story everywhere. [reputation_box.py](reputation_box.py) and [reputation_box158.c](native/reputation_box158.c) draw the Reputation box in all five languages. [german_pictures.py](german_pictures.py) lets 72 German item names find their picture.
 
 Build 157 integrates [battle_squares.py](battle_squares.py) (PR #45: fix 6-hero vs 7-enemy battle freeze in `ov025`), [shop_texts.py](shop_texts.py) (PR #46: expand shop text buffer to 8 KiB in `ov003` for IT/ES/DE), and [sparkle_depth.py](sparkle_depth.py) (PR #47: tighter item sparkle occlusion behind pots, furniture & low walls).
 
@@ -37,6 +39,7 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 158 game (EN / FR) | `15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a` |
 | Build 157 game (EN / FR) | `7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a3e5` |
 | Published v0.11.25 patch (EN / FR) | `1d5900fbc7807621963884da52865700a122f8a8121747dbebd20480163ef3ff` |
 
@@ -58,7 +61,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the twenty-five expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156 and 157. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the twenty-six expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157 and 158. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

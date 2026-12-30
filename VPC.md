@@ -4,9 +4,9 @@
 
 [Rangs et prix](#catalogue) · [Gagner de la réputation](#rep) · [Invités spéciaux](#vip)
 
-**512 articles sur 12 rangs de réputation.** À l’auberge d’Ablithia, parle à Vanda, refuse la connexion Wi-Fi, puis accepte la boutique hors ligne. Utilise **X/Y** pour les catégories et **L/R** pour les pages. Tu peux comparer et équiper les six membres du groupe.
+**512 articles sur 12 rangs de réputation.** À l’auberge d’Ablithia, parle à Vanda, refuse la connexion Wi-Fi, puis accepte la boutique hors ligne. Utilise **L et R** pour les catégories et **GAUCHE et DROITE** pour les pages. Tu peux comparer et équiper les six membres du groupe.
 
-Chaque rang conserve les articles des rangs précédents. À partir de **2 000 points**, la réduction de 10 % s’applique à tout le catalogue, avec un arrondi à l’entier inférieur. Si la quête 155 est active, le **gâteau de Noël** est disponible même avant le rang 7.
+Chaque rang conserve les articles des rangs précédents. À partir de **2 000 points**, la réduction de 10 % s’applique à tout le catalogue, avec un arrondi à l’entier inférieur. Il y a 9 exemplaires de chaque objet et 6 de chaque arme, armure et accessoire. Le stock est de nouveau complet à chaque ouverture de la boutique. Si la quête 155 est active, le **gâteau de Noël** est disponible même avant le rang 7.
 
 <a id="catalogue"></a>
 
@@ -649,13 +649,17 @@ Place le curseur sur **Divers → Paramètres de profil** pour voir ton score. L
 | Vocation au niveau 99 ou ayant déjà fait l’objet d’une renouvocation, par personnage | +15 |
 | Renouvocation | +20 |
 
+**Titres** · Tu en obtiens un à 100, 250, 500, 750 et 1 000 victoires, et un à 50, 100, 300, 500 et 1 000 visites.
+
+**Séparation** · Si tu te sépares d’un personnage, les points de ses vocations partent avec lui et ton rang peut baisser. Les visites et les invités restent.
+
 **Auberge** · Chaque tranche de 15 points représente une visite, sans effacer les visites acquises. Les rangs 2 à 6 de l’auberge demandent 7, 13, 19, 25 puis 30 visites. Sors de l’auberge et reviens pour actualiser les arrivées. Les voyageurs peuvent te donner leurs cartes sans rejoindre le groupe.
 
 <a id="vip"></a>
 
 ## Les 23 invités spéciaux
 
-Prends l’ascenseur à gauche du comptoir. Il suffit de remplir la condition indiquée **ou** d’atteindre le score de réputation de la dernière colonne. Pour un arbre ou une vocation, un seul personnage doit atteindre le seuil.
+Prends l’ascenseur à gauche du comptoir. Il suffit de remplir la condition indiquée **ou** d’atteindre le score de réputation de la dernière colonne. Pour un arbre ou une vocation, un seul personnage doit atteindre le seuil. Une vocation qui a déjà fait l’objet d’une renouvocation compte comme niveau 99.
 
 | Invité (nom anglais) | Condition directe | Ou réputation |
 | --- | --- | --- |
