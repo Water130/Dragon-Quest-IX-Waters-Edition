@@ -556,7 +556,7 @@ def _file(pages):
     parts = ((0x06004000, 0x4000, top_tiles[:512 * 32]), (0x06008800, 0x1C00, top_tiles[512 * 32:]),
              (0x0600D000, 0x600, back), (0x0600D800, 0x600, head), (0x0600E000, 0x600, head),
              (0x06208000, 0x5000, sets[0]), (0x06211400, blank - 0x06211400, sets[1]), (blank, 32, bytes(32)),
-             (0x0620D000, 0x800, layer), *((at, end - at, data) for at, end, data in gaps if data),
+             (0x0620D000, 0x800, layer), *((at, end - at, data) for at, end, data in gaps[:2] + [gap for gap in gaps[2:] if gap[2]]),
              (0x06218C00, 0x7400, maps + strips), (0x05000000, 512, colours), (0x05000400, 512, colours2))
     for _, room, data in parts:
         assert len(data) <= room and not len(data) % 4, (len(data), room)
