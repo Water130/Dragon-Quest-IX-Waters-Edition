@@ -202,6 +202,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 161 | The dots in front of the blue line in the descriptions of abilities are gone in battle. |
 | 160 | Progressive Sellma shop discount from 5% (ranks 3–4) up to 25% cap (ranks 11–12, PR #52), vocation-coloured small ability icons (PR #53), Attributes vocation tree icons & Traits margins (PR #54), safe church saves while visiting a friend (PR #55), and characters 5 & 6 shown in Sellma’s shop in parties of four or fewer (PR #56). |
 | 159 | The twelve ranks have new medals in the Reputation box, bigger (24×20) and with their own colours (PR #51). |
 | 158 | Fixed the freeze when the list in Sellma’s shop opens. L and R change the category there, and LEFT and RIGHT turn the page. The 10% discount is next to the total under “How many?”. Item pictures are back with four party members, and the categories are in German, Italian and Spanish too. Your reputation score no longer depends on where you are, the bar fits the numbers, and it says “Rank” everywhere. The Reputation box is complete in Italian and Spanish. In German, 72 more items have their picture (PR #49). |
@@ -506,6 +507,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 161 | Les points devant la ligne bleue des descriptions d’aptitudes ont disparu en combat. |
 | 160 | Réduction progressive chez Vanda de 5 % (rangs 3–4) jusqu’à 25 % max (rangs 11–12, PR #52), petites icônes d’aptitudes en couleurs (PR #53), icônes de vocations et marges sur Attributs (PR #54), sauvegarde à l’église en visite réparée (PR #55) et personnages 5 et 6 reconnus chez Vanda à 4 ou moins (PR #56). |
 | 159 | Les douze rangs ont de nouveaux insignes dans la fenêtre Réputation, plus grands (24×20) et avec leurs propres couleurs (PR #51). |
 | 158 | La liste de la boutique de Vanda ne bloque plus le jeu à l’ouverture. L et R y changent la catégorie, GAUCHE et DROITE la page. Les 10 % de réduction sont à côté du total, sous « Combien ? ». Les images des objets sont de retour à quatre, et les catégories sont aussi en allemand, en italien et en espagnol. Ton score de réputation ne dépend plus de l’endroit où tu es, la jauge correspond aux chiffres, et le mot « Rang » est utilisé partout. La fenêtre Réputation est complète en italien et en espagnol. En allemand, 72 objets de plus ont leur image (PR #49). |
