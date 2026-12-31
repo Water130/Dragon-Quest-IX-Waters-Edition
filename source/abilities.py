@@ -5,6 +5,7 @@ import os
 import re
 import struct
 import subprocess
+import unicodedata
 
 import ndspy.narc
 
@@ -12,7 +13,7 @@ import ability_looks as looks
 import battle_icons
 import vocation_rules
 from boss_brain import HEAP
-from descriptions import last_line
+from descriptions import last_line, width
 from difficulties import TREES
 from euro152 import repack
 from formats import archive, u32
@@ -27,7 +28,9 @@ FILES = ("data/prm/actdt_b.gp2", "water/b/actdt_b.gp2")
 FIELD = "data/prm/actdt_a.gp2"                # The moves that also work outside battle
 SCRIPTS, SPELLS, OTHERS = "data/skill/actskl.nsarc", "data/skill/actspl.nsarc", "data/bin/actdef.nsarc"
 TEXTS, LANGUAGES = "data/prm/actexp.gp2", ("en", "de", "fr", "it", "es")
-PICTURES, PICTURES_END = "water/qmark.bin", 0x02791800    # The lists' little pictures, by name. 0 to 11 are the vocations'
+# The lists' little pictures, by name. 0 to 11 are the vocations'. The names start a bit earlier than in Build 160, because a game
+# in another language has them in three: English, French and its own. Nothing else is in those 80 bytes.
+PICTURES, PICTURES_START, PICTURES_END = "water/qmark.bin", 0x027911B0, 0x02791800
 POOL, POOLS = 0x30000, (0x021D66D0, 0x021D6718, 0x021D6790)
 API = """add row gain hit ripple heal number round fallen over casts reading bright frame after stance breath trap count tokens judge
          early page caption colour""".split()
@@ -39,6 +42,7 @@ PARTS = {"number": (1, 0, 12), "least": (1, 12, 10), "most": (1, 22, 10), "mp": 
          "kind": (6, 5, 7), "type": (6, 12, 4), "form": (6, 18, 9), "resistance": (6, 27, 5), "cap": (7, 0, 14),
          "hits": (7, 14, 5), "roll": (6, 16, 2), "log": (8, 0, 10), "says": (8, 10, 10), "done": (8, 20, 10), "first": (11, 0, 32), "extra": (12, 0, 32)}
 GAINED = 128                                  # From here on the level-up page's spells are places in the list below
+LIST = 103                                    # Pixels for a name in the battle list
 USES = 11                                     # "<ACTOR> uses <ACTION>."
 SELF, ONE, ALL, SKILL, CHANCE = 1, 2, 3, 1, 1 # Values of reach, type and roll
 ALLIES, FIRST = 2, 0x28000                    # Values of side, and of first: before everybody else, like Whipping Boy
@@ -85,14 +89,75 @@ ABILITIES = [
     Ability(967, 12, 15, "Backdraft", "Sends the next breath attack on a single ally straight back.", "1 breath<,> 3 turns", 189, 104,
             looks.backdraft, mp=8, side=ALLIES, reach=ONE, log=USES, says=USES, done=19),
 ]
-# Their names in other Dragon Quest games. The others are English everywhere, until somebody translates them.
-OFFICIAL = {
-    956: dict(fr="Patate chaude", de="Dr<:u>ckeberger", it="Cessione cortese", es="Reflejo azaroso"),
-    957: dict(fr="Soins r<'e>guliers", de="Wiederholungsheilen", it="Cura perpetua", es="Resanaci<'o>n"),
-    960: dict(fr="Cascaillasse", de="Steiniger Springbrunnen", it="Nasciroccia", es="Brotapiedras"),
-    965: dict(fr="Absormagie", de="Magieabsorption", it="Assorbimagia", es="Absorber magia"),
-    967: dict(fr="Riposte", de="R<:u>cksto<ss>", it="Riflusso", es="Reflujo"),
+# Drafts in the other languages: name, description and blue line, in the words of the game's own descriptions. Two names are
+# the game's, eight are from other Dragon Quest games, and those of 963 and 966 are drafts too.
+TRANSLATED = {
+    956: dict(
+        fr=("Patate chaude", "Renvoie parfois les attaques physiques sur un ennemi.", "Réussite 60%, 1 tour"),
+        de=("Drückeberger", "Schickt physische Angriffe manchmal auf einen Feind zurück.", "60% Chance, 1 Runde"),
+        it=("Cessione cortese", "A volte rimanda gli attacchi fisici contro un nemico.", "60% prob., 1 turno"),
+        es=("Reflejo azaroso", "A veces devuelve los ataques físicos a un enemigo.", "60% prob., 1 turno")),
+    957: dict(
+        fr=("Soins réguliers", "Restaure une partie des PV d'un seul allié à chaque tour.", "10-49 PV (Niv), 5 tours"),
+        de=("Wiederholungsheilen", "Stellt bei einem Verbündeten jede Runde einige LP wieder her.", "+10-49 LP (St.), 5 Runden"),
+        it=("Cura perpetua", "Fa recuperare un po' di PV a un solo alleato a ogni turno.", "+10-49 PV (Liv.), 5 turni"),
+        es=("Resanación", "Restablece parte de los PV de un solo aliado en cada turno.", "+10-49 PV (Nv.), 5 turnos")),
+    958: dict(
+        fr=(None, "Vole quelques PM à un seul ennemi. Fonctionne 3 fois par ennemi.", "5-12 PM (Niv)"),
+        de=(None, "Raubt einem Feind ein paar MP. Wirkt dreimal pro Feind.", "5-12 MP (St.)"),
+        it=(None, "Sottrae un po' di PM a un nemico. Funziona 3 volte per nemico.", "5-12 PM (Liv.)"),
+        es=(None, "Roba PM a un solo enemigo. Funciona 3 veces por enemigo.", "5-12 PM (Nv.)")),
+    959: dict(
+        fr=("Vague déstabilisatrice", "Neutralise ce qui augmente les caractéristiques d'un seul ennemi.", None),
+        de=("Störwoge", "Entfernt alles, was die Attribute eines Feindes erhöht.", None),
+        it=("Increspatura", "Rimuove tutto ciò che potenzia le caratteristiche di un nemico.", None),
+        es=("Onda disruptiva", "Elimina todo lo que aumenta los atributos de un solo enemigo.", None)),
+    960: dict(
+        fr=("Cascaillasse", "Pose un piège de terre qui blesse un seul ennemi chaque fois qu'il agit.", "18-104 dég. (Niv), 3 tours"),
+        de=("Steiniger Springbrunnen", "Eine Falle aus Erde schadet einem Feind jedes Mal, wenn er handelt.",
+            "18-104 Sch. (St.), 3 Runden"),
+        it=("Nasciroccia", "Una trappola di terra che infligge danni a un nemico ogni volta che agisce.", "18-104 danni (Liv.), 3 turni"),
+        es=("Brotapiedras", "Una trampa de tierra que daña a un solo enemigo cada vez que actúa.", "18-104 daño (Nv.), 3 turnos")),
+    961: dict(
+        fr=("Guéritournelle", "Chanson apaisante qui soigne toute l'équipe.", "Redonne 45-150 PV (Soins)"),
+        de=("Heilende Hymne", "Ein linderndes Lied, das die ganze Gruppe heilt.", "+45-150 LP (Heil.)"),
+        it=("Canzoncina salutare", "Una soave melodia che cura tutto il gruppo.", "+45-150 PV (Cura)"),
+        es=("Soniquete sanador", "Un canto apaciguador que cura a todo el grupo.", "+45-150 PV (Cura)")),
+    962: dict(
+        fr=("Multicoupe", "Frappe tous les ennemis, le premier plus fort que les autres.", "Atq ×1.0-0.5"),
+        de=("Multischlitzer", "Trifft alle Feinde, den ersten am stärksten.", "Ang. ×1.0-0.5"),
+        it=("Multifendente", "Colpisce tutti i nemici, il primo con più forza.", "Att. ×1.0-0.5"),
+        es=("Multicorte", "Golpea a todos los enemigos, al primero con más fuerza.", "Atq. ×1.0-0.5")),
+    963: dict(
+        fr=("Brise-force", "Réduit de 20% au plus la résistance d'un ennemi à tous les éléments.", "Atq ×1.0, 3 tours"),
+        de=("Kraftbruch", "Senkt die Resistenz eines Feindes gegen alle Elemente um bis zu 20%.", "Ang. ×1.0, 3 Runden"),
+        it=("Rompiforza", "Riduce di un massimo del 20% la resistenza di un nemico a ogni elemento.", "Att. ×1.0, 3 turni"),
+        es=("Rompefuerza", "Reduce hasta un 20% la resistencia de un enemigo a todos los elementos.", "Atq. ×1.0, 3 turnos")),
+    964: dict(
+        fr=(None, "Arrache l'air autour de tous les ennemis.", "32-150 dég. (Niv)"),
+        de=(None, "Entzieht allen Feinden die Luft zum Atmen.", "32-150 Sch. (St.)"),
+        it=(None, "Strappa via l'aria intorno a tutti i nemici.", "32-150 danni (Liv.)"),
+        es=(None, "Arranca el aire que rodea a todos los enemigos.", "32-150 daño (Nv.)")),
+    965: dict(
+        fr=("Absormagie", "Absorbe des PM quand un sort ennemi touche l'utilisateur.", "50% du coût, 3 tours"),
+        de=("Magieabsorption", "Absorbiert MP aus feindlichen Zaubern, die den Nutzer treffen.", "50% der Kosten, 3 Runden"),
+        it=("Assorbimagia", "Assorbe PM dagli incantesimi nemici che colpiscono chi la usa.", "50% del costo, 3 turni"),
+        es=("Absorber magia", "Absorbe PM de los conjuros enemigos que alcanzan al usuario.", "50% del coste, 3 turnos")),
+    966: dict(
+        fr=("Chant du salut", "Peut ressusciter chaque allié mort. Une fois par combat.", "Réussite 50%, 50% des PV"),
+        de=("Lied der Erlösung", "Kann alle toten Kameraden wiederbeleben. Einmal pro Kampf.", "50% Chance, 50% LP"),
+        it=("Canzone della salvezza", "Può riportare in vita ogni compagno caduto. Una volta per battaglia.", "50% prob., 50% PV"),
+        es=("Canto de salvación", "Puede resucitar a cada aliado caído. Una vez por combate.", "50% prob., 50% PV")),
+    967: dict(
+        fr=("Riposte", "Renvoie à l'expéditeur la prochaine attaque de souffle sur un seul allié.", "1 souffle, 3 tours"),
+        de=("Rückstoß", "Schickt den nächsten Odem-Angriff auf einen Verbündeten zurück.", "1 Odem-Angriff, 3 Runden"),
+        it=("Riflusso", "Rimanda al mittente la prossima fiatata contro un solo alleato.", "1 fiatata, 3 turni"),
+        es=("Reflujo", "Envía de vuelta a su origen el próximo ataque de aliento contra un aliado.", "1 aliento, 3 turnos")),
 }
+# The French game says "utilise la Patate chaude !", so each name's record there has the word in front of it: le, la or l'. The
+# game has no "les" for a name (data/prm/article.gp2), so Reheal's goes without one.
+LE, LA, L, NONE = 0x3002, 0x1002001, 0x1002, 0
+ARTICLES = {956: LA, 957: NONE, 959: LA, 960: LA, 961: LA, 962: LA, 963: LE, 965: L, 966: LE, 967: LA}
 # HP Regen's healing after a round, for one and for several, when it comes from Reheal: only the animation is different
 AGAIN = {968: 930, 969: 931}
 # Poison's after a round, for Rubblerouser's trap
@@ -100,12 +165,19 @@ TRAP = {970: 934}
 # Texts 524 and 521 aren't used by the game (287 and 240 are the same), and there's no room for more in French. The second one
 # is for the end of Reheal's HP Regen, the game's own is about Right as Rain. It's like the others that end (456, 457 and 585).
 MESSAGES = "data/prm/actmsg.gp2"
-LOWERED = "<Cap><DEF_ART_TARGET><1>s resistance to the elements decreases."
+LOWERED = dict(en="<Cap><DEF_ART_TARGET><1>s resistance to the elements decreases.",
+               fr="<Cap><DEF_ART_TARGET> voit sa r<'e>sistance aux <'e>l<'e>ments diminuer.",
+               de="Bei <DEF_ART_SGL_DAT_TARGET> nimmt die Resistenz gegen die Elemente ab.",
+               it="Ora <DEF_ART_TARGET> <`e> meno resistente agli elementi!",
+               es="La resistencia de<IF_TARGET_PR> <TARGET><ELSE_TARGET_NOT_PR><IF_TARGET_M>l <TARGET><IF_TARGET_F> <DEF_ART_TARGET>"
+                  "<IF_TARGET_N>l <TARGET><ENDIF_TARGET_MFN><ENDIF_TARGET_PR> ante los elementos disminuye.")
 OVER = dict(en="<Cap><DEF_ART_TARGET><1>s Reheal wears off.",
             fr="Les Soins r<'e>guliers qui affectaient <DEF_ART_TARGET> se dissipent.",
             de="<Cap><DEF_ART_TARGET> steht nicht l<:a>nger unter dem Einfluss von Wiederholungsheilen.",
             it="<Cap><DEF_ART_TARGET> non <`e> pi<`u> sotto l<1>effetto di <66>Cura perpetua<99>...",
             es="La Resanaci<'o>n que afectaba a <DEF_ART_TARGET> se agota.")
+ACCENTS = {"\u0300": "`", "\u0301": "'", "\u0302": "^", "\u0303": "~", "\u0308": ":", "\u0327": ","}
+SIGNS = {",": "<,>", "'": "<1>", "%": "<%>", "×": "<x>", "ß": "<ss>"}
 EFFECTS = "w"                                 # A folder in data/effect: the game only loads from folders it knows
 
 
@@ -136,7 +208,10 @@ def _moves(table, field, language):
     for ability in ABILITIES:
         assert ability.name or ability.base in old
         row = old.get(ability.base) or field[ability.base]
-        new += struct.pack("<15I", *_record(row, ability, len(names) if ability.name else None))
+        words = _record(row, ability, len(names) if ability.name else None)
+        if language == "fr":
+            words[14] = ARTICLES.get(ability.number, words[14])
+        new += struct.pack("<15I", *words)
         if ability.name:
             names += _name(ability, language).encode("ascii") + b"\0"
     for number, base in AGAIN.items():
@@ -167,31 +242,33 @@ def _names(table):
 
 def _pictures(data, names):
     """Their names in the lists' table of names and pictures, with the vocation's picture"""
-    at, code = NAMES - START, bytearray(data)
+    at, to, code = NAMES - START, PICTURES_START - START, bytearray(data)
     old = dict(zip(struct.unpack_from(f"<{COUNT}I", data, at), data[at + 4 * COUNT:]))
     new = {checksum(name): ability.vocation - 1 for table in names for name, ability in zip(table, ABILITIES)}
-    assert len(old) == COUNT and not set(old) & set(new) and not any(data[at + 5 * COUNT:PICTURES_END - START])
+    assert len(old) == COUNT and not set(old) & set(new) and not any(data[to:at] + data[at + 5 * COUNT:PICTURES_END - START])
     rows = sorted((old | new).items())
     count = len(rows)
     table = struct.pack(f"<{count}I", *(name for name, _ in rows)) + bytes(number for _, number in rows)
-    assert NAMES + len(table) <= PICTURES_END
-    code[at:at + len(table)] = table
-    for place, was, now in ((0x02790410, 0xE5D3044C, 0xE5D30000 | 4 * count), (0x0279042C, COUNT, count)):
+    assert PICTURES_START + len(table) <= PICTURES_END
+    code[to:PICTURES_END - START] = table.ljust(PICTURES_END - PICTURES_START, b"\0")
+    for place, was, now in ((0x02790410, 0xE5D3044C, 0xE5D30000 | 4 * count), (0x0279042C, COUNT, count),
+                            (0x02790428, NAMES, PICTURES_START)):
         assert u32(data, place - START) == was
         struct.pack_into("<I", code, place - START, now)
     return bytes(code)
 
 
-def _descriptions(table):
+def _descriptions(table, language):
     count, size = u32(table) & 4095, u32(table) >> 12
     start = 4 + 8 * count
     assert len(table) == start + size and max(struct.unpack_from(f"<{2 * count}I", table, 4)[::2]) < ABILITIES[0].number
     texts, new = bytearray(table[start:]), b""
     for ability in ABILITIES:
-        text = ability.text + (f"\n\n<PLTT=7>{ability.numbers}<PLTT=15>" if ability.numbers else "")
+        _, text, numbers = _words(ability, language)
+        text += f"\n\n<PLTT=7>{numbers}<PLTT=15>" if numbers else ""
         new += struct.pack("<2I", ability.number, len(texts))
         # The abilities' list shows the see-through full stops that line up the last line, a space does nearly the same
-        text = re.sub(r"<PLTT=0>\.+", " ", last_line(ability.number, text, "en"))
+        text = re.sub(r"<PLTT=0>\.+", " ", last_line(ability.number, text, "fr" if language == "fr" else "en"))
         texts += text.encode("ascii") + b"\0"
     texts += bytes(-len(texts) % 4)
     return struct.pack("<I", count + len(ABILITIES) | len(texts) << 12) + table[4:start] + new + bytes(texts)
@@ -200,7 +277,7 @@ def _descriptions(table):
 def _messages(table, language):
     """One language's texts in battle, with these in the places of the unused ones"""
     count, table = u32(table) & 4095, bytearray(table)
-    for number, text in ((524, LOWERED), (521, OVER[language])):
+    for number, text in ((524, LOWERED[language]), (521, OVER[language])):
         at, = (u32(table, 8 + 8 * i) & 0xFFFFFF for i in range(count) if u32(table, 4 + 8 * i) & 0xFFFF == number)
         at += 4 + 8 * count
         end, text = table.index(0, at), text.encode("ascii")
@@ -221,7 +298,7 @@ SHORT = {956: dict(en="Cop Out", fr="Patate", de="Dr<:u>ck.", it="Cess. c.", es=
          967: dict(en="Backdr.", fr="Rip.", de="R<:u>ckst.", it="Riflus.", es="Refl."),
          965: dict(en="Abs. M.", fr="Absorm.", de="Magieab.", it="Assorb.", es="Abs. m."),
          960: dict(en="Rubble.", fr="Casc.", de="Steinig.", it="Nascir.", es="Brotap."),
-         963: dict(en="F. Break")}
+         963: dict(en="F. Break", fr="Brise-f.", de="Kraftbr.", it="Rompif.", es="Rompef.")}
 
 
 def _cards(rom, zig, work, mod):
@@ -246,15 +323,30 @@ def _thumb(address, to):
     return 0xF000 | distance >> 12 & 0x7FF | (0xE800 | distance >> 1 & 0x7FE) << 16
 
 
+def _tags(text):
+    """The game's way to write letters with accents and some signs"""
+    apart = (unicodedata.normalize("NFD", letter) for letter in text)
+    return "".join(f"<{ACCENTS[letter[1]]}{letter[0]}>" if letter[1:] else SIGNS.get(letter, letter) for letter in apart)
+
+
+def _words(ability, language):
+    """The name, the description and the blue line in one language"""
+    if language == "en":
+        return ability.name, ability.text, ability.numbers
+    return tuple(text and _tags(text) for text in TRANSLATED[ability.number][language])
+
+
 def _name(ability, language):
-    return OFFICIAL.get(ability.number, {}).get(language, ability.name)
+    name = _words(ability, language)[0]
+    assert not name or width(name) <= LIST, name
+    return name
 
 
 def _labels(language):
     """Two languages for the page: French, and the one in the English one's place"""
     names = {ability.number: ability for ability in ABILITIES}
     language = "en" if language == "fr" else language       # The same game
-    return "".join("{{" + ",".join(f'{{"{_name(names[number], one)}","{SHORT[number].get(one, SHORT[number]["en"])}"}}'
+    return "".join("{{" + ",".join(f'{{"{_name(names[number], one)}","{SHORT[number][one]}"}}'
                                    for one in (language, "fr")) + "}},\n" for number in ICONS)
 
 
@@ -475,7 +567,7 @@ def apply(source, zig, work, mod, asks, language):
     spoken = [_names(tables[f"actdt_b_{one}.nat"]) for one in sorted({"en", "fr", language})]
     rom.setFileByName(PICTURES, _pictures(rom.getFileByName(PICTURES), spoken))
     data = rom.getFileByName(TEXTS)
-    rom.setFileByName(TEXTS, repack(data, {name: _descriptions(bytes(table)) for name, table in archive(data)[1]}))
+    rom.setFileByName(TEXTS, repack(data, {name: _descriptions(bytes(table), name[7:9]) for name, table in archive(data)[1]}))
     data = rom.getFileByName(MESSAGES)
     rom.setFileByName(MESSAGES, repack(data, {name: _messages(bytes(table), name[7:9]) for name, table in archive(data)[1]}))
     scripts = ndspy.narc.NARC(rom.getFileByName(SCRIPTS))
