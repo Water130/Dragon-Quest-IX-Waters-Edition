@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 160, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.28 distribue le résultat à obtenir, la version 160.
+Ce dossier contient le code du mod. **Pour reconstruire la version 161, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.29 distribue le résultat à obtenir, la version 161.
+
+La v161 intègre les PR #57 à #61 : [traits_page.py](traits_page.py) (espace avant `+` et `%` critiques sur Attributs), [weapon_icons.py](weapon_icons.py), [armour_icons.py](armour_icons.py), [type_icons.py](type_icons.py) et [sell_list.py](sell_list.py) (778 icônes 10×10 redessinées + liste de vente des boutiques), [descriptions.py](descriptions.py) (suppression des points devant la ligne bleue en combat), [vocation_quests.py](vocation_quests.py), [modifiers.py](modifiers.py) et [modifiers161.c](native/modifiers161.c) (page Vocations dans Modificateurs) et [adventure_log.py](adventure_log.py) (icônes et vocations secondaires du Journal d’aventure).
 
 La v160 intègre les PR #52 à #56 : [reputation_discount.py](reputation_discount.py) et [reputation_discount160.c](native/reputation_discount160.c) (réduction progressive de 5 % à 25 % chez Vanda), [ability_icons.py](ability_icons.py) et [ability_icons160.c](native/ability_icons160.c) (petites icônes d’aptitudes aux couleurs des vocations), [traits_page.py](traits_page.py) et [tree_icons.py](tree_icons.py) (icônes de vocations et marges sur Attributs/Aptitudes), [guest_save.py](guest_save.py) (sauvegarde à l’église en visite) et [shop_members.py](shop_members.py) (personnages 5 et 6 chez Vanda en équipe de quatre ou moins).
 
@@ -43,8 +45,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Jeu en version 160 (EN / FR) | `7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2` |
-| Patch v0.11.28 publié | `7fd621a9484e5b1b7e9e122360f35568531b1977a55d1a117cc90165df2e7cfc` |
+| Jeu en version 161 (EN / FR) | `9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377` |
+| Patch v0.11.29 publié | `b4f93ce7c5c990de5bea2d2ec7b6e492b3f647f896add1c8e9d7fd9637e0d9b1` |
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
@@ -64,7 +66,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-huit empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159 et 160. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-neuf empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160 et 161. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

@@ -149,8 +149,8 @@ def last_line(number, text, lang):
     return full_lines(words) + "\n" * (LAST - above) + space(indent) + numbers
 
 
-def change(data, lang):
-    """The table of one language: number and place of every description, then the text."""
+def change(data, rewrite):
+    """The table of one language: number and place of every description, then the text. rewrite gets the number and the old text."""
     header = formats.u32(data)
     count = header & 4095
     start = 4 + 8 * count
@@ -159,7 +159,7 @@ def change(data, lang):
     for at in range(4, start, 8):
         number, place = struct.unpack_from("<II", data, at)
         old = data[start + place:data.index(0, start + place)]
-        new = last_line(number, old.decode("ascii"), lang).encode("ascii") + b"\0"
+        new = rewrite(number, old.decode("ascii")).encode("ascii") + b"\0"
         if new not in places:
             places[new] = len(text)
             text += new
@@ -189,13 +189,28 @@ def repack(archive, files):
     return bytes(header) + bytes(index) + archive[names:start] + bytes(area)
 
 
-def apply(source, mod):
+def without_stops(number, text):
+    """In battle, what's behind the window shows through the full stops from space(). One space instead of them moves the
+    blue text by a pixel at most."""
+    return re.sub(r"<PLTT=0>\.\.?(?=<PLTT=7>)", " ", text)
+
+
+def write(source, mod, rewrites):
+    """rewrites has a function for change() for every language"""
     rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     archive = rom.getFileByName(FILE)
     tables = dict(formats.archive(archive)[1])
-    files = {name: change(bytes(tables[name]), lang) for lang in LANGUAGES for name in [f"actexp_{lang}.nat"]}
+    files = {f"actexp_{lang}.nat": change(bytes(tables[f"actexp_{lang}.nat"]), rewrite) for lang, rewrite in rewrites.items()}
     new = repack(archive, files)
     after = dict(formats.archive(new)[1])
     assert after == tables | files
     rom.setFileByName(FILE, new)
     rom.saveToFile(str(source))
+
+
+def apply(source, mod):
+    write(source, mod, {lang: lambda number, text, lang=lang: last_line(number, text, lang) for lang in LANGUAGES})
+
+
+def apply161(source, mod):
+    write(source, mod, dict.fromkeys(("en", "fr", "de", "it", "es"), without_stops))

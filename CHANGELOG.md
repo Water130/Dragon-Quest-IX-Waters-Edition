@@ -1,8 +1,16 @@
-# Water’s Edition · v0.11.28
+# Water’s Edition · v0.11.29
 
-[English](#english) · [Français](#français) · **Build 160** · Builds 70–160
+[English](#english) · [Français](#français) · **Build 161** · Builds 70–161
 
 ## English
+
+### v0.11.29 · Build 161 · Redrawn Equipment & Type Icons, Vocations Modifier Page, Traits, Descriptions & Adventure Log Polish (PR #57–#61)
+
+- **Traits Page `+` Spacing & Critical Percentages ([PR #57](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/57), `source/traits_page.py`)** — Put a clean space before `+` (`Natural Strength +10`), added critical hit/spell rate percentages (`3%`) read from `skilltable.bin`, and tidied wider names across all five languages.
+- **778 Redrawn Equipment, Weapon-Type & Mini Medal Icons + Sell List Fix ([PR #58](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/58), `source/weapon_icons.py`, `source/armour_icons.py`, `source/type_icons.py`, `source/sell_list.py`)** — Redrew 176 weapons, 587 armour/accessories, 14 weapon types (with dimmed grey versions for unusable abilities) and the mini medal at 10×10, and fixed normal shops’ sell list to keep equipment icons and true blue/purple colours (zero extra RAM).
+- **Remove Stray Dots Before Battle Blue Line ([PR #59](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/59), `source/descriptions.py`)** — Replaced transparent alignment full stops with spaces across all five languages in `actexp.gp2` so battle ability descriptions have zero stray dots.
+- **Vocations Page in Modifiers ([PR #60](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/60), `source/vocation_quests.py`, `source/modifiers.py`, `source/native/modifiers147.c`, `source/native/modifiers161.c`)** — Added a 5th Modifiers page with **All Vocations** (`Always` / `Story`) and **Second Vocation** (`Always` / `Story`), both defaulting to `Always` so existing gameplay is unchanged unless switched.
+- **Adventure Log Vocation Icons & Second Vocation Fixes ([PR #61](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/61), `source/adventure_log.py`)** — Smaller backgroundless vocation icons aligned cleanly with names for 1–6 characters, fixed missing second vocations when allies wait at Patty’s inn, blanked out missing second vocations, and hid icons during delete confirmation across all five languages. Credit to [@simplysanatori](https://github.com/simplysanatori) for all five PRs! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.28 · Build 160 · Progressive 5–25% Shop Discount, Coloured Ability & Tree Icons, Guest Save & Small-Party Shop Fixes (PR #52–#56)
 
@@ -202,6 +210,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 161 | Redrawn 10×10 icons for all 778 weapons, armour, accessories, weapon types & mini medal + normal shops’ sell-list fix (PR #58), new Vocations page in Modifiers (`Always`/`Story`, PR #60), Traits `+` spacing & critical `%` (PR #57), dot-free battle blue lines (PR #59), and upgraded Adventure Log icons & second vocations (PR #61). |
 | 160 | Progressive Sellma shop discount from 5% (ranks 3–4) up to 25% cap (ranks 11–12, PR #52), vocation-coloured small ability icons (PR #53), Attributes vocation tree icons & Traits margins (PR #54), safe church saves while visiting a friend (PR #55), and characters 5 & 6 shown in Sellma’s shop in parties of four or fewer (PR #56). |
 | 159 | The twelve ranks have new medals in the Reputation box, bigger (24×20) and with their own colours (PR #51). |
 | 158 | Fixed the freeze when the list in Sellma’s shop opens. L and R change the category there, and LEFT and RIGHT turn the page. The 10% discount is next to the total under “How many?”. Item pictures are back with four party members, and the categories are in German, Italian and Spanish too. Your reputation score no longer depends on where you are, the bar fits the numbers, and it says “Rank” everywhere. The Reputation box is complete in Italian and Spanish. In German, 72 more items have their picture (PR #49). |
@@ -307,6 +316,14 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.29 · Version 161 · Icônes d’équipements et types d’armes, page Vocations, Attributs, descriptions et Journal d’aventure (PR #57–#61)
+
+- **Espace avant le `+` et pourcentages critiques sur Attributs ([PR #57](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/57), `source/traits_page.py`)** — Espace propre avant le `+` (`Force naturelle +10`), affichage du bonus des coups et sorts critiques (`3 %`) lu depuis `skilltable.bin` et abréviations ajustées dans les cinq langues.
+- **778 icônes d’équipements, types d’armes et mini médaille + liste de vente ([PR #58](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/58), `source/weapon_icons.py`, `source/armour_icons.py`, `source/type_icons.py`, `source/sell_list.py`)** — 176 armes, 587 armures/accessoires, 14 types d’armes (avec variante grisée pour les aptitudes indisponibles) et mini médaille redessinés en 10×10, plus correctif de la liste de vente des boutiques (icônes conservées et vraies couleurs bleu/violet, 0 octet de RAM ajouté).
+- **Suppression des points devant la ligne bleue en combat ([PR #59](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/59), `source/descriptions.py`)** — Remplacement des points transparents par un espace dans `actexp.gp2` dans les cinq langues.
+- **Page Vocations dans Modificateurs ([PR #60](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/60), `source/vocation_quests.py`, `source/modifiers.py`, `source/native/modifiers147.c`, `source/native/modifiers161.c`)** — Nouvelle 5e page avec **Toutes** (`Toujours` / `Histoire`) et **Secondaire** (`Toujours` / `Histoire`), réglées sur `Toujours` par défaut.
+- **Icônes et vocations secondaires du Journal d’aventure ([PR #61](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/61), `source/adventure_log.py`)** — Icônes de vocations plus petites sans fond et alignées aux noms (1 à 6 persos), affichage complet des vocations secondaires même avec des alliés à l’auberge, champ vide sans seconde vocation et masquage des icônes lors de la confirmation de suppression dans les cinq langues. Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces cinq PR ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.28 · Version 160 · Réduction 5–25 %, icônes d’aptitudes et de vocations, sauvegarde invité et boutique à 4 (PR #52–#56)
 
@@ -506,6 +523,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 161 | 778 icônes 10×10 redessinées (armes, armures, accessoires, types d’armes et mini médaille) + correctif liste de vente (PR #58), page Vocations dans Modificateurs (`Toujours`/`Histoire`, PR #60), espace `+` et `%` critiques sur Attributs (PR #57), ligne bleue sans points en combat (PR #59) et Journal d’aventure amélioré (PR #61). |
 | 160 | Réduction progressive chez Vanda de 5 % (rangs 3–4) jusqu’à 25 % max (rangs 11–12, PR #52), petites icônes d’aptitudes en couleurs (PR #53), icônes de vocations et marges sur Attributs (PR #54), sauvegarde à l’église en visite réparée (PR #55) et personnages 5 et 6 reconnus chez Vanda à 4 ou moins (PR #56). |
 | 159 | Les douze rangs ont de nouveaux insignes dans la fenêtre Réputation, plus grands (24×20) et avec leurs propres couleurs (PR #51). |
 | 158 | La liste de la boutique de Vanda ne bloque plus le jeu à l’ouverture. L et R y changent la catégorie, GAUCHE et DROITE la page. Les 10 % de réduction sont à côté du total, sous « Combien ? ». Les images des objets sont de retour à quatre, et les catégories sont aussi en allemand, en italien et en espagnol. Ton score de réputation ne dépend plus de l’endroit où tu es, la jauge correspond aux chiffres, et le mot « Rang » est utilisé partout. La fenêtre Réputation est complète en italien et en espagnol. En allemand, 72 objets de plus ont leur image (PR #49). |

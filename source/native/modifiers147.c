@@ -1,14 +1,16 @@
 /* The Modifiers menu in Misc., Build 147 by @simplysanatori. Builds 150 and 151 add three rows to Battle,
- * Build 155 a page for the quest markers, and Build 156 a row there for the sparkle over items.
+ * Build 155 a page for the quest markers, and Build 156 a row there for the sparkle over items. Build 161 has a
+ * page for vocations.
  *
  * .text, .more, .rest and .bss.mods stay in memory: the choices, what goes into the save, and the
  * places in the game that ask for a choice. .page and .names are the page and only exist while
- * overlay 2 is loaded.
+ * overlay 2 is loaded. .extra is the Vocations page's own part and stays in memory too.
  *
  * A choice is kept as its number XOR the number of the normal choice, so zero is always normal. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+typedef unsigned long long u64;
 typedef signed short s16;
 #define B(p,i) (*(u8*)((u32)(p)+(i)))
 #define H(p,i) (*(s16*)((u32)(p)+(i)))
@@ -24,6 +26,7 @@ typedef signed short s16;
 #else
 #define REST
 #endif
+#define EXTRA PART(".extra")
 #define USED __attribute__((used))
 
 enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
@@ -40,11 +43,16 @@ enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
 #ifdef BUILD156
       SPARKLES,    /* Read by the loop in item_sparkles.py */
 #endif
+#ifdef BUILD161
+      ALL_VOCATIONS,SECOND_VOCATION,    /* For all_vocations and knack below */
+#endif
       ROWS};
-#ifdef BUILD155
-enum {PAGES=4};
+#ifdef BUILD161
+enum {PAGES=5,TITLES=4};    /* The Vocations page has its text in its own list */
+#elif defined(BUILD155)
+enum {PAGES=4,TITLES=PAGES};
 #else
-enum {PAGES=3};
+enum {PAGES=3,TITLES=PAGES};
 #endif
 enum {PAGE=0x40,MISC=0x15,TIP=0x16,CONFIRM=1};
 
@@ -62,14 +70,21 @@ static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{
 #ifdef BUILD156
                               {2,0},
 #endif
+#ifdef BUILD161
+                              {2,0},{2,0},    /* Always */
+#endif
 };
-#ifdef BUILD155
+#ifdef BUILD161
+static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,ALL_VOCATIONS,ROWS};
+#elif defined(BUILD155)
 static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,ROWS};
 #else
 static const u8 first[PAGES+1]={0,4,7,ROWS};    /* Where each page starts */
 #endif
 
-#ifdef BUILD156    /* The phase stays where the battle writes it, see modifiers.py */
+#ifdef BUILD161    /* The battle writes the phase, see modifiers.py */
+__attribute__((section(".bss.mods"))) static struct {u8 choice[ROWS],phase,page,half;} mods;
+#elif defined(BUILD156)    /* The phase stays where the battle writes it, see modifiers.py */
 __attribute__((section(".bss.mods"))) static struct {u8 choice[17],phase,page,half;} mods;
 #else
 __attribute__((section(".bss.mods"))) static struct {u8 choice[16],page,phase,half;} mods;
@@ -299,6 +314,21 @@ MORE_TIPS static const char menu_tip_fr[]=
 PART(".names") static const char menu_tip_fr[]=
 #endif
     "Permet de r<'e>gler l<1>exp., la vitesse et la difficult<'e>.";
+#ifdef BUILD161
+/* The Vocations page: its title, each row with its choices, then what every choice does */
+enum {VOCATIONS_ROW=1,VOCATIONS_TIP=7};
+PART(".extra_text") static const char pages_en[]=
+    "Vocations\0" "All Vocations\0" "Always\0" "Story\0" "Second Vocation\0" "Always\0" "Story\0"
+    "Every vocation is available from the start.\0" "Vocations are only available once their quest is completed.\0"
+    "Jack<1>s Knack and a second vocation are available from the start.\0"
+    "Jack<1>s Knack and a second vocation unlock at Alltrades Abbey.\0";
+PART(".extra_fr") static const char pages_fr[]=
+    "Vocations\0" "Toutes\0" "Toujours\0" "Histoire\0" "Secondaire\0" "Toujours\0" "Histoire\0"
+    "Toutes les vocations sont disponibles d<`e>s le d<'e>but.\0"
+    "Les vocations ne sont disponibles qu<1>une fois leur qu<^e>te termin<'e>e.\0"
+    "Reconversion et une vocation secondaire sont disponibles d<`e>s le d<'e>but.\0"
+    "Reconversion et une vocation secondaire se d<'e>bloquent <`a> l<1>abbaye des Vocations.\0";
+#endif
 #define TEXT(name) (french()?name##_fr:name##_en)
 
 MENU static u32 french(void){return FN(0x0200fb10,u32)(FN(0x0200f398,void)())==2;}
@@ -308,7 +338,7 @@ MENU static const char *string(const char *s,u32 index){
 }
 /* A row's place in the lists: names has its name too, tips only its choices. */
 MENU static u32 place(u32 row,u32 heading){
-    u32 at=heading?2+PAGES:0;
+    u32 at=heading?2+TITLES:0;
     for(u32 i=0;i<row;i++)at+=rules[i].choices+heading;
     return at;
 }
@@ -373,17 +403,36 @@ enum {LEFT=8,TOP=88,WIDE=30,HIGH=12,FOOT=79};
 MENU static u32 line(void){return rows_on_page()==5?12:13;}
 MENU static u32 rows_top(void){static const u8 y[4]={36,30,23,19};return y[rows_on_page()-2];}
 
+#ifdef BUILD161
+/* From the Vocations page's list: the title, a row's name or what its choice does */
+EXTRA __attribute__((noinline)) static const char *own(u32 row,u32 what){
+    u32 i=row-ALL_VOCATIONS;
+    return string(TEXT(pages),!what?0:what==1?VOCATIONS_ROW+3*i:VOCATIONS_TIP+2*i+chosen(row));
+}
+#endif
 MENU static void write_page(char *o,u32 at){
     const char *text=TEXT(names);
     u32 rows=rows_on_page(),y=rows_top();
     const char *title=string(text,2+mods.page);
+#ifdef BUILD161
+    u32 edge=79;
+    if(mods.page>=TITLES)title=own(ALL_VOCATIONS,0),edge=84;    /* Its names are longer */
+#endif
     o=FORMAT(o,"<CURSOR=%d><PLTT=15><XY=12,4><N=0>%s</N>",at,string(text,0));
     o=FORMAT(o,"<XY=%d,4>%s<PLTT=13><XY=122,4><tri-L><XY=193,4><tri-R><PLTT=15><LINE=16><LINE=%d>",
              160-WIDTH(title)/2,title,FOOT);
+#ifdef BUILD161
+    o=FORMAT(o,"<SDRC=15,%d,16,1,%d>",edge,FOOT-16);
+#else
     o=FORMAT(o,"<SDRC=15,79,16,1,%d>",FOOT-16);
+#endif
     for(u32 i=0;i<rows;i++,y+=line()){
         u32 row=first[mods.page]+i,count=rules[row].choices,now=chosen(row);
+#ifdef BUILD161
+        const char *s=row<ALL_VOCATIONS?string(text,place(row,1)):own(row,1);
+#else
         const char *s=string(text,place(row,1));
+#endif
         o=FORMAT(o,"<XY=12,%d><N=%d>%s</N>",y,i+1,s);
         for(u32 k=0;k<count;k++){
             while(*s++);
@@ -396,6 +445,12 @@ MENU static void write_page(char *o,u32 at){
 }
 MENU static void write_tip(char *o,u32 at){
     u32 rows=rows_on_page(),row=at-1<rows?first[mods.page]+at-1:0;
+#ifdef BUILD161
+    if(row>=ALL_VOCATIONS){
+        FORMAT(o,"%s",own(row,2));
+        return;
+    }
+#endif
 #ifdef BUILD155
     if(at-1<rows&&row>=(french()?SCROLLING:WORLD_MAP)){    /* These have their own lists */
         FORMAT(o,"%s",string(TEXT(tips_more),place(row,0)-place(french()?SCROLLING:WORLD_MAP,0)+chosen(row)));
@@ -517,6 +572,28 @@ MENU USED void page_update(u8 *camp){
     }
     if(moved)draw(camp,manager,at);
 }
+
+#ifdef BUILD161
+/* The vocations. Both only change what this player can do, so they count in multiplayer too. */
+USED EXTRA u32 all_vocations(void){return !chosen(ALL_VOCATIONS);}
+
+/* The Hero has Jack's Knack (254) for free. With Story only once Jack changes vocations at Alltrades Abbey, in chapter 7
+ * of the Abbey's own part of the story, or if somebody has a second vocation already. Otherwise it has to be learned. */
+EXTRA static u32 second(u32 vocation){return vocation-0xd1<12;}
+USED EXTRA u32 knack(const u8 *hero,u32 skill){
+    if(!chosen(SECOND_VOCATION)||B(FN(0x0205ec44,void)(),0x1c)>=7)return 1;
+    u32 game=FN(0x0200f398,void)();
+    u64 party=((u64(*)(void))0x023d53e8)();    /* Who's in it, and how many */
+    for(u32 i=0;i<party>>32;i++){
+        const u8 *who=(const u8*)FN(0x0200fe00,u32,u32)(game,B((u32)party,i));
+        if(who&&!W(who,0x1c4)&&second(B(W(who,0x150),0x193)))return 1;    /* Not a visitor in multiplayer */
+    }
+    const u8 *waiting=(const u8*)FN(0x02010838,u32)(game);    /* At Patty's */
+    for(u32 i=B(waiting,0x2c8c);i--;)if(second((u16)H(waiting+0x23c*i,0xfd6)-0x7900))return 1;
+    return FN(0x0209acbc,const u8*,u32)(hero,skill);
+}
+USED PART(".extra_start") static const u32 extra[]={(u32)all_vocations,(u32)knack,(u32)&mods.phase};
+#endif
 
 extern u8 __bss_start[],__bss_end[];
 USED __attribute__((section(".start"))) static const u32 header[]={

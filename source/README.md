@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 160, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 160 as v0.11.28. Its patch is the result to compare against.
+This folder contains the mod’s own code. **To reproduce Build 161, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 161 as v0.11.29. Its patch is the result to compare against.
+
+Build 161 integrates PR #57–#61: [traits_page.py](traits_page.py) (Traits `+` spacing & critical `%`), [weapon_icons.py](weapon_icons.py), [armour_icons.py](armour_icons.py), [type_icons.py](type_icons.py) and [sell_list.py](sell_list.py) (778 redrawn 10×10 icons + normal shops’ sell list fix), [descriptions.py](descriptions.py) (dot-free battle blue line), [vocation_quests.py](vocation_quests.py), [modifiers.py](modifiers.py) and [modifiers161.c](native/modifiers161.c) (Vocations page in Modifiers), and [adventure_log.py](adventure_log.py) (Adventure Log icons & second vocations).
 
 Build 160 integrates PR #52–#56: [reputation_discount.py](reputation_discount.py) and [reputation_discount160.c](native/reputation_discount160.c) (progressive 5%–25% Sellma shop discount), [ability_icons.py](ability_icons.py) and [ability_icons160.c](native/ability_icons160.c) (vocation-coloured small ability icons), [traits_page.py](traits_page.py) and [tree_icons.py](tree_icons.py) (Attributes vocation tree icons & Traits margins), [guest_save.py](guest_save.py) (guest church save fix), and [shop_members.py](shop_members.py) (characters 5 & 6 in Sellma’s shop in small parties).
 
@@ -43,8 +45,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 160 game (EN / FR) | `7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2` |
-| Published v0.11.28 patch (EN / FR) | `7fd621a9484e5b1b7e9e122360f35568531b1977a55d1a117cc90165df2e7cfc` |
+| Build 161 game (EN / FR) | `9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377` |
+| Published v0.11.29 patch (EN / FR) | `b4f93ce7c5c990de5bea2d2ec7b6e492b3f647f896add1c8e9d7fd9637e0d9b1` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -64,7 +66,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the twenty-eight expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159 and 160. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the twenty-nine expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160 and 161. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
