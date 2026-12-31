@@ -1,4 +1,4 @@
-"""Build 159: the Traits page of Attributes has the margins of the Abilities page.
+"""Build 160: the Traits page of Attributes has the margins of the Abilities page.
 
 The game's menu script places the names of both pages. Traits had them right against the frame and the middle line.
 There's less room with the new margins, so long names have a shorter form here. Only this page and Abilities use

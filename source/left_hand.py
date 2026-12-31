@@ -1,4 +1,4 @@
-"""Build 159: someone with two swords or knives cuts with both hands in turns.
+"""Build 160: someone with two swords or knives cuts with both hands in turns.
 
 The game's own movement for two cuts, Falcon Slash's, does both with the right one, and steps back for the second. This
 makes others from the player's own copy of the game: the first cut stays, and the left hand's is that cut mirrored, with

@@ -1,4 +1,4 @@
-/* The questions about the game's settings in a new game with the four difficulties, Build 159 by @simplysanatori.
+/* The questions about the game's settings in a new game with the four difficulties, Build 160 by @simplysanatori.
  * They come right after the character is confirmed. new_game.py draws the pages and puts them in water/new_game.
  * Each part of such a file is an address, a size and what goes there.
  *
@@ -25,10 +25,10 @@ enum {PAGES=4,MAP=0x600,ROW=72};
 enum {MAIN=0x06000000,SUB=0x06200000,SCREEN=0x04000000,SCREEN2=0x04001000};
 /* The maps of all pages and the rows of the list */
 enum {STORE=SUB+0x18c00,STORED_LETTERS=STORE+17*MAP};
-/* The layer of the descriptions, see new_game.py: its map, where they are and their colour, and its tiles. 42 rows of dots
+/* The layer of the descriptions, see new_game.py: its map, where they are and their colour, and its tiles. 42 rows of pixels
  * show at a time, so there are only tiles for 64, and the map repeats them. */
 enum {TALK=2,LAYER=SUB+0xd000,ABOUT=LAYER+0x7a0,COLOUR=ABOUT+68,TILES=SUB+0x15400,WIDE=28,RING=63};
-/* A line has 10 rows of dots, 14 with the space under it, and 3 more under the full name of a difficulty */
+/* A line has 10 rows of pixels, 14 with the space under it, and 3 more under the full name of a difficulty */
 enum {TOP=84,LETTERS=10,LINE=14,GAP=3,SHOWN=3*LINE,LEFT=16,RIGHT=LEFT+8*WIDE,ALL=3*8*WIDE,WAIT=150,SLOW=8,ABOUT_ON=0x200};
 enum {STEP=0xc59,OWN_STEP=0x10,WINGS=10};    /* Of the creator */
 /* The creator has two figures. It loads changes into the one that doesn't show, and then they change places. */
@@ -53,7 +53,7 @@ static void copy(u32 from,u32 to,u32 size){
 static u32 about(void){return W(ABOUT+4*(first[now.page]+now.at[now.page]),0);}
 /* Which of the movements the character does now */
 static u32 which(void){return now.page<TALK?now.page:now.page==PAGES-1&&now.at[PAGES-1]>=PLUS?3:TALK;}
-/* The first now.shown dots of the lines, one line after the other, and only of the rows that show now. The rows right above
+/* The first now.shown pixels of the lines, one line after the other, and only of the rows that show now. The rows right above
  * and below are empty, because finish() takes whole tiles. */
 MORE static void draw(void){
     u32 from=about()&~15,lines=about()&15;

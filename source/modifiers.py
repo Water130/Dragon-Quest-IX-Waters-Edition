@@ -1,7 +1,7 @@
 """Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself. Builds
 150 and 151 put a longer version with three more rows in its place, and 155 one with a page for the quest
 markers, see quest_markers.py.
-Build 156 has one more row on that page, for the sparkle over items, see item_sparkles.py, and Build 159 other
+Build 156 has one more row on that page, for the sparkle over items, see item_sparkles.py, and Build 160 other
 choices for Difficulty, see difficulties.py, and a page for alchemy, see alchemy_page.py.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
@@ -25,7 +25,7 @@ PAGE, PAGE_END = 0x02181E10, 0x02182B90     # Build 148's party_checks.py has th
 NAMES, NAMES_END = 0x02183E40, 0x021842A0
 OLD, OLD_END = 0x027B20F8, 0x027B2454       # For Build 155. Drew the EXP bars after a battle, until Build 108 replaced it
 GAP, GAP_END = 0x027C8F10, 0x027C9100       # Between two parts of the code, empty in all languages
-EXTRA, EXTRA_END = 0x026F2000, 0x026F2C00   # For Build 159's Alchemy page: what boss_endgame.py leaves of its 4 KB
+EXTRA, EXTRA_END = 0x026F2000, 0x026F2C00   # For Build 160's Alchemy page: what boss_endgame.py leaves of its 4 KB
 API = ("save load clear step battle_exp battle_gold drop_roll percent_roll drop_count difficulty walk letters sight "
        "touch misc_list misc_string misc_height page_open page_update").split()
 CHECKSUM = 0x023DA600                      # Of the longer save, called with its start + 0x88

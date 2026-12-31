@@ -2,9 +2,11 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 159, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 158 as v0.11.26. The script checks that build on the way to 159.
+This folder contains the mod’s own code. **To reproduce Build 160, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 159 as v0.11.27. The script checks that build on the way to 160.
 
-Build 159 adds the four difficulties: their tables come from [difficulties.py](difficulties.py) and [balance_patch.py](balance_patch.py), and [difficulty156.c](native/difficulty156.c) switches between them. [rebalance.py](rebalance.py) and [rebalance156.c](native/rebalance156.c) have the bosses, passives and AI of Rebal.+ and Reimagined, and [two_weapons.py](two_weapons.py), [two_weapons156.c](native/two_weapons156.c) and [left_hand.py](left_hand.py) two weapons or shields; [dual_others.py](dual_others.py) gives axes, hammers, wands, fans, claws and boomerangs their second blow with the left hand, each blow its own hit and number, and boomerangs and whips a step up to the enemy for the other weapon's blow. [boss_brain.py](boss_brain.py) and [boss_brain156.c](native/boss_brain156.c) have how bosses choose their moves in Rebal.+ and Reimagined. [boss_story.py](boss_story.py) has the HP and second halves of the story bosses, and [boss_endgame.py](boss_endgame.py) and [boss_endgame.c](native/boss_endgame.c) the HP of the legacy bosses. The Alchemy page in Modifiers is in [modifiers147.c](native/modifiers147.c) and [modifiers.py](modifiers.py), with its German, Italian and Spanish text in [alchemy_page.py](alchemy_page.py). [new_game.py](new_game.py), [new_game159.c](native/new_game159.c) and [hero_moves.py](hero_moves.py) ask for the speeds and the difficulty in a new game. [traits_page.py](traits_page.py) gives the Traits page the margins of Abilities, and shorter names where they need it. [tree_icons.py](tree_icons.py) puts a vocation’s icon beside the name of its own tree on both pages. The movements and the numbers of the original game are made from the player’s own copy when the mod is built.
+Build 160 adds the four difficulties: their tables come from [difficulties.py](difficulties.py) and [balance_patch.py](balance_patch.py), and [difficulty156.c](native/difficulty156.c) switches between them. [rebalance.py](rebalance.py) and [rebalance156.c](native/rebalance156.c) have the bosses, passives and AI of Rebal.+ and Reimagined, and [two_weapons.py](two_weapons.py), [two_weapons156.c](native/two_weapons156.c) and [left_hand.py](left_hand.py) two weapons or shields; [dual_others.py](dual_others.py) gives axes, hammers, wands, fans, claws and boomerangs their second blow with the left hand, each blow its own hit and number, and boomerangs and whips a step up to the enemy for the other weapon's blow. [boss_brain.py](boss_brain.py) and [boss_brain156.c](native/boss_brain156.c) have how bosses choose their moves in Rebal.+ and Reimagined. [boss_story.py](boss_story.py) has the HP and second halves of the story bosses, and [boss_endgame.py](boss_endgame.py) and [boss_endgame.c](native/boss_endgame.c) the HP of the legacy bosses. The Alchemy page in Modifiers is in [modifiers147.c](native/modifiers147.c) and [modifiers.py](modifiers.py), with its German, Italian and Spanish text in [alchemy_page.py](alchemy_page.py). [new_game.py](new_game.py), [new_game160.c](native/new_game160.c) and [hero_moves.py](hero_moves.py) ask for the speeds and the difficulty in a new game. [traits_page.py](traits_page.py) gives the Traits page the margins of Abilities, and shorter names where they need it. [tree_icons.py](tree_icons.py) puts a vocation’s icon beside the name of its own tree on both pages. The movements and the numbers of the original game are made from the player’s own copy when the mod is built.
+
+Build 159 integrates PR #51: [reputation_badges.py](reputation_badges.py) and [reputation_badge_art.py](reputation_badge_art.py) (twelve 24×20 badges with their own colours in the Reputation box, stored in-place in `ov002`; the pictures are text in the second file).
 
 Build 158 integrates PR #49: [reputation_shop.py](reputation_shop.py) and [reputation_shop158.c](native/reputation_shop158.c) (rebuilt reputation shop page in `ov004`, L/R categories, LEFT/RIGHT pages, `(-10%)` next to total under “How many?”, 4-party icons & blue/purple palette), [reputation_score.py](reputation_score.py) (main-story points everywhere), [reputation_box.py](reputation_box.py) and [reputation_box158.c](native/reputation_box158.c) (5-language Reputation box & accurate bar), and [german_pictures.py](german_pictures.py) (72 German item icons).
 
@@ -41,10 +43,10 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 159 game (EN / FR) | `ddb5fecd64c1e11a81dd3f3c47c6c7cf29bbd210246d04ab61fbbfccd28f0a53` |
-| Build 159 patch (EN / FR) | `13ac008e8cc6d284904cad0176a1e7e82fb7908b6378e00106dea30e90fea1a6` |
-| Build 158 game (EN / FR) | `15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a` |
-| Published v0.11.26 patch (EN / FR) | `ae61f3122f0b298fe953af92a6c1987143693d5eee406d4b115563726a163a6f` |
+| Build 160 game (EN / FR) | `408a150606b12dcb61f4dbf0e11b313463dd3af2934e8dcbe49e6cf98b0e8f46` |
+| Build 160 patch (EN / FR) | `138f62376ee2e19d03a9ef043a646cb2a6af95fd280cce370fec7e34de32551d` |
+| Build 159 game (EN / FR) | `45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85` |
+| Published v0.11.27 patch (EN / FR) | `56fc0093a5285bc35e73443f70cf01e9ef46cf15ddc9858fc5d259de0fd5a81e` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -64,7 +66,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the twenty-seven expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158 and 159. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the twenty-eight expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159 and 160. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
@@ -72,7 +74,7 @@ xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.
 
 ## Dynamic difficulty
 
-In [mod.py](mod.py), `edits129` applies six fixed-size changes after Build 128. The six entries in `WEIGHTS = [0, 0, 0, 15, 50, 100]` set the percentage of the boost for parties of one to six. Keep the first three at zero. To adjust four- and five-member parties, edit the fourth and fifth values, then build with `--custom`. The boss numbers of Build 159 are in `rates` in [rebalance156.c](native/rebalance156.c). [Rules and multipliers](../CHANGELOG.md#enemy-balance)
+In [mod.py](mod.py), `edits129` applies six fixed-size changes after Build 128. The six entries in `WEIGHTS = [0, 0, 0, 15, 50, 100]` set the percentage of the boost for parties of one to six. Keep the first three at zero. To adjust four- and five-member parties, edit the fourth and fifth values, then build with `--custom`. The boss numbers of Build 160 are in `rates` in [rebalance156.c](native/rebalance156.c). [Rules and multipliers](../CHANGELOG.md#enemy-balance)
 
 ## Sharing
 

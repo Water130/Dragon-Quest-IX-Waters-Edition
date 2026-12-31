@@ -1,4 +1,4 @@
-"""Build 159: two weapons or two shields, see native/two_weapons156.c. This puts that code in the rest of
+"""Build 160: two weapons or two shields, see native/two_weapons156.c. This puts that code in the rest of
 the two places that rebalance.py uses, in the extra memory, and behind the Equip and Attributes screens'
 own code, and connects it to the game."""
 import os

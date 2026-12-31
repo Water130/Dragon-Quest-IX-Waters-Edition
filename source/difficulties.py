@@ -1,4 +1,4 @@
-"""Build 159: the tables of the four difficulties: levels, moves, skill trees, spell lists and enemies. Rebal.+ has the
+"""Build 160: the tables of the four difficulties: levels, moves, skill trees, spell lists and enemies. Rebal.+ has the
 game's own files. Original and Rebalanced get their own folder with a copy of every table, Reimagined one with what its
 bosses are and do, and native/difficulty156.c opens the one that belongs to the difficulty.
 

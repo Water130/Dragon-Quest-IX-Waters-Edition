@@ -1,4 +1,4 @@
-"""Build 159: how bosses in Rebal.+ and Reimagined choose their moves and who they hit, see native/boss_brain156.c for what it does.
+"""Build 160: how bosses in Rebal.+ and Reimagined choose their moves and who they hit, see native/boss_brain156.c for what it does.
 This puts that code in its own 4 KB of the extra memory, which two_weapons.py keeps free, and connects it to the game."""
 import os
 import struct

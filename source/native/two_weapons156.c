@@ -1,4 +1,4 @@
-/* Two weapons, or two shields, Build 159 by @simplysanatori.
+/* Two weapons, or two shields, Build 160 by @simplysanatori.
  *
  * The second weapon goes in the shield's place. With the Rebal.+ and Reimagined difficulties it hits too, for about half, and its own
  * Attack counts for that hit only. Whoever has learned the skill for 100 points in Acquisitiveness, the Thief's own
@@ -39,7 +39,7 @@ typedef unsigned int u32;
 #define STATUS __attribute__((used,section(".status")))    /* The Attributes screen's overlay */
 #define HERE __attribute__((section(".status.tables")))
 
-extern u8 rebalanced[],refresh[],damage[],bonus[];    /* Of the other parts of Build 159 */
+extern u8 rebalanced[],refresh[],damage[],bonus[];    /* Of the other parts of Build 160 */
 /* Hidden from the compiler, which would call these directly and never leave the short form of instructions */
 static inline u32 far(const void *p){__asm__("":"+l"(p));return (u32)p;}
 /* Someone's data: their weapon, the shield's place, and those two items */

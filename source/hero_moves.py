@@ -2,7 +2,7 @@
 
 The character creator's figure can only stand. The slice and the run are the ones with a sword from battles and from
 walking around, taken from the player's own copy of the game. That character has fewer joints, but they have the same names
-and directions, so their turns fit. The movements go into one file, one after the other: standing, slice, run. In Build 159
+and directions, so their turns fit. The movements go into one file, one after the other: standing, slice, run. In Build 160
 the two cuts with two swords, from left_hand.py, have their own one: standing, cuts."""
 import struct
 
@@ -64,7 +64,7 @@ def join(standing, *others, build=156):
 
 
 def files(load, archive, ndspy, build=156):
-    """The movements for a female and a male character, then in Build 159 the ones with two swords"""
+    """The movements for a female and a male character, then in Build 160 the ones with two swords"""
     figure, party = (dict(archive(load(name))[1]) for name in (FIGURE, PARTY))
     take = lambda name, movement: ndspy.narc.NARC(party[name]).getFileByName(movement + ".nsbca")
     sets = [lambda kind: ((take(f"{kind}p0201n.chr", "attack0a"), True), (take(f"{kind}p0201f.chr", "run"), False))]

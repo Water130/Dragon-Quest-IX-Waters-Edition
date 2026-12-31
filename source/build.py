@@ -40,6 +40,7 @@ import patty
 import quest_bubbles
 import quest_markers
 import rebalance
+import reputation_badges
 import reputation_box
 import reputation_score
 import reputation_shop
@@ -85,7 +86,8 @@ BUILD155 = {'en': '4be2954a0be8f66b142f93570bc155f73a05af33f885b6d099c32d99b9e66
 BUILD156 = {'en': '2180d97c0f3fdec5b9b483317625eea48167d1b6053c153bf38ae6bf1cf2b591', 'fr': '2180d97c0f3fdec5b9b483317625eea48167d1b6053c153bf38ae6bf1cf2b591', 'de': 'd59e442316fb61bcbd8e0b317ca82a73021b3a2c1b046faf8cb11fc081e3541c', 'it': 'cc2c061ae25759e81bc73b5ad701bdf9e73ea10328e35a427008a998d9c6615d', 'es': 'a1eef251ff6b83b459b57a2b2c325a1ee943046e379fe435295fde8f8a615715'}
 BUILD157 = {'en': '7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a3e5', 'fr': '7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a3e5', 'de': '41db83126cb865bafb990060f689b8c2e226af61a14b4aee24075a97af0c3a19', 'it': '35eb3dc7e3031e7bdb07d38e848059c5278e71375cfbb34ac034e4977f4c16cb', 'es': '6c60f8bacf555b83753910cc73c2cd04be8295df296eca087f06775b943d5f64'}
 BUILD158 = {'en': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'fr': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'de': 'de4fcd7d583f753cc6a8c979c4570f4c88e10912c1db46dffb59ecde75c644c2', 'it': '8cae7ca43b83325035994fb546ecde73f7531b0af1f9b42330ddf76dee5b2418', 'es': '7868360f0d80d79ef80ef10fb1dd1f33d84e2d3b14840b7baf926c7e41cb82a8'}
-BUILD159 = {'en': 'ddb5fecd64c1e11a81dd3f3c47c6c7cf29bbd210246d04ab61fbbfccd28f0a53', 'fr': 'ddb5fecd64c1e11a81dd3f3c47c6c7cf29bbd210246d04ab61fbbfccd28f0a53', 'de': '738acf64a183b7a04a49e52372d00d6b14a846319f5238a833635792e6fc32fd', 'it': 'a8b01d57b995e0b90ff1d2fb63bce603686c26d356ecff10f8d5d07e1594f558', 'es': 'c15b646a74d1c7192931441101ed73530db86aab5124edfe6f8a7161142484be'}
+BUILD159 = {'en': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'fr': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'de': '2b0cc0fa07b54fe5704ce19c4885d9331bf5793d060533430617c059f2485c9d', 'it': 'a3cea932b51f55854c727d94f7e6b030c7039635f393e78759c738bd992c0736', 'es': 'e013bdae12c5f991e66fbdffa38fde395af7fba1adfd7e071baec4204f99e9d9'}
+BUILD160 = {'en': '408a150606b12dcb61f4dbf0e11b313463dd3af2934e8dcbe49e6cf98b0e8f46', 'fr': '408a150606b12dcb61f4dbf0e11b313463dd3af2934e8dcbe49e6cf98b0e8f46', 'de': '6c7445dbcba51833f9ab630fb5e04234ab73c29bbaec43d9641572a3391899ef', 'it': 'b70bbe366d7082da5bd5ef706133f37ab5d386caa9f86ec0ec5db58bad988a9e', 'es': '01d9f831e87f9890662d3448693b00e2b7b7afacad214362eb286a6b65c6cc17'}
 
 
 def check(path, expected=None):
@@ -248,10 +250,12 @@ def run(args):
         reputation_box.apply(image, zig, tmp, mod, args.language)
         german_pictures.apply(image, mod, args.language)
         print("158", args.language, check(image, None if args.custom else BUILD158[args.language]))
+        reputation_badges.apply(image, zig, tmp, mod, args.language)
+        print("159", args.language, check(image, None if args.custom else BUILD159[args.language]))
         translate = alchemy_page.translator(difficulties.translation(written, args.language), args.language)
-        earlier, written = written, modifiers.apply(image, zig, tmp, mod, 159, written, translate)
+        earlier, written = written, modifiers.apply(image, zig, tmp, mod, 160, written, translate)
         quest_markers.connect(image, mod, written, earlier)
-        new_game.apply(image, zig, tmp, mod, args.language, 159, pages)
+        new_game.apply(image, zig, tmp, mod, args.language, 160, pages)
         places = rebalance.apply(image, zig, tmp, mod, written["asks"])
         two_weapons.apply(image, zig, tmp, mod, written["asks"]["is_rebalanced"], *places)
         difficulties.apply(image, clean, zig, tmp, mod, args.language, written["asks"])
@@ -260,7 +264,7 @@ def run(args):
         dual_others.apply(image, mod)
         boss_brain.apply(image, zig, tmp, mod, written["asks"])
         boss_endgame.apply(image, zig, tmp, mod)
-        print("159", args.language, check(image, None if args.custom else BUILD159[args.language]))
+        print("160", args.language, check(image, None if args.custom else BUILD160[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -286,12 +290,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD159), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD160), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

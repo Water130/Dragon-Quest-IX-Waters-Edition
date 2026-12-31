@@ -1,4 +1,4 @@
-"""Build 159: the icon of the vocation is left of its own tree's name, on the Abilities and Traits pages of Attributes.
+"""Build 160: the icon of the vocation is left of its own tree's name, on the Abilities and Traits pages of Attributes.
 
 The code that puts the small icons beside the moves on these pages sees the names of the trees too. A name's text number
 gives its place in the game's list of trees, and the game's table of vocations says whose tree it is. Weapons, shields
