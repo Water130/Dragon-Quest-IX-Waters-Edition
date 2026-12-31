@@ -42,6 +42,27 @@ SHORTER = {"en": (0x027C30E0 + 4 * 4, b"Art. mart", b"A. mart."), "it": (0x027C3
 COLUMNS = (0x0216BCC0, 5, 4), (0x0216BCF8, 55, 66), (0x0216BD30, 95, 104), (0x0216BD68, 135, 142), (0x0216BDA0, 175, 180)
 FURTHER = {"en": 0, "de": 2, "it": 2, "es": 2}
 
+# The second vocations come from the characters' part of the save. The ones waiting at the inn are first there, then the
+# party, but Water's code took the first ones for the party. The game's own code for the rest of the row starts with the
+# number of people at the inn, which is 0x1D0C behind the characters. Characters 5 and 6 have their own place in the save.
+SECOND, FOUND, NONE = 0x0216C268, 0x0216C2D0, 0x0216C334
+SECOND_OLD = f"""
+    add r1,r2,r6; ldrb r1,[r1,#8]
+    cmp r1,#0xe9; addeq r0,r2,#0x20; beq {FOUND}; cmp r1,#0xea; addeq r0,r2,#0x26c; beq {FOUND}; cmp r1,#4; bhs {NONE}
+    mov r1,#0; mov r3,#0
+    count: cmp r3,r6; bhs native; add r8,r2,r3; ldrb r8,[r8,#8]; cmp r8,#4; addlo r1,r1,#1; add r3,r3,#1; b count
+    mov r1,r6; cmp r1,#4; bhs {NONE}
+    native: mov r8,#0; mov r3,#0x23c; mla r0,r1,r3,r0"""
+SECOND_NEW = f"""
+    add r3,r2,r6; ldrb r1,[r3,#8]
+    cmp r1,#0xe9; addeq r0,r2,#0x20; beq {FOUND}; cmp r1,#0xea; addeq r0,r2,#0x26c; beq {FOUND}; cmp r1,#4; bhs {NONE}
+    mov r1,#0
+    count: cmp r3,r2; beq native; ldrb r12,[r3,#7]; sub r3,r3,#1; cmp r12,#4; addlo r1,r1,#1; b count
+    mov r1,r6; cmp r1,#4; bhs {NONE}
+    native: add r3,r0,#0x1d00; ldrb r3,[r3,#0xc]; add r1,r1,r3; mov r3,#0x23c; mla r0,r1,r3,r0"""
+# Saves without Water's part start at the next to last line, which is two places further up now.
+WITHOUT, WITHOUT_AT = (0x0216C23C, 0x0216C24C, 0x0216C258, 0x0216C264), (0x0216C2B8, 0x0216C2B0)
+
 
 def heights(sizes):
     """Eight places for each size of the party"""
@@ -106,6 +127,9 @@ def apply(source, mod, language):
     for at, old, new in COLUMNS:
         further = FURTHER[language] if at in (0x0216BD30, 0x0216BDA0) else 0
         patch(menu, MENU_BASE, at, mod.asm(f"mov r0,#{old}", at), mod.asm(f"mov r0,#{new + further}", at))
+    patch(menu, MENU_BASE, SECOND, mod.asm(SECOND_OLD, SECOND), mod.asm(SECOND_NEW, SECOND))
+    for at in WITHOUT:
+        patch(menu, MENU_BASE, at, *(mod.asm(f"bne {to}", at) for to in WITHOUT_AT))
     for at, text in LEVELS:                 # Without the space before the number, like in the original
         text = text if isinstance(text, bytes) else text[language]
         patch(arm9, base, at, text + b"\0", text[:-1] + b"\0\0")
