@@ -20,7 +20,7 @@ Pour 101 EXP, la barre verte avance de 101 et la bleue de 50. Quand la secondair
 
 Dans **Sorts et aptitudes → Reconversion**, choisis le personnage, puis **Changer de vocation**. Le père Blaise propose les mêmes services à l’Abbaye une fois de retour. Le Célestien connaît Reconversion dès l’ouverture du service. Les compagnons l’apprennent avec 10 points en Instruction chez le Sage.
 
-La page Vocations des Modificateurs peut changer ça. Avec **Toutes** sur Non, Gladiateur, Armagicien, Paladin, Sage, Sommité et Ranger ne sont disponibles qu’une fois leur quête terminée. Avec **Secondaire** sur Abbaye, Reconversion et une vocation secondaire se débloquent à l’abbaye des Vocations. Reimagined commence avec Non et Abbaye, et les vocations déjà utilisées restent disponibles.
+La page Vocations des Modificateurs peut changer ça. Avec **Toutes** sur Histoire, Gladiateur, Armagicien, Paladin, Sage, Sommité et Ranger ne sont disponibles qu’une fois leur quête terminée. Avec **Secondaire** sur Histoire, Reconversion et une vocation secondaire se débloquent à l’abbaye des Vocations. Reimagined commence avec les deux sur Histoire, et les vocations déjà utilisées restent disponibles.
 
 - **Vocation principale** permet aussi de permuter les rôles en choisissant la secondaire actuelle.
 - **Vocation secondaire** permet d’en choisir une ou de la retirer en la sélectionnant à nouveau.

@@ -89,7 +89,7 @@ static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{DIFFIC
                               {2,0},
 #endif
 #ifdef BUILD161
-                              {2,0},{2,0},    /* On and Start, see usual() */
+                              {2,0},{2,0},    /* Always, see usual() */
                               {4,0},{2,0},
                               {2,0},{2,0},{2,1},{2,1},    /* Permanent or Equipped */
 #endif
@@ -119,8 +119,8 @@ PART(".gap_code") __attribute__((noinline)) static u32 mode(void){
     u32 value=mods.choice[DIFFICULTY];
     return value-ORIGINAL_SAVED<2?value-ORIGINAL_SAVED:value==REIMAGINED_SAVED?REIMAGINED:PLUS;
 }
-/* The rows of the Vocations page start on Off and Abbey in Reimagined, and on On and Start in the others. They keep 0 for
- * that, 1 for Off or Abbey, and 2 for On or Start where that isn't the usual one. */
+/* The rows of the Vocations page start on Story in Reimagined, and on Always in the others. They keep 0 for that, 1 for
+ * Story, and 2 for Always where that isn't the usual one. */
 static u32 vocations_row(u32 row){return row-ALL_VOCATIONS<2;}
 static u32 usual(void){return mode()==REIMAGINED;}
 __attribute__((noinline))
@@ -406,12 +406,12 @@ PART(".names") static const char menu_tip_fr[]=
 /* The Vocations page: its title, each row with its choices, then what every choice does */
 enum {VOCATIONS_ROW=1,VOCATIONS_TIP=7};
 PART(".extra_text") static const char pages_en[]=
-    "Vocations\0" "All Vocations\0" "On\0" "Off\0" "Second Vocation\0" "Start\0" "Abbey\0"
+    "Vocations\0" "All Vocations\0" "Always\0" "Story\0" "Second Vocation\0" "Always\0" "Story\0"
     "Every vocation is available from the start.\0" "Vocations are only available once their quest is completed.\0"
     "Jack<1>s Knack and a second vocation are available from the start.\0"
     "Jack<1>s Knack and a second vocation unlock at Alltrades Abbey.\0";
 PART(".extra_fr") static const char pages_fr[]=
-    "Vocations\0" "Toutes\0" "Oui\0" "Non\0" "Secondaire\0" "D<'e>but\0" "Abbaye\0"
+    "Vocations\0" "Toutes\0" "Toujours\0" "Histoire\0" "Secondaire\0" "Toujours\0" "Histoire\0"
     "Toutes les vocations sont disponibles d<`e>s le d<'e>but.\0"
     "Les vocations ne sont disponibles qu<1>une fois leur qu<^e>te termin<'e>e.\0"
     "Reconversion et une vocation secondaire sont disponibles d<`e>s le d<'e>but.\0"
@@ -802,7 +802,7 @@ USED PART(".block_start") static const u32 block[]={(u32)pick_up,(u32)recipes,(u
 /* The vocations. Both only change what this player can do, so they count in multiplayer too. */
 USED EXTRA u32 all_vocations(void){return !chosen(ALL_VOCATIONS);}
 
-/* The Hero has Jack's Knack (254) for free. With Abbey only once Jack changes vocations at Alltrades Abbey, in chapter 7
+/* The Hero has Jack's Knack (254) for free. With Story only once Jack changes vocations at Alltrades Abbey, in chapter 7
  * of the Abbey's own part of the story, or if somebody has a second vocation already. Otherwise it has to be learned. */
 EXTRA static u32 second(u32 vocation){return vocation-0xd1<12;}
 USED EXTRA u32 knack(const u8 *hero,u32 skill){

@@ -1,14 +1,14 @@
 """Build 161: the Vocations page of the Modifiers menu, with two rows for the player's own game.
 
-All Vocations is On to begin with, as the mod always had it, and Off in Reimagined. Off makes Gladiator, Armamentalist,
-Paladin, Sage, Luminary and Ranger appear once their quest is done, like in the original game. That goes for the main
-vocation and the second one, they use the same list. The game checks each quest when it makes the list. The mod's first
-build answered yes for all six, see history/build_mod.py. Now it's the row's answer. A vocation that somebody already uses
-stays in the list without its quest, so nobody is locked out.
+All Vocations is on Always to begin with, like the mod always had it, and on Story in Reimagined. Story makes Gladiator,
+Armamentalist, Paladin, Sage, Luminary and Ranger appear once their quest is done, like in the original game. That goes
+for the main vocation and the second one, they use the same list. The game checks each quest when it makes the list. The
+mod's first build answered yes for all six, see history/build_mod.py. Now it's the row's answer. A vocation that somebody
+already uses stays in the list without its quest, so nobody is locked out.
 
-Second Vocation is on Start to begin with, and on Abbey in Reimagined. With Start the Hero has Jack's Knack from Build 61
-on, see history/build_v61.py. With Abbey that starts when Jack changes vocations at Alltrades Abbey, see knack in
-native/modifiers147.c, which has the page too."""
+Second Vocation is on Always to begin with, and on Story in Reimagined. With Always the Hero has Jack's Knack from the
+start, since Build 61, see history/build_v61.py. With Story that starts when Jack changes vocations at Alltrades Abbey,
+see knack in native/modifiers147.c, which has the page too."""
 FIELD, BASE = 3, 0x021536E0                 # The overlay with Alltrades Abbey and Jack's Knack
 KNACK = 0x0209ACB4                          # Where the Hero has Jack's Knack, in the game's check for a skill
 ASKS = 0x021560B0

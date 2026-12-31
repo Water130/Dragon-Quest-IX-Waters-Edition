@@ -20,7 +20,7 @@ For a 101 EXP reward, the green bar advances by 101 and the blue one by 50. When
 
 Use **Jack’s Knack** and select a character, then **Change vocation**. Jack of Alltrades offers the same services after his return to Alltrades Abbey. The Celestrian gets Jack’s Knack when the vocation menus open. Companions learn it by investing 10 points in the Sage’s Enlightenment tree.
 
-The Vocations page in Modifiers can change that. With **All Vocations** on Off, Gladiator, Armamentalist, Paladin, Sage, Luminary and Ranger are only available once their quest is completed. With **Second Vocation** on Abbey, Jack’s Knack and a second vocation unlock at Alltrades Abbey. Reimagined starts with Off and Abbey, and vocations that are already in use stay available.
+The Vocations page in Modifiers can change that. With **All Vocations** on Story, Gladiator, Armamentalist, Paladin, Sage, Luminary and Ranger are only available once their quest is completed. With **Second Vocation** on Story, Jack’s Knack and a second vocation unlock at Alltrades Abbey. Reimagined starts with both on Story, and vocations that are already in use stay available.
 
 - **Primary vocation** lets you swap roles by choosing the current secondary.
 - **Secondary vocation** lets you assign one or select it again to remove it.
