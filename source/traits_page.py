@@ -3,6 +3,9 @@
 The game's menu script places the names of both pages. Traits had them right against the frame and the middle line.
 There's less room with the new margins, so long names have a shorter form here. Only this page and Abilities use
 sta_skl.gp2, the skill page and the messages have the full names in other files.
+
+Build 161 puts a trait's plus at the number, after a space, and adds how much the critical rates go up. That makes
+names longer than they were, so each file's block of names is written new.
 """
 import re
 import struct
@@ -36,6 +39,16 @@ SHORT = {
            (r"Terapeucidad natural\+100", "Terapeucidad nat.+100"),
            (r"Dominio (?:de la|del) (\w)(.+ omnivocacional)", capital("{}"))),
 }
+
+
+# A few names are too wide with the space of Build 161, so their word is short too
+SHORT161 = {"en": ((r"Mag\. Mending", "Mag. Mend."),),
+            "fr": ((r"Tx (\w)(\w+ critiques)", capital("{}")),),
+            "es": ((r"Terapeucidad natural", "Terapeucidad nat."),
+                   (r"PV m<'a>ximos naturales", "PV m<'a>x. naturales"),
+                   (r"Tasa de (\w)(\w+) cr<'i>t\.", capital("{} cr<'i>ticos")))}
+CRITICAL = 3, 17         # What a skill raises: critical hits or spells. Its number is in percentage points
+PERCENT = {"fr": "<%>"}
 
 
 def margins(script):
@@ -82,6 +95,70 @@ def names(data, table):
     return repack(data, parts)
 
 
+def spaced(text, language):
+    for old, new in SHORT161.get(language, ()):
+        text = re.sub(old, new, text)
+    return re.sub(r" ?\+ ?(?=\d)", " +", text)
+
+
+def names161(data, table):
+    """The traits get a space before the plus, critical rates their percentage. The other names stay as they are."""
+    traits, parts = {values[0] for values in _records(table, 102) if values[4] != 1}, {}
+    for part, old in archive(data)[1]:
+        language = part[-6:-4]
+        if language not in SHORT:
+            continue
+        start, size, count = struct.unpack_from("<3I", old, 4)
+        records = tagged(old)["records"]
+        # Every value of type 0 is a place in the block: the names, and the file's date and number
+        places = [(record["offset"] + 4 + 4 * i, value) for record in records
+                  for i, value in enumerate(record["values"]) if not int(record["types"], 16) >> 2 * i & 3]
+        used = {value for _, value in places}
+        rows = {values[0]: values[1] for values in _records(old, 103)}
+        others = {rows[skill] for skill in rows.keys() - traits}
+        ours = {rows[skill] for skill in rows.keys() & traits}
+        # Skills that share a name can have different rates, so each rate gets its own one
+        rates = {values[0]: values[5] for values in _records(table, 102) if values[4] in CRITICAL}
+        rated = {}
+        for skill, rate in rates.items():
+            rated.setdefault(rows[skill], set()).add(rate)
+        names_at = {record["offset"] + 8: rates[record["values"][0]] for record in records
+                    if record["tag"] == 103 and record["values"][0] in rates}
+        block, moved, at, kept, added = bytearray(), {}, 0, 0, 0
+        for string in old[start:start + size].split(b"\0")[:-1]:
+            # Build 160 left zeros behind the names it made shorter
+            if string or at in used:
+                text = string.decode("ascii")
+                name = spaced(text, language) if at in ours else text
+                versions = {None: name}
+                if at in rated and "<u_arrow>" in name:     # Not Critical Crazy
+                    versions = {rate: f"{name} ({rate}{PERCENT.get(language, '%')})" for rate in sorted(rated[at])}
+                for rate, name in versions.items():
+                    assert at not in ours or width(name) <= ROOM, name
+                    assert name == text or at not in others, name
+                    moved[at, rate] = len(block)
+                    block += name.encode("ascii") + b"\0"
+                kept += 1
+                added += len(versions) - 1
+            at += len(string) + 1
+        assert kept == count
+        head = bytearray(old[:start])
+        struct.pack_into("<2I", head, 8, len(block), count + added)
+        for place, value in places:
+            rate = names_at.get(place)
+            struct.pack_into("<I", head, place, moved[value, rate if (value, rate) in moved else None])
+        new = head + block
+        parts[part] = bytes(new + b"\xff" * (-len(new) % 16))
+    assert len(parts) == len(SHORT)
+    return repack(data, parts)
+
+
+def apply161(path, mod):
+    rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(path))
+    rom.setFileByName(NAMES, names161(bytes(rom.getFileByName(NAMES)), bytes(rom.getFileByName(SKILLS))))
+    rom.saveToFile(str(path))
+
+
 def apply(path, mod):
     rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(path))
     rom.setFileByName(SCRIPT, margins(bytes(rom.getFileByName(SCRIPT))))
@@ -90,9 +167,10 @@ def apply(path, mod):
 
 
 def others(path, mod):
-    """Build 161: the same for the names of Original and Rebal., which are in files of their own, see difficulties.py"""
+    """Build 162: the same for the names of Original and Rebal., which are in files of their own, see difficulties.py"""
     rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(path))
     for folder in ("water/o/", "water/r/"):
         name = folder + NAMES.rsplit("/", 1)[1]
-        rom.setFileByName(name, names(bytes(rom.getFileByName(name)), bytes(rom.getFileByName(folder + SKILLS.rsplit("/", 1)[1]))))
+        table = bytes(rom.getFileByName(folder + SKILLS.rsplit("/", 1)[1]))
+        rom.setFileByName(name, names161(names(bytes(rom.getFileByName(name)), table), table))
     rom.saveToFile(str(path))

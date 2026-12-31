@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.28">v0.11.28 · Build 160</a>　·　Windows x64, Linux x86_64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.29">v0.11.29 · Build 161</a>　·　Windows x64, Linux x86_64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.28/Waters-Edition-Setup-v0.11.28.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,11 +13,11 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.28/Waters-Edition-Setup-v0.11.28.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
 Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](INSTALL.md#melonds-à-la-main-sous-windows-ou-linux) sous Windows ou Linux.
 
-**Nouveauté de la v160** · **Réduction progressive de 5 % à 25 % chez Vanda, icônes d’aptitudes et de compétences en couleurs, correctif des sauvegardes invité et boutique de Vanda à 4 membres** ([PR #52](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/52), [PR #53](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/53), [PR #54](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/54), [PR #55](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/55) & [PR #56](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/56) par [@simplysanatori](https://github.com/simplysanatori)) : **la réduction chez Vanda progresse désormais avec ton rang** — 5 % aux rangs 3–4, 10 % aux rangs 5–6, 15 % aux rangs 7–8, 20 % aux rangs 9–10 et **plafonnée à 25 % aux rangs 11–12** ; **les petites icônes d’aptitudes adoptent les couleurs des vocations** dans Caractéristiques, le menu et les combats ; **les pages Aptitudes et Attributs affichent l’icône de chaque vocation à côté de sa compétence** avec des marges propres et des noms abrégés sur Attributs ; **sauvegarder à l’église chez un ami ne corrompt plus la sauvegarde et conserve les personnages 5 et 6** (avec réparation au chargement des sauvegardes déjà touchées) ; et **la boutique de Vanda reconnaît désormais les personnages 5 et 6 même dans une équipe de quatre ou moins**. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
+**Nouveauté de la v161** · **Icônes d’équipements et de types d’armes redessinées, page Vocations dans Modificateurs, finitions Attributs/combats et Journal d’aventure** ([PR #57](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/57), [PR #58](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/58), [PR #59](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/59), [PR #60](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/60) & [PR #61](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/61) par [@simplysanatori](https://github.com/simplysanatori)) : **les 176 icônes d’armes, 587 d’armures/accessoires, 14 types d’armes (couleur et grisé) et la mini médaille sont redessinées en 10×10**, et la liste de vente des boutiques garde ses icônes et ses couleurs bleu/violet ; **une page Vocations arrive dans Modificateurs** (`Toutes` et `Secondaire` : `Toujours` ou `Histoire`, réglées sur `Toujours` par défaut) ; **la page Attributs espace proprement le `+` et affiche le bonus des coups/sorts critiques (`3 %`)** dans les cinq langues ; **les petits points parasites devant la ligne bleue en combat disparaissent** ; et le **Journal d’aventure de l’écran titre adopte des icônes de vocations plus petites et alignées, affiche toutes les vocations secondaires même avec des alliés à l’auberge, laisse vide sans seconde vocation et masque les icônes lors de la suppression**. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
@@ -25,7 +25,7 @@ Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](IN
 
 Le français et l’anglais partagent un patch ; l’allemand, l’italien et l’espagnol ont chacun le leur. Changer uniquement la langue de l’émulateur risque de mélanger les langues.
 
-[Voir tous les changements de la v70 à la v160 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v161 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -37,7 +37,7 @@ Le français et l’anglais partagent un patch ; l’allemand, l’italien et l�
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 160](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 161](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage

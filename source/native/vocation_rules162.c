@@ -1,4 +1,4 @@
-/* Build 161: what stays with someone who changes vocation in Rebal.+ and Reimagined, set on the Carry Over page of the
+/* Build 162: what stays with someone who changes vocation in Rebal.+ and Reimagined, set on the Carry Over page of the
  * Modifiers menu. Abilities, stats and passives from the vocations' own skills are here, spells are in difficulty156.c.
  *
  * The game has one function that says if someone has learned a skill, and asks it everywhere. It also asks here now.

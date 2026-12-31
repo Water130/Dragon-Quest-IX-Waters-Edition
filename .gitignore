@@ -62,8 +62,10 @@
 !/source/FRANCAIS.md
 !/source/README.md
 !/source/ability_icons.py
+!/source/adventure_log.py
 !/source/ailment154.py
 !/source/alchemy_page.py
+!/source/armour_icons.py
 !/source/balance_patch.py
 !/source/battle_cards.py
 !/source/battle_icons.py
@@ -389,6 +391,7 @@
 !/source/reputation_discount.py
 !/source/native/reputation_discount160.c
 !/source/guest_save.py
+!/source/sell_list.py
 !/source/shop_members.py
 !/source/shop_texts.py
 !/source/skill_title.py
@@ -397,8 +400,10 @@
 !/source/traits_page.py
 !/source/tree_icons.py
 !/source/two_weapons.py
+!/source/type_icons.py
 !/source/vocation_quests.py
 !/source/vocation_rules.py
+!/source/weapon_icons.py
 !/source/wipe153.py
 !/source/native/ability_icons160.c
 !/source/native/affinity81.inc
@@ -411,7 +416,7 @@
 !/source/native/battle_buff_speed134.c
 !/source/native/battle_icons149.c
 !/source/native/battle_icons150.c
-!/source/native/battle_icons161.c
+!/source/native/battle_icons162.c
 !/source/native/boss_brain156.c
 !/source/native/boss_endgame.c
 !/source/native/abilities.c
@@ -429,13 +434,14 @@
 !/source/native/modifiers155.c
 !/source/native/modifiers156.c
 !/source/native/modifiers161.c
+!/source/native/modifiers162.c
 !/source/native/name_bar148.c
 !/source/native/new_game156.c
-!/source/native/new_game161.c
+!/source/native/new_game162.c
 !/source/native/overview141.c
 !/source/native/ratio127.c
 !/source/native/rebalance156.c
 !/source/native/transmog140.c
 !/source/native/two_weapons156.c
-!/source/native/vocation_rules161.c
+!/source/native/vocation_rules162.c
 !/source/requirements.txt

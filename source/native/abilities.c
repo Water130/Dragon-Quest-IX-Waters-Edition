@@ -23,7 +23,7 @@ typedef unsigned int u32;
 #define W(p,i) (*(u32*)((u32)(p)+(i)))
 #define FN(n,...) ((u32(*)(__VA_ARGS__))(n))
 #define USED __attribute__((used))
-extern u8 is_reimagined[],equipped[],counts[],turns[],trees[];     /* equipped() and counts(): vocation_rules161.c */
+extern u8 is_reimagined[],equipped[],counts[],turns[],trees[];     /* equipped() and counts(): vocation_rules162.c */
 static inline u32 far(const void *p){__asm__("":"+l"(p));return (u32)p;}
 #define reimagined() FN(far(is_reimagined),void)()
 
@@ -435,7 +435,7 @@ USED void caption(u32 row,u32 id){
     if(row&&FN(0x21f6f10,u32)(row)==8)
         W(row,0x20)=id-FIRST<NUMBERS?(u32)names[id-FIRST][FN(0x200fb10,u32)(FN(0x200f398,void)())==2]:0;
 }
-/* In the place of the one in vocation_rules161.c: what can't be used is grey, and a tree's name, line 7, if all of it is */
+/* In the place of the one in vocation_rules162.c: what can't be used is grey, and a tree's name, line 7, if all of it is */
 USED u32 colour(u32 tree,u32 line,u32 usual){
     u32 p=FN(0x2053c7c,u32)(FN(0x200ff2c,u32,u32)(FN(0x200f398,void)(),W(0x21707e8,0x1c)));
     u32 i=line<ROWS?line:0,end=line<ROWS?line+1:B(tree,HAVE);

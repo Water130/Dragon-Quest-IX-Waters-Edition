@@ -1,4 +1,4 @@
-"""Build 161: the twelve vocation abilities of Reimagined, one each. Every ability is an action of its own at the end of the
+"""Build 162: the twelve vocation abilities of Reimagined, one each. Every ability is an action of its own at the end of the
 game's list, with a name, a description and a script for its animation, all under the same number. native/abilities.c says who
 has it, in its own part of the extra memory."""
 import os
@@ -306,7 +306,7 @@ def _cards(rom, zig, work, mod):
     first, last = battle_icons.FIRST_PART[0] + len(battle_icons.pictures()[0]), battle_icons.FIRST_PART[1]
     assert (first, last) == (FREE, FREE + 3)
     tiles = b"".join(battle_icons._picture(rows) for rows in list(ICONS.values())[:3])
-    old, new = mod._icons149(zig, work, 150), mod._icons149(zig, work, 161)
+    old, new = mod._icons149(zig, work, 150), mod._icons149(zig, work, 162)
     for language in ("fr", "en"):
         for members in range(1, 7):
             name = f"water/btl{members}_{language}.bin"
@@ -351,7 +351,7 @@ def _labels(language):
 
 
 def _build(zig, work, source, asks, language, names):
-    folder = work / "b161-abilities"
+    folder = work / "b162-abilities"
     folder.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))

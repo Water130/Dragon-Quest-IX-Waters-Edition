@@ -93,7 +93,7 @@ static void find(const table_t *t, const u8 *status, list_t *lists) {
         u32 bit = t->special[i];
         if (word(status + (bit & 32 ? 0x18 : 0x14)) >> (bit & 31) & 1) add(special, SPECIAL + i);
     }
-#ifdef BUILD161    /* The turns left, see last() in abilities.c */
+#ifdef BUILD162    /* The turns left, see last() in abilities.c */
     for (u32 i = 0; i < 3; i++)
         if (word(status + 0x18) >> (20 + 2 * i) & 3) add(special, ABILITIES + i);
 #endif

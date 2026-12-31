@@ -1,4 +1,4 @@
-/* Build 161: the four difficulties, by @simplysanatori. See difficulties.py for their tables and for the places
+/* Build 162: the four difficulties, by @simplysanatori. See difficulties.py for their tables and for the places
  * that ask which one it is.
  *
  * Rebal.+ has the game's own files. Original and Rebalanced have their own levels, skill bonuses, spell lists, moves and
@@ -40,7 +40,7 @@ static inline u32 far(const void *p){__asm__("":"+l"(p));return (u32)p;}
 static u32 game(void){return FN(0x200f398,void)();}
 static u32 actor(u32 id){return FN(0x200fe78,u32,u32)(game(),id);}
 static u32 online(void){return FN(0x202b7e8,u32)(FN(0x202ae28,void)());}
-static u32 rules(void){return FN(far(equipped),void)();}    /* See vocation_rules161.c, 8 is the spells' */
+static u32 rules(void){return FN(far(equipped),void)();}    /* See vocation_rules162.c, 8 is the spells' */
 static u32 which(void){u32 mode=*(volatile u8*)0x27cffc7;return mode-ORIGINAL<2?mode:0;}
 static const char *starts(const char *s,const char *with){
     while(*with)if(*s++!=*with++)return 0;

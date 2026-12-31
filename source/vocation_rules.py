@@ -1,7 +1,7 @@
-"""Build 161: the Carry Over page in the Modifiers menu, for Rebal.+ and Reimagined. Abilities, Stats, Passives and Spells
+"""Build 162: the Carry Over page in the Modifiers menu, for Rebal.+ and Reimagined. Abilities, Stats, Passives and Spells
 can each be Permanent or Equipped. Equipped only counts what belongs to someone's two current vocations.
 
-The page itself is in modifiers147.c, and native/vocation_rules161.c does the first three. This makes its table from the
+The page itself is in modifiers147.c, and native/vocation_rules162.c does the first three. This makes its table from the
 game's skills and connects it to the game. difficulty156.c does the spells.
 
 The Spells row is also there for other things that come with a vocation's level. modifiers.py has the address of equipped()
@@ -69,7 +69,7 @@ def table(skills):
 
 
 def _build(zig, work, source, equipped, skills):
-    folder = work / "b161-vocations"
+    folder = work / "b162-vocations"
     folder.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
@@ -98,7 +98,7 @@ def apply(source, zig, work, mod, asks):
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
     alltrades, attributes = (bytearray(ovs[number].data) for number in (3, 4))
     parts = {"main": (arm9, 0x02000000), "alltrades": (alltrades, ovs[3].ramAddress), "attributes": (attributes, ovs[4].ramAddress)}
-    code, to = _build(zig, work, mod.NATIVE / "vocation_rules161.c", asks["equipped"], table(bytes(rom.getFileByName(TABLE))))
+    code, to = _build(zig, work, mod.NATIVE / "vocation_rules162.c", asks["equipped"], table(bytes(rom.getFileByName(TABLE))))
     to = {name: address - 1 for name, address in to.items()}       # In the short form of instructions (Thumb)
     steps = {}
     for name, text in {
