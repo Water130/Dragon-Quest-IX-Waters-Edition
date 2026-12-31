@@ -208,6 +208,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 | 161 | Bosses in Rebal.+ have improved stats with four or more members (but not Attack), extra turns and improved AI. The first five have [numbers of their own](#story-bosses-in-rebal-and-reimagined) and can hit harder. Allies on tactics have improved AI too. |
 | 161 | Reimag. is Rebal.+ with stronger bosses. Most have 15 to 25% more Attack and Defence, also against one to three members. Six story bosses have other moves and a second half: Garth Goyle, the Dreadmaster, Goreham-Hogg, King Godwyn, Barbarus and Corvus. The first five only have other numbers so far. |
 | 161 | Some [passives](VOCATIONS-EN.md#passives) are different: Warriors take hits for allies in danger, Gladiators deal and take 10% more damage, and a Minstrel’s buffs reach a second ally. |
+| 161 | In Reimagined, each vocation learns a new ability at a certain level. [All twelve](VOCATIONS-EN.md#twelve-new-abilities-in-reimagined) |
 | 161 | Dual wielding in Rebal.+ and Reimagined: a second weapon goes in the shield’s place and hits too, for about half the damage. Thieves learn Dually Deadly at 100 points in Acquisitiveness, which makes that full damage while Thief is one of their two vocations. A save with a second weapon equipped doesn’t load in older versions, so take it off before going back. |
 | 161 | Two shields in Rebal.+ and Reimagined: a Paladin can hold a second one instead of a weapon. |
 | 161 | On the Equip and Attributes screens, the first icon shows the kind of weapon someone holds, like a knife, a fan or a bow, instead of always a sword. The shield icon does the same while a second weapon is there. The 11 icons are all new. |
@@ -314,6 +315,7 @@ They’re under Difficulty in Modifiers, and a new game asks for one. All four k
 | Party | Up to 6 | Up to 4 | Up to 6 | Up to 6 |
 | Dual vocations | Yes | No | Yes | Yes |
 | The ten new spells | No | No | Yes | Yes |
+| New vocation abilities | No | No | No | Yes |
 | Skill points per vocation at level 99 | 200 | 200 | 450 | 450 |
 | EXP and drops | Original | Original | Water’s | Water’s |
 | Abilities and stats from skill points | Always stay | Always stay | Always stay, or only with their vocation | The same |
@@ -638,6 +640,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 | 161 | Les boss d’Équil.+ ont de meilleures stats dès quatre héros (sauf l’attaque), des tours en plus et une IA améliorée. Les cinq premiers ont [leurs propres chiffres](#les-boss-de-lhistoire-dans-équil-et-reimagined) et peuvent frapper plus fort. Les alliés qui suivent une tactique ont aussi une meilleure IA. |
 | 161 | Reimag. est Équil.+ avec des boss plus forts. La plupart ont 15 à 25 % d’attaque et de défense en plus, même face à un, deux ou trois héros. Six boss de l’histoire ont d’autres techniques et une seconde moitié de combat : le garde Gouille, le Directueur, le général Mac Assin, le roi Govin, Barbarus et Corvus. Les cinq premiers n’ont pour l’instant que d’autres chiffres. |
 | 161 | Certains [talents passifs](VOCATIONS.md#passifs) changent : le guerrier encaisse des coups pour un allié en danger, le gladiateur inflige et subit 10 % de dégâts en plus, et les bonus du troubadour touchent un deuxième allié. |
+| 161 | Dans Reimagined, chaque vocation apprend une nouvelle aptitude à un certain niveau. [Les douze](VOCATIONS.md#douze-nouvelles-aptitudes-dans-reimagined) |
 | 161 | Deux armes dans Équil.+ et Reimagined : la deuxième prend la place du bouclier et frappe aussi, pour environ la moitié des dégâts. Les voleurs apprennent Ambidextrie avec 100 points dans leur propre aptitude. La deuxième fait alors tous ses dégâts tant que voleur est l’une de leurs deux vocations. Une sauvegarde avec une deuxième arme équipée ne se charge pas dans les anciennes versions. Retire-la avant d’y revenir. |
 | 161 | Deux boucliers dans Équil.+ et Reimagined : un paladin peut en tenir un deuxième à la place de l’arme. |
 | 161 | Dans les écrans Équiper et Caractéristiques, la première icône montre le type d’arme tenue, comme un poignard, un éventail ou un arc, au lieu de toujours une épée. L’icône du bouclier fait de même tant qu’une deuxième arme est à cette place. Les 11 icônes sont toutes nouvelles. |
@@ -744,6 +747,7 @@ Elles sont sous Difficulté dans Modificateurs, et une nouvelle partie en demand
 | Groupe | Jusqu’à 6 | Jusqu’à 4 | Jusqu’à 6 | Jusqu’à 6 |
 | Deux vocations | Oui | Non | Oui | Oui |
 | Les dix nouveaux sorts | Non | Non | Oui | Oui |
+| Nouvelles aptitudes des vocations | Non | Non | Non | Oui |
 | Points de compétence par vocation au niveau 99 | 200 | 200 | 450 | 450 |
 | EXP et butins | D’origine | D’origine | Ceux de Water | Ceux de Water |
 | Aptitudes et stats des points de compétence | Restent toujours | Restent toujours | Restent toujours, ou seulement avec leur vocation | Comme Équil.+ |

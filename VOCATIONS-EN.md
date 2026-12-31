@@ -141,7 +141,7 @@ In Rebal.+ and Reimagined, the Carry Over page in Modifiers has four rows. Each 
 | Abilities | Permanent | Abilities from the unique trees |
 | Stats | Permanent | Natural stats from the unique trees |
 | Passives | Equipped | A Mage’s critical spells, a Minstrel’s Spry in a Crisis, a Sage’s 25% lower MP costs and a Thief’s Dually Deadly. Permanent needs 100 points in their tree |
-| Spells | Equipped | Spells that come with a vocation’s level |
+| Spells | Equipped | Spells that come with a vocation’s level, and the [new abilities in Reimagined](#twelve-new-abilities-in-reimagined) |
 
 What comes from weapon trees, Shield, Fisticuffs and scrolls always stays, and so does Jack’s Knack. The [passives above](#passives) always need their vocation.
 
@@ -175,6 +175,27 @@ The value below feeds the damage curve. Tension, resistances and random variatio
 | Disco Stew | Charm ×1.1 | 15 |
 
 Hot Lick reaches its maximum base damage of 250 at 655 Charm. Disco Stew reaches 700 at 682 Charm. Magical Might no longer affects either calculation.
+
+### Twelve new abilities in Reimagined
+
+Each vocation learns one more ability when it reaches a certain level. The Spells row on the [Carry Over page](#what-stays-after-a-change-of-vocation) decides if someone keeps it after a change of vocation.
+
+| Vocation | Level | MP | Ability | What it does |
+| --- | --- | --- | --- | --- |
+| Warrior | 10 | 3 | Cop Out | 60% chance to reflect physical attacks onto an enemy for 1 turn |
+| Priest | 11 | 5 | Reheal | Restores 10 to 49 HP of a single ally every turn for 5 turns, depending on that ally’s level |
+| Mage | 17 | 0 | Drain Magic | Drains 5 to 12 MP from a single enemy, depending on the level. Works 3 times per enemy |
+| Martial Artist | 19 | 4 | Ripple of Disruption | Cancels everything that raises a single enemy’s attributes |
+| Thief | 13 | 5 | Rubblerouser | An earth trap that does 18 to 104 damage to a single enemy every time it acts for 3 turns, depending on the Thief level |
+| Minstrel | 15 | 8 | Soothing Song | Heals the whole party for 45 to 150 HP, depending on Magical Mending |
+| Gladiator | 16 | 5 | Multislice | Strikes all enemies for Attack ×1.0 to ×0.5, the first one the hardest |
+| Armamentalist | 20 | 10 | Fource Break | Strikes an enemy for Attack ×1.0 and lowers its resistance to every element by up to 20% for 3 turns |
+| Paladin | 18 | 8 | Thin Air | Does 32 to 150 wind damage to all enemies, depending on the level |
+| Sage | 14 | 6 | Absorb Magic | Absorbs 50% of the MP cost of enemy spells that hit the user for 3 turns |
+| Luminary | 42 | 36 | Song of Salvation | 50% chance for every fallen ally to rise with 50% HP. Once per battle |
+| Ranger | 15 | 8 | Backdraft | Sends the next breath attack on a single ally straight back. It waits for 3 turns |
+
+Absorb Magic gives 12 MP at most for each spell. Fource Break stops at 150% damage from an element and doesn’t touch immunity. In multiplayer, these abilities aren’t there.
 
 ## Spells
 

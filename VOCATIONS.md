@@ -141,7 +141,7 @@ Dans Équil.+ et Reimagined, la page Acquis des Modificateurs a quatre lignes. C
 | Aptitudes | Permanent | Les aptitudes des arbres uniques |
 | Stats | Permanent | Les statistiques naturelles des arbres uniques |
 | Passifs | Équipé | Les sorts critiques du mage, Vivacité du désespoir du troubadour, les 25 % de PM en moins du sage et Ambidextrie du voleur. Permanent demande 100 points dans leur arbre |
-| Sorts | Équipé | Les sorts qui viennent avec le niveau d’une vocation |
+| Sorts | Équipé | Les sorts qui viennent avec le niveau d’une vocation, et les [nouvelles aptitudes de Reimagined](#douze-nouvelles-aptitudes-dans-reimagined) |
 
 Ce qui vient des arbres d’armes, du bouclier, des mains nues et des parchemins reste toujours, et Reconversion aussi. Les [passifs plus haut](#passifs) demandent toujours leur vocation.
 
@@ -175,6 +175,27 @@ La valeur ci-dessous alimente la courbe de dégâts. La tension, les résistance
 | Soirée disco | Charme ×1,1 | 15 |
 
 Solo d’enfer atteint sa base maximale de 250 à 655 de charme. Soirée disco atteint 700 à 682 de charme. La puissance magique n’intervient plus dans ces deux calculs.
+
+### Douze nouvelles aptitudes dans Reimagined
+
+Chaque vocation apprend une aptitude de plus à un certain niveau. La ligne Sorts de la [page Acquis](#ce-qui-reste-après-un-changement-de-vocation) règle si on la garde après un changement de vocation.
+
+| Vocation | Niveau | PM | Aptitude | Ce qu’elle fait |
+| --- | --- | --- | --- | --- |
+| Guerrier | 10 | 3 | Patate chaude | 60 % de chances de renvoyer les attaques physiques sur un ennemi pendant 1 tour |
+| Prêtre | 11 | 5 | Soins réguliers | Restaure 10 à 49 PV d’un seul allié à chaque tour pendant 5 tours, selon le niveau de cet allié |
+| Mage | 17 | 0 | Aspirmagie | Vole 5 à 12 PM à un seul ennemi, selon le niveau. Fonctionne 3 fois par ennemi |
+| Artiste martial | 19 | 4 | Vague déstabilisatrice | Neutralise ce qui augmente les caractéristiques d’un seul ennemi |
+| Voleur | 13 | 5 | Cascaillasse | Un piège de terre qui inflige 18 à 104 dégâts à un seul ennemi chaque fois qu’il agit pendant 3 tours, selon le niveau de Voleur |
+| Troubadour | 15 | 8 | Guéritournelle | Rend 45 à 150 PV à toute l’équipe, selon les soins magiques |
+| Gladiateur | 16 | 5 | Multicoupe | Frappe tous les ennemis pour ×1,0 à ×0,5 de l’attaque, le premier plus fort que les autres |
+| Armagicien | 20 | 10 | Brise-force | Frappe un ennemi pour ×1,0 de l’attaque et réduit de 20 % au plus sa résistance à tous les éléments pendant 3 tours |
+| Paladin | 18 | 8 | Trou d’air | Inflige 32 à 150 dégâts de vent à tous les ennemis, selon le niveau |
+| Sage | 14 | 6 | Absormagie | Absorbe 50 % du coût en PM des sorts ennemis qui touchent l’utilisateur pendant 3 tours |
+| Sommité | 42 | 36 | Chant du salut | 50 % de chances pour chaque allié mort de ressusciter avec 50 % de ses PV. Une fois par combat |
+| Ranger | 15 | 8 | Riposte | Renvoie à l’expéditeur la prochaine attaque de souffle sur un seul allié. Elle attend 3 tours |
+
+Absormagie donne 12 PM au plus par sort. Brise-force s’arrête à 150 % de dégâts d’un élément et ne change rien aux immunités. En multijoueur, ces aptitudes ne sont pas là.
 
 ## Sorts
 
