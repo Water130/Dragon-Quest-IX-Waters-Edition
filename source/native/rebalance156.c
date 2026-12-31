@@ -19,7 +19,6 @@
  *   Gladiator          deals and takes 10% more instead of ignoring some Defence
  *   Paladin            protects a bit more
  *   Ranger             also stronger against enemies with an ailment or a lowered stat
- * Four passives from the vocations' own skill trees only count while their vocation is one of someone's two, see bonus().
  * What Water's had instead is off in rebalance.py. Higher Attack also helps skills with their own damage, and
  * Victimiser, Hustle Dance and Magic Burst are worked out in damage(). */
 typedef unsigned char u8;
@@ -37,7 +36,7 @@ extern u8 is_rebalanced[],is_reimagined[];    /* In the Modifiers menu */
 static inline u32 far(const void *p){__asm__("":"+l"(p));return (u32)p;}
 #define rebalanced() FN(far(is_rebalanced),void)()
 #define reimagined() FN(far(is_reimagined),void)()
-enum {WARRIOR=1,MAGE=3,THIEF=5,MINSTREL,GLADIATOR,SAGE=10,RANGER=12};
+enum {WARRIOR=1,THIEF=5,MINSTREL,GLADIATOR,RANGER=12};
 enum {MAGIC_BURST=28,VICTIMISER=77,PERSECUTTER=80,HUSTLE_DANCE=108};
 /* In someone's state: the ailments an enemy can have (poison, paralysis, sleep, confusion, dazzle, fizzle, stun),
  * and the bit of each stat's stage that says it's lowered */
@@ -147,15 +146,6 @@ USED const void *spell_list(void){
 /* The game works out someone's stats again, and where Build 97 gave Mages their new spells: now in difficulty156.c */
 USED void refresh(u32 p){FN(W(0x2700000,4),u32)(p);}
 
-/* Four passives from the vocations' own skill trees only count while their vocation is one of the two someone has now, and
- * are back with it: a Mage's critical spells, a Thief's Dually Deadly, a Minstrel's Spry in a Crisis and a Sage's lower MP
- * costs. Natural stats, moves, weapon trees and scrolls stay with everyone, as in the original game. The game asks here
- * where it uses one of the four, and for the list of traits. */
-enum {CRITICAL_SPELLS=103,DEADLY=163,SPRY=166,CHEAPER=262};
-USED u32 bonus(u32 p,u32 skill){
-    u32 vocation=skill==CRITICAL_SPELLS?MAGE:skill==DEADLY?THIEF:skill==SPRY?MINSTREL:skill==CHEAPER?SAGE:0;
-    return vocation&&rebalanced()&&!has(p,vocation)?0:FN(0x2083b10,u32,u32)(p,skill);
-}
 /* The game has a list of skills for max. HP and one for max. MP, and doesn't look at what its table says. The Luminary's
  * at 32 points raises HP, but MP in the patch's table, so that one is in both lists now. A skill only counts for what the
  * table of the difficulty has. */
@@ -166,21 +156,6 @@ static u32 raises(u32 p,u32 skill,u32 stat){
 }
 USED u32 health(u32 p,u32 skill){return raises(p,skill,MAX_HP);}
 USED u32 magic(u32 p,u32 skill){return raises(p,skill,MAX_MP);}
-/* For the Attributes page of a vocation someone doesn't have now: what that vocation's seeds give, as the page had it, and
- * the share of the second vocation, which only the page at Alltrades had. */
-USED u32 seeds(u32 p,u32 vocation){
-    u32 list=0x23d1e60;
-    FN(0x23d1b20,u32,u32)(p+0x850,list);
-    if(rebalanced())FN(0x27b00b8,u32,u32,u32)(p,vocation,list);
-    return list;
-}
-/* The spells on the Attributes page are grey for every vocation but the first. Those of the second one can be used too, so
- * while its page is drawn, that one counts as the first. */
-USED void bright(u32 on){
-    u32 page=0x21707e8,who=FN(0x200ff2c,u32,u32)(game(),W(page,0x1c)),p=who?W(who,0x150):0;    /* As the page does it */
-    if(p&&rebalanced()&&W(0x2170854+4*B(page,8),0)==second(p))B(page,2)=on?second(p):W(p,0x950);
-}
-
 /* The place of a buff in the list of stages */
 static u32 stage(u32 state,u32 i){return W(state,0x58)>>i*3&7;}
 static u32 buff(u32 a){
@@ -259,5 +234,5 @@ end:
 
 USED __attribute__((section(".start"))) static const u32 header[]={
     (u32)rates,(u32)turns,(u32)protection,(u32)spell_list,(u32)refresh,(u32)targets,(u32)damage,
-    (u32)cover,(u32)ailment,(u32)finish,(u32)raise,(u32)tier,(u32)bonus,(u32)seeds,(u32)bright,(u32)place,
+    (u32)cover,(u32)ailment,(u32)finish,(u32)raise,(u32)tier,(u32)place,
     (u32)health,(u32)magic};

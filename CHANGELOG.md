@@ -217,7 +217,8 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 | 161 | Modifiers has an Alchemy page. Ingredients is how many items a twinkly spot gives: 1x, 2x, 4x or 8x. The bag still holds up to 99 of each. |
 | 161 | All Recipes on the same page lets the Krak Pot use every recipe, even ones you don’t know. With Off you only have your own again, and the ones you made. |
 | 161 | New Vocations page in Modifiers. **All Vocations**: On or Off. With Off, the later vocations are only available once their quest is completed. **Second Vocation**: Start or Abbey. With Abbey, Jack’s Knack and a second vocation unlock at Alltrades Abbey. Vocations that are already in use stay available. Reimagined starts with Off and Abbey. |
-| 161 | Spells only count while their vocation is one someone has now, in all four difficulties. In Rebal.+ and Reimagined so do a Mage’s critical spells, a Minstrel’s Spry in a Crisis, a Sage’s 25% lower MP costs and a Thief’s Dually Deadly. They’re back when you equip the vocation again. Natural stats, moves and everything from weapon trees stay. |
+| 161 | Modifiers has a Carry Over page for Rebal.+ and Reimagined: Abilities, Stats, Passives and Spells can each be Permanent or Equipped. [What that changes](VOCATIONS-EN.md#what-stays-after-a-change-of-vocation) |
+| 161 | In Attributes, spells, abilities and traits that don’t count are grey. |
 | 161 | In Rebal., Rebal.+ and Reimagined, the names of traits have the right numbers, like Natural Magical Mending +60 instead of +100. The Luminary’s trait at 32 points raises max. MP there, not max. HP. |
 | 160 | Progressive Sellma shop discount from 5% (ranks 3–4) up to 25% cap (ranks 11–12, PR #52), vocation-coloured small ability icons (PR #53), Attributes vocation tree icons & Traits margins (PR #54), safe church saves while visiting a friend (PR #55), and characters 5 & 6 shown in Sellma’s shop in parties of four or fewer (PR #56). |
 | 159 | The twelve ranks have new medals in the Reputation box, bigger (24×20) and with their own colours (PR #51). |
@@ -315,15 +316,16 @@ They’re under Difficulty in Modifiers, and a new game asks for one. All four k
 | The ten new spells | No | No | Yes | Yes |
 | Skill points per vocation at level 99 | 200 | 200 | 450 | 450 |
 | EXP and drops | Original | Original | Water’s | Water’s |
-| Learned spells | Stay with their vocation | Stay with their vocation | Stay with their vocation | Stay with their vocation |
-| Critical spells, Spry in a Crisis and lower MP costs | Always count | Always count | Only with that vocation | Only with that vocation |
+| Abilities and stats from skill points | Always stay | Always stay | Always stay, or only with their vocation | The same |
+| Learned spells | Stay with their vocation | Stay with their vocation | Stay with their vocation, or always | The same |
+| Critical spells, Spry in a Crisis and lower MP costs | Always count | Always count | Only with that vocation, or always from 100 points | The same |
 | Passives | None | None | [Water’s](VOCATIONS-EN.md#passives) | Water’s |
 | Dual wielding | No | No | Yes | Yes |
 | Bosses with 4 or more | Original | The patch’s | [More HP](#enemy-balance) and [extra turns](#bosses-and-allies-in-rebal-and-reimagined) | More Attack and Defence too |
 
 With Rebal., members in places 5 and 6 go to Patty in Stornway and second vocations are hidden. Their levels, EXP and skill points stay and come back with another difficulty.
 
-Nobody has the spells of a vocation they’re not in. Equip it again and they’re back.
+Equip a vocation again and its spells are back. In Rebal.+ and Reimagined, the [Carry Over page](VOCATIONS-EN.md#what-stays-after-a-change-of-vocation) in Modifiers sets what stays.
 
 #### Bosses and allies in Rebal.+ and Reimagined
 
@@ -645,7 +647,8 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 | 161 | Les Modificateurs ont une page Alchimie. Ingrédients règle combien d’objets donne un endroit lumineux : 1x, 2x, 4x ou 8x. Le sac contient toujours 99 exemplaires au plus. |
 | 161 | Ttes recettes, sur la même page, permet d’utiliser toutes les recettes dans l’Alchimarmite, même inconnues. Avec Non, on retrouve seulement les siennes et celles qu’on a faites. |
 | 161 | Nouvelle page Vocations dans Modificateurs. **Toutes** : Oui ou Non. Avec Non, les vocations avancées ne sont disponibles qu’une fois leur quête terminée. **Secondaire** : Début ou Abbaye. Avec Abbaye, Reconversion et une vocation secondaire se débloquent à l’abbaye des Vocations. Les vocations déjà utilisées restent disponibles. Reimagined commence avec Non et Abbaye. |
-| 161 | Les sorts ne comptent que si leur vocation est l’une de celles du moment, dans les quatre difficultés. Dans Équil.+ et Reimagined, c’est pareil pour les sorts critiques du mage, Vivacité du désespoir du troubadour, les 25 % de PM en moins du sage et Ambidextrie du voleur. Tout revient quand on reprend la vocation. Les statistiques naturelles, les techniques et tout ce que donnent les arbres d’armes restent. |
+| 161 | Les Modificateurs ont une page Acquis pour Équil.+ et Reimagined : Aptitudes, Stats, Passifs et Sorts y sont chacun sur Permanent ou Équipé. [Ce que ça change](VOCATIONS.md#ce-qui-reste-après-un-changement-de-vocation) |
+| 161 | Dans Caractéristiques, les sorts, aptitudes et attributs qui ne comptent pas sont en gris. |
 | 161 | Dans Équil., Équil.+ et Reimagined, les noms des attributs ont les bons chiffres, comme Soins magiques naturels + 60 au lieu de + 100. L’attribut de la sommité à 32 points y augmente les PM max., pas les PV max. |
 | 160 | Réduction progressive chez Vanda de 5 % (rangs 3–4) jusqu’à 25 % max (rangs 11–12, PR #52), petites icônes d’aptitudes en couleurs (PR #53), icônes de vocations et marges sur Attributs (PR #54), sauvegarde à l’église en visite réparée (PR #55) et personnages 5 et 6 reconnus chez Vanda à 4 ou moins (PR #56). |
 | 159 | Les douze rangs ont de nouveaux insignes dans la fenêtre Réputation, plus grands (24×20) et avec leurs propres couleurs (PR #51). |
@@ -743,15 +746,16 @@ Elles sont sous Difficulté dans Modificateurs, et une nouvelle partie en demand
 | Les dix nouveaux sorts | Non | Non | Oui | Oui |
 | Points de compétence par vocation au niveau 99 | 200 | 200 | 450 | 450 |
 | EXP et butins | D’origine | D’origine | Ceux de Water | Ceux de Water |
-| Sorts appris | Liés à leur vocation | Liés à leur vocation | Liés à leur vocation | Liés à leur vocation |
-| Sorts critiques, Vivacité du désespoir et PM réduits | Comptent toujours | Comptent toujours | Seulement avec cette vocation | Seulement avec cette vocation |
+| Aptitudes et stats des points de compétence | Restent toujours | Restent toujours | Restent toujours, ou seulement avec leur vocation | Comme Équil.+ |
+| Sorts appris | Liés à leur vocation | Liés à leur vocation | Liés à leur vocation, ou toujours | Comme Équil.+ |
+| Sorts critiques, Vivacité du désespoir et PM réduits | Comptent toujours | Comptent toujours | Seulement avec cette vocation, ou toujours dès 100 points | Comme Équil.+ |
 | Talents passifs | Aucun | Aucun | [Ceux de Water](VOCATIONS.md#passifs) | Ceux de Water |
 | Deux armes | Non | Non | Oui | Oui |
 | Boss à 4 ou plus | D’origine | Ceux du patch | [Plus de PV](#équilibrage-des-ennemis) et [des tours de plus](#boss-et-alliés-dans-équil-et-reimagined) | Aussi plus d’attaque et de défense |
 
 Avec Équil., les héros 5 et 6 vont chez Tulipe à Ablithia et les vocations secondaires sont masquées. Leurs niveaux, leur expérience et leurs points restent et reviennent avec une autre difficulté.
 
-Personne n’a les sorts d’une vocation qui n’est pas la sienne. Ils reviennent quand on la reprend.
+Les sorts d’une vocation reviennent quand on la reprend. Dans Équil.+ et Reimagined, la [page Acquis](VOCATIONS.md#ce-qui-reste-après-un-changement-de-vocation) des Modificateurs règle ce qui reste.
 
 #### Boss et alliés dans Équil.+ et Reimagined
 

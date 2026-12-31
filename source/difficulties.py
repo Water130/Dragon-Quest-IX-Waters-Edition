@@ -514,6 +514,7 @@ def _build(zig, work, source, opened, texts, asks):
         "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / "difficulty.o")
     (folder / "difficulty.ld").write_text(f"""opened = {opened:#x};
 is_reimagined = {asks['is_reimagined']:#x};
+equipped = {asks['equipped']:#x};
 texts = {texts:#x};
 memory = {DATA + 16:#x};
 SECTIONS {{

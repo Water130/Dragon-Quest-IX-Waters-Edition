@@ -132,6 +132,19 @@ Chaque famille d’armes figure dans les arbres de trois vocations. À ses trois
 | Troubadour | Bouclier | Dextérité | Solo d’enfer | 4 | 2 |
 | Sommité | Bouclier | Quelque chose en plus | Autographe | 10 | 0 |
 
+### Ce qui reste après un changement de vocation
+
+Dans Équil.+ et Reimagined, la page Acquis des Modificateurs a quatre lignes. Chacune est sur Permanent, ou sur Équipé pour ne compter que si sa vocation est l’une des deux.
+
+| Ligne | Au départ | De quoi il s’agit |
+| --- | --- | --- |
+| Aptitudes | Permanent | Les aptitudes des arbres uniques |
+| Stats | Permanent | Les statistiques naturelles des arbres uniques |
+| Passifs | Équipé | Les sorts critiques du mage, Vivacité du désespoir du troubadour, les 25 % de PM en moins du sage et Ambidextrie du voleur. Permanent demande 100 points dans leur arbre |
+| Sorts | Équipé | Les sorts qui viennent avec le niveau d’une vocation |
+
+Ce qui vient des arbres d’armes, du bouclier, des mains nues et des parchemins reste toujours, et Reconversion aussi. Les [passifs plus haut](#passifs) demandent toujours leur vocation.
+
 ### Points disponibles et plafond
 
 Du niveau 2 au niveau 99, chaque vocation rapporte **4 ou 5 points par niveau**. Sur l’écran de répartition, appuie sur **L ou R** avant de commencer à investir pour changer de page. Le plafond de chaque arbre vaut **10 + 1,8 × le niveau de la vocation affichée**, arrondi à l’entier inférieur et limité à 100. Les points déjà investis au-delà du plafond restent acquis. Tu peux garder les autres en réserve.
@@ -165,7 +178,7 @@ Solo d’enfer atteint sa base maximale de 250 à 655 de charme. Soirée disco a
 
 ## Sorts
 
-Chacun a les sorts de ses deux vocations, selon son niveau dans chacune. Ceux d’une autre reviennent quand tu la reprends. Chaque vocation enseigne ses sorts à son propre niveau. La principale et la secondaire utilisent les mêmes seuils. Sur une ancienne partie, les sorts manquants s’apprennent tout seuls tant que la vocation est l’une des deux. Accéléro et Décéléro ne sont plus enseignés, donc personne ne les a dans Équil.+ et Reimagined.
+Chacun a les sorts de ses deux vocations, selon son niveau dans chacune. Ceux d’une autre reviennent quand tu la reprends, ou restent toujours avec Sorts sur Permanent, à la page Acquis des Modificateurs. Chaque vocation enseigne ses sorts à son propre niveau. La principale et la secondaire utilisent les mêmes seuils. Sur une ancienne partie, les sorts manquants s’apprennent tout seuls tant que la vocation est l’une des deux. Accéléro et Décéléro ne sont plus enseignés. Dans Équil.+ et Reimagined, seul celui qui les connaissait déjà les a, avec Sorts sur Permanent.
 
 ### Les dix sorts ajoutés
 

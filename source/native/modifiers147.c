@@ -1,10 +1,11 @@
 /* The Modifiers menu in Misc., Build 147 by @simplysanatori. Builds 150 and 151 add three rows to Battle,
- * Build 155 a page for the quest markers, and Build 156 a row there for the sparkle over items. Build 161 has a page
- * for vocations and one for alchemy.
+ * Build 155 a page for the quest markers, and Build 156 a row there for the sparkle over items. Build 161 has pages for
+ * vocations, for alchemy, and for what stays with someone who changes vocation (Carry Over).
  *
  * .text, .more, .rest and .bss.mods stay in memory: the choices, what goes into the save, and the
  * places in the game that ask for a choice. .page and .names are the page and only exist while
- * overlay 2 is loaded. .extra is the Vocations page's own part, .block the Alchemy page's, and both stay in memory too.
+ * overlay 2 is loaded. .extra is the Vocations page's own part and .block has the pages for alchemy and Carry Over. Both
+ * stay in memory too.
  *
  * A choice is kept as its number XOR the number of the normal choice, so zero is always normal. */
 typedef unsigned char u8;
@@ -56,10 +57,11 @@ enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
 #ifdef BUILD161
       ALL_VOCATIONS,SECOND_VOCATION,    /* For all_vocations and knack below */
       INGREDIENTS,ALL_RECIPES,
+      ABILITIES,STATS,PASSIVES,SPELLS,    /* What stays with someone who changes vocation, read by vocation_rules161.c */
 #endif
       ROWS};
 #ifdef BUILD161
-enum {PAGES=6,TITLES=4};    /* The pages for alchemy and vocations have their text in lists of their own */
+enum {PAGES=7,TITLES=4};    /* The last three pages have their text in lists of their own */
 #elif defined(BUILD155)
 enum {PAGES=4,TITLES=PAGES};
 #else
@@ -89,11 +91,12 @@ static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{DIFFIC
 #ifdef BUILD161
                               {2,0},{2,0},    /* On and Start, see usual() */
                               {4,0},{2,0},
+                              {2,0},{2,0},{2,1},{2,1},    /* Permanent or Equipped */
 #endif
 };
 #ifdef BUILD161
 /* Where each page starts and how many rows it has. The order in the save isn't the one of the pages. */
-BLOCK_WORDS static const u8 first[PAGES]={0,4,7,WORLD_MAP,INGREDIENTS,ALL_VOCATIONS},shown_on[PAGES]={4,3,5,5,2,2};
+BLOCK_WORDS static const u8 first[PAGES]={0,4,7,WORLD_MAP,INGREDIENTS,ALL_VOCATIONS,ABILITIES},shown_on[PAGES]={4,3,5,5,2,2,4};
 #elif defined(BUILD155)
 static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,ROWS};
 #else
@@ -413,19 +416,35 @@ PART(".extra_fr") static const char pages_fr[]=
     "Les vocations ne sont disponibles qu<1>une fois leur qu<^e>te termin<'e>e.\0"
     "Reconversion et une vocation secondaire sont disponibles d<`e>s le d<'e>but.\0"
     "Reconversion et une vocation secondaire se d<'e>bloquent <`a> l<1>abbaye des Vocations.\0";
-/* The Alchemy page: its title, each row with its choices, then what every choice does. English is the last thing in its
- * part, so another language can be longer, see alchemy_page.py. */
-enum {ALCHEMY_ROW=1,ALCHEMY_TIP=9};
-PART(".block_text") static const char alchemy_en[]=
+/* The pages for alchemy and Carry Over: the title, each row with its choices, then what every choice does. The last text is
+ * for difficulties where the rows of Carry Over do nothing. English is the last thing in its part, so another language can
+ * be longer, see alchemy_page.py. */
+enum {ALCHEMY_ROW=1,ALCHEMY_TIP=9,CARRY=15,CARRY_ROW=16,CARRY_TIP=28,CARRY_NONE=36};
+#define KEPT "Permanent\0" "Equipped\0"
+#define KEPT_FR "Permanent\0" "<'E>quip<'e>\0"
+PART(".block_text") static const char block_en[]=
     "Alchemy\0" "Ingredients\0" "1x\0" "2x\0" "4x\0" "8x\0" "All Recipes\0" "Off\0" "On\0"
     "Twinkly spots give one item, as usual.\0" "Twinkly spots give two items.\0"
     "Twinkly spots give four items.\0" "Twinkly spots give eight items.\0"
-    "You can only use recipes you know.\0" "You can use every recipe, even if you don<1>t know it.\0";
-BLOCK_WORDS static const char alchemy_fr[]=
+    "You can only use recipes you know.\0" "You can use every recipe, even if you don<1>t know it.\0"
+    "Carry Over\0" "Abilities\0" KEPT "Stats\0" KEPT "Passives\0" KEPT "Spells\0" KEPT
+    "Abilities from skill points stay when someone changes vocation.\0" "Abilities from skill points only count with their vocation.\0"
+    "Stats from skill points stay when someone changes vocation.\0" "Only stats from skill points of the current vocations count.\0"
+    "Passives stay with 100 points in the vocation<1>s own skill.\0" "Only passives of the current vocations work.\0"
+    "Spells stay when someone changes vocation.\0" "Only spells of the current vocations can be used.\0"
+    "Only for Rebal.+ and Reimag.\0";
+BLOCK_WORDS static const char block_fr[]=
     "Alchimie\0" "Ingr<'e>dients\0" "1x\0" "2x\0" "4x\0" "8x\0" "Ttes recettes\0" "Non\0" "Oui\0"
     "Les endroits lumineux donnent un objet, comme d<1>habitude.\0" "Les endroits lumineux donnent deux objets.\0"
     "Les endroits lumineux donnent quatre objets.\0" "Les endroits lumineux donnent huit objets.\0"
-    "Vous pouvez faire les recettes que vous connaissez.\0" "Vous pouvez faire chaque recette, m<^e>me inconnue.\0";
+    "Vous pouvez faire les recettes que vous connaissez.\0" "Vous pouvez faire chaque recette, m<^e>me inconnue.\0"
+    "Acquis\0" "Aptitudes\0" KEPT_FR "Stats\0" KEPT_FR "Passifs\0" KEPT_FR "Sorts\0" KEPT_FR
+    "Les aptitudes des pts de comp<'e>tence restent toujours.\0"
+    "Les aptitudes des pts de comp<'e>tence ne comptent qu<1>avec leur vocation.\0"
+    "Les stats des points restent apr<`e>s un changement de vocation.\0" "Seules les stats des vocations actuelles comptent.\0"
+    "Les passifs restent avec 100 points dans leur vocation.\0" "Seuls les passifs des vocations actuelles comptent.\0"
+    "Les sorts restent apr<`e>s un changement de vocation.\0" "Seuls les sorts des vocations actuelles comptent.\0"
+    "Seulement en <'E>quil.+ et Reimag.\0";
 #endif
 #define TEXT(name) (french()?name##_fr:name##_en)
 
@@ -506,12 +525,15 @@ MENU static u32 line(void){return rows_on_page()==5?12:13;}
 MENU static u32 rows_top(void){static const u8 y[4]={36,30,23,19};return y[rows_on_page()-2];}
 
 #ifdef BUILD161
+/* The rows of Carry Over do nothing in Original and Rebal. */
+FULL static u32 idle(u32 row){return row>=ABILITIES&&mode()<PLUS;}
 /* From the list of a page behind the first four: the title, a row's name or what its choice does */
 FULL static const char *own(u32 row,u32 what){
-    u32 i=row-ALL_VOCATIONS;
-    if(row<INGREDIENTS)return string(TEXT(pages),!what?0:what==1?VOCATIONS_ROW+3*i:VOCATIONS_TIP+2*i+chosen(row));
-    i=row-INGREDIENTS;
-    return string(TEXT(alchemy),!what?0:what==1?ALCHEMY_ROW+5*i:ALCHEMY_TIP+4*i+chosen(row));
+    u32 i=row-ALL_VOCATIONS,at;
+    if(vocations_row(row))return string(TEXT(pages),!what?0:what==1?VOCATIONS_ROW+3*i:VOCATIONS_TIP+2*i+chosen(row));
+    if(row<ABILITIES)i=row-INGREDIENTS,at=!what?0:what==1?ALCHEMY_ROW+5*i:ALCHEMY_TIP+4*i+chosen(row);
+    else i=row-ABILITIES,at=!what?CARRY:what==1?CARRY_ROW+3*i:idle(row)?CARRY_NONE:CARRY_TIP+2*i+chosen(row);
+    return string(TEXT(block),at);
 }
 #endif
 MENU static void write_page(char *o,u32 at){
@@ -535,18 +557,32 @@ MENU static void write_page(char *o,u32 at){
         u32 row=first[mods.page]+i,count=rules[row].choices,now=chosen(row);
 #ifdef BUILD161
         const char *s=row<ALL_VOCATIONS?string(text,place(row,1)):own(row,1);
+        u32 ink=idle(row)?3:15;
 #else
         const char *s=string(text,place(row,1));
 #endif
+#ifdef BUILD161
+        o=FORMAT(o,"<PLTT=%d><XY=12,%d><N=%d>%s</N>",ink,y,i+1,s);
+#else
         o=FORMAT(o,"<XY=12,%d><N=%d>%s</N>",y,i+1,s);
+#endif
         for(u32 k=0;k<count;k++){
             while(*s++);
             int x=COLUMNS(count)[k]-WIDTH(s)/2;
+#ifdef BUILD161
+            if(k==now)o=FORMAT(o,"<XY=%d,%d><tri-R><PLTT=%d>",x-6,y,ink==3?3:5);
+            o=FORMAT(o,"<XY=%d,%d>%s<PLTT=%d>",x,y,s,ink);
+#else
             if(k==now)o=FORMAT(o,"<XY=%d,%d><tri-R><PLTT=5>",x-6,y);
             o=FORMAT(o,"<XY=%d,%d>%s<PLTT=15>",x,y,s);
+#endif
         }
     }
+#ifdef BUILD161
+    FORMAT(o,"<PLTT=15><XY=12,%d><N=%d>%s</N>",FOOT+4,rows+1,string(text,1));
+#else
     FORMAT(o,"<XY=12,%d><N=%d>%s</N>",FOOT+4,rows+1,string(text,1));
+#endif
 }
 MENU static void write_tip(char *o,u32 at){
     u32 rows=rows_on_page(),row=at-1<rows?first[mods.page]+at-1:0;
@@ -677,10 +713,11 @@ MENU USED void page_update(u8 *camp){
         moved=1;
     }else if(step&&row<rows){
         u32 r=first[mods.page]+row,value=chosen(r)+step;
-        if(value<rules[r].choices){
 #ifdef BUILD161
+        if(value<rules[r].choices&&!idle(r)){
             keep(r,value);
 #else
+        if(value<rules[r].choices){
             mods.choice[r]=value^rules[r].normal;
 #endif
             SOUND(CONFIRM);
@@ -753,7 +790,14 @@ BLOCK USED void recipes(void *pot,const u8 *book,s16 *known,u32 room){
     }
     FN(0x02153744,void*,const void*,void*,u32)(pot,book,known,room);
 }
-USED PART(".block_start") static const u32 block[]={(u32)pick_up,(u32)recipes};
+/* Which of the four rows of Carry Over are on Equipped, one bit each, and bit 4 if they count at all */
+USED BLOCK u32 equipped(void){
+    u32 bits=0;
+    if(mode()<PLUS)return 0;
+    for(u32 row=SPELLS;row>=ABILITIES;row--)bits=bits*2+mod(row);
+    return bits|16;
+}
+USED PART(".block_start") static const u32 block[]={(u32)pick_up,(u32)recipes,(u32)equipped};
 
 /* The vocations. Both only change what this player can do, so they count in multiplayer too. */
 USED EXTRA u32 all_vocations(void){return !chosen(ALL_VOCATIONS);}

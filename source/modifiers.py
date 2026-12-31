@@ -2,8 +2,8 @@
 150 and 151 put a longer version with three more rows in its place, and 155 one with a page for the quest
 markers, see quest_markers.py.
 Build 156 has one more row on that page, for the sparkle over items, see item_sparkles.py, and Build 161 other
-choices for Difficulty, see difficulties.py, a page for alchemy, see alchemy_page.py, and one for vocations, see
-vocation_quests.py.
+choices for Difficulty, see difficulties.py, and pages for alchemy, vocations and what stays with someone who changes
+vocation, see alchemy_page.py, vocation_quests.py and vocation_rules.py.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
 game for each modifier."""
@@ -29,7 +29,7 @@ GAP, GAP_END = 0x027C8F10, 0x027C9100       # Between two parts of the code, emp
 EXTRA, EXTRA_END = 0x027B4DD8, 0x027B5000   # For Build 161's Vocations page: what mod.py's TM_CODE3 leaves of its part
 EXTRA_TEXT, EXTRA_TEXT_END = 0x027B46A8, 0x027B4800     # And its text, in what compile_impact's code leaves
 EXTRA_FR, EXTRA_FR_END = 0x027C6E00, 0x027C7000         # In French, between Transmog's memory and Levels'
-BLOCK, BLOCK_END = 0x026F2000, 0x026F2C00   # For Build 161's Alchemy page: what boss_endgame.py leaves of its 4 KB
+BLOCK, BLOCK_END = 0x026F2000, 0x026F3400   # For Build 161's pages for alchemy and Carry Over. boss_endgame.py is before it
 API = ("save load clear step battle_exp battle_gold drop_roll percent_roll drop_count difficulty walk letters sight "
        "touch misc_list misc_string misc_height page_open page_update").split()
 CHECKSUM = 0x023DA600                      # Of the longer save, called with its start + 0x88
@@ -136,6 +136,7 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
     phase = STATE + 17
     if extra:
         *written["vocations"], phase = struct.unpack_from("<3I", extra[0])
+        written["asks"]["equipped"] = struct.unpack_from("<3I", extra[-1])[2]
 
     # Small steps between the game's registers and the code above, right behind it.
     stubs, steps = {}, REST + len(rest) if earlier else CODE + len(code)
@@ -195,7 +196,7 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
             assert len(data) <= end - start, f"{start:#x}: {len(data)} bytes"
             mod._patch_buf142(arm9, resident, start, bytes(len(data)), data, "modifiers")
             written["resident", start] = data
-        # The Alchemy page's part, a block of its own in the ARM9 file
+        # The part of the pages for alchemy and Carry Over, a block of its own in the ARM9 file
         from rebalance import expand
         assert len(block) <= BLOCK_END - BLOCK, len(block)
         expand(arm9, BLOCK, block + bytes(-len(block) % 4), 0)

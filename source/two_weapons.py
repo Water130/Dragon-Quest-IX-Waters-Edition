@@ -114,7 +114,7 @@ def apply(source, zig, work, mod, rebalanced, other, start, at):
     screen += bytes(-len(screen) % 4)
     status += bytes(-len(status) % 4)
     names = {"rebalanced": rebalanced, "models": MODELS, "cut_files": MORE, "art": ovs[SCREEN].ramAddress + len(screen),
-             "status_art": ovs[STATUS].ramAddress + len(status), **{name: other[name] | 1 for name in ("refresh", "damage", "bonus")}}
+             "status_art": ovs[STATUS].ramAddress + len(status), **{name: other[name] | 1 for name in ("refresh", "damage")}}
     screen += _art()
     status += _art()
     # The movement of someone's attack is loaded each time. With two weapons, the one for two cuts is one of ours, and those

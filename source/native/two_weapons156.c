@@ -39,7 +39,7 @@ typedef unsigned int u32;
 #define STATUS __attribute__((used,section(".status")))    /* The Attributes screen's overlay */
 #define HERE __attribute__((section(".status.tables")))
 
-extern u8 rebalanced[],refresh[],damage[],bonus[];    /* Of the other parts of Build 161 */
+extern u8 rebalanced[],refresh[],damage[];    /* Of the other parts of Build 161 */
 /* Hidden from the compiler, which would call these directly and never leave the short form of instructions */
 static inline u32 far(const void *p){__asm__("":"+l"(p));return (u32)p;}
 /* Someone's data: their weapon, the shield's place, and those two items */
@@ -255,7 +255,7 @@ SOME void second(u32 ctx,u32 f,u32 a,u32 hits,u32 index){
     if(W(COUNTER,0)||!later(p,index,hits,a))return;
     u32 attack=H(p,0x70),own=attack-(W(W(p,WEAPON),8)&1023)+(W(W(p,SHIELD),8)&1023);
     if(own>attack)own=attack;    /* Never more than half of the main hand's, or all of it with Dually Deadly */
-    n=divide(n*own,FN(far(bonus),u32,u32)(p,DEADLY)?attack+!attack:2*attack+!attack);
+    n=divide(n*own,FN(0x2083b10,u32,u32)(p,DEADLY)?attack+!attack:2*attack+!attack);
     W(f,0x54)=n?n:1;
 }
 

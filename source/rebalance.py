@@ -14,7 +14,7 @@ STEPS, STEPS_END = 0x027B1AF4, 0x027B1EE4   # Where Build 156's new_game.py had 
 RATES = 0x023D2028                          # How much stronger enemies get, from Build 85
 LEVELS, GROWTH = 0x023D1000, 0x023D3000     # Two more parts of the ARM9 file with their own address
 SHARE = 0x027B16B0                          # Water's healing for a second ally, with the amounts on the stack
-API = "rates turns protection spell_list refresh targets damage cover ailment finish raise tier bonus seeds bright place health magic".split()
+API = "rates turns protection spell_list refresh targets damage cover ailment finish raise tier place health magic".split()
 
 
 def expand(arm9, address, code, size):
@@ -58,13 +58,12 @@ SECTIONS {{
 def apply(source, zig, work, mod, asks):
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
-    fight, attributes, action = (bytearray(ovs[number].data) for number in (0, 4, 24))
+    fight, action = (bytearray(ovs[number].data) for number in (0, 24))
     code, to = _build(zig, work, mod.NATIVE / "rebalance156.c", asks)
     bases = {"resident": LOADER, "scaling": SCALING, "levels": LEVELS, "growth": GROWTH}
     parts = {name: (arm9, base - _section(arm9, base)) for name, base in bases.items()}
     parts["main"] = (arm9, 0x02000000)
     parts["fight"], parts["action"] = (fight, ovs[0].ramAddress), (action, ovs[24].ramAddress)
-    parts["attributes"] = attributes, ovs[4].ramAddress
 
     def patch(where, at, old, new):
         """Same number of instructions in and out, and the old ones have to be there."""
@@ -77,10 +76,6 @@ def apply(source, zig, work, mod, asks):
     for name, text in {
         "finish": f"push {{r2,r3,r12,lr}}; ldr r2,[r7,r4,lsl #2]; add r3,r10,r4,lsl #2; ldr r3,[r3,#0x7c]; blx {to['finish']}; pop {{r2,r3,r12,pc}}",
         "raise": f"push {{r1-r3,r12,lr}}; ldr r0,[sp,#24]; mov r1,r7; mov r2,r9; blx {to['raise']}; pop {{r1-r3,r12,pc}}",
-        "other": f"""push {{r1-r3,r12,lr}}; ldr r1,[pc,#16]; ldr r1,[r1,r9,lsl #2]; blx {to['seeds']}
-            pop {{r1-r3,r12,lr}}; b 0x0216062C; .word 0; .word 0x02170854""",
-        "bright": f"push {{r0-r3,r12,lr}}; mov r0,#1; blx {to['bright']}; pop {{r0-r3,r12,lr}}; push {{r3-r11,lr}}; b 0x02161518",
-        "grey": f"push {{r0,r2,r3,r12,lr}}; mov r0,#0; blx {to['bright']}; pop {{r0,r2,r3,r12,lr}}; ldrb r1,[r0,#2]; bx lr",
         # The skills that raise max. MP, with the Luminary's 268 behind the game's own
         "mana": f".word {80 | 84 << 16}, {101 | 105 << 16}, {261 | 268 << 16}, 0xFFFF",
     }.items():
@@ -148,27 +143,18 @@ def apply(source, zig, work, mod, asks):
     patch("growth", 0x023D38C0, "ldr r0,[pc,#0x34]", f"bl {steps['known']}")
     patch("resident", 0x027C6C84, "bl 0x027C1400", f"blx {to['refresh']}")
 
-    # Four passives from the vocations' own skill trees
-    patch("attributes", 0x0215ECF0, "bl 0x02083B10", f"blx {to['bonus']}")     # The list of traits
-    for place in (0x020483A0, 0x02048488, 0x020DD2D0):     # Lower MP costs: used outside of battles, enough for it, shown and in battle
-        patch("main", place, "bl 0x02083B10", f"blx {to['bonus']}")
-    patch("fight", 0x02156334, "bl 0x02083B10", f"blx {to['bonus']}")          # Spry in a Crisis
     # Critical spells: the game looked at the skill itself. Now it goes the way of the weapons' critical hits, right behind it.
     patch("main", 0x02085AF0, "ldrb r1,[r5,#0x8F8]; tst r1,#0x80", "mov r6,#103; b 0x02085B58")
-    patch("main", 0x02085B70, "bl 0x02083B10", f"blx {to['bonus']}")
     # Max. HP and MP go by the table of the difficulty, not only by a list
     patch("main", 0x020862E4, "bl 0x02083B10", f"blx {to['health']}")
     patch("main", 0x02086350, "bl 0x02083B10", f"blx {to['magic']}")
     patch("main", 0x0208638C, struct.pack("<I", 0x020E8AAE), struct.pack("<I", more["mana"]))
-    patch("attributes", 0x02160628, "b 0x023D1D60", f"b {more['other']}")     # The page of another vocation
-    patch("attributes", 0x02161514, "push {r3-r11,lr}", f"b {more['bright']}")     # The page of a vocation's spells
-    patch("attributes", 0x02161BBC, "ldrb r1,[r0,#2]", f"bl {more['grey']}")
 
     # Members five and six get their list from the function for monsters, so this is behind both of them.
     patch("action", 0x021EB820, "and fp,r0,#0xff", f"bl {steps['targets']}")
     patch("resident", 0x027C8264, "bl 0x027C0A90", f"blx {to['damage']}")
 
-    for number, data in ((0, fight), (4, attributes), (24, action)):
+    for number, data in ((0, fight), (24, action)):
         ovs[number].data = bytes(data)
         rom.files[ovs[number].fileID] = ovs[number].save(compress=ovs[number].compressed)
     rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)

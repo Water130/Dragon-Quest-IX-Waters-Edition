@@ -29,7 +29,7 @@ enum {VISIBLE=0xd0,HIDDEN=0xb0,SAVED=0x79d0,SAVED_HIDDEN=0x79b0};    /* The seco
 typedef struct {u8 trees[68]; u16 weapons[12]; u8 taught[12],spells[128*3]; struct {u16 move,word; u32 value;} moves[];} Memory;
 extern Memory memory;
 extern u8 opened[];         /* The game's own way to open a file */
-extern u8 is_reimagined[];  /* In the Modifiers menu */
+extern u8 is_reimagined[],equipped[];  /* In the Modifiers menu */
 extern const char texts[];  /* For the menu, see difficulties.py */
 /* Whose tables are in memory, whose stats everyone has, and if both have to be looked at again */
 static u8 applied,everyone,stale,kept;    /* `kept` is the byte itself, to put it back */
@@ -40,6 +40,7 @@ static inline u32 far(const void *p){__asm__("":"+l"(p));return (u32)p;}
 static u32 game(void){return FN(0x200f398,void)();}
 static u32 actor(u32 id){return FN(0x200fe78,u32,u32)(game(),id);}
 static u32 online(void){return FN(0x202b7e8,u32)(FN(0x202ae28,void)());}
+static u32 rules(void){return FN(far(equipped),void)();}    /* See vocation_rules161.c, 8 is the spells' */
 static u32 which(void){u32 mode=*(volatile u8*)0x27cffc7;return mode-ORIGINAL<2?mode:0;}
 static const char *starts(const char *s,const char *with){
     while(*with)if(*s++!=*with++)return 0;
@@ -97,12 +98,12 @@ static void learn(u32 p,u8 *to,u32 all){
     }
 }
 static u32 member(u32 p){return H(p,ID)<4||H(p,ID)-233u<2;}
-/* Whenever the game looks up which spells someone knows. Spells stay with their vocation, like in the original game, so
- * those that come with a level are the ones of the vocations they have now, up to their level in it. What the save has
- * isn't touched. */
+/* Whenever the game looks up which spells someone knows. With Spells on Equipped, and in Original and Rebal., spells stay
+ * with their vocation, like in the original game. So those that come with a level are the ones of the vocations they have
+ * now, up to their level in it. What the save has isn't touched. */
 USED u32 seen(u32 p){
     static u8 list[9]={1};    /* Not 0, or it would be in the part without room */
-    if(!p||!member(p))return p;
+    if(!p||!member(p)||(rules()&24)==16)return p;
     for(u32 i=0;i<9;i++)list[i]=B(p,SPELLS+i)&~memory.taught[i];
     learn(p,list,0);
     return (u32)list-SPELLS;
@@ -193,7 +194,7 @@ static void leave(void){
 USED void changed(void){
     if(others()&&!room())B(0x27cffc7,0)=kept;
     kept=B(0x27cffc7,0);
-    u32 mode=which();
+    u32 mode=which()|(rules()&15)<<4;    /* The Carry Over page changes stats and skills too */
     settle();
     if(everyone==mode&&!stale)return;
     everyone=mode;

@@ -56,6 +56,7 @@ import traits_page
 import tree_icons
 import two_weapons
 import vocation_quests
+import vocation_rules
 import customize
 
 CLEAN = "f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f"
@@ -93,7 +94,7 @@ BUILD157 = {'en': '7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a
 BUILD158 = {'en': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'fr': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'de': 'de4fcd7d583f753cc6a8c979c4570f4c88e10912c1db46dffb59ecde75c644c2', 'it': '8cae7ca43b83325035994fb546ecde73f7531b0af1f9b42330ddf76dee5b2418', 'es': '7868360f0d80d79ef80ef10fb1dd1f33d84e2d3b14840b7baf926c7e41cb82a8'}
 BUILD159 = {'en': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'fr': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'de': '2b0cc0fa07b54fe5704ce19c4885d9331bf5793d060533430617c059f2485c9d', 'it': 'a3cea932b51f55854c727d94f7e6b030c7039635f393e78759c738bd992c0736', 'es': 'e013bdae12c5f991e66fbdffa38fde395af7fba1adfd7e071baec4204f99e9d9'}
 BUILD160 = {'en': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'fr': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'de': '9e5660b33fe37d4c38d3595b62846297f8c543bfed0c910c109d46cbb7a95c8d', 'it': '9c2dcd7421499853b689dd652794150df57b107ae5af37b4274cc7010e361bc6', 'es': 'aa2c720cf65f0e1a42af3a6c5e813b8912c2b94c1fb524f786f26475d2ad9df2'}
-BUILD161 = {'en': '0dd5feceb7398f794c695ea148db072b0255465921a5819c258b0093ab538740', 'fr': '0dd5feceb7398f794c695ea148db072b0255465921a5819c258b0093ab538740', 'de': '8d8e3a2deb3830c8d706e99f2c3953a479d4349835b26f48c91cb84a44236986', 'it': '97736a76b51e10092b63fd68d099a1c644a4ef22bc6b1da55bd78b76f317ea9a', 'es': 'd13d806eb329c9d35019ca0ea26ba5c8535784c778b3b709358d7f13a2891458'}
+BUILD161 = {'en': '6a0f03b09bbfb22f322a2c169127144e3bcd14d15db06f326fd67ac4f5acf9cb', 'fr': '6a0f03b09bbfb22f322a2c169127144e3bcd14d15db06f326fd67ac4f5acf9cb', 'de': '8a50db3062cef04ebe02eda160da5587d996f381ef190602fdbcbca24b7d6d5f', 'it': '25db3e40db7b5c86f2951b19024384d9729bc995343f3dedbc1f1cea771044da', 'es': 'cf5dd4d2aa1c0cf3f4e1ee15f07eb30427ea2693f3cf5ce3b8e9c200a3c1c487'}
 
 
 def check(path, expected=None):
@@ -274,6 +275,7 @@ def run(args):
         two_weapons.apply(image, zig, tmp, mod, written["asks"]["is_rebalanced"], *places)
         difficulties.apply(image, clean, zig, tmp, mod, args.language, written["asks"])
         traits_page.others(image, mod)
+        vocation_rules.apply(image, zig, tmp, mod, written["asks"])
         dual_others.apply(image, mod)
         boss_brain.apply(image, zig, tmp, mod, written["asks"])
         boss_endgame.apply(image, zig, tmp, mod)

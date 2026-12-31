@@ -4,6 +4,7 @@ and All Recipes lets the Krak Pot use every recipe, also those that nobody has f
 The code and the English and French text are in modifiers147.c, and modifiers.py connects them. This has the other
 languages: the page's title, each row with its choices, then a description for every choice."""
 from euro152 import col
+import vocation_rules
 
 TEXT = {
     "de": ("Alchemie|Zutaten|1x|2x|4x|8x|Alle Rezepte|Aus|An",
@@ -22,13 +23,14 @@ TEXT = {
 
 
 def translator(others, language):
-    """`others` does the rest of the menu. The English list is the last thing in this page's part, so there's room."""
+    """`others` does the rest of the menu. The English list is the last thing in its part, so there's room. It has the texts
+    of the Carry Over page too, see vocation_rules.py."""
     def translate(part):
         part = others(part)
         at = part.find(b"Alchemy\0Ingredients\0")
         if at < 0 or language not in TEXT:
             return part
-        old, new = part[at:].rstrip(b"\0") + b"\0", col("|".join(TEXT[language]).split("|"))
+        old, new = part[at:].rstrip(b"\0") + b"\0", col("|".join((*TEXT[language], *vocation_rules.TEXT[language])).split("|"))
         assert old.count(b"\0") == new.count(b"\0")
         return part[:at] + new
     return translate

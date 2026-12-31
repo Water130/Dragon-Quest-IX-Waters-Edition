@@ -132,6 +132,19 @@ Each of the twelve weapon families is taught by three vocations. Each vocation a
 | Minstrel | Shield | Litheness | Hot Lick | 4 | 2 |
 | Luminary | Shield | Je Ne Sais Quoi | Autograph | 10 | 0 |
 
+### What stays after a change of vocation
+
+In Rebal.+ and Reimagined, the Carry Over page in Modifiers has four rows. Each can be Permanent, or Equipped to count only while its vocation is one of the two.
+
+| Row | Starts on | What it’s about |
+| --- | --- | --- |
+| Abilities | Permanent | Abilities from the unique trees |
+| Stats | Permanent | Natural stats from the unique trees |
+| Passives | Equipped | A Mage’s critical spells, a Minstrel’s Spry in a Crisis, a Sage’s 25% lower MP costs and a Thief’s Dually Deadly. Permanent needs 100 points in their tree |
+| Spells | Equipped | Spells that come with a vocation’s level |
+
+What comes from weapon trees, Shield, Fisticuffs and scrolls always stays, and so does Jack’s Knack. The [passives above](#passives) always need their vocation.
+
 ### Points earned and spending limits
 
 Each vocation earns **4 or 5 points at every level from 2 through 99**. Press **L or R** before allocating points to switch pages. Each tree allows **10 + 1.8 × the displayed vocation’s level**, rounded down and capped at 100. Previously invested points above that limit stay in place. You can save unspent points.
@@ -165,7 +178,7 @@ Hot Lick reaches its maximum base damage of 250 at 655 Charm. Disco Stew reaches
 
 ## Spells
 
-Everyone has the spells of their two vocations, up to their level in each. Equip another one again and its spells are back. Each vocation teaches spells at its own level. The primary and secondary slots use the same level requirements. On older saves, spells you missed come by themselves while the teaching vocation is one of the two. Accelerate and Decelerate aren’t taught any more, so nobody has them in Rebal.+ and Reimagined.
+Everyone has the spells of their two vocations, up to their level in each. Equip another one again and its spells are back, or set Spells to Permanent on the Carry Over page in Modifiers to keep them all. Each vocation teaches spells at its own level. The primary and secondary slots use the same level requirements. On older saves, spells you missed come by themselves while the teaching vocation is one of the two. Accelerate and Decelerate aren’t taught any more. In Rebal.+ and Reimagined only someone who already knew them has them, with Spells on Permanent.
 
 ### Ten additional spells
 
