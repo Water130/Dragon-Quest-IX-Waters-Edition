@@ -2,9 +2,11 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 159, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 158 as v0.11.26. The script checks that build on the way to 159.
+This folder contains the mod’s own code. **To reproduce Build 160, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 159 as v0.11.27. The script checks that build on the way to 160.
 
-Build 159 adds [reputation_discount.py](reputation_discount.py), the discount in the reputation shop for each rank. The percentages are in one table there.
+Build 160 adds [reputation_discount.py](reputation_discount.py), the discount in the reputation shop for each rank. The percentages are in one table there.
+
+Build 159 integrates PR #51: [reputation_badges.py](reputation_badges.py) and [reputation_badge_art.py](reputation_badge_art.py) (twelve 24×20 badges with their own colours in the Reputation box, stored in-place in `ov002`; the pictures are text in the second file).
 
 Build 158 integrates PR #49: [reputation_shop.py](reputation_shop.py) and [reputation_shop158.c](native/reputation_shop158.c) (rebuilt reputation shop page in `ov004`, L/R categories, LEFT/RIGHT pages, `(-10%)` next to total under “How many?”, 4-party icons & blue/purple palette), [reputation_score.py](reputation_score.py) (main-story points everywhere), [reputation_box.py](reputation_box.py) and [reputation_box158.c](native/reputation_box158.c) (5-language Reputation box & accurate bar), and [german_pictures.py](german_pictures.py) (72 German item icons).
 
@@ -41,9 +43,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 159 game (EN / FR) | `159b870e7ef0627d718639830b86bd04112d522867bc642e894e69ba35dd8ff9` |
-| Build 158 game (EN / FR) | `15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a` |
-| Published v0.11.26 patch (EN / FR) | `ae61f3122f0b298fe953af92a6c1987143693d5eee406d4b115563726a163a6f` |
+| Build 160 game (EN / FR) | `3b21472e261cfbf531e7612ef3bac04d525c74b25195487b2c58b0ae25d876dd` |
+| Build 159 game (EN / FR) | `45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85` |
+| Published v0.11.27 patch (EN / FR) | `56fc0093a5285bc35e73443f70cf01e9ef46cf15ddc9858fc5d259de0fd5a81e` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 

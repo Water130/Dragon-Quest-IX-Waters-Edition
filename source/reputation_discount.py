@@ -1,7 +1,7 @@
-"""Build 159: the discount in the reputation shop grows with the rank.
+"""Build 160: the discount in the reputation shop grows with the rank.
 
 It was 10% from rank 11. The table below is the only place with the percentages. The price in the list, the total, the
-brackets under "How many?" and what's paid all come from it, see native/reputation_discount159.c.
+brackets under "How many?" and what's paid all come from it, see native/reputation_discount160.c.
 
 The six offers that the original shop keeps in the save get the same discount. The game only counts them, so nobody sees
 their prices. The save also says if they had the 10%, and that stayed when the reputation went down. Now it says which
@@ -51,7 +51,7 @@ def apply(source, zig, work, mod):
     before = TOTAL + 8 + 4 * (call & 0xFFFFFF)
     assert call >> 24 == 0xEB and 0x0217C19C <= before < BASE + len(shop), "Build 158 comes first"
     start = BASE + len(shop)
-    code, (price, total) = build(zig, work, mod.NATIVE / "reputation_discount159.c", start,
+    code, (price, total) = build(zig, work, mod.NATIVE / "reputation_discount160.c", start,
                                  struct.pack("<I12B", before, *PERCENT), 2)
     assert start + len(code) <= LIMIT, len(code)
     shop += code
