@@ -1,15 +1,16 @@
 /* The Modifiers menu in Misc., Build 147 by @simplysanatori. Builds 150 and 151 add three rows to Battle,
  * Build 155 a page for the quest markers, and Build 156 a row there for the sparkle over items. Build 161 has a page
- * for alchemy.
+ * for vocations and one for alchemy.
  *
  * .text, .more, .rest and .bss.mods stay in memory: the choices, what goes into the save, and the
  * places in the game that ask for a choice. .page and .names are the page and only exist while
- * overlay 2 is loaded. .extra is the Alchemy page's own part and stays in memory too.
+ * overlay 2 is loaded. .extra is the Vocations page's own part, .block the Alchemy page's, and both stay in memory too.
  *
  * A choice is kept as its number XOR the number of the normal choice, so zero is always normal. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
+typedef unsigned long long u64;
 typedef signed short s16;
 #define B(p,i) (*(u8*)((u32)(p)+(i)))
 #define H(p,i) (*(s16*)((u32)(p)+(i)))
@@ -26,11 +27,14 @@ typedef signed short s16;
 #define REST
 #endif
 #define EXTRA PART(".extra")
+#define BLOCK PART(".block")
 #ifdef BUILD161    /* .text and .page are full */
-#define EXTRA_WORDS PART(".extra.words")
-#define FULL EXTRA __attribute__((noinline))
+#define BLOCK_WORDS PART(".block.words")
+#define LATER BLOCK
+#define FULL BLOCK __attribute__((noinline))
 #else
-#define EXTRA_WORDS
+#define BLOCK_WORDS
+#define LATER
 #define FULL MENU
 #endif
 #define USED __attribute__((used))
@@ -50,11 +54,12 @@ enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
       SPARKLES,    /* Read by the loop in item_sparkles.py */
 #endif
 #ifdef BUILD161
+      ALL_VOCATIONS,SECOND_VOCATION,    /* For all_vocations and knack below */
       INGREDIENTS,ALL_RECIPES,
 #endif
       ROWS};
 #ifdef BUILD161
-enum {PAGES=5,TITLES=4};    /* The Alchemy page has its text in its own list */
+enum {PAGES=6,TITLES=4};    /* The pages for alchemy and vocations have their text in lists of their own */
 #elif defined(BUILD155)
 enum {PAGES=4,TITLES=PAGES};
 #else
@@ -82,11 +87,13 @@ static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{DIFFIC
                               {2,0},
 #endif
 #ifdef BUILD161
+                              {2,0},{2,0},    /* On and Start, see usual() */
                               {4,0},{2,0},
 #endif
 };
 #ifdef BUILD161
-EXTRA_WORDS static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,INGREDIENTS,ROWS};
+/* Where each page starts and how many rows it has. The order in the save isn't the one of the pages. */
+BLOCK_WORDS static const u8 first[PAGES]={0,4,7,WORLD_MAP,INGREDIENTS,ALL_VOCATIONS},shown_on[PAGES]={4,3,5,5,2,2};
 #elif defined(BUILD155)
 static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,ROWS};
 #else
@@ -94,7 +101,7 @@ static const u8 first[PAGES+1]={0,4,7,ROWS};    /* Where each page starts */
 #endif
 
 #ifdef BUILD161    /* The battle writes the phase, see modifiers.py */
-__attribute__((section(".bss.mods"))) static struct {u8 choice[19],phase,page,half;} mods;
+__attribute__((section(".bss.mods"))) static struct {u8 choice[ROWS],phase,page,half;} mods;
 #elif defined(BUILD156)    /* The phase stays where the battle writes it, see modifiers.py */
 __attribute__((section(".bss.mods"))) static struct {u8 choice[17],phase,page,half;} mods;
 #else
@@ -109,11 +116,16 @@ PART(".gap_code") __attribute__((noinline)) static u32 mode(void){
     u32 value=mods.choice[DIFFICULTY];
     return value-ORIGINAL_SAVED<2?value-ORIGINAL_SAVED:value==REIMAGINED_SAVED?REIMAGINED:PLUS;
 }
+/* The rows of the Vocations page start on Off and Abbey in Reimagined, and on On and Start in the others. They keep 0 for
+ * that, 1 for Off or Abbey, and 2 for On or Start where that isn't the usual one. */
+static u32 vocations_row(u32 row){return row-ALL_VOCATIONS<2;}
+static u32 usual(void){return mode()==REIMAGINED;}
 __attribute__((noinline))
 #endif
 static u32 chosen(u32 row){
 #ifdef BUILD161
     if(row==DIFFICULTY)return mode();
+    if(vocations_row(row))return mods.choice[row]-1u<2?mods.choice[row]&1:usual();
 #endif
     u32 value=mods.choice[row]^rules[row].normal;
     return value<rules[row].choices?value:rules[row].normal;
@@ -122,8 +134,10 @@ static u32 mod(u32 row){return multiplayer()?rules[row].normal:chosen(row);}
 
 /* Saving: in the 44 bytes that the save extension (DQ9W6SV1) leaves at zero behind the sixth member.
  * The bank's own checksum covers them, and older saves have zeros there, so everything is normal.
- * Every save clears that part first, so this runs right before the checksum. */
-enum {EXTENSION=0x7000,CHOICES=0x74b8};
+ * Every save clears that part first, so this runs right before the checksum. The last twelve are for more than eight
+ * quests since Build 151, see journal151.py. */
+enum {EXTENSION=0x7000,CHOICES=0x74b8,QUESTS=0x74d8};
+_Static_assert(CHOICES+ROWS<=QUESTS,"room in the save");
 extern void transmog_load(const u8*);
 static u32 extended(const u8 *bank){
     return (u32)bank>=0x02000000&&W(bank,EXTENSION)==0x57395144&&W(bank,EXTENSION+4)==0x31565336;
@@ -166,7 +180,7 @@ USED u32 drop_roll(u32 n){return roll(FN(0x02032380,u32)(n));}
 REST
 #endif
 USED u32 percent_roll(u32 random,u32 n){return roll(FN(0x0207430c,u32,u32)(random,n));}
-USED u32 drop_count(void){return 1<<(mod(DROP_COUNT)-1);}
+LATER USED u32 drop_count(void){return 1<<(mod(DROP_COUNT)-1);}
 
 /* Battle */
 #ifdef BUILD161
@@ -179,7 +193,7 @@ USED u32 difficulty(void){
 }
 USED REST u32 rebalanced(void){return mode()>=PLUS;}
 /* The fourth difficulty, where bosses have other moves. Online it's Rebal.+, like Hard was in Water's releases. */
-USED EXTRA u32 reimagined(void){return mode()==REIMAGINED&&!multiplayer();}
+USED BLOCK u32 reimagined(void){return mode()==REIMAGINED&&!multiplayer();}
 #else
     u32 members=B(0x023d6aa4,0),mode=mod(DIFFICULTY);
     return mode==1?0:mode==2?3:members<3||members>6?0:members-3;
@@ -370,13 +384,13 @@ MORE_TIPS static const char tips_more_fr[]=
     ;
 #endif
 #ifdef BUILD161    /* Doesn't fit there any more */
-EXTRA_WORDS static const char menu_tip_en[]=
+BLOCK_WORDS static const char menu_tip_en[]=
 #else
 PART(".names") static const char menu_tip_en[]=
 #endif
     "Allows you to change settings such as EXP, speed and difficulty.";
 #ifdef BUILD161
-EXTRA_WORDS static const char menu_tip_fr[]=
+BLOCK_WORDS static const char menu_tip_fr[]=
 #elif defined(BUILD156)    /* Doesn't fit there any more */
 PART(".tips_page") static const char menu_tip_fr[]=
 #elif defined(BUILD155)
@@ -386,15 +400,28 @@ PART(".names") static const char menu_tip_fr[]=
 #endif
     "Permet de r<'e>gler l<1>exp., la vitesse et la difficult<'e>.";
 #ifdef BUILD161
+/* The Vocations page: its title, each row with its choices, then what every choice does */
+enum {VOCATIONS_ROW=1,VOCATIONS_TIP=7};
+PART(".extra_text") static const char pages_en[]=
+    "Vocations\0" "All Vocations\0" "On\0" "Off\0" "Second Vocation\0" "Start\0" "Abbey\0"
+    "Every vocation is available from the start.\0" "Vocations are only available once their quest is completed.\0"
+    "Jack<1>s Knack and a second vocation are available from the start.\0"
+    "Jack<1>s Knack and a second vocation unlock at Alltrades Abbey.\0";
+PART(".extra_fr") static const char pages_fr[]=
+    "Vocations\0" "Toutes\0" "Oui\0" "Non\0" "Secondaire\0" "D<'e>but\0" "Abbaye\0"
+    "Toutes les vocations sont disponibles d<`e>s le d<'e>but.\0"
+    "Les vocations ne sont disponibles qu<1>une fois leur qu<^e>te termin<'e>e.\0"
+    "Reconversion et une vocation secondaire sont disponibles d<`e>s le d<'e>but.\0"
+    "Reconversion et une vocation secondaire se d<'e>bloquent <`a> l<1>abbaye des Vocations.\0";
 /* The Alchemy page: its title, each row with its choices, then what every choice does. English is the last thing in its
  * part, so another language can be longer, see alchemy_page.py. */
 enum {ALCHEMY_ROW=1,ALCHEMY_TIP=9};
-PART(".extra_text") static const char alchemy_en[]=
+PART(".block_text") static const char alchemy_en[]=
     "Alchemy\0" "Ingredients\0" "1x\0" "2x\0" "4x\0" "8x\0" "All Recipes\0" "Off\0" "On\0"
     "Twinkly spots give one item, as usual.\0" "Twinkly spots give two items.\0"
     "Twinkly spots give four items.\0" "Twinkly spots give eight items.\0"
     "You can only use recipes you know.\0" "You can use every recipe, even if you don<1>t know it.\0";
-EXTRA_WORDS static const char alchemy_fr[]=
+BLOCK_WORDS static const char alchemy_fr[]=
     "Alchimie\0" "Ingr<'e>dients\0" "1x\0" "2x\0" "4x\0" "8x\0" "Ttes recettes\0" "Non\0" "Oui\0"
     "Les endroits lumineux donnent un objet, comme d<1>habitude.\0" "Les endroits lumineux donnent deux objets.\0"
     "Les endroits lumineux donnent quatre objets.\0" "Les endroits lumineux donnent huit objets.\0"
@@ -449,7 +476,11 @@ MORE USED u32 misc_height(u32 rows){
 /* The page is a window over Misc. and writes its descriptions into the box that Misc. has. There is
  * no room for another box. */
 #define SOUND(n) FN(0x0205eab0,u32,u32,u32)(0x02108760,n,0)
+#ifdef BUILD161
+MENU static u32 rows_on_page(void){return shown_on[mods.page];}
+#else
 MENU static u32 rows_on_page(void){return first[mods.page+1]-first[mods.page];}
+#endif
 MENU static void cursor(u8 *manager,u32 rows,u32 at){
     FN(0x0205cf08,void*)(manager);
     FN(0x0205cf14,void*)(manager);
@@ -464,7 +495,7 @@ MENU static void cursor(u8 *manager,u32 rows,u32 at){
 }
 /* The middle of every choice's column, and the first line of the rows. */
 #ifdef BUILD150
-EXTRA_WORDS static const u8 columns[4][5]={{124,182},{106,160,215},{106,142,179,215},{106,133,160,188,215}};
+BLOCK_WORDS static const u8 columns[4][5]={{124,182},{106,160,215},{106,142,179,215},{106,133,160,188,215}};
 #define COLUMNS(count) columns[(count)-2]
 #else
 static const u8 columns[3][5]={{124,182},{106,160,215},{106,133,160,188,215}};
@@ -474,22 +505,36 @@ enum {LEFT=8,TOP=88,WIDE=30,HIGH=12,FOOT=79};
 MENU static u32 line(void){return rows_on_page()==5?12:13;}
 MENU static u32 rows_top(void){static const u8 y[4]={36,30,23,19};return y[rows_on_page()-2];}
 
+#ifdef BUILD161
+/* From the list of a page behind the first four: the title, a row's name or what its choice does */
+FULL static const char *own(u32 row,u32 what){
+    u32 i=row-ALL_VOCATIONS;
+    if(row<INGREDIENTS)return string(TEXT(pages),!what?0:what==1?VOCATIONS_ROW+3*i:VOCATIONS_TIP+2*i+chosen(row));
+    i=row-INGREDIENTS;
+    return string(TEXT(alchemy),!what?0:what==1?ALCHEMY_ROW+5*i:ALCHEMY_TIP+4*i+chosen(row));
+}
+#endif
 MENU static void write_page(char *o,u32 at){
     const char *text=TEXT(names);
     u32 rows=rows_on_page(),y=rows_top();
 #ifdef BUILD161
-    const char *title=mods.page==TITLES?TEXT(alchemy):string(text,2+mods.page);
+    u32 start=first[mods.page],edge=start==ALL_VOCATIONS?84:79;    /* Its names are longer */
+    const char *title=mods.page<TITLES?string(text,2+mods.page):own(start,0);
 #else
     const char *title=string(text,2+mods.page);
 #endif
     o=FORMAT(o,"<CURSOR=%d><PLTT=15><XY=12,4><N=0>%s</N>",at,string(text,0));
     o=FORMAT(o,"<XY=%d,4>%s<PLTT=13><XY=122,4><tri-L><XY=193,4><tri-R><PLTT=15><LINE=16><LINE=%d>",
              160-WIDTH(title)/2,title,FOOT);
+#ifdef BUILD161
+    o=FORMAT(o,"<SDRC=15,%d,16,1,%d>",edge,FOOT-16);
+#else
     o=FORMAT(o,"<SDRC=15,79,16,1,%d>",FOOT-16);
+#endif
     for(u32 i=0;i<rows;i++,y+=line()){
         u32 row=first[mods.page]+i,count=rules[row].choices,now=chosen(row);
 #ifdef BUILD161
-        const char *s=row<INGREDIENTS?string(text,place(row,1)):string(TEXT(alchemy),row==INGREDIENTS?ALCHEMY_ROW:ALCHEMY_ROW+5);
+        const char *s=row<ALL_VOCATIONS?string(text,place(row,1)):own(row,1);
 #else
         const char *s=string(text,place(row,1));
 #endif
@@ -506,8 +551,8 @@ MENU static void write_page(char *o,u32 at){
 MENU static void write_tip(char *o,u32 at){
     u32 rows=rows_on_page(),row=at-1<rows?first[mods.page]+at-1:0;
 #ifdef BUILD161
-    if(row>=INGREDIENTS){
-        FORMAT(o,"%s",string(TEXT(alchemy),ALCHEMY_TIP+(row==INGREDIENTS?0:4)+chosen(row)));
+    if(row>=ALL_VOCATIONS){
+        FORMAT(o,"%s",own(row,2));
         return;
     }
 #endif
@@ -589,8 +634,11 @@ MENU USED void page_open(u8 *camp){
     W(camp,0x1bc0)=0;
 }
 #ifdef BUILD161
-MORE __attribute__((noinline)) static void keep(u32 row,u32 value){
-    mods.choice[row]=row!=DIFFICULTY?value^rules[row].normal:value<PLUS?value+4:2*(value-PLUS);
+FULL static void keep(u32 row,u32 value){
+    if(row==DIFFICULTY)value=value<PLUS?value+4:2*(value-PLUS);
+    else if(vocations_row(row))value=value==usual()?0:2-value;
+    else value^=rules[row].normal;
+    mods.choice[row]=value;
 }
 /* After another difficulty: its tables, and everyone's stats and spells again, see difficulty156.c */
 #define stats() FN(W(0x2700000,8),void)()
@@ -658,10 +706,10 @@ MENU USED void page_update(u8 *camp){
 #define PARTY_HAS(data,item) FN(0x02086afc,u32,u32)(data,item)
 /* What someone picks up at a twinkly spot, on the world map and in the two spots of data/bin/izmitm.bin. The game gives
  * one and writes the message for one. This gives the rest, as far as the bag has room, and writes how many it was. */
-EXTRA USED u32 pick_up(void *give,u32 kind,u32 item,char *out,u32 last){
-    EXTRA_WORDS static const u8 times[4]={1,2,4,8};
-    EXTRA_WORDS static const char several[]="<val_1> <PLR",several_german[]="<val_1> <INDEF_ART_PLR";
-    EXTRA_WORDS static const char several_italian[]="<INDEF_ART_PLR",number_italian[]=" Ben <val_1>!";
+BLOCK USED u32 pick_up(void *give,u32 kind,u32 item,char *out,u32 last){
+    BLOCK_WORDS static const u8 times[4]={1,2,4,8};
+    BLOCK_WORDS static const char several[]="<val_1> <PLR",several_german[]="<val_1> <INDEF_ART_PLR";
+    BLOCK_WORDS static const char several_italian[]="<INDEF_ART_PLR",number_italian[]=" Ben <val_1>!";
     u32 count=times[mod(INGREDIENTS)],game=FN(0x0200f398,void)(),data=FN(0x02010838,u32)(game),had=PARTY_HAS(data,item);
     u32 shown=FN(0x0207d548,void*,u32,u32,char*,u32)(give,kind,item,out,last);
     if(!shown||count==1)return shown;
@@ -694,7 +742,7 @@ EXTRA USED u32 pick_up(void *give,u32 kind,u32 item,char *out,u32 last){
 }
 /* The Krak Pot copies the known recipes from the save when it opens. With All Recipes the others go into that copy too,
  * as known but not made, and never into the save. The game puts a recipe there itself once it's made. */
-EXTRA USED void recipes(void *pot,const u8 *book,s16 *known,u32 room){
+BLOCK USED void recipes(void *pot,const u8 *book,s16 *known,u32 room){
     if(mod(ALL_RECIPES))for(u32 i=0;i<(u16)H(book,10);i++){
         s16 id=H(W(book,4)+32*i,0);
         for(s16 *at=known;at<known+2*room;at+=2)if(*at==id||*at<=0){
@@ -705,7 +753,27 @@ EXTRA USED void recipes(void *pot,const u8 *book,s16 *known,u32 room){
     }
     FN(0x02153744,void*,const void*,void*,u32)(pot,book,known,room);
 }
-USED PART(".extra_start") static const u32 extra[]={(u32)pick_up,(u32)recipes};
+USED PART(".block_start") static const u32 block[]={(u32)pick_up,(u32)recipes};
+
+/* The vocations. Both only change what this player can do, so they count in multiplayer too. */
+USED EXTRA u32 all_vocations(void){return !chosen(ALL_VOCATIONS);}
+
+/* The Hero has Jack's Knack (254) for free. With Abbey only once Jack changes vocations at Alltrades Abbey, in chapter 7
+ * of the Abbey's own part of the story, or if somebody has a second vocation already. Otherwise it has to be learned. */
+EXTRA static u32 second(u32 vocation){return vocation-0xd1<12;}
+USED EXTRA u32 knack(const u8 *hero,u32 skill){
+    if(!chosen(SECOND_VOCATION)||B(FN(0x0205ec44,void)(),0x1c)>=7)return 1;
+    u32 game=FN(0x0200f398,void)();
+    u64 party=((u64(*)(void))0x023d53e8)();    /* Who's in it, and how many */
+    for(u32 i=0;i<party>>32;i++){
+        const u8 *who=(const u8*)FN(0x0200fe00,u32,u32)(game,B((u32)party,i));
+        if(who&&!W(who,0x1c4)&&second(B(W(who,0x150),0x193)))return 1;    /* Not a visitor in multiplayer */
+    }
+    const u8 *waiting=(const u8*)FN(0x02010838,u32)(game);    /* At Patty's */
+    for(u32 i=B(waiting,0x2c8c);i--;)if(second((u16)H(waiting+0x23c*i,0xfd6)-0x7900))return 1;
+    return FN(0x0209acbc,const u8*,u32)(hero,skill);
+}
+USED PART(".extra_start") static const u32 extra[]={(u32)all_vocations,(u32)knack,(u32)&mods.phase};
 #endif
 
 extern u8 __bss_start[],__bss_end[];

@@ -55,6 +55,7 @@ import spell_icons
 import traits_page
 import tree_icons
 import two_weapons
+import vocation_quests
 import customize
 
 CLEAN = "f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f"
@@ -267,6 +268,7 @@ def run(args):
         translate = alchemy_page.translator(difficulties.translation(written, args.language), args.language)
         earlier, written = written, modifiers.apply(image, zig, tmp, mod, 161, written, translate)
         quest_markers.connect(image, mod, written, earlier)
+        vocation_quests.apply(image, mod, written["vocations"])
         new_game.apply(image, zig, tmp, mod, args.language, 161, pages)
         places = rebalance.apply(image, zig, tmp, mod, written["asks"])
         two_weapons.apply(image, zig, tmp, mod, written["asks"]["is_rebalanced"], *places)
