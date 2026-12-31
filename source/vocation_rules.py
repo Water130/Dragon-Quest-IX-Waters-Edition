@@ -151,3 +151,4 @@ def apply(source, zig, work, mod, asks):
     rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
     rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))
+    return to["counts"] + 1
