@@ -3,6 +3,9 @@
 The game's menu script places the names of both pages. Traits had them right against the frame and the middle line.
 There's less room with the new margins, so long names have a shorter form here. Only this page and Abilities use
 sta_skl.gp2, the skill page and the messages have the full names in other files.
+
+Build 161 puts a trait's plus at the number, after a space, and adds how much the critical rates go up. That makes
+names longer than they were, so each file's block of names is written new.
 """
 import re
 import struct
@@ -36,6 +39,16 @@ SHORT = {
            (r"Terapeucidad natural\+100", "Terapeucidad nat.+100"),
            (r"Dominio (?:de la|del) (\w)(.+ omnivocacional)", capital("{}"))),
 }
+
+
+# A few names are too wide with the space of Build 161, so their word is short too
+SHORT161 = {"en": ((r"Mag\. Mending", "Mag. Mend."),),
+            "fr": ((r"Tx (\w)(\w+ critiques)", capital("{}")),),
+            "es": ((r"Terapeucidad natural", "Terapeucidad nat."),
+                   (r"PV m<'a>ximos naturales", "PV m<'a>x. naturales"),
+                   (r"Tasa de (\w)(\w+) cr<'i>t\.", capital("{} cr<'i>ticos")))}
+CRITICAL = 3, 17         # What a skill raises: critical hits or spells. Its number is in percentage points
+PERCENT = {"fr": "<%>"}
 
 
 def margins(script):
@@ -80,6 +93,60 @@ def names(data, table):
         parts[part] = bytes(new)
     assert len(parts) == len(SHORT)
     return repack(data, parts)
+
+
+def spaced(text, language):
+    for old, new in SHORT161.get(language, ()):
+        text = re.sub(old, new, text)
+    return re.sub(r" ?\+ ?(?=\d)", " +", text)
+
+
+def names161(data, table):
+    """The traits get a space before the plus, critical rates their percentage. The other names stay as they are."""
+    traits, parts = {values[0] for values in _records(table, 102) if values[4] != 1}, {}
+    for part, old in archive(data)[1]:
+        language = part[-6:-4]
+        if language not in SHORT:
+            continue
+        start, size, count = struct.unpack_from("<3I", old, 4)
+        records = tagged(old)["records"]
+        # Every value of type 0 is a place in the block: the names, and the file's date and number
+        places = [(record["offset"] + 4 + 4 * i, value) for record in records
+                  for i, value in enumerate(record["values"]) if not int(record["types"], 16) >> 2 * i & 3]
+        used = {value for _, value in places}
+        rows = {values[0]: values[1] for values in _records(old, 103)}
+        others = {rows[skill] for skill in rows.keys() - traits}
+        ours = {rows[skill] for skill in rows.keys() & traits}
+        rates = {rows[values[0]]: values[5] for values in _records(table, 102) if values[4] in CRITICAL}
+        block, moved, at, kept = bytearray(), {}, 0, 0
+        for string in old[start:start + size].split(b"\0")[:-1]:
+            # Build 160 left zeros behind the names it made shorter
+            if string or at in used:
+                text = string.decode("ascii")
+                name = spaced(text, language) if at in ours else text
+                if at in rates and "<u_arrow>" in name:     # Not Critical Crazy
+                    name += f" ({rates[at]}{PERCENT.get(language, '%')})"
+                assert at not in ours or width(name) <= ROOM, name
+                assert name == text or at not in others, name
+                moved[at] = len(block)
+                block += name.encode("ascii") + b"\0"
+                kept += 1
+            at += len(string) + 1
+        assert kept == count
+        head = bytearray(old[:start])
+        struct.pack_into("<I", head, 8, len(block))
+        for place, value in places:
+            struct.pack_into("<I", head, place, moved[value])
+        new = head + block
+        parts[part] = bytes(new + b"\xff" * (-len(new) % 16))
+    assert len(parts) == len(SHORT)
+    return repack(data, parts)
+
+
+def apply161(path, mod):
+    rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(path))
+    rom.setFileByName(NAMES, names161(bytes(rom.getFileByName(NAMES)), bytes(rom.getFileByName(SKILLS))))
+    rom.saveToFile(str(path))
 
 
 def apply(path, mod):
