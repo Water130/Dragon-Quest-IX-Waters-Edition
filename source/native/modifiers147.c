@@ -71,7 +71,7 @@ static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{3,0},{
                               {2,0},
 #endif
 #ifdef BUILD161
-                              {2,0},{2,0},    /* On and Start */
+                              {2,0},{2,0},    /* Always */
 #endif
 };
 #ifdef BUILD161
@@ -318,12 +318,12 @@ PART(".names") static const char menu_tip_fr[]=
 /* The Vocations page: its title, each row with its choices, then what every choice does */
 enum {VOCATIONS_ROW=1,VOCATIONS_TIP=7};
 PART(".extra_text") static const char pages_en[]=
-    "Vocations\0" "All Vocations\0" "On\0" "Off\0" "Second Vocation\0" "Start\0" "Abbey\0"
+    "Vocations\0" "All Vocations\0" "Always\0" "Story\0" "Second Vocation\0" "Always\0" "Story\0"
     "Every vocation is available from the start.\0" "Vocations are only available once their quest is completed.\0"
     "Jack<1>s Knack and a second vocation are available from the start.\0"
     "Jack<1>s Knack and a second vocation unlock at Alltrades Abbey.\0";
 PART(".extra_fr") static const char pages_fr[]=
-    "Vocations\0" "Toutes\0" "Oui\0" "Non\0" "Secondaire\0" "D<'e>but\0" "Abbaye\0"
+    "Vocations\0" "Toutes\0" "Toujours\0" "Histoire\0" "Secondaire\0" "Toujours\0" "Histoire\0"
     "Toutes les vocations sont disponibles d<`e>s le d<'e>but.\0"
     "Les vocations ne sont disponibles qu<1>une fois leur qu<^e>te termin<'e>e.\0"
     "Reconversion et une vocation secondaire sont disponibles d<`e>s le d<'e>but.\0"
@@ -577,7 +577,7 @@ MENU USED void page_update(u8 *camp){
 /* The vocations. Both only change what this player can do, so they count in multiplayer too. */
 USED EXTRA u32 all_vocations(void){return !chosen(ALL_VOCATIONS);}
 
-/* The Hero has Jack's Knack (254) for free. With Abbey only once Jack changes vocations at Alltrades Abbey, in chapter 7
+/* The Hero has Jack's Knack (254) for free. With Story only once Jack changes vocations at Alltrades Abbey, in chapter 7
  * of the Abbey's own part of the story, or if somebody has a second vocation already. Otherwise it has to be learned. */
 EXTRA static u32 second(u32 vocation){return vocation-0xd1<12;}
 USED EXTRA u32 knack(const u8 *hero,u32 skill){
