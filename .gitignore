@@ -61,6 +61,7 @@
 !/source/history/
 !/source/FRANCAIS.md
 !/source/README.md
+!/source/ability_icons.py
 !/source/ailment154.py
 !/source/alchemy_page.py
 !/source/balance_patch.py
@@ -383,6 +384,10 @@
 !/source/native/reputation_box158.c
 !/source/reputation_badges.py
 !/source/reputation_badge_art.py
+!/source/reputation_discount.py
+!/source/native/reputation_discount160.c
+!/source/guest_save.py
+!/source/shop_members.py
 !/source/shop_texts.py
 !/source/skill_title.py
 !/source/sparkle_depth.py
@@ -391,6 +396,7 @@
 !/source/tree_icons.py
 !/source/two_weapons.py
 !/source/wipe153.py
+!/source/native/ability_icons160.c
 !/source/native/affinity81.inc
 !/source/native/alchemy136.c
 !/source/native/alchemy136_excl.h
@@ -416,10 +422,10 @@
 !/source/native/modifiers151.c
 !/source/native/modifiers155.c
 !/source/native/modifiers156.c
-!/source/native/modifiers160.c
+!/source/native/modifiers161.c
 !/source/native/name_bar148.c
 !/source/native/new_game156.c
-!/source/native/new_game160.c
+!/source/native/new_game161.c
 !/source/native/overview141.c
 !/source/native/ratio127.c
 !/source/native/rebalance156.c

@@ -1,4 +1,4 @@
-/* The questions about the game's settings in a new game with the four difficulties, Build 160 by @simplysanatori.
+/* The questions about the game's settings in a new game with the four difficulties, Build 161 by @simplysanatori.
  * They come right after the character is confirmed. new_game.py draws the pages and puts them in water/new_game.
  * Each part of such a file is an address, a size and what goes there.
  *

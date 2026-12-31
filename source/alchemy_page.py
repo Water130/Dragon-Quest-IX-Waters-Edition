@@ -1,4 +1,4 @@
-"""Build 160: a page for alchemy in the Modifiers menu. Ingredients sets how many items a twinkly spot gives, 1x to 8x,
+"""Build 161: a page for alchemy in the Modifiers menu. Ingredients sets how many items a twinkly spot gives, 1x to 8x,
 and All Recipes lets the Krak Pot use every recipe, also those that nobody has found yet.
 
 The code and the English and French text are in modifiers147.c, and modifiers.py connects them. This has the other

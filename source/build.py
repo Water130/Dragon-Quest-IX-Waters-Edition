@@ -14,6 +14,7 @@ import tempfile
 if not __debug__:
     raise SystemExit("Run Python without -O. The source checks require assertions.")
 
+import ability_icons
 import alchemy_page
 import descriptions
 import item_icons
@@ -22,6 +23,7 @@ import mod
 import battle_squares
 import euro152
 import german_pictures
+import guest_save
 import wipe153
 import ailment154
 import boss_brain
@@ -42,8 +44,10 @@ import quest_markers
 import rebalance
 import reputation_badges
 import reputation_box
+import reputation_discount
 import reputation_score
 import reputation_shop
+import shop_members
 import shop_texts
 import skill_title
 import sparkle_depth
@@ -87,7 +91,8 @@ BUILD156 = {'en': '2180d97c0f3fdec5b9b483317625eea48167d1b6053c153bf38ae6bf1cf2b
 BUILD157 = {'en': '7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a3e5', 'fr': '7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a3e5', 'de': '41db83126cb865bafb990060f689b8c2e226af61a14b4aee24075a97af0c3a19', 'it': '35eb3dc7e3031e7bdb07d38e848059c5278e71375cfbb34ac034e4977f4c16cb', 'es': '6c60f8bacf555b83753910cc73c2cd04be8295df296eca087f06775b943d5f64'}
 BUILD158 = {'en': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'fr': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'de': 'de4fcd7d583f753cc6a8c979c4570f4c88e10912c1db46dffb59ecde75c644c2', 'it': '8cae7ca43b83325035994fb546ecde73f7531b0af1f9b42330ddf76dee5b2418', 'es': '7868360f0d80d79ef80ef10fb1dd1f33d84e2d3b14840b7baf926c7e41cb82a8'}
 BUILD159 = {'en': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'fr': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'de': '2b0cc0fa07b54fe5704ce19c4885d9331bf5793d060533430617c059f2485c9d', 'it': 'a3cea932b51f55854c727d94f7e6b030c7039635f393e78759c738bd992c0736', 'es': 'e013bdae12c5f991e66fbdffa38fde395af7fba1adfd7e071baec4204f99e9d9'}
-BUILD160 = {'en': '408a150606b12dcb61f4dbf0e11b313463dd3af2934e8dcbe49e6cf98b0e8f46', 'fr': '408a150606b12dcb61f4dbf0e11b313463dd3af2934e8dcbe49e6cf98b0e8f46', 'de': '6c7445dbcba51833f9ab630fb5e04234ab73c29bbaec43d9641572a3391899ef', 'it': 'b70bbe366d7082da5bd5ef706133f37ab5d386caa9f86ec0ec5db58bad988a9e', 'es': '01d9f831e87f9890662d3448693b00e2b7b7afacad214362eb286a6b65c6cc17'}
+BUILD160 = {'en': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'fr': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'de': '9e5660b33fe37d4c38d3595b62846297f8c543bfed0c910c109d46cbb7a95c8d', 'it': '9c2dcd7421499853b689dd652794150df57b107ae5af37b4274cc7010e361bc6', 'es': 'aa2c720cf65f0e1a42af3a6c5e813b8912c2b94c1fb524f786f26475d2ad9df2'}
+BUILD161 = {'en': '0dd5feceb7398f794c695ea148db072b0255465921a5819c258b0093ab538740', 'fr': '0dd5feceb7398f794c695ea148db072b0255465921a5819c258b0093ab538740', 'de': '8d8e3a2deb3830c8d706e99f2c3953a479d4349835b26f48c91cb84a44236986', 'it': '97736a76b51e10092b63fd68d099a1c644a4ef22bc6b1da55bd78b76f317ea9a', 'es': 'd13d806eb329c9d35019ca0ea26ba5c8535784c778b3b709358d7f13a2891458'}
 
 
 def check(path, expected=None):
@@ -252,19 +257,25 @@ def run(args):
         print("158", args.language, check(image, None if args.custom else BUILD158[args.language]))
         reputation_badges.apply(image, zig, tmp, mod, args.language)
         print("159", args.language, check(image, None if args.custom else BUILD159[args.language]))
+        reputation_discount.apply(image, zig, tmp, mod)
+        ability_icons.apply(image, zig, tmp, mod)
+        traits_page.apply(image, mod)
+        tree_icons.apply(image, mod)
+        guest_save.apply(image, mod)
+        shop_members.apply(image, mod.asm)
+        print("160", args.language, check(image, None if args.custom else BUILD160[args.language]))
         translate = alchemy_page.translator(difficulties.translation(written, args.language), args.language)
-        earlier, written = written, modifiers.apply(image, zig, tmp, mod, 160, written, translate)
+        earlier, written = written, modifiers.apply(image, zig, tmp, mod, 161, written, translate)
         quest_markers.connect(image, mod, written, earlier)
-        new_game.apply(image, zig, tmp, mod, args.language, 160, pages)
+        new_game.apply(image, zig, tmp, mod, args.language, 161, pages)
         places = rebalance.apply(image, zig, tmp, mod, written["asks"])
         two_weapons.apply(image, zig, tmp, mod, written["asks"]["is_rebalanced"], *places)
         difficulties.apply(image, clean, zig, tmp, mod, args.language, written["asks"])
-        traits_page.apply(image, mod)
-        tree_icons.apply(image, mod)
+        traits_page.others(image, mod)
         dual_others.apply(image, mod)
         boss_brain.apply(image, zig, tmp, mod, written["asks"])
         boss_endgame.apply(image, zig, tmp, mod)
-        print("160", args.language, check(image, None if args.custom else BUILD160[args.language]))
+        print("161", args.language, check(image, None if args.custom else BUILD161[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -290,12 +301,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD160), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD161), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

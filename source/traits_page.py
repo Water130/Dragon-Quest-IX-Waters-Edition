@@ -8,11 +8,10 @@ import re
 import struct
 
 from descriptions import width
-from difficulties import _records
 from euro152 import repack
-from formats import archive
+from formats import archive, tagged
 
-SCRIPT, NAMES = "data/menu/status.stb", "sta_skl.gp2"
+SCRIPT, NAMES, SKILLS = "data/menu/status.stb", "data/bin/menu/sta_skl.gp2", "data/prm/skilltable.bin"
 # Where the script has the first name's x and y and the height of a row, for the left and the right column
 ABILITIES = (0x2B10, 0x2B1C, 0x2B7C), (0x2D08, 0x2D14, 0x2D74)
 TRAITS = (0x3718, 0x3724, 0x3784), (0x3910, 0x391C, 0x397C)
@@ -55,15 +54,20 @@ def shorter(text, language):
     return text
 
 
+def _records(data, tag):
+    """The numbers of every record with this tag"""
+    return [record["values"] for record in tagged(data)["records"] if record["tag"] == tag]
+
+
 def names(data, table):
-    """The names for one difficulty, whose skills are in `table`. They keep their places in the file."""
-    traits, parts = {values[0] for _, values in _records(table, 102) if values[4] != 1}, {}
+    """Which ones are traits is in the table of skills. The names keep their places in the file."""
+    traits, parts = {values[0] for values in _records(table, 102) if values[4] != 1}, {}
     for part, old in archive(data)[1]:
         language = part[-6:-4]
         if language not in SHORT:
             continue
         start, size = struct.unpack_from("<2I", old, 4)
-        rows = {values[0]: start + values[1] for _, values in _records(old, 103)}
+        rows = {values[0]: start + values[1] for values in _records(old, 103)}
         text = {skill: old[at:old.index(b"\0", at)].decode("ascii") for skill, at in rows.items()}
         moves, new = {rows[skill] for skill in rows.keys() - traits}, bytearray(old)
         for skill in rows.keys() & traits:
@@ -81,7 +85,14 @@ def names(data, table):
 def apply(path, mod):
     rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(path))
     rom.setFileByName(SCRIPT, margins(bytes(rom.getFileByName(SCRIPT))))
-    for texts, tables in (("data/bin/menu/", "data/prm/"), ("water/o/", "water/o/"), ("water/r/", "water/r/")):
-        table = bytes(rom.getFileByName(tables + "skilltable.bin"))
-        rom.setFileByName(texts + NAMES, names(bytes(rom.getFileByName(texts + NAMES)), table))
+    rom.setFileByName(NAMES, names(bytes(rom.getFileByName(NAMES)), bytes(rom.getFileByName(SKILLS))))
+    rom.saveToFile(str(path))
+
+
+def others(path, mod):
+    """Build 161: the same for the names of Original and Rebal., which are in files of their own, see difficulties.py"""
+    rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(path))
+    for folder in ("water/o/", "water/r/"):
+        name = folder + NAMES.rsplit("/", 1)[1]
+        rom.setFileByName(name, names(bytes(rom.getFileByName(name)), bytes(rom.getFileByName(folder + SKILLS.rsplit("/", 1)[1]))))
     rom.saveToFile(str(path))

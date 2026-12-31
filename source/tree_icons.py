@@ -11,17 +11,15 @@ all the time. After that the tiles with an icon get theirs back, until the title
 """
 import struct
 
-from difficulties import TREES
-from rebalance import STEPS_END
-
 FILE, BASE = "water/qmark.bin", 0x02780000          # Where the file is in memory
 LOADED = 0x027AFFFC, 0x64000000                     # This number is there while it is
 MOVES, NO_ICON = 0x02790660, 0x027906C8             # In the code for the moves' icons, and where it goes on without one
 NAME, NAME_END = 0x02790440, 0x02790600             # Three free places between and after the parts of that code
 TILES, COLOURS, COLOURS_END = 0x027906E0, 0x027907C0, 0x02790800
 DRAW, DRAW_END = 0x02790AA4, 0x02790C00
-ASK, ASK_END = 0x027B1ECC, STEPS_END                # The end of a block in rebalance.py. It's always in memory.
-ICONS, SETS = 0x027B3900, 2                         # mod.ICONS145, and the first of two sets nothing uses in the menu
+ASK, ASK_END = 0x027B7FE0, 0x027B8000               # Behind the Transmog code, TM_CODE2_BASE140 in mod.py. It's always in memory.
+TREES = 0x020EE758                                  # The game's five trees of each vocation, its own is the last
+ICONS, SETS = 0x027B3900, 5                         # mod.ICONS145, and the first of two sets nothing uses in Attributes
 MENU, ORDER = 4, 0x0216FE90                         # The menu's overlay, and its list of the trees as the pages show them
 WINDOWS, CALL, COPY = 23, 0x021F8170, 0x0204C900    # Where a window's tiles are written to the screen's
 SHOW = 0x0204B0F8                                   # Sends the screen's tiles at once, before the page with the icon is there

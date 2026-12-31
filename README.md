@@ -2,9 +2,9 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.27">v0.11.27 · Build 159</a>　·　Windows x64, Linux x86_64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.28">v0.11.28 · Build 160</a>　·　Windows x64, Linux x86_64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.27/Waters-Edition-Setup-v0.11.27.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.28/Waters-Edition-Setup-v0.11.28.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six heroes. Twelve vocations.
 
@@ -13,11 +13,11 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.27/Waters-Edition-Setup-v0.11.27.html)** · Open the downloaded HTML file in Chrome or Edge. Choose your language and emulator. Drop **both ZIPs** onto the page together, one containing your original European (YDQP) or North American (YDQE) DQIX game (revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.28/Waters-Edition-Setup-v0.11.28.html)** · Open the downloaded HTML file in Chrome or Edge. Choose your language and emulator. Drop **both ZIPs** onto the page together, one containing your original European (YDQP) or North American (YDQE) DQIX game (revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
 
 It also runs on Linux, and there’s a way to [set up melonDS by hand](INSTALL.md#melonds-by-hand-on-windows-or-linux) on Windows or Linux.
 
-**New in Build 159** · **Twelve new 24×20 reputation medals with dedicated colours** ([PR #51](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/51) by [@simplysanatori](https://github.com/simplysanatori)): every reputation rank in the Misc. Reputation box now displays a larger, sharper **24×20 medal** with its own 14-colour palette (iron, bronze, silver and gold shields, emerald/sapphire/amethyst/ruby jewels, silver & gold crowns, winged shield and winged crown), fitting in-place inside `ov002` with zero extra RAM and cleanly restoring standard colours on all other Misc. menu items. Play in **English, French, German, Italian or Spanish** using a clean European (`YDQP`) or North American (`YDQE`) game.
+**New in Build 160** · **Progressive 5%–25% Sellma shop discount, vocation-coloured ability & Attributes icons, guest church save fix & small-party Sellma shop fix** ([PR #52](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/52), [PR #53](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/53), [PR #54](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/54), [PR #55](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/55) & [PR #56](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/56) by [@simplysanatori](https://github.com/simplysanatori)): **Sellma’s discount now grows with your reputation rank** — 5% at ranks 3–4, 10% at ranks 5–6, 15% at ranks 7–8, 20% at ranks 9–10, and **capped at 25% at ranks 11–12**; **small ability icons are redrawn in full vocation colours** across Attributes, field menus and battle; **Attributes Abilities & Traits pages display each vocation’s icon beside its skill tree name** with proper margins & tidy shortened trait names; **saving at a church while visiting a friend’s world no longer breaks your save or drops characters 5 & 6** (and repairs previously broken guest saves on load); and **Sellma’s shop now recognizes characters 5 & 6 in parties of four or fewer**. Play in **English, French, German, Italian or Spanish** using a clean European (`YDQP`) or North American (`YDQE`) game.
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
@@ -25,7 +25,7 @@ It also runs on Linux, and there’s a way to [set up melonDS by hand](INSTALL.m
 
 English and French share one patch; German, Italian and Spanish each have their own. Changing only the emulator language can mix languages.
 
-[Read the full Build 70–159 changelog →](CHANGELOG.md#english)
+[Read the full Build 70–160 changelog →](CHANGELOG.md#english)
 
 ## Player guides
 
@@ -37,7 +37,7 @@ English and French share one patch; German, Italian and Spanish each have their 
 | Sellma’s stock | [512 items, ranks and prices](DQVC.md#catalogue) |
 | Inn upgrades | [Reputation points](DQVC.md#rep) · [All 23 special guests](DQVC.md#vip) |
 | A vocation pairing | [Weapons, passives, skills, spells and stats](VOCATIONS-EN.md) |
-| Editing the mod | [Build 159 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
+| Editing the mod | [Build 160 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
 | Making a video, livestream or modified version | [Terms and sample credit](LICENSE.md#english) |
 
 ## Two vocations, one character
@@ -121,7 +121,7 @@ Completing a quest earns **3 points**. Recording a new monster species and addin
 
 1. **Check the map.** You can keep **32 quests active at once**, including extra quests. Track available, accepted and turn-in quests in places you’ve visited. A red **R** marks a repeatable quest after the first completion. The **64 extra quests** retain their story requirements.
 2. **Highlight Misc. → Profile Settings.** Check your score and progress towards the next rank here. Talk to travellers for treasure maps without recruiting them. Take the lift left of the inn counter to meet the **23 special guests** as they unlock.
-3. **Talk to Sellma.** Decline Wi-Fi, then accept offline shopping. Unlock **512 items over 12 ranks**. Each rank keeps the items of the ranks before it. Use L and R for categories and LEFT and RIGHT for pages. From rank 11, prices drop by 10%.
+3. **Talk to Sellma.** Decline Wi-Fi, then accept offline shopping. Unlock **512 items over 12 ranks**. Each rank keeps the items of the ranks before it. Use L and R for categories and LEFT and RIGHT for pages. From rank 3 everything is cheaper, up to 25% from rank 11.
 
 Look for scrolls on bookshelves with new recipes and sparkles on containers with loot. Save on the road and use **Misc. → Alchemy** after unlocking the Krak Pot. Monsters leave the party alone while you craft.
 

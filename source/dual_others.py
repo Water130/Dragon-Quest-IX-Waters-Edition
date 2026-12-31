@@ -1,4 +1,4 @@
-"""Build 160: the second blow of someone with two axes, hammers, wands, fans, claws or boomerangs is with the left hand.
+"""Build 161: the second blow of someone with two axes, hammers, wands, fans, claws or boomerangs is with the left hand.
 
 The battle scripts of swords and knives ask whether the one attacking hits twice. Those of the other kinds never do, so
 two weapons gave one movement and both numbers at once. This adds the question to five scripts. The movement for it is
