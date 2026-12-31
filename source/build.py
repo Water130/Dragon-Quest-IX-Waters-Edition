@@ -14,6 +14,7 @@ import tempfile
 if not __debug__:
     raise SystemExit("Run Python without -O. The source checks require assertions.")
 
+import abilities
 import ability_icons
 import alchemy_page
 import descriptions
@@ -275,10 +276,11 @@ def run(args):
         two_weapons.apply(image, zig, tmp, mod, written["asks"]["is_rebalanced"], *places)
         difficulties.apply(image, clean, zig, tmp, mod, args.language, written["asks"])
         traits_page.others(image, mod)
-        vocation_rules.apply(image, zig, tmp, mod, written["asks"])
+        written["asks"]["counts"] = vocation_rules.apply(image, zig, tmp, mod, written["asks"])
         dual_others.apply(image, mod)
         boss_brain.apply(image, zig, tmp, mod, written["asks"])
         boss_endgame.apply(image, zig, tmp, mod)
+        abilities.apply(image, zig, tmp, mod, written["asks"], args.language)
         print("161", args.language, check(image, None if args.custom else BUILD161[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))

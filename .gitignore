@@ -71,6 +71,8 @@
 !/source/battle_squares.py
 !/source/boss_brain.py
 !/source/boss_endgame.py
+!/source/abilities.py
+!/source/ability_looks.py
 !/source/boss_story.py
 !/source/build.py
 !/source/customize.py
@@ -409,8 +411,10 @@
 !/source/native/battle_buff_speed134.c
 !/source/native/battle_icons149.c
 !/source/native/battle_icons150.c
+!/source/native/battle_icons161.c
 !/source/native/boss_brain156.c
 !/source/native/boss_endgame.c
+!/source/native/abilities.c
 !/source/native/combat79.inc
 !/source/native/difficulty156.c
 !/source/native/dual79.c
