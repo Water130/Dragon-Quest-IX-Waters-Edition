@@ -62,6 +62,10 @@ SECOND_NEW = f"""
     native: add r3,r0,#0x1d00; ldrb r3,[r3,#0xc]; add r1,r1,r3; mov r3,#0x23c; mla r0,r1,r3,r0"""
 # Saves without Water's part start at the next to last line, which is two places further up now.
 WITHOUT, WITHOUT_AT = (0x0216C23C, 0x0216C24C, 0x0216C258, 0x0216C264), (0x0216C2B8, 0x0216C2B0)
+# The questions before a log is deleted are in the same place as the log. When one opens, no characters are on the screen.
+# The menu counts them again when it comes back.
+QUESTION, GAME = 0x0216E880, 0x0200F398
+HIDE = f"ldr r1,={MEMBERS + 16}; mov r0,#0; str r0,[r1]; b {GAME}; .ltorg"
 
 
 def heights(sizes):
@@ -108,6 +112,9 @@ def apply(source, mod, language):
     menu += bytes(-len(menu) % 4)
     place, pictures = MENU_BASE + len(menu), icons()
     menu += pictures
+    hide = MENU_BASE + len(menu)
+    menu += mod.asm(HIDE, hide)
+    patch(menu, MENU_BASE, QUESTION, mod.asm(f"bl {GAME}", QUESTION), mod.asm(f"bl {hide}", QUESTION))
     assert overlays[MENU].ramAddress == MENU_BASE and not overlays[MENU].bssSize and MENU_BASE + len(menu) <= MENU_LIMIT
     assert len(pictures) == SETS[1] + 64
     assert all(any(pictures[at:at + 4]) for at in (8, 44, 1440))     # If these are on the screen, they aren't copied again
