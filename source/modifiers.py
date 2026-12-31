@@ -1,7 +1,8 @@
 """Build 147: the Modifiers menu in Misc., see native/modifiers147.c for the menu itself. Builds
 150 and 151 put a longer version with three more rows in its place, and 155 one with a page for the quest
 markers, see quest_markers.py.
-Build 156 has one more row on that page, for the sparkle over items, see item_sparkles.py.
+Build 156 has one more row on that page, for the sparkle over items, see item_sparkles.py, and Build 161 a page
+for vocations, see vocation_quests.py.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
 game for each modifier."""
@@ -24,6 +25,9 @@ PAGE, PAGE_END = 0x02181E10, 0x02182B90     # Build 148's party_checks.py has th
 NAMES, NAMES_END = 0x02183E40, 0x021842A0
 OLD, OLD_END = 0x027B20F8, 0x027B2454       # For Build 155. Drew the EXP bars after a battle, until Build 108 replaced it
 GAP, GAP_END = 0x027C8F10, 0x027C9100       # Between two parts of the code, empty in all languages
+EXTRA, EXTRA_END = 0x027B4DD8, 0x027B5000   # For Build 161's Vocations page: what mod.py's TM_CODE3 leaves of its part
+EXTRA_TEXT, EXTRA_TEXT_END = 0x027B46A8, 0x027B4800     # And its text, in what compile_impact's code leaves
+EXTRA_FR, EXTRA_FR_END = 0x027C6E00, 0x027C7000         # In French, between Transmog's memory and Levels'
 API = ("save load clear step battle_exp battle_gold drop_roll percent_roll drop_count difficulty walk letters sight "
        "touch misc_list misc_string misc_height page_open page_update").split()
 CHECKSUM = 0x023DA600                      # Of the longer save, called with its start + 0x88
@@ -68,6 +72,9 @@ def _build(zig, work, source, transmog, asm, build):
         "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / "modifiers.o")
     # The original start of the game's own Misc. list goes first, so its address is known.
     known["game_misc_list"] = CODE
+    extra = (f"  . = {EXTRA:#x}; .extra : {{ *(.extra_start) *(.extra) . = ALIGN(4); }}\n"
+             f"  . = {EXTRA_TEXT:#x}; .extra_text : {{ *(.extra_text) . = ALIGN(4); }}\n"
+             f"  . = {EXTRA_FR:#x}; .extra_fr : {{ *(.extra_fr) . = ALIGN(4); }}\n") * (build > 156)
     (folder / "modifiers.ld").write_text(
         "".join(f"{name} = {value:#x};\n" for name, value in known.items()) + f"""
 SECTIONS {{
@@ -80,12 +87,13 @@ SECTIONS {{
   . = {FRENCH:#x}; .french : {{ *(.tips_fr) . = ALIGN(4); }}
   . = {PAGE:#x}; .page : {{ *(.page) *(.tips_page) . = ALIGN(4); }}
   . = {NAMES:#x}; .names : {{ *(.names) . = ALIGN(16); }}
-  /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}
+{extra}  /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}
 }}
 """, encoding="utf-8")
     run("ld.lld", "-T", folder / "modifiers.ld", folder / "modifiers.o", "-o", folder / "modifiers.elf")
     parts = []
-    for name in ("text", "more", "rest", "french", "page", "names", "old", "gap"):
+    for name in ("text", "more", "rest", "french", "page", "names", "old", "gap",
+                 *["extra", "extra_text", "extra_fr"] * (build > 156)):
         run("objcopy", "-O", "binary", f"--only-section=.{name}", folder / "modifiers.elf", folder / f"{name}.bin")
         parts.append((folder / f"{name}.bin").read_bytes())
     code = asm("push {r4-r11,lr}; b 0x02156084", CODE) + parts[0]
@@ -119,7 +127,10 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
         _target(word(load_at), load_at),
         _target(struct.unpack_from("<I", menu, name_at - ovs[2].ramAddress)[0], name_at))
     code, parts, to = _build(zig, work, mod.NATIVE / f"modifiers{build}.c", transmog, asm, build)
-    code, more, rest, french, page, names, texts, gap = map(translate, (code, *parts))
+    code, more, rest, french, page, names, texts, gap, *extra = map(translate, (code, *parts))
+    phase = STATE + 17
+    if extra:
+        *written["vocations"], phase = struct.unpack_from("<3I", extra[0])
 
     # Small steps between the game's registers and the code above, right behind it.
     stubs, steps = {}, REST + len(rest) if earlier else CODE + len(code)
@@ -144,7 +155,7 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
     stub("walk", f"push {{r1-r3,r12,lr}}; mul r0,r4,r5; mov r1,r8; bl {to['walk']}; pop {{r1-r3,r12,pc}}")
     stub("letters", f"push {{r1-r3,r12,lr}}; mov r0,r9; bl {to['letters']}; mov r9,r0; add r0,r10,#0x5b; pop {{r1-r3,r12,pc}}")
     # The battle notes which phase it's in.
-    stub("phase", f"ldr r0,[r7,#0xea8]; push {{r1,lr}}; ldr r1,phase; strb r0,[r1]; pop {{r1,pc}}; phase: .word {STATE + 17:#x}")
+    stub("phase", f"ldr r0,[r7,#0xea8]; push {{r1,lr}}; ldr r1,phase; strb r0,[r1]; pop {{r1,pc}}; phase: .word {phase:#x}")
     stub("sight", f"push {{r1-r3,r12,lr}}; mov r0,r5; bl {to['sight']}; pop {{r1-r3,r12,pc}}")
     stub("touch", f"push {{r1-r3,r12,lr}}; mov r0,r9; bl {to['touch']}; pop {{r1-r3,r12,pc}}")
     for where, data, start, end in (("resident", code, CODE, LOOKS), ("resident", more, MORE, MORE_END),
@@ -172,6 +183,10 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
         old = earlier.get(("resident", GAP), b"")
         mod._patch_buf142(arm9, resident, GAP, old.ljust(len(gap), b"\0"), gap.ljust(len(old), b"\0"), "modifiers")
         written["resident", GAP] = gap
+    for data, start, end in zip(extra, (EXTRA, EXTRA_TEXT, EXTRA_FR), (EXTRA_END, EXTRA_TEXT_END, EXTRA_FR_END)):
+        assert len(data) <= end - start, f"{start:#x}: {len(data)} bytes"
+        mod._patch_buf142(arm9, resident, start, bytes(len(data)), data, "modifiers")
+        written["resident", start] = data
 
     # The page and its row in Misc. The list has ten rows now, two bytes more than its readers left
     # room for on the stack.

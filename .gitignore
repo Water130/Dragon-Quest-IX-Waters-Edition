@@ -385,6 +385,7 @@
 !/source/spell_icons.py
 !/source/traits_page.py
 !/source/tree_icons.py
+!/source/vocation_quests.py
 !/source/wipe153.py
 !/source/native/ability_icons160.c
 !/source/native/affinity81.inc
@@ -409,6 +410,7 @@
 !/source/native/modifiers151.c
 !/source/native/modifiers155.c
 !/source/native/modifiers156.c
+!/source/native/modifiers161.c
 !/source/native/name_bar148.c
 !/source/native/new_game156.c
 !/source/native/overview141.c
