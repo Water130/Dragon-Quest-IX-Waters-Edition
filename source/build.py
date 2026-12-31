@@ -15,6 +15,7 @@ if not __debug__:
     raise SystemExit("Run Python without -O. The source checks require assertions.")
 
 import ability_icons
+import armour_icons
 import descriptions
 import item_icons
 import looks
@@ -24,6 +25,7 @@ import euro152
 import german_pictures
 import guest_save
 import sell_list
+import type_icons
 import weapon_icons
 import wipe153
 import ailment154
@@ -87,7 +89,7 @@ BUILD157 = {'en': '7d1e68133dc7a55f0bab12caaee4dbb4a44c7cae1721443fb11a5ba8d145a
 BUILD158 = {'en': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'fr': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bfd4a', 'de': 'de4fcd7d583f753cc6a8c979c4570f4c88e10912c1db46dffb59ecde75c644c2', 'it': '8cae7ca43b83325035994fb546ecde73f7531b0af1f9b42330ddf76dee5b2418', 'es': '7868360f0d80d79ef80ef10fb1dd1f33d84e2d3b14840b7baf926c7e41cb82a8'}
 BUILD159 = {'en': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'fr': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'de': '2b0cc0fa07b54fe5704ce19c4885d9331bf5793d060533430617c059f2485c9d', 'it': 'a3cea932b51f55854c727d94f7e6b030c7039635f393e78759c738bd992c0736', 'es': 'e013bdae12c5f991e66fbdffa38fde395af7fba1adfd7e071baec4204f99e9d9'}
 BUILD160 = {'en': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'fr': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'de': '9e5660b33fe37d4c38d3595b62846297f8c543bfed0c910c109d46cbb7a95c8d', 'it': '9c2dcd7421499853b689dd652794150df57b107ae5af37b4274cc7010e361bc6', 'es': 'aa2c720cf65f0e1a42af3a6c5e813b8912c2b94c1fb524f786f26475d2ad9df2'}
-BUILD161 = {'en': '57d547d4ac7169562bccb59ccd3eb55be4a3d7287a1dc8a7dda74a4ca4c149f9', 'fr': '57d547d4ac7169562bccb59ccd3eb55be4a3d7287a1dc8a7dda74a4ca4c149f9', 'de': '526d28417a04e20250f5e4332180576f88a373cacaba30c8b197f29b289035bd', 'it': 'a9dff167f272fad981a7cf0983fa4d53b15e0e12a4ec57f85d2353704c8b847b', 'es': '8351339b67f19a1c7aa3150296662b92d313681984029027cb5910157629e376'}
+BUILD161 = {'en': '7ded801b4a0b18dc31eba9e8b1b83684d6801511a45b9f61768e0a6fb488e1ba', 'fr': '7ded801b4a0b18dc31eba9e8b1b83684d6801511a45b9f61768e0a6fb488e1ba', 'de': '67e955b214eec1255b775b69a4972fbb0dff08d4abed18e989a04acd28d36636', 'it': '2d898e205f182a695c5d5f5a973968bf967c03c059ab47f0e6458ee62ae4ec0f', 'es': 'c4242e4930a4295f86667861414c516743dab78bb04894ed685fe12934190579'}
 
 
 def check(path, expected=None):
@@ -259,7 +261,8 @@ def run(args):
         guest_save.apply(image, mod)
         shop_members.apply(image, mod.asm)
         print("160", args.language, check(image, None if args.custom else BUILD160[args.language]))
-        item_icons.apply(image, mod, weapon_icons.WEAPONS)
+        item_icons.apply(image, mod, weapon_icons.WEAPONS | armour_icons.ARMOUR | type_icons.TYPES | type_icons.MEDAL)
+        type_icons.apply(image, mod)
         sell_list.apply(image, mod)
         print("161", args.language, check(image, None if args.custom else BUILD161[args.language]))
         if args.custom:

@@ -62,6 +62,7 @@
 !/source/FRANCAIS.md
 !/source/README.md
 !/source/ability_icons.py
+!/source/armour_icons.py
 !/source/ailment154.py
 !/source/battle_cards.py
 !/source/battle_icons.py
@@ -386,6 +387,7 @@
 !/source/spell_icons.py
 !/source/traits_page.py
 !/source/tree_icons.py
+!/source/type_icons.py
 !/source/weapon_icons.py
 !/source/wipe153.py
 !/source/native/ability_icons160.c

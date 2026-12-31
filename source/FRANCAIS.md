@@ -4,7 +4,7 @@
 
 Ce dossier contient le code du mod. **Pour reconstruire la version 161, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.28 distribue la version 160. Le script la vérifie avant de passer à la version 161.
 
-La v161 ajoute [weapon_icons.py](weapon_icons.py) : les icônes d’armes redessinées dans les listes d’objets, et [sell_list.py](sell_list.py) : les icônes et leurs couleurs dans la liste de vente des boutiques.
+La v161 ajoute [weapon_icons.py](weapon_icons.py) et [armour_icons.py](armour_icons.py) : les icônes d’armes, d’armures et d’accessoires redessinées dans les listes d’objets, [type_icons.py](type_icons.py) : les icônes redessinées de la mini médaille et des 14 types d’armes à côté des aptitudes, et [sell_list.py](sell_list.py) : les icônes et leurs couleurs dans la liste de vente des boutiques.
 
 La v160 intègre les PR #52 à #56 : [reputation_discount.py](reputation_discount.py) et [reputation_discount160.c](native/reputation_discount160.c) (réduction progressive de 5 % à 25 % chez Vanda), [ability_icons.py](ability_icons.py) et [ability_icons160.c](native/ability_icons160.c) (petites icônes d’aptitudes aux couleurs des vocations), [traits_page.py](traits_page.py) et [tree_icons.py](tree_icons.py) (icônes de vocations et marges sur Attributs/Aptitudes), [guest_save.py](guest_save.py) (sauvegarde à l’église en visite) et [shop_members.py](shop_members.py) (personnages 5 et 6 chez Vanda en équipe de quatre ou moins).
 
@@ -45,7 +45,7 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Jeu en version 161 (EN / FR) | `57d547d4ac7169562bccb59ccd3eb55be4a3d7287a1dc8a7dda74a4ca4c149f9` |
+| Jeu en version 161 (EN / FR) | `7ded801b4a0b18dc31eba9e8b1b83684d6801511a45b9f61768e0a6fb488e1ba` |
 | Jeu en version 160 (EN / FR) | `7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2` |
 | Patch v0.11.28 publié | `7fd621a9484e5b1b7e9e122360f35568531b1977a55d1a117cc90165df2e7cfc` |
 
