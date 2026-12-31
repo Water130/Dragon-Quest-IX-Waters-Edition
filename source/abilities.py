@@ -158,11 +158,11 @@ def _amounts(table):
 
 
 def _names(table):
-    """What each of these is called in one language"""
+    """What each of these is called in one language, without a German name's grammar ("D<:u>nne[adjf] Luft")"""
     start = 4 + 60 * (u32(table) & 4095)
     first = start - 60 * (len(ABILITIES) + len(AGAIN) + len(TRAP))
     places = (start + u32(table, first + 60 * i) for i in range(len(ABILITIES)))
-    return [table[at:table.index(0, at)].decode("ascii") for at in places]
+    return [re.sub(r"\[\w+\]", "", table[at:table.index(0, at)].decode("ascii")) for at in places]
 
 
 def _pictures(data, names):
