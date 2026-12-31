@@ -1,6 +1,6 @@
 """Build 156: a new game asks for the speeds and the difficulty after the character's name, on four more
-pages of the character creator. See native/new_game156.c for how they work. Build 158 puts a version with four
-difficulties in its place, native/new_game158.c.
+pages of the character creator. See native/new_game156.c for how they work. Build 159 puts a version with four
+difficulties in its place, native/new_game159.c.
 
 The pages are put together here, from the creator's own pictures and the game's fonts in the player's
 copy of the game: the paper, the windows, the numbers, the pointing finger and the letters. hero_moves.py makes
@@ -82,7 +82,7 @@ TEXT = {
           "Atributos originales de los rivales.",
           "Rivales como para 6 héroes."]))),
 }
-# Build 158 has more settings in that menu than these pages.
+# Build 159 has more settings in that menu than these pages.
 NOTES = {
     "en": "You can change these and other settings any time under Modifiers in the Misc. menu.",
     "fr": "Vous pouvez changer ces r<'e>glages, et d<1>autres, <`a> tout moment dans Modificateurs, au menu Divers.",
@@ -90,7 +90,7 @@ NOTES = {
     "it": "Puoi cambiare queste e altre opzioni quando vuoi nella voce Opzioni del menu Varie.",
     "es": "Puedes cambiar estos y otros ajustes cuando quieras en Ajustes, en el menú Misc.",
 }
-# Build 158 has four difficulties, see difficulties.py for their full names.
+# Build 159 has four difficulties, see difficulties.py for their full names.
 DIFFICULTIES = {
     "en": ("Difficulty", "Difficulty", ("Original", "Rebal.", "Rebal.+", "Reimag."),
            ["The original game<1>s levels, skills, spells and enemies, with any party size.",
@@ -159,7 +159,7 @@ LINE = 13
 # The descriptions have their own layer: tiles from the left edge, how far down the first line is, and how far
 # apart the lines are. Three lines show at a time, the code moves the rest up slowly.
 ABOUT_WIDE, ABOUT_Y, ABOUT_LINE, ABOUT_ROWS = 28, 4, 14, 11
-# Build 158 draws only the lines that show, so its tiles are for this many rows and come again and again in the map. The
+# Build 159 draws only the lines that show, so its tiles are for this many rows and come again and again in the map. The
 # descriptions are kept line by line, each with as many rows of pixels as the letters have.
 RING, LETTERS = 8, 10
 
@@ -535,7 +535,7 @@ def _file(pages):
     colours, colours2 = (b"".join(struct.pack("<16H", behind, *palette, *[0] * (15 - len(palette))) for palette in one.palettes)
                          for one, behind in ((top, 0), (bottom, BODY)))
     # The descriptions go into two gaps. For each choice there's where its description is, and in the lowest three
-    # bits (four in Build 158) how many lines it has. The layer's tiles are in order, and the code draws them from the bits.
+    # bits (four in Build 159) how many lines it has. The layer's tiles are in order, and the code draws them from the bits.
     gaps, places, about = [[0x0600A400, 0x0600C000, b""], [0x0620D800, 0x0620E800, b""]], {}, {}
     texts = {state: pages.about(*state) for state in states}
     for count, bits in sorted(set(texts.values()), key=lambda text: (-len(text[1]), text)):
@@ -573,7 +573,7 @@ def _archive(name, data):
 
 CODE, CODE_END = 0x027B04E4, 0x027B0B78     # Build 79's code for a second vocation, which later builds replaced
 MORE, MORE_END, MORE_OLD = 0x027B1AF4, 0x027B1EE4, 0xB2152020     # An old damage function, which Build 141 replaced
-MORE158, MORE158_END = 0x026FFA00, 0x02700000   # The end of the extra memory, behind what two_weapons.py puts there
+MORE159, MORE159_END = 0x026FFA00, 0x02700000   # The end of the extra memory, behind what two_weapons.py puts there
 
 
 def _build(zig, work, source, choice, place):
@@ -607,7 +607,7 @@ SECTIONS {{
 
 
 def apply(source, zig, work, mod, language, build=156, earlier=None):
-    """Returns the code it wrote and its places, which Build 158 finds and replaces."""
+    """Returns the code it wrote and its places, which Build 159 finds and replaces."""
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
     resident, creator = LOADER - _section(arm9, LOADER), bytearray(ovs[9].data)
@@ -636,7 +636,7 @@ def apply(source, zig, work, mod, language, build=156, earlier=None):
         rom.files += files.values()
 
     code, more, (start, step, closed) = _build(zig, work, mod.NATIVE / f"new_game{build}.c", STATE + 4,
-                                              MORE158 if earlier else MORE)
+                                              MORE159 if earlier else MORE)
     at = CODE + len(code)
     code += asm(f"cmp r0,#0x10; bne 0x02187b00; mov r0,sl; blx {step}; b 0x02187b00", at)
     before = CODE + len(code)
@@ -650,8 +650,8 @@ def apply(source, zig, work, mod, language, build=156, earlier=None):
             assert arm9[place - resident:place - resident + len(old)] == old
         # The second part has a new place, rebalance.py uses the old one
         arm9[MORE - resident:MORE_END - resident] = bytes(MORE_END - MORE)
-        assert len(more) <= MORE158_END - MORE158, len(more)
-        expand(arm9, MORE158, more, 0)
+        assert len(more) <= MORE159_END - MORE159, len(more)
+        expand(arm9, MORE159, more, 0)
     else:
         assert len(more) <= MORE_END - MORE, len(more)
         assert arm9[MORE - 8 - resident:][:4] == asm("b 0x027B4000", MORE - 8) and zlib.crc32(arm9[MORE - resident:MORE_END - resident]) == MORE_OLD

@@ -1,4 +1,4 @@
-/* Build 158: what the Rebal.+ and Reimagined difficulties do on top of their tables. Everything here asks the Modifiers menu
+/* Build 159: what the Rebal.+ and Reimagined difficulties do on top of their tables. Everything here asks the Modifiers menu
  * for the choice when it's needed, so switching works right away and the others stay as they were. rebalanced() is both,
  * and reimagined() only the fourth one.
  *

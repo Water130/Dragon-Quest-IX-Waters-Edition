@@ -1,4 +1,4 @@
-"""Build 158: HP of the legacy bosses in Rebal.+ and Reimagined by boss and level, see native/boss_endgame.c. This puts that code
+"""Build 159: HP of the legacy bosses in Rebal.+ and Reimagined by boss and level, see native/boss_endgame.c. This puts that code
 in its own 4 KB of the extra memory, which two_weapons.py keeps free. The game copies it there when it starts, in every
 difficulty, and rebalance156.c finds it there."""
 import os

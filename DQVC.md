@@ -4,9 +4,9 @@
 
 [Ranks and prices](#catalogue) · [Earning reputation](#rep) · [Special guests](#vip)
 
-**512 items across 12 reputation ranks.** At the Stornway inn, talk to Sellma, decline Wi-Fi and accept offline shopping. Use **X/Y** for categories and **L/R** for pages. You can compare and equip all six party members.
+**512 items across 12 reputation ranks.** At the Stornway inn, talk to Sellma, decline Wi-Fi and accept offline shopping. Use **L and R** for categories and **LEFT and RIGHT** for pages. You can compare and equip all six party members.
 
-Each rank keeps all earlier items. From **2,000 points** the entire catalogue is 10% cheaper, rounded down to whole coins. While quest 155 is active, the **Christmas cake** is available even before rank 7.
+Each rank keeps all earlier items. From **2,000 points** the entire catalogue is 10% cheaper, rounded down to whole coins. There are 9 of each item and 6 of each weapon, piece of armour and accessory, full again each time you open the shop. While quest 155 is active, the **Christmas cake** is available even before rank 7.
 
 <a id="catalogue"></a>
 
@@ -649,13 +649,17 @@ Highlight **Misc. → Profile Settings** to check your score. The game recalcula
 | Vocation at level 99 or previously revocated, per character | +15 |
 | Revocation | +20 |
 
+**Accolades** · You get one at 100, 250, 500, 750 and 1,000 victories, and one at 50, 100, 300, 500 and 1,000 visits.
+
+**Parting with a character** · Their vocation points go with them, so your rank can drop. Your visits and guests stay.
+
 **Inn** · Every 15 points count as a visit, preserving previous visits. Inn ranks 2 through 6 need 7, 13, 19, 25 and 30 visits. Leave the inn and return to refresh arrivals. Travellers can give you maps without joining the party.
 
 <a id="vip"></a>
 
 ## The 23 special guests
 
-Take the lift left of the counter. Meet the listed condition **or** reach the reputation score in the last column. A single character must meet a weapon or vocation requirement.
+Take the lift left of the counter. Meet the listed condition **or** reach the reputation score in the last column. A single character must meet a weapon or vocation requirement. A revocated vocation counts as level 99.
 
 | Guest | Direct condition | Or reputation |
 | --- | --- | --- |

@@ -1,8 +1,15 @@
-# Water’s Edition · v0.11.25
+# Water’s Edition · v0.11.26
 
-[English](#english) · [Français](#français) · **Build 157** · Builds 70–157
+[English](#english) · [Français](#français) · **Build 158** · Builds 70–158
 
 ## English
+
+### v0.11.26 · Build 158 · Reputation Shop Fix, L/R Controls, Consistent Score & 5-Language Box (PR #49)
+
+- **Reputation Shop Freeze Fix & Redesigned Header ([PR #49](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/49), `source/reputation_shop.py`, `source/native/reputation_shop158.c`)** — Fixed the freeze when opening Sellma’s shop list (parent window `255` instead of `1`). **L/R** now switch categories and **LEFT/RIGHT** turn pages (X/Y disabled). The 10% discount `(-10%)` appears right next to the total under “How many?”, item icons are restored with four party members, blue/purple item icon colours are fixed (`bdqas.gp2`), and categories plus “None Held” are translated cleanly across DE, IT, and ES.
+- **Same Reputation Story Score Everywhere (`source/reputation_score.py`)** — Always reads main-story chapter and part (`[0x02108844]`/`[0x02108845]`) instead of area-local copies, so your score no longer shifts by up to 50 points when visiting Alltrades, Dourbridge, Gleeba, or Swinedimples.
+- **5-Language Reputation Box & Accurate Bar (`source/reputation_box.py`, `source/native/reputation_box158.c`)** — Rewrote the Reputation box in-place in `ov002` (`0x02182C60–0x02183840`): the progress bar matches the numbers (`1500/2000` is exactly 3/4 full), “Rank / Rang / Rango” is used consistently everywhere, and Italian/Spanish (“Fama”) now display the medal, rank, and bar instead of text only.
+- **72 More German Item Icons (`source/german_pictures.py`)** — Stripped soft-hyphen `[-]` markers from 72 German item names in `water/qmark.bin` so they match list lookups and display their icons. Credit to [@simplysanatori](https://github.com/simplysanatori)! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.25 · Build 157 · 7-Enemy Battle Fix, Multilingual Shop Fix & Sparkle Depth (PR #45, #46 & #47)
 
@@ -183,24 +190,25 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
-| 158 | Difficulty in Modifiers has four choices: Original, Rebal. (Rebalanced), Rebal.+ (Rebalanced+) and Reimag. (Reimagined). Older saves are on Rebal.+, also if they had Original, or on Reimag. if they had Hard. You can switch any time. [What each one does](#four-difficulties) |
-| 158 | Rebal. is the DQ9 Balance Update Patch (2.2) by Einlanzer0, with a few of its errors corrected, like Paladins learning Buff at level 50. It’s for up to four members with one vocation each. |
-| 158 | Rebal.+ starts from that patch too and has Water’s weapons, skill points, EXP, drops, passives and ten new spells on top, for six members with two vocations. Natural stats, most MP costs, some skills and the levels of most spells are the patch’s. Minstrels and Luminaries have more Strength than there. Treasure Eye Land comes at 42 points in Acquisitiveness instead of Nose for Treasure. |
-| 158 | Bosses in Rebal.+ have improved stats with four or more members (but not Attack), extra turns and improved AI. The first five have [numbers of their own](#story-bosses-in-rebal-and-reimagined) and can hit harder. Allies on tactics have improved AI too. |
-| 158 | Reimag. is Rebal.+ with stronger bosses. Most have 15 to 25% more Attack and Defence, also against one to three members. Six story bosses have other moves and a second half: Garth Goyle, the Dreadmaster, Goreham-Hogg, King Godwyn, Barbarus and Corvus. The first five only have other numbers so far. |
-| 158 | Some [passives](VOCATIONS-EN.md#passives) are different: Warriors take hits for allies in danger, Gladiators deal and take 10% more damage, and a Minstrel’s buffs reach a second ally. |
-| 158 | Dual wielding in Rebal.+ and Reimagined: a second weapon goes in the shield’s place and hits too, for about half the damage. Thieves learn Dually Deadly at 100 points in Acquisitiveness, which makes that full damage while Thief is one of their two vocations. A save with a second weapon equipped doesn’t load in older versions, so take it off before going back. |
-| 158 | Two shields in Rebal.+ and Reimagined: a Paladin can hold a second one instead of a weapon. |
-| 158 | On the Equip and Attributes screens, the first icon shows the kind of weapon someone holds, like a knife, a fan or a bow, instead of always a sword. The shield icon does the same while a second weapon is there. The 11 icons are all new. |
-| 158 | When the difficulty changes, everything someone can’t use any more goes in the bag. |
-| 158 | The settings of a new game have the new Difficulty choices, and the character shows two swords for Rebal.+ and Reimagined. |
-| 158 | The first page of those settings, Battle Speed, says what your choice does as soon as it opens, not only after a change. |
-| 158 | Modifiers has an Alchemy page. Ingredients is how many items a twinkly spot gives: 1x, 2x, 4x or 8x. The bag still holds up to 99 of each. |
-| 158 | All Recipes on the same page lets the Krak Pot use every recipe, even ones you don’t know. With Off you only have your own again, and the ones you made. |
-| 158 | Spells only count while their vocation is one someone has now, in all four difficulties. In Rebal.+ and Reimagined so do a Mage’s critical spells, a Minstrel’s Spry in a Crisis, a Sage’s 25% lower MP costs and a Thief’s Dually Deadly. They’re back when you equip the vocation again. Natural stats, moves and everything from weapon trees stay. |
-| 158 | In Rebal., Rebal.+ and Reimagined, the names of traits have the right numbers, like Natural Magical Mending +60 instead of +100. The Luminary’s trait at 32 points raises max. MP there, not max. HP. |
-| 158 | In Attributes, the Traits page has the same margins as Abilities, so names don’t touch the frame any more. Long names are shorter there, like Natural Mag. Might. |
-| 158 | In Attributes, the pages for abilities and traits have each vocation’s icon beside the name of its own tree, like the Warrior’s sword beside Courage. Weapons, Shield and Fisticuffs have none. |
+| 159 | Difficulty in Modifiers has four choices: Original, Rebal. (Rebalanced), Rebal.+ (Rebalanced+) and Reimag. (Reimagined). Older saves are on Rebal.+, also if they had Original, or on Reimag. if they had Hard. You can switch any time. [What each one does](#four-difficulties) |
+| 159 | Rebal. is the DQ9 Balance Update Patch (2.2) by Einlanzer0, with a few of its errors corrected, like Paladins learning Buff at level 50. It’s for up to four members with one vocation each. |
+| 159 | Rebal.+ starts from that patch too and has Water’s weapons, skill points, EXP, drops, passives and ten new spells on top, for six members with two vocations. Natural stats, most MP costs, some skills and the levels of most spells are the patch’s. Minstrels and Luminaries have more Strength than there. Treasure Eye Land comes at 42 points in Acquisitiveness instead of Nose for Treasure. |
+| 159 | Bosses in Rebal.+ have improved stats with four or more members (but not Attack), extra turns and improved AI. The first five have [numbers of their own](#story-bosses-in-rebal-and-reimagined) and can hit harder. Allies on tactics have improved AI too. |
+| 159 | Reimag. is Rebal.+ with stronger bosses. Most have 15 to 25% more Attack and Defence, also against one to three members. Six story bosses have other moves and a second half: Garth Goyle, the Dreadmaster, Goreham-Hogg, King Godwyn, Barbarus and Corvus. The first five only have other numbers so far. |
+| 159 | Some [passives](VOCATIONS-EN.md#passives) are different: Warriors take hits for allies in danger, Gladiators deal and take 10% more damage, and a Minstrel’s buffs reach a second ally. |
+| 159 | Dual wielding in Rebal.+ and Reimagined: a second weapon goes in the shield’s place and hits too, for about half the damage. Thieves learn Dually Deadly at 100 points in Acquisitiveness, which makes that full damage while Thief is one of their two vocations. A save with a second weapon equipped doesn’t load in older versions, so take it off before going back. |
+| 159 | Two shields in Rebal.+ and Reimagined: a Paladin can hold a second one instead of a weapon. |
+| 159 | On the Equip and Attributes screens, the first icon shows the kind of weapon someone holds, like a knife, a fan or a bow, instead of always a sword. The shield icon does the same while a second weapon is there. The 11 icons are all new. |
+| 159 | When the difficulty changes, everything someone can’t use any more goes in the bag. |
+| 159 | The settings of a new game have the new Difficulty choices, and the character shows two swords for Rebal.+ and Reimagined. |
+| 159 | The first page of those settings, Battle Speed, says what your choice does as soon as it opens, not only after a change. |
+| 159 | Modifiers has an Alchemy page. Ingredients is how many items a twinkly spot gives: 1x, 2x, 4x or 8x. The bag still holds up to 99 of each. |
+| 159 | All Recipes on the same page lets the Krak Pot use every recipe, even ones you don’t know. With Off you only have your own again, and the ones you made. |
+| 159 | Spells only count while their vocation is one someone has now, in all four difficulties. In Rebal.+ and Reimagined so do a Mage’s critical spells, a Minstrel’s Spry in a Crisis, a Sage’s 25% lower MP costs and a Thief’s Dually Deadly. They’re back when you equip the vocation again. Natural stats, moves and everything from weapon trees stay. |
+| 159 | In Rebal., Rebal.+ and Reimagined, the names of traits have the right numbers, like Natural Magical Mending +60 instead of +100. The Luminary’s trait at 32 points raises max. MP there, not max. HP. |
+| 159 | In Attributes, the Traits page has the same margins as Abilities, so names don’t touch the frame any more. Long names are shorter there, like Natural Mag. Might. |
+| 159 | In Attributes, the pages for abilities and traits have each vocation’s icon beside the name of its own tree, like the Warrior’s sword beside Courage. Weapons, Shield and Fisticuffs have none. |
+| 158 | Fixed the freeze when the list in Sellma’s shop opens. L and R change the category there, and LEFT and RIGHT turn the page. The 10% discount is next to the total under “How many?”. Item pictures are back with four party members, and the categories are in German, Italian and Spanish too. Your reputation score no longer depends on where you are, the bar fits the numbers, and it says “Rank” everywhere. The Reputation box is complete in Italian and Spanish. In German, 72 more items have their picture (PR #49). |
 | 157 | Fixed freeze in 6-hero vs 7-enemy battles (PR #45), expanded shop text buffer to 8 KiB fixing IT/ES/DE shop buy/sell freezes (PR #46), and refined item sparkle depth behind pots, furniture & low walls (PR #47). |
 | 156 | New Game speed & difficulty pages with live previews (PR #41), Item Sparkles toggle + wall occlusion & wardrobe alignment (PR #44), second vocations kept at Patty’s (PR #40), and level-up L/R skill title bar fill (PR #43). |
 | 155 | Quest speech bubbles on NPCs & maps + Modifiers Markers page (PR #36), enemies choosing across all 6 heroes (PR #38), and allies on Tactics caring for characters 5 & 6 (PR #39). |
@@ -411,6 +419,13 @@ This archive describes earlier releases. See the current compatibility notes and
 
 ## Français
 
+### v0.11.26 · Version 158 · Boutique de réputation, boutons L/R, score constant et fenêtre 5 langues (PR #49)
+
+- **Correctif du gel de la boutique de Vanda et nouvel en-tête ([PR #49](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/49), `source/reputation_shop.py`, `source/native/reputation_shop158.c`)** — Correction du blocage à l’ouverture de la liste de Vanda (fenêtre parente `255` au lieu de `1`). **L/R** changent désormais de catégorie et **GAUCHE/DROITE** de page (X/Y désactivés). La réduction `(-10%)` s’affiche à côté du total sous « Combien ? », les images des objets reviennent à quatre, les couleurs bleu/violet des icônes sont corrigées (`bdqas.gp2`), et les catégories ainsi que « Aucun » sont traduits en DE, IT et ES.
+- **Score de réputation identique partout (`source/reputation_score.py`)** — Lecture systématique du chapitre et de la partie de l’histoire principale (`[0x02108844]`/`[0x02108845]`), évitant les écarts jusqu’à 50 points à l’Abbaye des Vocations, Pontaudy, Ouadi ou Finefleur.
+- **Fenêtre Réputation en 5 langues et jauge exacte (`source/reputation_box.py`, `source/native/reputation_box158.c`)** — Réécriture en place dans `ov002` (`0x02182C60–0x02183840`) : la jauge correspond exactement aux chiffres (`1500/2000` rempli aux trois quarts), le mot « Rang / Rank / Rango » est utilisé partout, et l’italien comme l’espagnol (« Fama ») affichent enfin la médaille, le rang et la jauge.
+- **72 icônes d’objets allemands rétablies (`source/german_pictures.py`)** — Suppression des coupures `[-]` sur 72 noms d’objets allemands dans `water/qmark.bin` pour rétablir leurs icônes dans les listes. Merci à [@simplysanatori](https://github.com/simplysanatori) ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.25 · Version 157 · Correctif 7 ennemis, boutiques IT/ES/DE et profondeur des scintillements (PR #45, #46 & #47)
 
 - **Correction du gel en combat contre sept ennemis ([PR #45](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/45), `source/battle_squares.py`)** — Déplacement de la liste des cases occupées dans `ov025` (`0x021E08DC`, `0x021E08F8`) de `sp+0xC0` (12 places) vers `sp+0xE4` (16 octets libres sur la pile, aucune RAM supplémentaire) pour que 6 héros + 7 ennemis (13 combattants) n’écrasent plus le pointeur de grille au tour 1.
@@ -590,24 +605,25 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
-| 158 | La difficulté des Modificateurs a quatre choix : Origine, Équil. (Équilibré), Équil.+ (Équilibré+) et Reimag. (Reimagined). Les anciennes sauvegardes sont sur Équil.+, même si elles étaient sur Origine, ou sur Reimag. si elles étaient sur Difficile. On peut changer à tout moment. [Ce que fait chacun](#quatre-difficultés) |
-| 158 | Équil. est le DQ9 Balance Update Patch (2.2) d’Einlanzer0, sans quelques erreurs, comme Protection au niveau 50 pour les paladins. Il est fait pour quatre héros au plus avec une seule vocation. |
-| 158 | Équil.+ part aussi de ce patch, avec en plus les armes, les points de compétence, l’EXP, les butins, les talents passifs et les dix nouveaux sorts de Water, pour six héros avec deux vocations. Les statistiques naturelles, la plupart des coûts en PM, certaines aptitudes et le niveau de la plupart des sorts sont ceux du patch. Le troubadour et la sommité ont plus de force que dans celui-ci. Marque-magot s’apprend avec 42 points dans l’arbre du voleur, à la place de Détectrésor. |
-| 158 | Les boss d’Équil.+ ont de meilleures stats dès quatre héros (sauf l’attaque), des tours en plus et une IA améliorée. Les cinq premiers ont [leurs propres chiffres](#les-boss-de-lhistoire-dans-équil-et-reimagined) et peuvent frapper plus fort. Les alliés qui suivent une tactique ont aussi une meilleure IA. |
-| 158 | Reimag. est Équil.+ avec des boss plus forts. La plupart ont 15 à 25 % d’attaque et de défense en plus, même face à un, deux ou trois héros. Six boss de l’histoire ont d’autres techniques et une seconde moitié de combat : le garde Gouille, le Directueur, le général Mac Assin, le roi Govin, Barbarus et Corvus. Les cinq premiers n’ont pour l’instant que d’autres chiffres. |
-| 158 | Certains [talents passifs](VOCATIONS.md#passifs) changent : le guerrier encaisse des coups pour un allié en danger, le gladiateur inflige et subit 10 % de dégâts en plus, et les bonus du troubadour touchent un deuxième allié. |
-| 158 | Deux armes dans Équil.+ et Reimagined : la deuxième prend la place du bouclier et frappe aussi, pour environ la moitié des dégâts. Les voleurs apprennent Ambidextrie avec 100 points dans leur propre aptitude. La deuxième fait alors tous ses dégâts tant que voleur est l’une de leurs deux vocations. Une sauvegarde avec une deuxième arme équipée ne se charge pas dans les anciennes versions. Retire-la avant d’y revenir. |
-| 158 | Deux boucliers dans Équil.+ et Reimagined : un paladin peut en tenir un deuxième à la place de l’arme. |
-| 158 | Dans les écrans Équiper et Caractéristiques, la première icône montre le type d’arme tenue, comme un poignard, un éventail ou un arc, au lieu de toujours une épée. L’icône du bouclier fait de même tant qu’une deuxième arme est à cette place. Les 11 icônes sont toutes nouvelles. |
-| 158 | Quand la difficulté change, tout ce qu’un héros ne peut plus porter va dans le sac. |
-| 158 | Les réglages d’une nouvelle partie ont les nouveaux choix de difficulté, et le personnage montre deux épées pour Équil.+ et Reimagined. |
-| 158 | La première page de ces réglages, Vitesse des combats, explique le choix dès son ouverture, et plus seulement après un changement. |
-| 158 | Les Modificateurs ont une page Alchimie. Ingrédients règle combien d’objets donne un endroit lumineux : 1x, 2x, 4x ou 8x. Le sac contient toujours 99 exemplaires au plus. |
-| 158 | Ttes recettes, sur la même page, permet d’utiliser toutes les recettes dans l’Alchimarmite, même inconnues. Avec Non, on retrouve seulement les siennes et celles qu’on a faites. |
-| 158 | Les sorts ne comptent que si leur vocation est l’une de celles du moment, dans les quatre difficultés. Dans Équil.+ et Reimagined, c’est pareil pour les sorts critiques du mage, Vivacité du désespoir du troubadour, les 25 % de PM en moins du sage et Ambidextrie du voleur. Tout revient quand on reprend la vocation. Les statistiques naturelles, les techniques et tout ce que donnent les arbres d’armes restent. |
-| 158 | Dans Équil., Équil.+ et Reimagined, les noms des attributs ont les bons chiffres, comme Soins magiques naturels + 60 au lieu de + 100. L’attribut de la sommité à 32 points y augmente les PM max., pas les PV max. |
-| 158 | Dans Caractéristiques, la page Attributs a les mêmes marges que la page Aptitudes, et les noms ne touchent plus le cadre. Les plus longs y sont abrégés, comme Puiss. mag. naturelle. |
-| 158 | Dans Caractéristiques, les pages Aptitudes et Attributs ont l’icône de chaque vocation à côté du nom de son propre arbre, comme l’épée du Guerrier à côté de Courage. Les armes, Bouclier et Poings n’en ont pas. |
+| 159 | La difficulté des Modificateurs a quatre choix : Origine, Équil. (Équilibré), Équil.+ (Équilibré+) et Reimag. (Reimagined). Les anciennes sauvegardes sont sur Équil.+, même si elles étaient sur Origine, ou sur Reimag. si elles étaient sur Difficile. On peut changer à tout moment. [Ce que fait chacun](#quatre-difficultés) |
+| 159 | Équil. est le DQ9 Balance Update Patch (2.2) d’Einlanzer0, sans quelques erreurs, comme Protection au niveau 50 pour les paladins. Il est fait pour quatre héros au plus avec une seule vocation. |
+| 159 | Équil.+ part aussi de ce patch, avec en plus les armes, les points de compétence, l’EXP, les butins, les talents passifs et les dix nouveaux sorts de Water, pour six héros avec deux vocations. Les statistiques naturelles, la plupart des coûts en PM, certaines aptitudes et le niveau de la plupart des sorts sont ceux du patch. Le troubadour et la sommité ont plus de force que dans celui-ci. Marque-magot s’apprend avec 42 points dans l’arbre du voleur, à la place de Détectrésor. |
+| 159 | Les boss d’Équil.+ ont de meilleures stats dès quatre héros (sauf l’attaque), des tours en plus et une IA améliorée. Les cinq premiers ont [leurs propres chiffres](#les-boss-de-lhistoire-dans-équil-et-reimagined) et peuvent frapper plus fort. Les alliés qui suivent une tactique ont aussi une meilleure IA. |
+| 159 | Reimag. est Équil.+ avec des boss plus forts. La plupart ont 15 à 25 % d’attaque et de défense en plus, même face à un, deux ou trois héros. Six boss de l’histoire ont d’autres techniques et une seconde moitié de combat : le garde Gouille, le Directueur, le général Mac Assin, le roi Govin, Barbarus et Corvus. Les cinq premiers n’ont pour l’instant que d’autres chiffres. |
+| 159 | Certains [talents passifs](VOCATIONS.md#passifs) changent : le guerrier encaisse des coups pour un allié en danger, le gladiateur inflige et subit 10 % de dégâts en plus, et les bonus du troubadour touchent un deuxième allié. |
+| 159 | Deux armes dans Équil.+ et Reimagined : la deuxième prend la place du bouclier et frappe aussi, pour environ la moitié des dégâts. Les voleurs apprennent Ambidextrie avec 100 points dans leur propre aptitude. La deuxième fait alors tous ses dégâts tant que voleur est l’une de leurs deux vocations. Une sauvegarde avec une deuxième arme équipée ne se charge pas dans les anciennes versions. Retire-la avant d’y revenir. |
+| 159 | Deux boucliers dans Équil.+ et Reimagined : un paladin peut en tenir un deuxième à la place de l’arme. |
+| 159 | Dans les écrans Équiper et Caractéristiques, la première icône montre le type d’arme tenue, comme un poignard, un éventail ou un arc, au lieu de toujours une épée. L’icône du bouclier fait de même tant qu’une deuxième arme est à cette place. Les 11 icônes sont toutes nouvelles. |
+| 159 | Quand la difficulté change, tout ce qu’un héros ne peut plus porter va dans le sac. |
+| 159 | Les réglages d’une nouvelle partie ont les nouveaux choix de difficulté, et le personnage montre deux épées pour Équil.+ et Reimagined. |
+| 159 | La première page de ces réglages, Vitesse des combats, explique le choix dès son ouverture, et plus seulement après un changement. |
+| 159 | Les Modificateurs ont une page Alchimie. Ingrédients règle combien d’objets donne un endroit lumineux : 1x, 2x, 4x ou 8x. Le sac contient toujours 99 exemplaires au plus. |
+| 159 | Ttes recettes, sur la même page, permet d’utiliser toutes les recettes dans l’Alchimarmite, même inconnues. Avec Non, on retrouve seulement les siennes et celles qu’on a faites. |
+| 159 | Les sorts ne comptent que si leur vocation est l’une de celles du moment, dans les quatre difficultés. Dans Équil.+ et Reimagined, c’est pareil pour les sorts critiques du mage, Vivacité du désespoir du troubadour, les 25 % de PM en moins du sage et Ambidextrie du voleur. Tout revient quand on reprend la vocation. Les statistiques naturelles, les techniques et tout ce que donnent les arbres d’armes restent. |
+| 159 | Dans Équil., Équil.+ et Reimagined, les noms des attributs ont les bons chiffres, comme Soins magiques naturels + 60 au lieu de + 100. L’attribut de la sommité à 32 points y augmente les PM max., pas les PV max. |
+| 159 | Dans Caractéristiques, la page Attributs a les mêmes marges que la page Aptitudes, et les noms ne touchent plus le cadre. Les plus longs y sont abrégés, comme Puiss. mag. naturelle. |
+| 159 | Dans Caractéristiques, les pages Aptitudes et Attributs ont l’icône de chaque vocation à côté du nom de son propre arbre, comme l’épée du Guerrier à côté de Courage. Les armes, Bouclier et Poings n’en ont pas. |
+| 158 | La liste de la boutique de Vanda ne bloque plus le jeu à l’ouverture. L et R y changent la catégorie, GAUCHE et DROITE la page. Les 10 % de réduction sont à côté du total, sous « Combien ? ». Les images des objets sont de retour à quatre, et les catégories sont aussi en allemand, en italien et en espagnol. Ton score de réputation ne dépend plus de l’endroit où tu es, la jauge correspond aux chiffres, et le mot « Rang » est utilisé partout. La fenêtre Réputation est complète en italien et en espagnol. En allemand, 72 objets de plus ont leur image (PR #49). |
 | 157 | Correction du blocage à 6 contre 7 ennemis (PR #45), tampon textes boutiques élargi à 8 Kio corrigeant achats/ventes en IT/ES/DE (PR #46) et scintillements cachés derrière pots, meubles et murets (PR #47). |
 | 156 | Écrans de réglages en nouvelle partie avec aperçus animés (PR #41), option Scintillement + profondeur murs et armoires (PR #44), secondes vocations gardées chez Tulipe (PR #40) et barre L/R remplie après niveau (PR #43). |
 | 155 | Bulles de quêtes PNJ/cartes + page Marqueurs dans Modificateurs (PR #36), cibles ennemies sur les 6 héros (PR #38) et Tactiques alliées pour les personnages 5 et 6 (PR #39). |
@@ -808,7 +824,7 @@ Ces archives décrivent les anciennes versions. La compatibilité actuelle et le
 | 63 | L’Eau sacrée et Invisibilité s’appliquent aux six personnages. Une seule fiole ou une seule dépense de PM suffit. |
 | 62 | Une étincelle signale le butin restant dans les pots, tonneaux et armoires. Deux compositions originales accompagnent l’EXP et les montées de niveau. |
 | 61 | De la v61 à la v127, la première aptitude active de chaque arbre de vocation coûtait 0 PM. Autographe coûte toujours de l’or. Les compagnons doivent apprendre Reconversion. |
-| 59–60 | Les six membres figurent dans les comparaisons de la VPC et le choix du porteur après achat. |
+| 59–60 | Les six membres figurent dans les comparaisons de la VPC et quand le jeu propose d’équiper l’article acheté. |
 | 58 | La réputation tient compte de la progression existante. Un voyageur arrive tous les 15 points sans devoir être recruté. La VPC renouvelle son stock toutes les 20 victoires. |
 | 57 | Ajout des quêtes additionnelles en solo, de la VPC hors ligne et du raccourci Alchimarmite. Les recettes ont leur repère et un R rouge identifie les quêtes de nouveau disponibles après réussite. Les jets admissibles de butin et de vol doublent et le plafond de Fauche passe à 100 %. |
 

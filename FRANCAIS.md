@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.25">v0.11.25 · Build 157</a>　·　Windows x64, Linux x86_64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.26">v0.11.26 · Build 158</a>　·　Windows x64, Linux x86_64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.25/Waters-Edition-Setup-v0.11.25.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.26/Waters-Edition-Setup-v0.11.26.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,11 +13,11 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.25/Waters-Edition-Setup-v0.11.25.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.26/Waters-Edition-Setup-v0.11.26.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
 Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](INSTALL.md#melonds-à-la-main-sous-windows-ou-linux) sous Windows ou Linux.
 
-**Nouveauté de la v157** · **Correction du gel contre 7 ennemis, correction des boutiques IT/ES/DE et profondeur des scintillements affinée** ([PR #45](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/45), [PR #46](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/46) & [PR #47](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/47) par [@simplysanatori](https://github.com/simplysanatori)) : **les combats à six personnages contre sept ennemis ne bloquent plus le jeu** (liste des cases déplacée sur 16 octets libres dans `ov025`) ; **les achats et ventes dans les boutiques en italien, espagnol et allemand ne gèlent plus** (tampon des textes marchands agrandi de 6,5 Kio à 8 Kio dans la mémoire existante) ; et **les scintillements d’objets sont désormais cachés derrière les pots, meubles et murets situés devant** et placés plus haut sur les armoires latérales. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
+**Nouveauté de la v158** · **Correction du gel de la boutique de réputation, boutons L/R, score identique partout, fenêtre Réputation en 5 langues et 72 icônes allemandes** ([PR #49](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/49) par [@simplysanatori](https://github.com/simplysanatori)) : **la boutique de Vanda ne bloque plus à l’ouverture de la liste**, change de catégorie avec **L/R** et de page avec **GAUCHE/DROITE**, affiche `(-10%)` à côté du total sous « Combien ? », rétablit les icônes d’objets à quatre, corrige les couleurs bleu/violet des icônes et traduit les catégories ainsi que « Aucun » en DE/IT/ES ; **le score de réputation reste désormais identique quel que soit le lieu** ; **la jauge de la fenêtre Réputation correspond aux chiffres, utilise « Rang / Rank / Rango » partout et affiche médaille, rang et jauge en italien et en espagnol** ; et **72 objets allemands supplémentaires retrouvent leur icône**. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
@@ -25,7 +25,7 @@ Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](IN
 
 Le français et l’anglais partagent un patch ; l’allemand, l’italien et l’espagnol ont chacun le leur. Changer uniquement la langue de l’émulateur risque de mélanger les langues.
 
-[Voir tous les changements de la v70 à la v157 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v158 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -37,7 +37,7 @@ Le français et l’anglais partagent un patch ; l’allemand, l’italien et l�
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 157](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 158](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage
@@ -121,7 +121,7 @@ Une quête terminée rapporte **3 points**, une nouvelle espèce au bestiaire **
 
 1. **Consulte la carte.** Tu peux suivre **32 quêtes à la fois**, quêtes additionnelles comprises. Retrouve les quêtes disponibles, acceptées et prêtes à rendre dans les lieux visités. Un **R rouge** signale les quêtes répétables après leur première réussite. Les **64 quêtes additionnelles** conservent leurs prérequis.
 2. **Place le curseur sur Divers → Paramètres de profil.** Tu y verras ton score et ta progression vers le rang suivant. Parle aux voyageurs pour obtenir des cartes au trésor sans les recruter. Prends l’ascenseur à gauche du comptoir pour rencontrer les **23 invités spéciaux** au fil de leur déblocage.
-3. **Parle à Vanda.** Refuse le Wi-Fi et accepte la vente hors ligne. Les **512 articles répartis sur 12 rangs** restent au catalogue une fois débloqués. Utilise X/Y pour les catégories et L/R pour les pages. Dès le rang 11, tu profites de 10 % de réduction.
+3. **Parle à Vanda.** Refuse le Wi-Fi et accepte la vente hors ligne. Les **512 articles sont répartis sur 12 rangs**. Chaque rang garde les articles des précédents. Utilise L et R pour les catégories et GAUCHE et DROITE pour les pages. Dès le rang 11, tu profites de 10 % de réduction.
 
 Un parchemin signale les bibliothèques qui ont encore des recettes à t’apprendre. Un scintillement attire ton attention sur les contenants à fouiller. Sauvegarde en chemin et ouvre l’Alchimarmite depuis le menu après son déblocage. Les monstres te laissent tranquille pendant la fabrication.
 

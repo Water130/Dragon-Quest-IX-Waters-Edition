@@ -375,6 +375,12 @@
 !/source/quest_bubbles.py
 !/source/quest_markers.py
 !/source/rebalance.py
+!/source/reputation_shop.py
+!/source/native/reputation_shop158.c
+!/source/reputation_score.py
+!/source/german_pictures.py
+!/source/reputation_box.py
+!/source/native/reputation_box158.c
 !/source/shop_texts.py
 !/source/skill_title.py
 !/source/sparkle_depth.py
@@ -408,10 +414,10 @@
 !/source/native/modifiers151.c
 !/source/native/modifiers155.c
 !/source/native/modifiers156.c
-!/source/native/modifiers158.c
+!/source/native/modifiers159.c
 !/source/native/name_bar148.c
 !/source/native/new_game156.c
-!/source/native/new_game158.c
+!/source/native/new_game159.c
 !/source/native/overview141.c
 !/source/native/ratio127.c
 !/source/native/rebalance156.c

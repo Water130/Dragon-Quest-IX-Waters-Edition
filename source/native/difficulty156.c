@@ -1,4 +1,4 @@
-/* Build 158: the four difficulties, by @simplysanatori. See difficulties.py for their tables and for the places
+/* Build 159: the four difficulties, by @simplysanatori. See difficulties.py for their tables and for the places
  * that ask which one it is.
  *
  * Rebal.+ has the game's own files. Original and Rebalanced have their own levels, skill bonuses, spell lists, moves and
