@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 159, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 159 as v0.11.27. Its patch is the result to compare against.
+This folder contains the mod’s own code. **To reproduce Build 160, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 159 as v0.11.27. The script checks that build on the way to 160.
+
+Build 160 adds [guest_save.py](guest_save.py). A save made while visiting a friend keeps characters 5 and 6, and has the leader as number 0 again instead of the number they had in the other world. Loading corrects that number in saves from before.
 
 Build 159 integrates PR #51: [reputation_badges.py](reputation_badges.py) and [reputation_badge_art.py](reputation_badge_art.py) (twelve 24×20 badges with their own colours in the Reputation box, stored in-place in `ov002`; the pictures are text in the second file).
 
@@ -41,6 +43,7 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 160 game (EN / FR) | `9dde2748af29d13d497fa1b53c6bacabd7edf2816838bcf220fde27cffe8bb5a` |
 | Build 159 game (EN / FR) | `45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85` |
 | Published v0.11.27 patch (EN / FR) | `56fc0093a5285bc35e73443f70cf01e9ef46cf15ddc9858fc5d259de0fd5a81e` |
 
@@ -62,7 +65,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the twenty-seven expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158 and 159. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the twenty-eight expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159 and 160. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
