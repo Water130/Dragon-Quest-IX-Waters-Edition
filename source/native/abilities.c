@@ -354,8 +354,8 @@ USED u32 judge(u32 c){
     u32 move=H(W(c,SLOT),0),own=H(c,4),me=W(W(c,8),0x138),n=W(c,ENEMY_COUNT),tactic=B(c,TACTIC),best=0,at=0,group=0,found=0;
     if(move-FIRST>=NUMBERS||move==961||move==962||move==964)return 0;   /* The game's routines know what these three do */
     if(tactic>NO_MP||(tactic==NO_MERCY&&move!=RUBBLEROUSER&&move!=FOURCE_BREAK))return 1;      /* Only damage without mercy */
-    if(move==FOURCE_BREAK){                                         /* Once in a while, and then before anything else */
-        if(FN(0x207430c,u32,u32)(W(c,0),3))return 1;
+    if(move==FOURCE_BREAK){                 /* Show No Mercy and Fight Wisely: once in a while, and then before anything else */
+        if(tactic>WISELY||FN(0x207430c,u32,u32)(W(c,0),3))return 1;
         found=elements();
     }
     for(u32 i=0;i<n;i++){                                           /* The enemy that's best for it */
