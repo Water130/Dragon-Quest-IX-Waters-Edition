@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 159, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.27 distribue le résultat à obtenir, la version 159.
+Ce dossier contient le code du mod. **Pour reconstruire la version 160, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.27 distribue la version 159. Le script la vérifie avant de passer à la version 160.
+
+La v160 ajoute [ability_icons.py](ability_icons.py) et [ability_icons160.c](native/ability_icons160.c), les petites icônes à côté des aptitudes dans les couleurs des icônes de vocation. Les points sont dans un tableau du fichier Python, une lettre par couleur. Les icônes ont plus de couleurs que le texte. Le code C donne donc à leurs tuiles trois palettes que rien d’autre n’utilise sur ces pages. Il se trouve dans une partie libre de `water/qmark.bin`, et les images des sorts restent les mêmes.
 
 La v159 intègre la PR #51 : [reputation_badges.py](reputation_badges.py) et [reputation_badge_art.py](reputation_badge_art.py) (douze insignes 24×20 avec leurs propres couleurs dans la fenêtre Réputation, stockés en place dans `ov002` ; les images sont en texte dans le second fichier).
 
@@ -41,6 +43,7 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Jeu en version 160 (EN / FR) | `c634cfa690bc0ca7325828f42427572e97f6b51eddf052f7dd171853e041a66b` |
 | Jeu en version 159 (EN / FR) | `45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85` |
 | Patch v0.11.27 publié | `56fc0093a5285bc35e73443f70cf01e9ef46cf15ddc9858fc5d259de0fd5a81e` |
 
@@ -62,7 +65,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-sept empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158 et 159. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les vingt-huit empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159 et 160. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

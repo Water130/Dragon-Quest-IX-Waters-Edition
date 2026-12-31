@@ -61,6 +61,7 @@
 !/source/history/
 !/source/FRANCAIS.md
 !/source/README.md
+!/source/ability_icons.py
 !/source/ailment154.py
 !/source/battle_cards.py
 !/source/battle_icons.py
@@ -379,6 +380,7 @@
 !/source/sparkle_depth.py
 !/source/spell_icons.py
 !/source/wipe153.py
+!/source/native/ability_icons160.c
 !/source/native/affinity81.inc
 !/source/native/alchemy136.c
 !/source/native/alchemy136_excl.h
