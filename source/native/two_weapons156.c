@@ -250,7 +250,7 @@ SOME void second(u32 ctx,u32 f,u32 a,u32 hits,u32 index){
     u32 n=W(f,0x54),id=H(f,0xd2);
     if(!n||!a||!member(id))return;
     u32 who=actor(id),target=actor(H(f,0xd0)),p=who?W(who,0x150):0;
-    if(!p||!target||(W(target,0x144)&&H(W(target,0x144),10)&4096))return;    /* Metal monsters */
+    if(!p||!target||((u32)H(f,0xd0)-192<8&&W(target,0x144)&&H(W(target,0x144),10)&4096))return;    /* Metal monsters */
     if(bash(a,p)){W(f,0x54)=n*(shield(H(p,WEAPON+ID))?4:3)/2;return;}    /* The game made it half a hit */
     if(W(COUNTER,0)||!later(p,index,hits,a))return;
     u32 attack=H(p,0x70),own=attack-(W(W(p,WEAPON),8)&1023)+(W(W(p,SHIELD),8)&1023);
