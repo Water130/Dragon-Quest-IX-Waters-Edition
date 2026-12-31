@@ -4,7 +4,7 @@
 
 This folder contains the mod’s own code. **To reproduce Build 161, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 160 as v0.11.28. The script checks that build on the way to 161.
 
-Build 161 adds [weapon_icons.py](weapon_icons.py), the redrawn weapon icons in the item lists.
+Build 161 adds [weapon_icons.py](weapon_icons.py), the redrawn weapon icons in the item lists, and [sell_list.py](sell_list.py), which keeps the icons and their colours in the shops’ sell list.
 
 Build 160 integrates PR #52–#56: [reputation_discount.py](reputation_discount.py) and [reputation_discount160.c](native/reputation_discount160.c) (progressive 5%–25% Sellma shop discount), [ability_icons.py](ability_icons.py) and [ability_icons160.c](native/ability_icons160.c) (vocation-coloured small ability icons), [traits_page.py](traits_page.py) and [tree_icons.py](tree_icons.py) (Attributes vocation tree icons & Traits margins), [guest_save.py](guest_save.py) (guest church save fix), and [shop_members.py](shop_members.py) (characters 5 & 6 in Sellma’s shop in small parties).
 
@@ -45,7 +45,7 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 161 game (EN / FR) | `b1db741f2ba91c99eb99b816300a6084b56eced3802f0c0f94975aefa5cbb0c3` |
+| Build 161 game (EN / FR) | `57d547d4ac7169562bccb59ccd3eb55be4a3d7287a1dc8a7dda74a4ca4c149f9` |
 | Build 160 game (EN / FR) | `7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2` |
 | Published v0.11.28 patch (EN / FR) | `7fd621a9484e5b1b7e9e122360f35568531b1977a55d1a117cc90165df2e7cfc` |
 

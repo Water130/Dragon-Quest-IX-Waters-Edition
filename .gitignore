@@ -378,6 +378,7 @@
 !/source/reputation_discount.py
 !/source/native/reputation_discount160.c
 !/source/guest_save.py
+!/source/sell_list.py
 !/source/shop_members.py
 !/source/shop_texts.py
 !/source/skill_title.py
