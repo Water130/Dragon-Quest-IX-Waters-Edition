@@ -6,7 +6,7 @@
 
 **512 items across 12 reputation ranks.** At the Stornway inn, talk to Sellma, decline Wi-Fi and accept offline shopping. Use **L and R** for categories and **LEFT and RIGHT** for pages. You can compare and equip all six party members.
 
-Each rank keeps all earlier items. From **2,000 points** the entire catalogue is 10% cheaper, rounded down to whole coins. There are 9 of each item and 6 of each weapon, piece of armour and accessory, full again each time you open the shop. While quest 155 is active, the **Christmas cake** is available even before rank 7.
+Each rank keeps all earlier items. From rank 3 the entire catalogue is cheaper, up to **25%** from rank 11, rounded down to whole coins. The discount is always the one for your current rank. There are 9 of each item and 6 of each weapon, piece of armour and accessory, full again each time you open the shop. While quest 155 is active, the **Christmas cake** is available even before rank 7.
 
 <a id="catalogue"></a>
 
@@ -14,20 +14,20 @@ Each rank keeps all earlier items. From **2,000 points** the entire catalogue is
 
 The table counts new items by category and shows the running total. Select a rank to see its list. Prices are in gold coins per item.
 
-| Rank | Points needed | Items | Weapons | Armour | Accessories | Total unlocked |
-| --- | --- | --- | --- | --- | --- | --- |
-| [1](#rank1) | 0 | 16 | 0 | 4 | 1 | 21 |
-| [2](#rank2) | 105 | 13 | 0 | 6 | 4 | 44 |
-| [3](#rank3) | 195 | 10 | 0 | 20 | 5 | 79 |
-| [4](#rank4) | 285 | 13 | 2 | 16 | 10 | 120 |
-| [5](#rank5) | 375 | 8 | 4 | 12 | 5 | 149 |
-| [6](#rank6) | 450 | 7 | 8 | 10 | 3 | 177 |
-| [7](#rank7) | 500 | 9 | 6 | 57 | 1 | 250 |
-| [8](#rank8) | 750 | 4 | 12 | 74 | 2 | 342 |
-| [9](#rank9) | 1000 | 3 | 13 | 32 | 1 | 391 |
-| [10](#rank10) | 1500 | 4 | 8 | 38 | 1 | 442 |
-| [11](#rank11) | 2000 | 1 | 6 | 42 | 1 | 492 |
-| [12](#rank12) | 3000 | 6 | 5 | 8 | 1 | 512 |
+| Rank | Points needed | Discount | Items | Weapons | Armour | Accessories | Total unlocked |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [1](#rank1) | 0 | none | 16 | 0 | 4 | 1 | 21 |
+| [2](#rank2) | 105 | none | 13 | 0 | 6 | 4 | 44 |
+| [3](#rank3) | 195 | 5% | 10 | 0 | 20 | 5 | 79 |
+| [4](#rank4) | 285 | 5% | 13 | 2 | 16 | 10 | 120 |
+| [5](#rank5) | 375 | 10% | 8 | 4 | 12 | 5 | 149 |
+| [6](#rank6) | 450 | 10% | 7 | 8 | 10 | 3 | 177 |
+| [7](#rank7) | 500 | 15% | 9 | 6 | 57 | 1 | 250 |
+| [8](#rank8) | 750 | 15% | 4 | 12 | 74 | 2 | 342 |
+| [9](#rank9) | 1000 | 20% | 3 | 13 | 32 | 1 | 391 |
+| [10](#rank10) | 1500 | 20% | 4 | 8 | 38 | 1 | 442 |
+| [11](#rank11) | 2000 | 25% | 1 | 6 | 42 | 1 | 492 |
+| [12](#rank12) | 3000 | 25% | 6 | 5 | 8 | 1 | 512 |
 
 <a id="rank1"></a>
 
@@ -35,27 +35,27 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| angel bell | Items | 55 | 49 |
-| butterfly wing | Items | 14 | 12 |
-| cowpat | Items | 5 | 4 |
-| emerald moss | Items | 50 | 45 |
-| fisticup | Items | 55 | 49 |
-| flintstone | Items | 60 | 54 |
-| grubby bandage | Items | 45 | 40 |
+| angel bell | Items | 55 | 41 |
+| butterfly wing | Items | 14 | 10 |
+| cowpat | Items | 5 | 3 |
+| emerald moss | Items | 50 | 37 |
+| fisticup | Items | 55 | 41 |
+| flintstone | Items | 60 | 45 |
+| grubby bandage | Items | 45 | 33 |
 | horse manure | Items | 4 | 3 |
-| iron nails | Items | 25 | 22 |
-| kitty litter | Items | 25 | 22 |
-| narspicious | Items | 30 | 27 |
-| slimedrop | Items | 18 | 16 |
-| slipweed | Items | 30 | 27 |
-| snakeskin | Items | 60 | 54 |
-| thinkincense | Items | 30 | 27 |
-| wing of bat | Items | 20 | 18 |
-| blue knickers | Armour | 150 | 135 |
-| scale armour | Armour | 200 | 180 |
-| scale shield | Armour | 90 | 81 |
-| silver platter | Armour | 200 | 180 |
-| gold ring | Accessories | 130 | 117 |
+| iron nails | Items | 25 | 18 |
+| kitty litter | Items | 25 | 18 |
+| narspicious | Items | 30 | 22 |
+| slimedrop | Items | 18 | 13 |
+| slipweed | Items | 30 | 22 |
+| snakeskin | Items | 60 | 45 |
+| thinkincense | Items | 30 | 22 |
+| wing of bat | Items | 20 | 15 |
+| blue knickers | Armour | 150 | 112 |
+| scale armour | Armour | 200 | 150 |
+| scale shield | Armour | 90 | 67 |
+| silver platter | Armour | 200 | 150 |
+| gold ring | Accessories | 130 | 97 |
 
 <a id="rank2"></a>
 
@@ -63,29 +63,29 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| belle cap | Items | 90 | 81 |
-| crimson coral | Items | 360 | 324 |
-| fresh water | Items | 400 | 360 |
-| glass frit | Items | 280 | 252 |
-| iron ore | Items | 140 | 126 |
-| lunaria | Items | 110 | 99 |
-| magic beast hide | Items | 80 | 72 |
-| magic beast horn | Items | 75 | 67 |
-| magic water | Items | 280 | 252 |
-| nectar | Items | 180 | 162 |
-| seashell | Items | 340 | 306 |
-| toad oil | Items | 80 | 72 |
-| tortoiseshell | Items | 170 | 153 |
-| bunny ears | Armour | 630 | 567 |
-| cat ears | Armour | 650 | 585 |
-| depressing shoes | Armour | 888 | 799 |
-| large-scale armour | Armour | 620 | 558 |
-| springtime skirt | Armour | 250 | 225 |
-| white t-shirt | Armour | 300 | 270 |
-| gold rosary | Accessories | 280 | 252 |
-| sorcerer’s stone | Accessories | 980 | 882 |
-| strength ring | Accessories | 750 | 675 |
-| terrible tattoo | Accessories | 400 | 360 |
+| belle cap | Items | 90 | 67 |
+| crimson coral | Items | 360 | 270 |
+| fresh water | Items | 400 | 300 |
+| glass frit | Items | 280 | 210 |
+| iron ore | Items | 140 | 105 |
+| lunaria | Items | 110 | 82 |
+| magic beast hide | Items | 80 | 60 |
+| magic beast horn | Items | 75 | 56 |
+| magic water | Items | 280 | 210 |
+| nectar | Items | 180 | 135 |
+| seashell | Items | 340 | 255 |
+| toad oil | Items | 80 | 60 |
+| tortoiseshell | Items | 170 | 127 |
+| bunny ears | Armour | 630 | 472 |
+| cat ears | Armour | 650 | 487 |
+| depressing shoes | Armour | 888 | 666 |
+| large-scale armour | Armour | 620 | 465 |
+| springtime skirt | Armour | 250 | 187 |
+| white t-shirt | Armour | 300 | 225 |
+| gold rosary | Accessories | 280 | 210 |
+| sorcerer’s stone | Accessories | 980 | 735 |
+| strength ring | Accessories | 750 | 562 |
+| terrible tattoo | Accessories | 400 | 300 |
 
 <a id="rank3"></a>
 
@@ -93,41 +93,41 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| basic biscuits | Items | 500 | 450 |
-| block o’ choc | Items | 500 | 450 |
-| lambswool | Items | 110 | 99 |
-| mirrorstone | Items | 65 | 58 |
-| party popper | Items | 300 | 270 |
-| sleeping hibiscus | Items | 40 | 36 |
-| softwort | Items | 55 | 49 |
-| strong antidote | Items | 25 | 22 |
-| strong medicine | Items | 25 | 22 |
-| wakerobin | Items | 40 | 36 |
-| blue jeans | Armour | 760 | 684 |
-| boomer briefs | Armour | 240 | 216 |
-| bunny suit | Armour | 2000 | 1800 |
-| dancer’s costume | Armour | 420 | 378 |
-| denim skirt | Armour | 770 | 693 |
-| fishnet stockings | Armour | 450 | 405 |
-| gooey gear | Armour | 5300 | 4770 |
-| jolly roger jumper | Armour | 3980 | 3582 |
-| majestic mantle | Armour | 5100 | 4590 |
-| malleable mask | Armour | 3600 | 3240 |
-| Mercury’s bandana | Armour | 1350 | 1215 |
-| Patty’s dirndl | Armour | 4000 | 3600 |
-| pop socks | Armour | 380 | 342 |
-| slime crown | Armour | 4800 | 4320 |
-| slood | Armour | 1500 | 1350 |
-| supernatural specs | Armour | 3600 | 3240 |
-| thief’s turban | Armour | 840 | 756 |
-| tortoise shell | Armour | 870 | 783 |
-| toughie trousers | Armour | 5000 | 4500 |
-| ultramarine mittens | Armour | 730 | 657 |
-| agility ring | Accessories | 1050 | 945 |
-| brainy bracer | Accessories | 1550 | 1395 |
-| pink pearl | Accessories | 1300 | 1170 |
-| raging ruby | Accessories | 760 | 684 |
-| slime earrings | Accessories | 230 | 207 |
+| basic biscuits | Items | 500 | 375 |
+| block o’ choc | Items | 500 | 375 |
+| lambswool | Items | 110 | 82 |
+| mirrorstone | Items | 65 | 48 |
+| party popper | Items | 300 | 225 |
+| sleeping hibiscus | Items | 40 | 30 |
+| softwort | Items | 55 | 41 |
+| strong antidote | Items | 25 | 18 |
+| strong medicine | Items | 25 | 18 |
+| wakerobin | Items | 40 | 30 |
+| blue jeans | Armour | 760 | 570 |
+| boomer briefs | Armour | 240 | 180 |
+| bunny suit | Armour | 2000 | 1500 |
+| dancer’s costume | Armour | 420 | 315 |
+| denim skirt | Armour | 770 | 577 |
+| fishnet stockings | Armour | 450 | 337 |
+| gooey gear | Armour | 5300 | 3975 |
+| jolly roger jumper | Armour | 3980 | 2985 |
+| majestic mantle | Armour | 5100 | 3825 |
+| malleable mask | Armour | 3600 | 2700 |
+| Mercury’s bandana | Armour | 1350 | 1012 |
+| Patty’s dirndl | Armour | 4000 | 3000 |
+| pop socks | Armour | 380 | 285 |
+| slime crown | Armour | 4800 | 3600 |
+| slood | Armour | 1500 | 1125 |
+| supernatural specs | Armour | 3600 | 2700 |
+| thief’s turban | Armour | 840 | 630 |
+| tortoise shell | Armour | 870 | 652 |
+| toughie trousers | Armour | 5000 | 3750 |
+| ultramarine mittens | Armour | 730 | 547 |
+| agility ring | Accessories | 1050 | 787 |
+| brainy bracer | Accessories | 1550 | 1162 |
+| pink pearl | Accessories | 1300 | 975 |
+| raging ruby | Accessories | 760 | 570 |
+| slime earrings | Accessories | 230 | 172 |
 
 <a id="rank4"></a>
 
@@ -135,47 +135,47 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| coagulant | Items | 55 | 49 |
-| corundum | Items | 340 | 306 |
-| flurry feather | Items | 440 | 396 |
-| ice crystal | Items | 450 | 405 |
-| lava lump | Items | 420 | 378 |
-| mystifying mixture | Items | 320 | 288 |
-| resurrock | Items | 260 | 234 |
-| royal soil | Items | 410 | 369 |
-| special antidote | Items | 40 | 36 |
-| special medicine | Items | 45 | 40 |
-| superior medicine | Items | 30 | 27 |
-| tangleweb | Items | 25 | 22 |
-| thunderball | Items | 430 | 387 |
-| assassin’s dagger | Weapons | 3900 | 3510 |
-| watermaul wand | Weapons | 2650 | 2385 |
-| brown afro | Armour | 7800 | 7020 |
-| disturbin’ turban | Armour | 1650 | 1485 |
-| einhänder | Armour | 1200 | 1080 |
-| holy hat | Armour | 1450 | 1305 |
-| papillon mask | Armour | 7200 | 6480 |
-| red afro | Armour | 6000 | 5400 |
-| red tights | Armour | 1350 | 1215 |
-| shimmering dress | Armour | 8650 | 7785 |
-| silver specs | Armour | 5000 | 4500 |
-| slime shield | Armour | 4200 | 3780 |
-| smart suit | Armour | 1300 | 1170 |
-| spangled dress | Armour | 1400 | 1260 |
-| star circlet | Armour | 3420 | 3078 |
-| summer dress | Armour | 4300 | 3870 |
-| thug boots | Armour | 5000 | 4500 |
-| twinkling tuxedo | Armour | 8100 | 7290 |
-| contra band | Accessories | 2700 | 2430 |
-| dragon scale | Accessories | 550 | 495 |
-| full moon ring | Accessories | 2500 | 2250 |
-| holy talisman | Accessories | 2400 | 2160 |
-| lucky pendant | Accessories | 2050 | 1845 |
-| prayer ring | Accessories | 2700 | 2430 |
-| ring of clarity | Accessories | 2900 | 2610 |
-| rousing ring | Accessories | 2600 | 2340 |
-| skull ring | Accessories | 950 | 855 |
-| sober ring | Accessories | 2800 | 2520 |
+| coagulant | Items | 55 | 41 |
+| corundum | Items | 340 | 255 |
+| flurry feather | Items | 440 | 330 |
+| ice crystal | Items | 450 | 337 |
+| lava lump | Items | 420 | 315 |
+| mystifying mixture | Items | 320 | 240 |
+| resurrock | Items | 260 | 195 |
+| royal soil | Items | 410 | 307 |
+| special antidote | Items | 40 | 30 |
+| special medicine | Items | 45 | 33 |
+| superior medicine | Items | 30 | 22 |
+| tangleweb | Items | 25 | 18 |
+| thunderball | Items | 430 | 322 |
+| assassin’s dagger | Weapons | 3900 | 2925 |
+| watermaul wand | Weapons | 2650 | 1987 |
+| brown afro | Armour | 7800 | 5850 |
+| disturbin’ turban | Armour | 1650 | 1237 |
+| einhänder | Armour | 1200 | 900 |
+| holy hat | Armour | 1450 | 1087 |
+| papillon mask | Armour | 7200 | 5400 |
+| red afro | Armour | 6000 | 4500 |
+| red tights | Armour | 1350 | 1012 |
+| shimmering dress | Armour | 8650 | 6487 |
+| silver specs | Armour | 5000 | 3750 |
+| slime shield | Armour | 4200 | 3150 |
+| smart suit | Armour | 1300 | 975 |
+| spangled dress | Armour | 1400 | 1050 |
+| star circlet | Armour | 3420 | 2565 |
+| summer dress | Armour | 4300 | 3225 |
+| thug boots | Armour | 5000 | 3750 |
+| twinkling tuxedo | Armour | 8100 | 6075 |
+| contra band | Accessories | 2700 | 2025 |
+| dragon scale | Accessories | 550 | 412 |
+| full moon ring | Accessories | 2500 | 1875 |
+| holy talisman | Accessories | 2400 | 1800 |
+| lucky pendant | Accessories | 2050 | 1537 |
+| prayer ring | Accessories | 2700 | 2025 |
+| ring of clarity | Accessories | 2900 | 2175 |
+| rousing ring | Accessories | 2600 | 1950 |
+| skull ring | Accessories | 950 | 712 |
+| sober ring | Accessories | 2800 | 2100 |
 
 <a id="rank5"></a>
 
@@ -183,35 +183,35 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| astral plume | Items | 420 | 378 |
-| brighten rock | Items | 480 | 432 |
-| enchanted stone | Items | 600 | 540 |
-| evencloth | Items | 470 | 423 |
-| Hephaestus’ flame | Items | 530 | 477 |
-| malicite | Items | 750 | 675 |
-| mini medal | Items | 1000 | 900 |
-| panacea | Items | 100 | 90 |
-| Azure Dragon fan | Weapons | 6050 | 5445 |
-| Fuddle bow | Weapons | 4400 | 3960 |
-| gale force fan | Weapons | 3550 | 3195 |
-| trident | Weapons | 5150 | 4635 |
-| black knickers | Armour | 1650 | 1485 |
-| blue skirt | Armour | 980 | 882 |
-| dancer’s dress | Armour | 3600 | 3240 |
-| dragon dress | Armour | 4550 | 4095 |
-| green tights | Armour | 1400 | 1260 |
-| hocus hat | Armour | 1600 | 1440 |
-| ice shield | Armour | 5200 | 4680 |
-| sharp shades | Armour | 8000 | 7200 |
-| skull cap | Armour | 12000 | 10800 |
-| unhappy hat | Armour | 2800 | 2520 |
-| white tights | Armour | 1400 | 1260 |
-| x-ray specs | Armour | 1900 | 1710 |
-| life bracer | Accessories | 4450 | 4005 |
-| mighty armlet | Accessories | 2550 | 2295 |
-| reckless necklace | Accessories | 3600 | 3240 |
-| rosary | Accessories | 3750 | 3375 |
-| sorcerer’s ring | Accessories | 4200 | 3780 |
+| astral plume | Items | 420 | 315 |
+| brighten rock | Items | 480 | 360 |
+| enchanted stone | Items | 600 | 450 |
+| evencloth | Items | 470 | 352 |
+| Hephaestus’ flame | Items | 530 | 397 |
+| malicite | Items | 750 | 562 |
+| mini medal | Items | 1000 | 750 |
+| panacea | Items | 100 | 75 |
+| Azure Dragon fan | Weapons | 6050 | 4537 |
+| Fuddle bow | Weapons | 4400 | 3300 |
+| gale force fan | Weapons | 3550 | 2662 |
+| trident | Weapons | 5150 | 3862 |
+| black knickers | Armour | 1650 | 1237 |
+| blue skirt | Armour | 980 | 735 |
+| dancer’s dress | Armour | 3600 | 2700 |
+| dragon dress | Armour | 4550 | 3412 |
+| green tights | Armour | 1400 | 1050 |
+| hocus hat | Armour | 1600 | 1200 |
+| ice shield | Armour | 5200 | 3900 |
+| sharp shades | Armour | 8000 | 6000 |
+| skull cap | Armour | 12000 | 9000 |
+| unhappy hat | Armour | 2800 | 2100 |
+| white tights | Armour | 1400 | 1050 |
+| x-ray specs | Armour | 1900 | 1425 |
+| life bracer | Accessories | 4450 | 3337 |
+| mighty armlet | Accessories | 2550 | 1912 |
+| reckless necklace | Accessories | 3600 | 2700 |
+| rosary | Accessories | 3750 | 2812 |
+| sorcerer’s ring | Accessories | 4200 | 3150 |
 
 <a id="rank6"></a>
 
@@ -219,34 +219,34 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| aggressence | Items | 1500 | 1350 |
-| birthday cake | Items | 2050 | 1845 |
-| festive feast | Items | 2500 | 2250 |
-| finessence | Items | 1700 | 1530 |
-| perfect panacea | Items | 280 | 252 |
-| platinum ore | Items | 1700 | 1530 |
-| sage’s elixir | Items | 840 | 756 |
-| blusterang | Weapons | 13800 | 12420 |
-| demon whip | Weapons | 19800 | 17820 |
-| dragon claws | Weapons | 8100 | 7290 |
-| dragonsbane | Weapons | 5600 | 5040 |
-| dragontail whip | Weapons | 7800 | 7020 |
-| icicle dirk | Weapons | 8700 | 7830 |
-| miracle sword | Weapons | 18500 | 16650 |
-| rune staff | Weapons | 6900 | 6210 |
-| cape of good karma | Armour | 7250 | 6525 |
-| dragon mail | Armour | 6400 | 5760 |
-| dragon shield | Armour | 5450 | 4905 |
-| dragon top | Armour | 6250 | 5625 |
-| dragon trousers | Armour | 3150 | 2835 |
-| Hades’ helm | Armour | 8500 | 7650 |
-| hermetic hat | Armour | 2250 | 2025 |
-| metallic mitts | Armour | 1950 | 1755 |
-| raging bull helm | Armour | 5800 | 5220 |
-| shipmate’s shirt | Armour | 3350 | 3015 |
-| elfin charm | Accessories | 5500 | 4950 |
-| life ring | Accessories | 5200 | 4680 |
-| ruby of protection | Accessories | 1200 | 1080 |
+| aggressence | Items | 1500 | 1125 |
+| birthday cake | Items | 2050 | 1537 |
+| festive feast | Items | 2500 | 1875 |
+| finessence | Items | 1700 | 1275 |
+| perfect panacea | Items | 280 | 210 |
+| platinum ore | Items | 1700 | 1275 |
+| sage’s elixir | Items | 840 | 630 |
+| blusterang | Weapons | 13800 | 10350 |
+| demon whip | Weapons | 19800 | 14850 |
+| dragon claws | Weapons | 8100 | 6075 |
+| dragonsbane | Weapons | 5600 | 4200 |
+| dragontail whip | Weapons | 7800 | 5850 |
+| icicle dirk | Weapons | 8700 | 6525 |
+| miracle sword | Weapons | 18500 | 13875 |
+| rune staff | Weapons | 6900 | 5175 |
+| cape of good karma | Armour | 7250 | 5437 |
+| dragon mail | Armour | 6400 | 4800 |
+| dragon shield | Armour | 5450 | 4087 |
+| dragon top | Armour | 6250 | 4687 |
+| dragon trousers | Armour | 3150 | 2362 |
+| Hades’ helm | Armour | 8500 | 6375 |
+| hermetic hat | Armour | 2250 | 1687 |
+| metallic mitts | Armour | 1950 | 1462 |
+| raging bull helm | Armour | 5800 | 4350 |
+| shipmate’s shirt | Armour | 3350 | 2512 |
+| elfin charm | Accessories | 5500 | 4125 |
+| life ring | Accessories | 5200 | 3900 |
+| ruby of protection | Accessories | 1200 | 900 |
 
 <a id="rank7"></a>
 
@@ -254,79 +254,79 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| birdsong nectar | Items | 2100 | 1890 |
-| celestial skein | Items | 2240 | 2016 |
-| choice chocolate | Items | 3000 | 2700 |
-| Christmas cake | Items | 4800 | 4320 |
-| densinium | Items | 2800 | 2520 |
-| lucida shard | Items | 1800 | 1620 |
-| mythril ore | Items | 3350 | 3015 |
-| posh biscuits | Items | 3000 | 2700 |
-| Yggdrasil leaf | Items | 3000 | 2700 |
-| Cheiron’s bow | Weapons | 12500 | 11250 |
-| dragon slayer | Weapons | 13400 | 12060 |
-| king axe | Weapons | 8900 | 8010 |
-| optimistick | Weapons | 34600 | 31140 |
-| pro’s axe | Weapons | 11100 | 9990 |
-| slumber stick | Weapons | 9900 | 8910 |
-| Alefgard boots | Armour | 10000 | 9000 |
-| Alefgard gloves | Armour | 10000 | 9000 |
-| Alefgard trousers | Armour | 10000 | 9000 |
-| Aliahan gloves | Armour | 10000 | 9000 |
-| Aquila’s boots | Armour | 7750 | 6975 |
-| blessed boots | Armour | 4720 | 4248 |
-| boss shield | Armour | 15100 | 13590 |
-| combat boots | Armour | 4040 | 3636 |
-| combat costume | Armour | 15300 | 13770 |
-| combat top | Armour | 15100 | 13590 |
-| crown of clarity | Armour | 11500 | 10350 |
-| dangerous bikini top | Armour | 7700 | 6930 |
-| dangerous midriff wrap | Armour | 6350 | 5715 |
-| dark robe | Armour | 7550 | 6795 |
-| divine dress | Armour | 7250 | 6525 |
-| enchantress’s gloves | Armour | 2600 | 2340 |
-| Erinn’s outfit | Armour | 10000 | 9000 |
-| Estard clothes | Armour | 10000 | 9000 |
-| Estard hood | Armour | 10000 | 9000 |
-| Estard shoes | Armour | 10000 | 9000 |
-| Estard trousers | Armour | 10000 | 9000 |
-| fingerless gloves | Armour | 2150 | 1935 |
-| Gothan gumboots | Armour | 10000 | 9000 |
-| Gothan robe | Armour | 10000 | 9000 |
-| Gothan turban | Armour | 10000 | 9000 |
-| happy hat | Armour | 6000 | 5400 |
-| highness heels | Armour | 4100 | 3690 |
-| jaguarment | Armour | 14200 | 12780 |
-| maid’s mop | Armour | 10100 | 9090 |
-| marquess’s mittens | Armour | 1850 | 1665 |
-| mayoress’s mittens | Armour | 1600 | 1440 |
-| Midenhall boots | Armour | 10000 | 9000 |
-| Midenhall gloves | Armour | 10000 | 9000 |
-| minister’s mittens | Armour | 2700 | 2430 |
-| mitre | Armour | 4800 | 4320 |
-| Patty’s pumps | Armour | 4500 | 4050 |
-| safest shoes | Armour | 2300 | 2070 |
-| Santa’s hat | Armour | 12000 | 10800 |
-| seabreeze skirt | Armour | 3800 | 3420 |
-| Sellma’s frock | Armour | 10000 | 9000 |
-| she-mage shoes | Armour | 4750 | 4275 |
-| skeletal slacks | Armour | 10000 | 9000 |
-| Somnia boots | Armour | 10000 | 9000 |
-| Somnia clothes | Armour | 10000 | 9000 |
-| Somnia gloves | Armour | 10000 | 9000 |
-| Somnia hair | Armour | 10000 | 9000 |
-| spellspadrilles | Armour | 5800 | 5220 |
-| surplice | Armour | 12800 | 11520 |
-| transparent tights | Armour | 4350 | 3915 |
-| trinity tights | Armour | 6400 | 5760 |
-| Trodain togs | Armour | 10000 | 9000 |
-| Trodainers | Armour | 10000 | 9000 |
-| veteran’s gloves | Armour | 2200 | 1980 |
-| witch’s robe | Armour | 7250 | 6525 |
-| wizard’s robe | Armour | 6950 | 6255 |
-| Zenithian gauntlet | Armour | 10000 | 9000 |
-| Zenithian leggings | Armour | 10000 | 9000 |
-| monarchic mark | Accessories | 8050 | 7245 |
+| birdsong nectar | Items | 2100 | 1575 |
+| celestial skein | Items | 2240 | 1680 |
+| choice chocolate | Items | 3000 | 2250 |
+| Christmas cake | Items | 4800 | 3600 |
+| densinium | Items | 2800 | 2100 |
+| lucida shard | Items | 1800 | 1350 |
+| mythril ore | Items | 3350 | 2512 |
+| posh biscuits | Items | 3000 | 2250 |
+| Yggdrasil leaf | Items | 3000 | 2250 |
+| Cheiron’s bow | Weapons | 12500 | 9375 |
+| dragon slayer | Weapons | 13400 | 10050 |
+| king axe | Weapons | 8900 | 6675 |
+| optimistick | Weapons | 34600 | 25950 |
+| pro’s axe | Weapons | 11100 | 8325 |
+| slumber stick | Weapons | 9900 | 7425 |
+| Alefgard boots | Armour | 10000 | 7500 |
+| Alefgard gloves | Armour | 10000 | 7500 |
+| Alefgard trousers | Armour | 10000 | 7500 |
+| Aliahan gloves | Armour | 10000 | 7500 |
+| Aquila’s boots | Armour | 7750 | 5812 |
+| blessed boots | Armour | 4720 | 3540 |
+| boss shield | Armour | 15100 | 11325 |
+| combat boots | Armour | 4040 | 3030 |
+| combat costume | Armour | 15300 | 11475 |
+| combat top | Armour | 15100 | 11325 |
+| crown of clarity | Armour | 11500 | 8625 |
+| dangerous bikini top | Armour | 7700 | 5775 |
+| dangerous midriff wrap | Armour | 6350 | 4762 |
+| dark robe | Armour | 7550 | 5662 |
+| divine dress | Armour | 7250 | 5437 |
+| enchantress’s gloves | Armour | 2600 | 1950 |
+| Erinn’s outfit | Armour | 10000 | 7500 |
+| Estard clothes | Armour | 10000 | 7500 |
+| Estard hood | Armour | 10000 | 7500 |
+| Estard shoes | Armour | 10000 | 7500 |
+| Estard trousers | Armour | 10000 | 7500 |
+| fingerless gloves | Armour | 2150 | 1612 |
+| Gothan gumboots | Armour | 10000 | 7500 |
+| Gothan robe | Armour | 10000 | 7500 |
+| Gothan turban | Armour | 10000 | 7500 |
+| happy hat | Armour | 6000 | 4500 |
+| highness heels | Armour | 4100 | 3075 |
+| jaguarment | Armour | 14200 | 10650 |
+| maid’s mop | Armour | 10100 | 7575 |
+| marquess’s mittens | Armour | 1850 | 1387 |
+| mayoress’s mittens | Armour | 1600 | 1200 |
+| Midenhall boots | Armour | 10000 | 7500 |
+| Midenhall gloves | Armour | 10000 | 7500 |
+| minister’s mittens | Armour | 2700 | 2025 |
+| mitre | Armour | 4800 | 3600 |
+| Patty’s pumps | Armour | 4500 | 3375 |
+| safest shoes | Armour | 2300 | 1725 |
+| Santa’s hat | Armour | 12000 | 9000 |
+| seabreeze skirt | Armour | 3800 | 2850 |
+| Sellma’s frock | Armour | 10000 | 7500 |
+| she-mage shoes | Armour | 4750 | 3562 |
+| skeletal slacks | Armour | 10000 | 7500 |
+| Somnia boots | Armour | 10000 | 7500 |
+| Somnia clothes | Armour | 10000 | 7500 |
+| Somnia gloves | Armour | 10000 | 7500 |
+| Somnia hair | Armour | 10000 | 7500 |
+| spellspadrilles | Armour | 5800 | 4350 |
+| surplice | Armour | 12800 | 9600 |
+| transparent tights | Armour | 4350 | 3262 |
+| trinity tights | Armour | 6400 | 4800 |
+| Trodain togs | Armour | 10000 | 7500 |
+| Trodainers | Armour | 10000 | 7500 |
+| veteran’s gloves | Armour | 2200 | 1650 |
+| witch’s robe | Armour | 7250 | 5437 |
+| wizard’s robe | Armour | 6950 | 5212 |
+| Zenithian gauntlet | Armour | 10000 | 7500 |
+| Zenithian leggings | Armour | 10000 | 7500 |
+| monarchic mark | Accessories | 8050 | 6037 |
 
 <a id="rank8"></a>
 
@@ -334,98 +334,98 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| elfin elixir | Items | 1700 | 1530 |
-| reset stone | Items | 3400 | 3060 |
-| sunstone | Items | 3530 | 3177 |
-| Yggdrasil dew | Items | 4000 | 3600 |
-| cobra claws | Weapons | 16200 | 14580 |
-| demon spear | Weapons | 19200 | 17280 |
-| falcon blade | Weapons | 16800 | 15120 |
-| flametang boomerang | Weapons | 10900 | 9810 |
-| friendly fan | Weapons | 25100 | 22590 |
-| giant’s hammer | Weapons | 19800 | 17820 |
-| gladius | Weapons | 17400 | 15660 |
-| ice axe | Weapons | 20600 | 18540 |
-| purblind bow | Weapons | 20100 | 18090 |
-| queen’s whip | Weapons | 22800 | 20520 |
-| sage’s staff | Weapons | 19500 | 17550 |
-| solar fan | Weapons | 15900 | 14310 |
-| Alena’s gloves | Armour | 15000 | 13500 |
-| Angelo’s gloves | Armour | 15000 | 13500 |
-| Aquila’s trousers | Armour | 19000 | 17100 |
-| Ashlynn’s gloves | Armour | 15000 | 13500 |
-| Ashlynn’s shoes | Armour | 15000 | 13500 |
-| Bianca’s boots | Armour | 15000 | 13500 |
-| Bianca’s bracelets | Armour | 15000 | 13500 |
-| Blahnolo Maniks | Armour | 15000 | 13500 |
-| blindin’ bracers | Armour | 15000 | 13500 |
-| Borya’s boots | Armour | 15000 | 13500 |
-| bovver boots | Armour | 15000 | 13500 |
-| Cannock boots | Armour | 15000 | 13500 |
-| Cannock gloves | Armour | 15000 | 13500 |
-| Carver’s bracers | Armour | 15000 | 13500 |
-| Carver’s shoes | Armour | 15000 | 13500 |
-| Casanova clogs | Armour | 15000 | 13500 |
-| chic chaussures | Armour | 15000 | 13500 |
-| combat trousers | Armour | 5300 | 4770 |
-| dangerous bustier | Armour | 11800 | 10620 |
-| dark shield | Armour | 17200 | 15480 |
-| Erinn’s boots | Armour | 15000 | 13500 |
-| gloomy gloves | Armour | 4750 | 4275 |
-| Gothan wristbands | Armour | 15000 | 13500 |
-| grandissimo gloves | Armour | 15000 | 13500 |
-| guru’s gloves | Armour | 3100 | 2790 |
-| highland boots | Armour | 15000 | 13500 |
-| hot bikini bottoms | Armour | 8600 | 7740 |
-| Kiefer’s gloves | Armour | 15000 | 13500 |
-| Kiefer’s shoes | Armour | 15000 | 13500 |
-| Kiryl’s boots | Armour | 15000 | 13500 |
-| Maribel’s shoes | Armour | 15000 | 13500 |
-| matador’s gloves | Armour | 9250 | 8325 |
-| Maya’s bracelets | Armour | 15000 | 13500 |
-| McRyan’s mittens | Armour | 15000 | 13500 |
-| Meena’s bracelets | Armour | 15000 | 13500 |
-| Midenhall garb | Armour | 10000 | 9000 |
-| Midenhall trousers | Armour | 10000 | 9000 |
-| Milly’s bracers | Armour | 15000 | 13500 |
-| Milly’s shoes | Armour | 15000 | 13500 |
-| monarchic moustache | Armour | 15000 | 13500 |
-| Moonbrooke shoes | Armour | 15000 | 13500 |
-| muscle belt | Armour | 15000 | 13500 |
-| Nera’s boots | Armour | 15000 | 13500 |
-| Nera’s bracelets | Armour | 15000 | 13500 |
-| nightmare gown | Armour | 19000 | 17100 |
-| posh pumps | Armour | 15000 | 13500 |
-| princess’s robe | Armour | 18800 | 16920 |
-| prince’s pea coat | Armour | 18000 | 16200 |
-| pumpkin head | Armour | 18000 | 16200 |
-| sacred armour | Armour | 15500 | 13950 |
-| Samhita sandals | Armour | 15000 | 13500 |
-| Santa suit | Armour | 18000 | 16200 |
-| Santa’s slacks | Armour | 12000 | 10800 |
-| Sattriya sandals | Armour | 15000 | 13500 |
-| skeleton suit | Armour | 15000 | 13500 |
-| Somnia shorts | Armour | 10000 | 9000 |
-| superstar’s suit | Armour | 17800 | 16020 |
-| tantric trousers | Armour | 7400 | 6660 |
-| technicolour tutu | Armour | 18900 | 17010 |
-| Templar boots | Armour | 15000 | 13500 |
-| thug’s mug | Armour | 15000 | 13500 |
-| Torneko’s sandals | Armour | 15000 | 13500 |
-| Trodain bandana | Armour | 10000 | 9000 |
-| Trodain trousers | Armour | 10000 | 9000 |
-| Trode’s treads | Armour | 15000 | 13500 |
-| valenki | Armour | 15000 | 13500 |
-| veteran’s boots | Armour | 4150 | 3735 |
-| white tuxedo trousers | Armour | 15000 | 13500 |
-| witch’s hat | Armour | 18300 | 16470 |
-| wizard’s hat | Armour | 18200 | 16380 |
-| Zenithian boots | Armour | 10000 | 9000 |
-| Zenithian clothes | Armour | 10000 | 9000 |
-| Zenithian leotard | Armour | 10000 | 9000 |
-| Zenithian trousers | Armour | 10000 | 9000 |
-| spirit bracer | Accessories | 15000 | 13500 |
-| Venus’ tear | Accessories | 12300 | 11070 |
+| elfin elixir | Items | 1700 | 1275 |
+| reset stone | Items | 3400 | 2550 |
+| sunstone | Items | 3530 | 2647 |
+| Yggdrasil dew | Items | 4000 | 3000 |
+| cobra claws | Weapons | 16200 | 12150 |
+| demon spear | Weapons | 19200 | 14400 |
+| falcon blade | Weapons | 16800 | 12600 |
+| flametang boomerang | Weapons | 10900 | 8175 |
+| friendly fan | Weapons | 25100 | 18825 |
+| giant’s hammer | Weapons | 19800 | 14850 |
+| gladius | Weapons | 17400 | 13050 |
+| ice axe | Weapons | 20600 | 15450 |
+| purblind bow | Weapons | 20100 | 15075 |
+| queen’s whip | Weapons | 22800 | 17100 |
+| sage’s staff | Weapons | 19500 | 14625 |
+| solar fan | Weapons | 15900 | 11925 |
+| Alena’s gloves | Armour | 15000 | 11250 |
+| Angelo’s gloves | Armour | 15000 | 11250 |
+| Aquila’s trousers | Armour | 19000 | 14250 |
+| Ashlynn’s gloves | Armour | 15000 | 11250 |
+| Ashlynn’s shoes | Armour | 15000 | 11250 |
+| Bianca’s boots | Armour | 15000 | 11250 |
+| Bianca’s bracelets | Armour | 15000 | 11250 |
+| Blahnolo Maniks | Armour | 15000 | 11250 |
+| blindin’ bracers | Armour | 15000 | 11250 |
+| Borya’s boots | Armour | 15000 | 11250 |
+| bovver boots | Armour | 15000 | 11250 |
+| Cannock boots | Armour | 15000 | 11250 |
+| Cannock gloves | Armour | 15000 | 11250 |
+| Carver’s bracers | Armour | 15000 | 11250 |
+| Carver’s shoes | Armour | 15000 | 11250 |
+| Casanova clogs | Armour | 15000 | 11250 |
+| chic chaussures | Armour | 15000 | 11250 |
+| combat trousers | Armour | 5300 | 3975 |
+| dangerous bustier | Armour | 11800 | 8850 |
+| dark shield | Armour | 17200 | 12900 |
+| Erinn’s boots | Armour | 15000 | 11250 |
+| gloomy gloves | Armour | 4750 | 3562 |
+| Gothan wristbands | Armour | 15000 | 11250 |
+| grandissimo gloves | Armour | 15000 | 11250 |
+| guru’s gloves | Armour | 3100 | 2325 |
+| highland boots | Armour | 15000 | 11250 |
+| hot bikini bottoms | Armour | 8600 | 6450 |
+| Kiefer’s gloves | Armour | 15000 | 11250 |
+| Kiefer’s shoes | Armour | 15000 | 11250 |
+| Kiryl’s boots | Armour | 15000 | 11250 |
+| Maribel’s shoes | Armour | 15000 | 11250 |
+| matador’s gloves | Armour | 9250 | 6937 |
+| Maya’s bracelets | Armour | 15000 | 11250 |
+| McRyan’s mittens | Armour | 15000 | 11250 |
+| Meena’s bracelets | Armour | 15000 | 11250 |
+| Midenhall garb | Armour | 10000 | 7500 |
+| Midenhall trousers | Armour | 10000 | 7500 |
+| Milly’s bracers | Armour | 15000 | 11250 |
+| Milly’s shoes | Armour | 15000 | 11250 |
+| monarchic moustache | Armour | 15000 | 11250 |
+| Moonbrooke shoes | Armour | 15000 | 11250 |
+| muscle belt | Armour | 15000 | 11250 |
+| Nera’s boots | Armour | 15000 | 11250 |
+| Nera’s bracelets | Armour | 15000 | 11250 |
+| nightmare gown | Armour | 19000 | 14250 |
+| posh pumps | Armour | 15000 | 11250 |
+| princess’s robe | Armour | 18800 | 14100 |
+| prince’s pea coat | Armour | 18000 | 13500 |
+| pumpkin head | Armour | 18000 | 13500 |
+| sacred armour | Armour | 15500 | 11625 |
+| Samhita sandals | Armour | 15000 | 11250 |
+| Santa suit | Armour | 18000 | 13500 |
+| Santa’s slacks | Armour | 12000 | 9000 |
+| Sattriya sandals | Armour | 15000 | 11250 |
+| skeleton suit | Armour | 15000 | 11250 |
+| Somnia shorts | Armour | 10000 | 7500 |
+| superstar’s suit | Armour | 17800 | 13350 |
+| tantric trousers | Armour | 7400 | 5550 |
+| technicolour tutu | Armour | 18900 | 14175 |
+| Templar boots | Armour | 15000 | 11250 |
+| thug’s mug | Armour | 15000 | 11250 |
+| Torneko’s sandals | Armour | 15000 | 11250 |
+| Trodain bandana | Armour | 10000 | 7500 |
+| Trodain trousers | Armour | 10000 | 7500 |
+| Trode’s treads | Armour | 15000 | 11250 |
+| valenki | Armour | 15000 | 11250 |
+| veteran’s boots | Armour | 4150 | 3112 |
+| white tuxedo trousers | Armour | 15000 | 11250 |
+| witch’s hat | Armour | 18300 | 13725 |
+| wizard’s hat | Armour | 18200 | 13650 |
+| Zenithian boots | Armour | 10000 | 7500 |
+| Zenithian clothes | Armour | 10000 | 7500 |
+| Zenithian leotard | Armour | 10000 | 7500 |
+| Zenithian trousers | Armour | 10000 | 7500 |
+| spirit bracer | Accessories | 15000 | 11250 |
+| Venus’ tear | Accessories | 12300 | 9225 |
 
 <a id="rank9"></a>
 
@@ -433,55 +433,55 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| gold bar | Items | 5600 | 5040 |
-| saint’s ashes | Items | 5000 | 4500 |
-| seed of skill | Items | 5000 | 4500 |
-| beast claws | Weapons | 42500 | 38250 |
-| bright staff | Weapons | 40000 | 36000 |
-| dragon rod | Weapons | 22200 | 19980 |
-| flame tang | Weapons | 37500 | 33750 |
-| Gringham whip | Weapons | 40000 | 36000 |
-| hero spear | Weapons | 39000 | 35100 |
-| hieroglyph staff | Weapons | 25000 | 22500 |
-| meteorang | Weapons | 40000 | 36000 |
-| pentarang | Weapons | 36000 | 32400 |
-| pruning knife | Weapons | 48000 | 43200 |
-| white bouquet | Weapons | 50000 | 45000 |
-| wizardly whip | Weapons | 44000 | 39600 |
-| wyrmwand | Weapons | 43000 | 38700 |
-| Alena’s tights | Armour | 20000 | 18000 |
-| Aliahan boots | Armour | 10000 | 9000 |
-| Aliahan clothes | Armour | 10000 | 9000 |
-| Aliahan headpiece | Armour | 10000 | 9000 |
-| apprentice’s gloves | Armour | 24000 | 21600 |
-| brahman boots | Armour | 5750 | 5175 |
-| Cannock trousers | Armour | 20000 | 18000 |
-| Carver’s shorts | Armour | 20000 | 18000 |
-| cor blimey trousers | Armour | 20000 | 18000 |
-| Erinn’s headkerchief | Armour | 20000 | 18000 |
-| Fleurette’s chaussettes | Armour | 20000 | 18000 |
-| gigant armour | Armour | 20100 | 18090 |
-| halo | Armour | 20000 | 18000 |
-| Kiefer’s trousers | Armour | 20000 | 18000 |
-| Kiryl’s trousers | Armour | 20000 | 18000 |
-| Maya’s bottoms | Armour | 20000 | 18000 |
-| Milly’s pants | Armour | 20000 | 18000 |
-| mirror armour | Armour | 22500 | 20250 |
-| PASSION tights | Armour | 20000 | 18000 |
-| pixie boots | Armour | 7550 | 6795 |
-| proper topper | Armour | 20000 | 18000 |
-| ruinous shield | Armour | 25800 | 23220 |
-| Santa’s little helper suit | Armour | 24000 | 21600 |
-| scholar’s circlet | Armour | 21500 | 19350 |
-| silver shield | Armour | 17000 | 15300 |
-| stellar stockings | Armour | 20000 | 18000 |
-| Templar’s trousers | Armour | 20000 | 18000 |
-| tip-top topper | Armour | 20000 | 18000 |
-| Torneko’s trousers | Armour | 20000 | 18000 |
-| veteran’s armour | Armour | 18900 | 17010 |
-| veteran’s helm | Armour | 6900 | 6210 |
-| white wing-tips | Armour | 20000 | 18000 |
-| Goddess ring | Accessories | 12500 | 11250 |
+| gold bar | Items | 5600 | 4200 |
+| saint’s ashes | Items | 5000 | 3750 |
+| seed of skill | Items | 5000 | 3750 |
+| beast claws | Weapons | 42500 | 31875 |
+| bright staff | Weapons | 40000 | 30000 |
+| dragon rod | Weapons | 22200 | 16650 |
+| flame tang | Weapons | 37500 | 28125 |
+| Gringham whip | Weapons | 40000 | 30000 |
+| hero spear | Weapons | 39000 | 29250 |
+| hieroglyph staff | Weapons | 25000 | 18750 |
+| meteorang | Weapons | 40000 | 30000 |
+| pentarang | Weapons | 36000 | 27000 |
+| pruning knife | Weapons | 48000 | 36000 |
+| white bouquet | Weapons | 50000 | 37500 |
+| wizardly whip | Weapons | 44000 | 33000 |
+| wyrmwand | Weapons | 43000 | 32250 |
+| Alena’s tights | Armour | 20000 | 15000 |
+| Aliahan boots | Armour | 10000 | 7500 |
+| Aliahan clothes | Armour | 10000 | 7500 |
+| Aliahan headpiece | Armour | 10000 | 7500 |
+| apprentice’s gloves | Armour | 24000 | 18000 |
+| brahman boots | Armour | 5750 | 4312 |
+| Cannock trousers | Armour | 20000 | 15000 |
+| Carver’s shorts | Armour | 20000 | 15000 |
+| cor blimey trousers | Armour | 20000 | 15000 |
+| Erinn’s headkerchief | Armour | 20000 | 15000 |
+| Fleurette’s chaussettes | Armour | 20000 | 15000 |
+| gigant armour | Armour | 20100 | 15075 |
+| halo | Armour | 20000 | 15000 |
+| Kiefer’s trousers | Armour | 20000 | 15000 |
+| Kiryl’s trousers | Armour | 20000 | 15000 |
+| Maya’s bottoms | Armour | 20000 | 15000 |
+| Milly’s pants | Armour | 20000 | 15000 |
+| mirror armour | Armour | 22500 | 16875 |
+| PASSION tights | Armour | 20000 | 15000 |
+| pixie boots | Armour | 7550 | 5662 |
+| proper topper | Armour | 20000 | 15000 |
+| ruinous shield | Armour | 25800 | 19350 |
+| Santa’s little helper suit | Armour | 24000 | 18000 |
+| scholar’s circlet | Armour | 21500 | 16125 |
+| silver shield | Armour | 17000 | 12750 |
+| stellar stockings | Armour | 20000 | 15000 |
+| Templar’s trousers | Armour | 20000 | 15000 |
+| tip-top topper | Armour | 20000 | 15000 |
+| Torneko’s trousers | Armour | 20000 | 15000 |
+| veteran’s armour | Armour | 18900 | 14175 |
+| veteran’s helm | Armour | 6900 | 5175 |
+| white wing-tips | Armour | 20000 | 15000 |
+| Goddess ring | Accessories | 12500 | 9375 |
 
 <a id="rank10"></a>
 
@@ -489,57 +489,57 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| ethereal stone | Items | 6000 | 5400 |
-| orichalcum | Items | 10000 | 9000 |
-| sainted soma | Items | 7300 | 6570 |
-| technicolour dreamcloth | Items | 6500 | 5850 |
-| attribeauty | Weapons | 49000 | 44100 |
-| critical fan | Weapons | 40000 | 36000 |
-| deft dagger | Weapons | 40000 | 36000 |
-| Hela’s hammer | Weapons | 25400 | 22860 |
-| megaton hammer | Weapons | 42400 | 38160 |
-| oh-no bow | Weapons | 33300 | 29970 |
-| orichalcudgel | Weapons | 27800 | 25020 |
-| rusty sword | Weapons | 25000 | 22500 |
-| Alefgard armour | Armour | 10000 | 9000 |
-| Alefgard helm | Armour | 10000 | 9000 |
-| Alena’s hat | Armour | 25000 | 22500 |
-| Aliahan trousers | Armour | 10000 | 9000 |
-| Ashlynn’s hair | Armour | 25000 | 22500 |
-| Bianca’s braid | Armour | 25000 | 22500 |
-| Borya’s bouffant | Armour | 25000 | 22500 |
-| Cannock helm | Armour | 25000 | 22500 |
-| Carver’s hair | Armour | 25000 | 22500 |
-| Debora’s damasks | Armour | 25000 | 22500 |
-| Fleurette’s floret | Armour | 25000 | 22500 |
-| invincible trousers | Armour | 24000 | 21600 |
-| Jess’s tresses | Armour | 25000 | 22500 |
-| Kiefer’s hair | Armour | 25000 | 22500 |
-| Kiryl’s kamilavka | Armour | 25000 | 22500 |
-| Maribel’s hood | Armour | 25000 | 22500 |
-| Maya’s mane | Armour | 25000 | 22500 |
-| Meena’s mane | Armour | 25000 | 22500 |
-| Milly’s hair | Armour | 25000 | 22500 |
-| Moonbrooke hood | Armour | 25000 | 22500 |
-| Morrie’s mullet | Armour | 25000 | 22500 |
-| Nera’s hair | Armour | 25000 | 22500 |
-| phantom mask | Armour | 29000 | 26100 |
-| pirate pantaloons | Armour | 28000 | 25200 |
-| Ragnar’s helm | Armour | 25000 | 22500 |
-| rusty armour | Armour | 30000 | 27000 |
-| rusty gauntlets | Armour | 20000 | 18000 |
-| rusty helmet | Armour | 30000 | 27000 |
-| rusty shield | Armour | 25000 | 22500 |
-| skull helm | Armour | 9000 | 8100 |
-| spellward circlet | Armour | 26000 | 23400 |
-| stellar starflower | Armour | 25000 | 22500 |
-| sun crown | Armour | 13800 | 12420 |
-| Templar’s tresses | Armour | 25000 | 22500 |
-| Torneko’s cap | Armour | 25000 | 22500 |
-| Trodeface | Armour | 25000 | 22500 |
-| Yangus’s titfer | Armour | 25000 | 22500 |
-| Zenithian helm | Armour | 10000 | 9000 |
-| catholicon ring | Accessories | 16000 | 14400 |
+| ethereal stone | Items | 6000 | 4500 |
+| orichalcum | Items | 10000 | 7500 |
+| sainted soma | Items | 7300 | 5475 |
+| technicolour dreamcloth | Items | 6500 | 4875 |
+| attribeauty | Weapons | 49000 | 36750 |
+| critical fan | Weapons | 40000 | 30000 |
+| deft dagger | Weapons | 40000 | 30000 |
+| Hela’s hammer | Weapons | 25400 | 19050 |
+| megaton hammer | Weapons | 42400 | 31800 |
+| oh-no bow | Weapons | 33300 | 24975 |
+| orichalcudgel | Weapons | 27800 | 20850 |
+| rusty sword | Weapons | 25000 | 18750 |
+| Alefgard armour | Armour | 10000 | 7500 |
+| Alefgard helm | Armour | 10000 | 7500 |
+| Alena’s hat | Armour | 25000 | 18750 |
+| Aliahan trousers | Armour | 10000 | 7500 |
+| Ashlynn’s hair | Armour | 25000 | 18750 |
+| Bianca’s braid | Armour | 25000 | 18750 |
+| Borya’s bouffant | Armour | 25000 | 18750 |
+| Cannock helm | Armour | 25000 | 18750 |
+| Carver’s hair | Armour | 25000 | 18750 |
+| Debora’s damasks | Armour | 25000 | 18750 |
+| Fleurette’s floret | Armour | 25000 | 18750 |
+| invincible trousers | Armour | 24000 | 18000 |
+| Jess’s tresses | Armour | 25000 | 18750 |
+| Kiefer’s hair | Armour | 25000 | 18750 |
+| Kiryl’s kamilavka | Armour | 25000 | 18750 |
+| Maribel’s hood | Armour | 25000 | 18750 |
+| Maya’s mane | Armour | 25000 | 18750 |
+| Meena’s mane | Armour | 25000 | 18750 |
+| Milly’s hair | Armour | 25000 | 18750 |
+| Moonbrooke hood | Armour | 25000 | 18750 |
+| Morrie’s mullet | Armour | 25000 | 18750 |
+| Nera’s hair | Armour | 25000 | 18750 |
+| phantom mask | Armour | 29000 | 21750 |
+| pirate pantaloons | Armour | 28000 | 21000 |
+| Ragnar’s helm | Armour | 25000 | 18750 |
+| rusty armour | Armour | 30000 | 22500 |
+| rusty gauntlets | Armour | 20000 | 15000 |
+| rusty helmet | Armour | 30000 | 22500 |
+| rusty shield | Armour | 25000 | 18750 |
+| skull helm | Armour | 9000 | 6750 |
+| spellward circlet | Armour | 26000 | 19500 |
+| stellar starflower | Armour | 25000 | 18750 |
+| sun crown | Armour | 13800 | 10350 |
+| Templar’s tresses | Armour | 25000 | 18750 |
+| Torneko’s cap | Armour | 25000 | 18750 |
+| Trodeface | Armour | 25000 | 18750 |
+| Yangus’s titfer | Armour | 25000 | 18750 |
+| Zenithian helm | Armour | 10000 | 7500 |
+| catholicon ring | Accessories | 16000 | 12000 |
 
 <a id="rank11"></a>
 
@@ -547,56 +547,56 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| chronocrystal | Items | — | 27000 |
-| angel’s bow | Weapons | — | 36000 |
-| heavy hatchet | Weapons | — | 43200 |
-| knockout rod | Weapons | — | 36000 |
-| metal slime spear | Weapons | — | 40500 |
-| metal slime sword | Weapons | — | 40500 |
-| orichalcum claws | Weapons | — | 28080 |
-| Alena’s dress | Armour | — | 27000 |
-| Aquila’s armour | Armour | — | 27000 |
-| Ashlynn’s clothes | Armour | — | 27000 |
-| Bianca’s clothes | Armour | — | 27000 |
-| Borya’s robe | Armour | — | 27000 |
-| Cannock cloak | Armour | — | 27000 |
-| captain’s coat | Armour | — | 31500 |
-| Carver’s vest | Armour | — | 27000 |
-| Debora’s dress | Armour | — | 27000 |
-| dragon robe | Armour | — | 29250 |
-| Fleurette’s frock | Armour | — | 27000 |
-| GUSTO garb | Armour | — | 27000 |
-| high-class heels | Armour | — | 27000 |
-| Jessica’s frock | Armour | — | 27000 |
-| Kiefer’s clothes | Armour | — | 27000 |
-| Kiryl’s clothes | Armour | — | 27000 |
-| Maribel’s clothes | Armour | — | 27000 |
-| Maya’s outfit | Armour | — | 27000 |
-| Meena’s robe | Armour | — | 27000 |
-| metal slime armour | Armour | — | 34200 |
-| metal slime gauntlets | Armour | — | 11250 |
-| metal slime helm | Armour | — | 22500 |
-| metal slime shield | Armour | — | 27000 |
-| metal slime sollerets | Armour | — | 9900 |
-| Midenhall helm | Armour | — | 9000 |
-| Milly’s clothes | Armour | — | 27000 |
-| Moonbrooke dress | Armour | — | 27000 |
-| Nera’s dress | Armour | — | 27000 |
-| Pallium Regale | Armour | — | 29250 |
-| Ragnar’s armour | Armour | — | 27000 |
-| sensible sandals | Armour | — | 27000 |
-| silken veil | Armour | — | 27000 |
-| spring breeze hat | Armour | — | 36000 |
-| stellar suit | Armour | — | 27000 |
-| swashbuckler’s bonnet | Armour | — | 27000 |
-| Templar’s togs | Armour | — | 27000 |
-| Torneko’s clothes | Armour | — | 27000 |
-| Trode’s robes | Armour | — | 27000 |
-| tropotoga | Armour | — | 27000 |
-| white tuxedo | Armour | — | 45000 |
-| winter sky hat | Armour | — | 63000 |
-| Yangus’s billy | Armour | — | 27000 |
-| meteorite bracer | Accessories | — | 22500 |
+| chronocrystal | Items | 30000 | 22500 |
+| angel’s bow | Weapons | 40000 | 30000 |
+| heavy hatchet | Weapons | 48000 | 36000 |
+| knockout rod | Weapons | 40000 | 30000 |
+| metal slime spear | Weapons | 45000 | 33750 |
+| metal slime sword | Weapons | 45000 | 33750 |
+| orichalcum claws | Weapons | 31200 | 23400 |
+| Alena’s dress | Armour | 30000 | 22500 |
+| Aquila’s armour | Armour | 30000 | 22500 |
+| Ashlynn’s clothes | Armour | 30000 | 22500 |
+| Bianca’s clothes | Armour | 30000 | 22500 |
+| Borya’s robe | Armour | 30000 | 22500 |
+| Cannock cloak | Armour | 30000 | 22500 |
+| captain’s coat | Armour | 35000 | 26250 |
+| Carver’s vest | Armour | 30000 | 22500 |
+| Debora’s dress | Armour | 30000 | 22500 |
+| dragon robe | Armour | 32500 | 24375 |
+| Fleurette’s frock | Armour | 30000 | 22500 |
+| GUSTO garb | Armour | 30000 | 22500 |
+| high-class heels | Armour | 30000 | 22500 |
+| Jessica’s frock | Armour | 30000 | 22500 |
+| Kiefer’s clothes | Armour | 30000 | 22500 |
+| Kiryl’s clothes | Armour | 30000 | 22500 |
+| Maribel’s clothes | Armour | 30000 | 22500 |
+| Maya’s outfit | Armour | 30000 | 22500 |
+| Meena’s robe | Armour | 30000 | 22500 |
+| metal slime armour | Armour | 38000 | 28500 |
+| metal slime gauntlets | Armour | 12500 | 9375 |
+| metal slime helm | Armour | 25000 | 18750 |
+| metal slime shield | Armour | 30000 | 22500 |
+| metal slime sollerets | Armour | 11000 | 8250 |
+| Midenhall helm | Armour | 10000 | 7500 |
+| Milly’s clothes | Armour | 30000 | 22500 |
+| Moonbrooke dress | Armour | 30000 | 22500 |
+| Nera’s dress | Armour | 30000 | 22500 |
+| Pallium Regale | Armour | 32500 | 24375 |
+| Ragnar’s armour | Armour | 30000 | 22500 |
+| sensible sandals | Armour | 30000 | 22500 |
+| silken veil | Armour | 30000 | 22500 |
+| spring breeze hat | Armour | 40000 | 30000 |
+| stellar suit | Armour | 30000 | 22500 |
+| swashbuckler’s bonnet | Armour | 30000 | 22500 |
+| Templar’s togs | Armour | 30000 | 22500 |
+| Torneko’s clothes | Armour | 30000 | 22500 |
+| Trode’s robes | Armour | 30000 | 22500 |
+| tropotoga | Armour | 30000 | 22500 |
+| white tuxedo | Armour | 50000 | 37500 |
+| winter sky hat | Armour | 70000 | 52500 |
+| Yangus’s billy | Armour | 30000 | 22500 |
+| meteorite bracer | Accessories | 25000 | 18750 |
 
 <a id="rank12"></a>
 
@@ -604,26 +604,26 @@ The table counts new items by category and shows the running total. Select a ran
 
 | Item | Category | Standard price | Rank 11+ |
 | --- | --- | --- | --- |
-| blue orb | Items | — | 45000 |
-| green orb | Items | — | 45000 |
-| purple orb | Items | — | 45000 |
-| red orb | Items | — | 45000 |
-| silver orb | Items | — | 45000 |
-| yellow orb | Items | — | 45000 |
-| bad axe | Weapons | — | 36000 |
-| Dragonlord claws | Weapons | — | 36000 |
-| groundbreaker | Weapons | — | 36000 |
-| poker | Weapons | — | 36000 |
-| stardust sword | Weapons | — | 36000 |
-| angel’s robe | Armour | — | 32400 |
-| brain drainer | Armour | — | 36000 |
-| hallowed helm | Armour | — | 32400 |
-| hero’s boots | Armour | — | 27000 |
-| impregnable leggings | Armour | — | 11070 |
-| Vesta gauntlets | Armour | — | 21600 |
-| victorious armour | Armour | — | 36000 |
-| wedding dress | Armour | — | 81000 |
-| wedding ring | Accessories | — | 45000 |
+| blue orb | Items | 50000 | 37500 |
+| green orb | Items | 50000 | 37500 |
+| purple orb | Items | 50000 | 37500 |
+| red orb | Items | 50000 | 37500 |
+| silver orb | Items | 50000 | 37500 |
+| yellow orb | Items | 50000 | 37500 |
+| bad axe | Weapons | 40000 | 30000 |
+| Dragonlord claws | Weapons | 40000 | 30000 |
+| groundbreaker | Weapons | 40000 | 30000 |
+| poker | Weapons | 40000 | 30000 |
+| stardust sword | Weapons | 40000 | 30000 |
+| angel’s robe | Armour | 36000 | 27000 |
+| brain drainer | Armour | 40000 | 30000 |
+| hallowed helm | Armour | 36000 | 27000 |
+| hero’s boots | Armour | 30000 | 22500 |
+| impregnable leggings | Armour | 12300 | 9225 |
+| Vesta gauntlets | Armour | 24000 | 18000 |
+| victorious armour | Armour | 40000 | 30000 |
+| wedding dress | Armour | 90000 | 67500 |
+| wedding ring | Accessories | 50000 | 37500 |
 
 <a id="rep"></a>
 

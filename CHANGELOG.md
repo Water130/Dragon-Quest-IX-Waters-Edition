@@ -1,8 +1,16 @@
-# Water’s Edition · v0.11.27
+# Water’s Edition · v0.11.28
 
-[English](#english) · [Français](#français) · **Build 159** · Builds 70–159
+[English](#english) · [Français](#français) · **Build 160** · Builds 70–160
 
 ## English
+
+### v0.11.28 · Build 160 · Progressive 5–25% Shop Discount, Coloured Ability & Tree Icons, Guest Save & Small-Party Shop Fixes (PR #52–#56)
+
+- **Progressive Reputation Shop Discount, 5% to 25% ([PR #52](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/52), `source/reputation_discount.py`, `source/native/reputation_discount160.c`)** — Sellma’s discount now grows with your current reputation rank: 5% at ranks 3–4, 10% at ranks 5–6, 15% at ranks 7–8, 20% at ranks 9–10, and **capped at 25% at ranks 11–12** (updated [DQVC.md](DQVC.md) with all 512 standard and 25%-off prices).
+- **Vocation-Coloured Small Ability Icons ([PR #53](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/53), `source/ability_icons.py`, `source/native/ability_icons160.c`)** — Redrew all twelve small ability icons in full vocation colours across Attributes → Abilities, the field Spells & Abilities menu, and battle lists (using three free palette banks with dimming support).
+- **Vocation Tree Icons & Traits Page Margins ([PR #54](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/54), `source/traits_page.py`, `source/tree_icons.py`)** — Added each vocation’s icon beside its skill tree heading on Attributes → Abilities & Traits, matched Traits margins to Abilities in `status.stb`, and tidied long trait names in `sta_skl.gp2` across all five languages.
+- **Fix Church Saves While Visiting a Friend ([PR #55](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/55), `source/guest_save.py`)** — Saving at a church in another player’s world now preserves characters 5 & 6 and keeps the hero as leader ID `0`; previously broken guest saves are also repaired on load.
+- **Sellma’s Shop Recognizes Characters 5 & 6 in Small Parties ([PR #56](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/56), `source/shop_members.py`)** — Fixed 9 instructions in `ov004` so characters 5 and 6 appear in item counts, equipment comparisons, and carry/equip prompts even in parties of four or fewer. Credit to [@simplysanatori](https://github.com/simplysanatori) for all five PRs! Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.27 · Build 159 · Twelve New 24×20 Reputation Medals (PR #51)
 
@@ -194,6 +202,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 160 | Progressive Sellma shop discount from 5% (ranks 3–4) up to 25% cap (ranks 11–12, PR #52), vocation-coloured small ability icons (PR #53), Attributes vocation tree icons & Traits margins (PR #54), safe church saves while visiting a friend (PR #55), and characters 5 & 6 shown in Sellma’s shop in parties of four or fewer (PR #56). |
 | 159 | The twelve ranks have new medals in the Reputation box, bigger (24×20) and with their own colours (PR #51). |
 | 158 | Fixed the freeze when the list in Sellma’s shop opens. L and R change the category there, and LEFT and RIGHT turn the page. The 10% discount is next to the total under “How many?”. Item pictures are back with four party members, and the categories are in German, Italian and Spanish too. Your reputation score no longer depends on where you are, the bar fits the numbers, and it says “Rank” everywhere. The Reputation box is complete in Italian and Spanish. In German, 72 more items have their picture (PR #49). |
 | 157 | Fixed freeze in 6-hero vs 7-enemy battles (PR #45), expanded shop text buffer to 8 KiB fixing IT/ES/DE shop buy/sell freezes (PR #46), and refined item sparkle depth behind pots, furniture & low walls (PR #47). |
@@ -298,6 +307,14 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.28 · Version 160 · Réduction 5–25 %, icônes d’aptitudes et de vocations, sauvegarde invité et boutique à 4 (PR #52–#56)
+
+- **Réduction progressive chez Vanda de 5 % à 25 % ([PR #52](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/52), `source/reputation_discount.py`, `source/native/reputation_discount160.c`)** — La réduction suit désormais le rang actuel : 5 % aux rangs 3–4, 10 % aux rangs 5–6, 15 % aux rangs 7–8, 20 % aux rangs 9–10 et **plafonnée à 25 % aux rangs 11–12** ([VPC.md](VPC.md) mis à jour avec les 512 prix normaux et à -25 %).
+- **Petites icônes d’aptitudes aux couleurs des vocations ([PR #53](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/53), `source/ability_icons.py`, `source/native/ability_icons160.c`)** — Les douze petites icônes d’aptitudes reprennent les couleurs des icônes de vocation dans Caractéristiques → Aptitudes, le menu et les combats (avec assombrissement géré).
+- **Icônes de vocation et marges dans Caractéristiques ([PR #54](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/54), `source/traits_page.py`, `source/tree_icons.py`)** — Icône de chaque vocation à côté du nom de sa compétence sur Aptitudes et Attributs, marges d’Attributs alignées dans `status.stb`, et abréviation des noms trop longs dans `sta_skl.gp2` dans les cinq langues.
+- **Correctif des sauvegardes à l’église chez un ami ([PR #55](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/55), `source/guest_save.py`)** — Sauvegarder en visite conserve désormais les personnages 5 et 6 ainsi que le meneur en ID `0`, et répare au chargement les sauvegardes déjà touchées.
+- **Personnages 5 et 6 reconnus chez Vanda à 4 ou moins ([PR #56](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/56), `source/shop_members.py`)** — Correction de 9 instructions dans `ov004` pour afficher, comparer et équiper les personnages 5 et 6 même dans une équipe de quatre ou moins. Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces cinq PR ! Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.27 · Version 159 · Douze nouveaux insignes de réputation 24×20 (PR #51)
 
@@ -489,6 +506,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 160 | Réduction progressive chez Vanda de 5 % (rangs 3–4) jusqu’à 25 % max (rangs 11–12, PR #52), petites icônes d’aptitudes en couleurs (PR #53), icônes de vocations et marges sur Attributs (PR #54), sauvegarde à l’église en visite réparée (PR #55) et personnages 5 et 6 reconnus chez Vanda à 4 ou moins (PR #56). |
 | 159 | Les douze rangs ont de nouveaux insignes dans la fenêtre Réputation, plus grands (24×20) et avec leurs propres couleurs (PR #51). |
 | 158 | La liste de la boutique de Vanda ne bloque plus le jeu à l’ouverture. L et R y changent la catégorie, GAUCHE et DROITE la page. Les 10 % de réduction sont à côté du total, sous « Combien ? ». Les images des objets sont de retour à quatre, et les catégories sont aussi en allemand, en italien et en espagnol. Ton score de réputation ne dépend plus de l’endroit où tu es, la jauge correspond aux chiffres, et le mot « Rang » est utilisé partout. La fenêtre Réputation est complète en italien et en espagnol. En allemand, 72 objets de plus ont leur image (PR #49). |
 | 157 | Correction du blocage à 6 contre 7 ennemis (PR #45), tampon textes boutiques élargi à 8 Kio corrigeant achats/ventes en IT/ES/DE (PR #46) et scintillements cachés derrière pots, meubles et murets (PR #47). |
