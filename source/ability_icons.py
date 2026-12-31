@@ -29,7 +29,7 @@ HAND_AT, PAGE_AT, LIST_AT = 6, 11, 13         # Which instructions of these the 
 COLOURS = dict(w=0x739C, a=0x6318, b=0x4631, l=0x35AD, s=0x294A, d=0x08AA, e=0x1152, u=0x19B6, k=0x265A, f=0x7EF0,
                g=0x65A6, n=0x40E3, t=0x7F77, h=0x3F9F, j=0x16DC, i=0x09D5, q=0x2228, r=0x2091, m=0x351C, o=0x567F)
 INKS = 0, 1, 3, *range(15, 32)                # Their numbers. The others are the text's colours.
-# The Ranger's bow is eleven wide. It starts one dot further left than the others.
+# The Ranger's bow is eleven wide. It starts one pixel further left than the others.
 ICONS = """
     Warrior     Priest      Mage        Martial-Artist
     ........ww  ....f.....  ....h.....  ....kkk...
@@ -87,7 +87,7 @@ def icons():
 
 def art():
     """The colours, then where every icon is, its height and how far it's from the old one's top, then the icons: how
-    many bytes to the dots, the numbers of its colours, and the dots, two a byte."""
+    many bytes to the pixels, the numbers of its colours, and the pixels, two a byte."""
     numbers = dict(zip(COLOURS, INKS, strict=True))
     colours, table, data = [0] * 32, b"", b""
     for letter, number in numbers.items():

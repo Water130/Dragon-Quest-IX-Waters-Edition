@@ -1,4 +1,4 @@
-/* Build 160: draws the small icons beside the abilities in more colours than the text has. The dots are in
+/* Build 160: draws the small icons beside the abilities in more colours than the text has. The pixels are in
  * ability_icons.py.
  *
  * All tiles of a window use one set of 16 colours, the text's. Three sets are free on these pages and in battle, and
@@ -9,7 +9,7 @@
  * drawn there.
  *
  * The game writes the window's tiles to the screen's all the time, with the text's set or its darker one. After that
- * these tiles get their own set back. That ends when something else has been drawn there. A dot of every icon is
+ * these tiles get their own set back. That ends when something else has been drawn there. A pixel of every icon is
  * checked for that, in the memory where windows are drawn and on the screen. In the menu all windows are drawn in the
  * same memory, one after the other.
  *
@@ -52,13 +52,13 @@ typedef struct {
 /* From ability_icons.py. An ink is one of the text's colours if it has no colour here, the rest are the icons' own. */
 typedef struct { u16 inks[32]; struct { u16 at; u8 rows; signed char top; } icons[12]; } art_t;
 #define ART ((const art_t *)ART_AT)
-#define OLD ((const u8 *)0x027AF400)       /* Water's pictures, 10 x 10, two dots a byte */
+#define OLD ((const u8 *)0x027AF400)       /* Water's pictures, 10 x 10, two pixels a byte */
 enum { ICONS = 12, HAND = 99, SIDE = 11, SETS = 3, TEXT = SETS, TILES = 48, STEPS = 500 };
 enum { FIXED = 1 << 0 | 1 << 1 | 1 << 3 | 1 << 15, PLACE = 32, NONE = 63 };
 
 typedef struct {
     u32 column : 5, row : 5, set : 2;
-    u32 dot : 6, ink : 6;                  /* Where one of the icon's dots is, and its ink */
+    u32 dot : 6, ink : 6;                  /* Where one of the icon's pixels is, and its ink */
     u32 inks;
 } tile_t;
 static struct {
@@ -186,7 +186,7 @@ static u32 share_out(u32 *sets) {
     return 0;
 }
 
-/* Shares the colours out, and changes the dots that are there already. */
+/* Shares the colours out, and changes the pixels that are there already. */
 static u32 change(void) {
     const u16 *free = FREE[OPEN != 0];
     u32 sets[SETS] = {0, 0, 0};
@@ -228,7 +228,7 @@ static tile_t *find(u32 x, u32 y) {
     return 0;
 }
 
-/* The ink of a dot, or PLACE and a place that all sets share. Water's pictures come after the new icons. */
+/* The ink of a pixel, or PLACE and a place that all sets share. Water's pictures come after the new icons. */
 static u32 dot(u32 number, u32 x, u32 y) {
     u32 ink;
     if (number < ICONS) {
@@ -276,7 +276,7 @@ __attribute__((used)) u32 draw(window_t *window, s32 x, s32 y, u32 number, u32 c
     if (number != HAND) my.picture = OLD + 50 * number, my.size = 10;
     if (!icon && (window != my.window || flat)) return 0;
     x--;    /* Both kinds have a free column on the left, but the Ranger's bow uses it. */
-    if (icon) x--, y += ART->icons[number].top;    /* And the icons are one dot further from the name. */
+    if (icon) x--, y += ART->icons[number].top;    /* And the icons are one pixel further from the name. */
     if (x < 0 || y < 0 || x + SIDE > 8 * window->width || y + SIDE > 8 * window->height) return 0;
     if (window != my.window || !icons_in(my.pixels)) forget();
     if (!icon) {

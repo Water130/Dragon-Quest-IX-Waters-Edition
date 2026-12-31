@@ -4,7 +4,7 @@
 
 This folder contains the mod’s own code. **To reproduce Build 160, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 159 as v0.11.27. The script checks that build on the way to 160.
 
-Build 160 adds [ability_icons.py](ability_icons.py) and [ability_icons160.c](native/ability_icons160.c), the small icons beside the abilities in the vocation icons’ colours. The dots are in a table in the Python file, a letter for each colour. The icons have more colours than the text, so the C code gives the tiles they’re in three sets of colours that nothing else uses on those pages. It’s in a free part of `water/qmark.bin`, and Water’s pictures of the spells stay as they are.
+Build 160 adds [ability_icons.py](ability_icons.py) and [ability_icons160.c](native/ability_icons160.c), the small icons beside the abilities in the vocation icons’ colours. The pixels are in a table in the Python file, a letter for each colour. The icons have more colours than the text, so the C code gives the tiles they’re in three sets of colours that nothing else uses on those pages. It’s in a free part of `water/qmark.bin`, and Water’s pictures of the spells stay as they are.
 
 Build 159 integrates PR #51: [reputation_badges.py](reputation_badges.py) and [reputation_badge_art.py](reputation_badge_art.py) (twelve 24×20 badges with their own colours in the Reputation box, stored in-place in `ov002`; the pictures are text in the second file).
 

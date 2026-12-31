@@ -4,7 +4,7 @@
 
 Ce dossier contient le code du mod. **Pour reconstruire la version 160, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.27 distribue la version 159. Le script la vérifie avant de passer à la version 160.
 
-La v160 ajoute [ability_icons.py](ability_icons.py) et [ability_icons160.c](native/ability_icons160.c), les petites icônes à côté des aptitudes dans les couleurs des icônes de vocation. Les points sont dans un tableau du fichier Python, une lettre par couleur. Les icônes ont plus de couleurs que le texte. Le code C donne donc à leurs tuiles trois palettes que rien d’autre n’utilise sur ces pages. Il se trouve dans une partie libre de `water/qmark.bin`, et les images des sorts restent les mêmes.
+La v160 ajoute [ability_icons.py](ability_icons.py) et [ability_icons160.c](native/ability_icons160.c), les petites icônes à côté des aptitudes dans les couleurs des icônes de vocation. Les pixels sont dans un tableau du fichier Python, une lettre par couleur. Les icônes ont plus de couleurs que le texte. Le code C donne donc à leurs tuiles trois palettes que rien d’autre n’utilise sur ces pages. Il se trouve dans une partie libre de `water/qmark.bin`, et les images des sorts restent les mêmes.
 
 La v159 intègre la PR #51 : [reputation_badges.py](reputation_badges.py) et [reputation_badge_art.py](reputation_badge_art.py) (douze insignes 24×20 avec leurs propres couleurs dans la fenêtre Réputation, stockés en place dans `ov002` ; les images sont en texte dans le second fichier).
 
