@@ -102,8 +102,8 @@ DIFFICULTIES = {
             "weapons, and changed stats, skills and spells. There are ten new spells. Most weapons can be dual wielded, "
             "and Paladins can hold two shields. Bosses have improved stats, extra turns and improved AI.",
             "Dragon Quest IX<1>s bosses, reimagined. They have new move sets and abilities, and some battles have several "
-            "phases, so you have to plan for each boss. Everything else is the same as in Rebalanced+. For players who<1>ve "
-            "played the original game and want something new."]),
+            "phases, so you have to plan for each boss. Each vocation also learns a new ability. Everything else is the "
+            "same as in Rebalanced+. For players who<1>ve played the original game and want something new."]),
     "fr": ("Difficult<'e>", "Difficult<'e>", ("Origine", "<'E>quil.", "<'E>quil.+", "Reimag."),
            ["Les niveaux, comp<'e>tences, sorts et ennemis du jeu original, quelle que soit la taille du groupe.",
             "Le DQ9 Balance Update Patch d<1>Einlanzer0 (2.2), sans quelques erreurs, comme Protection au niveau 50 "
@@ -115,7 +115,8 @@ DIFFICULTIES = {
             "plupart des armes se manient aussi par deux, et les paladins peuvent porter deux boucliers. Les boss ont "
             "de meilleures stats, des tours en plus et une IA am<'e>lior<'e>e.",
             "Les boss de Dragon Quest IX, r<'e>invent<'e>s. Ils ont de nouvelles techniques et aptitudes, et certains "
-            "combats ont plusieurs phases, il faut donc se pr<'e>parer <`a> chaque boss. Le reste est comme dans "
+            "combats ont plusieurs phases, il faut donc se pr<'e>parer <`a> chaque boss. Chaque vocation apprend aussi une "
+            "nouvelle aptitude. Le reste est comme dans "
             "<'E>quilibr<'e>+. Pour ceux qui ont d<'e>j<`a> jou<'e> au jeu original et veulent du nouveau."]),
     "de": ("Schwere", "Schwere", ("Original", "Rebal.", "Rebal.+", "Reimag."),
            ["Stufen, Fähigkeiten, Zauber und Gegner des Originals, mit jeder Gruppengröße.",
@@ -127,8 +128,8 @@ DIFFICULTIES = {
             "man auch paarweise führen, und Paladine können zwei Schilde tragen. Bosse haben bessere Werte, "
             "zusätzliche Züge und eine bessere KI.",
             "Die Bosse von Dragon Quest IX, neu erdacht. Sie haben neue Aktionen und Fähigkeiten, und manche Kämpfe haben "
-            "mehrere Phasen, also muss man sich auf jeden Boss vorbereiten. Alles andere ist wie in Rebalanciert+. Für alle, "
-            "die das Original schon gespielt haben und etwas Neues wollen."]),
+            "mehrere Phasen, also muss man sich auf jeden Boss vorbereiten. Jede Berufung lernt auch eine neue Fähigkeit. "
+            "Alles andere ist wie in Rebalanciert+. Für alle, die das Original schon gespielt haben und etwas Neues wollen."]),
     "it": ("Difficoltà", "Difficoltà", ("Base", "Equil.", "Equil.+", "Reimag."),
            ["Livelli, abilità, incantesimi e nemici originali, con qualsiasi gruppo.",
             "Il DQ9 Balance Update Patch di Einlanzer0 (2.2), senza alcuni errori della patch, come i paladini che "
@@ -140,8 +141,8 @@ DIFFICULTIES = {
             "delle armi si può usare in coppia, e i paladini possono portare due scudi. I boss hanno statistiche "
             "migliori, turni extra e un<1>IA migliore.",
             "I boss di Dragon Quest IX, reinventati. Hanno nuove mosse e abilità, e alcune battaglie hanno più fasi, quindi "
-            "bisogna prepararsi per ogni boss. Tutto il resto è come in Equilibrata+. Per chi ha già giocato all<1>originale "
-            "e vuole qualcosa di nuovo."]),
+            "bisogna prepararsi per ogni boss. Ogni vocazione impara anche una nuova abilità. Tutto il resto è come in "
+            "Equilibrata+. Per chi ha già giocato all<1>originale e vuole qualcosa di nuovo."]),
     "es": ("Dificultad", "Dificultad", ("Original", "Equil.", "Equil.+", "Reimag."),
            ["Los niveles, habilidades, conjuros y rivales originales, con cualquier grupo.",
             "El DQ9 Balance Update Patch de Einlanzer0 (2.2), sin algunos errores, como Fortalecimiento en el nivel 50 "
@@ -152,8 +153,8 @@ DIFFICULTIES = {
             "se pueden llevar de dos en dos, y los paladines pueden llevar dos escudos. Los jefes tienen mejores "
             "atributos, turnos extra y una IA mejorada.",
             "Los jefes de Dragon Quest IX, reinventados. Tienen acciones y habilidades nuevas, y algunos combates tienen "
-            "varias fases, así que hay que prepararse para cada jefe. Todo lo demás es como en Equilibrada+. Para quienes ya "
-            "han jugado al original y quieren algo nuevo."]),
+            "varias fases, así que hay que prepararse para cada jefe. Cada vocación aprende también una habilidad nueva. "
+            "Todo lo demás es como en Equilibrada+. Para quienes ya han jugado al original y quieren algo nuevo."]),
 }
 LINE = 13
 # The descriptions have their own layer: tiles from the left edge, how far down the first line is, and how far
@@ -534,9 +535,12 @@ def _file(pages):
     # The first colour is behind everything. On the lower screen it's the window's, for the text that isn't there yet.
     colours, colours2 = (b"".join(struct.pack("<16H", behind, *palette, *[0] * (15 - len(palette))) for palette in one.palettes)
                          for one, behind in ((top, 0), (bottom, BODY)))
-    # The descriptions go into two gaps. For each choice there's where its description is, and in the lowest three
-    # bits (four in Build 161) how many lines it has. The layer's tiles are in order, and the code draws them from the bits.
-    gaps, places, about = [[0x0600A400, 0x0600C000, b""], [0x0620D800, 0x0620E800, b""]], {}, {}
+    # The descriptions go into two gaps, and what's left over behind the last page's tiles. For each choice there's where its
+    # description is, and in the lowest three bits (four in Build 161) how many lines it has. The layer's tiles are in order,
+    # and the code draws them from the bits.
+    blank = 0x06210000 + 32 * (ABOUT_TILE - 1)
+    gaps = [[0x0600A400, 0x0600C000, b""], [0x0620D800, 0x0620E800, b""], [0x06211400 + len(sets[1]), blank, b""]]
+    places = {}
     texts = {state: pages.about(*state) for state in states}
     for count, bits in sorted(set(texts.values()), key=lambda text: (-len(text[1]), text)):
         gap = next(gap for gap in gaps if gap[0] + len(gap[2]) + len(bits) <= gap[1])
@@ -548,12 +552,11 @@ def _file(pages):
         layer[at // ABOUT_WIDE * 32 + at % ABOUT_WIDE] = ABOUT_TILE + (at % (ABOUT_WIDE * RING) if pages.names else at) | white << 12
     layer = struct.pack(f"<976H{len(states) + 1}I", *layer, *(places[texts[state]] for state in states),
                         bottom.palettes[white].index(WHITE) + 1)
-    blank = 0x06210000 + 32 * (ABOUT_TILE - 1)
     # Where each part goes, and how much fits there. All of this is free while the creator is open.
     parts = ((0x06004000, 0x4000, top_tiles[:512 * 32]), (0x06008800, 0x1C00, top_tiles[512 * 32:]),
              (0x0600D000, 0x600, back), (0x0600D800, 0x600, head), (0x0600E000, 0x600, head),
              (0x06208000, 0x5000, sets[0]), (0x06211400, blank - 0x06211400, sets[1]), (blank, 32, bytes(32)),
-             (0x0620D000, 0x800, layer), *((at, end - at, data) for at, end, data in gaps),
+             (0x0620D000, 0x800, layer), *((at, end - at, data) for at, end, data in gaps if data),
              (0x06218C00, 0x7400, maps + strips), (0x05000000, 512, colours), (0x05000400, 512, colours2))
     for _, room, data in parts:
         assert len(data) <= room and not len(data) % 4, (len(data), room)
