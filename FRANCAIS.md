@@ -88,6 +88,7 @@ Les deux vocations apportent leurs sorts. **Mégaéclair**, **Pluie de météori
 | Fauche | Plafond de 50 % | Deux essais indépendants, jusqu’à 100 % chacun |
 | Auberge et boutique | Rencontres locales et Wi-Fi | Réputation, voyageurs et catalogue permanent en solo |
 | Alchimie | Retour à l’auberge | Accès depuis le menu une fois l’Alchimarmite débloquée |
+| Jouer avec des amis | Jusqu’à quatre consoles | Jusqu’à six consoles |
 
 ### Quatre difficultés
 
@@ -97,7 +98,7 @@ Les chiffres de cette page sont ceux d’**Équil.+**. Origine a les statistique
 
 ### Combats et butin
 
-Le héros et ses équipiers permanents engagés dans le combat comptent, même K.O. Les invités du scénario sont exclus. Un changement de groupe s’applique au prochain combat.
+Le héros et ses équipiers permanents engagés dans le combat comptent, même K.O. Les invités du scénario sont exclus. Un changement de groupe s’applique au prochain combat. Avec des amis, tous ceux qui sont là au début du combat comptent.
 
 | Effectif | PV des ennemis ordinaires | PV des boss | Défense des boss | Tours de plus des boss en 12 tours |
 | --- | ---: | ---: | ---: | ---: |
@@ -109,6 +110,14 @@ Le héros et ses équipiers permanents engagés dans le combat comptent, même K
 À quatre, un boss de 1 000 PV passe à **2 000 PV** avant variation. Les boss gardent leur attaque dans Équil.+, et Reimagined donne à la plupart 15 à 25 % d’attaque et de défense en plus. Les cinq premiers boss de l’histoire ont leurs propres chiffres. À Chérubelle, dans sa région et dans l’Hexatère, les autres ennemis ne changent pas avec l’effectif. Les gluants métalliques conservent toujours leurs PV d’origine. [Toutes les statistiques et les exceptions](CHANGELOG.md#équilibrage-des-ennemis)
 
 **Fauche** tente séparément l’objet commun et l’objet rare. Si l’un des deux t’échappe, tu peux réessayer pour celui-ci. Chaque ennemi ordinaire vaincu qui peut lâcher du butin conserve son propre tirage, même si tu as volé les deux objets. Les chances de base du butin, de Fauche et du parchemin du Voleur sont doublées. Le **champigoule** peut par exemple lâcher une **russule jolie** à la place de l’herbe médicinale. [Voir les deux objets de chaque monstre modifié et leurs chances de butin →](BUTIN.md#monstres)
+
+### Jouer avec des amis
+
+Jusqu’à six consoles peuvent jouer ensemble chez Paona, avec six personnages en tout. L’hôte peut amener des équipiers tant qu’il reste une place pour chaque ami. Les équipiers d’un ami attendent chez lui.
+
+Tout le monde joue avec la difficulté et les Modificateurs de l’hôte : Exp., Or, Objets, Rencontres, Combat et Marche de la page Vitesse, Alchimie et Acquis. Ces lignes sont bloquées tant que vous êtes connectés, et après la visite tu retrouves les tiennes. Les autres lignes restent toujours les tiennes.
+
+Toutes les consoles ont besoin de la même version du mod.
 
 ## Retrouve le contenu en ligne en jouant seul
 
@@ -131,7 +140,7 @@ Tu peux modifier Water’s Edition et partager gratuitement ton patch en crédit
 
 ## Compatibilité
 
-La v126 a corrigé un recalcul de formation qui pouvait exclure les deux derniers héros du combat. Le problème a été reproduit et le correctif vérifié sur les deux émulateurs. Le parcours guidé réalisé précédemment sous **melonDS 1.1 Water 8 Mio** a couvert **56 cartes, 61 visites et 122 ouvertures et fermetures du menu** à six avec un invité, en rendu logiciel et JIT désactivé. Certaines séquences de l’histoire et les antres générés restent à tester.
+La v126 a corrigé un recalcul de formation qui pouvait exclure les deux derniers héros du combat. Le problème a été reproduit et le correctif vérifié sur les deux émulateurs. Le parcours guidé réalisé précédemment sous **melonDS 1.1 Water 8 Mio** a couvert **56 cartes, 61 visites et 122 ouvertures et fermetures du menu** à six avec un invité, en rendu logiciel et JIT désactivé. Certaines séquences de l’histoire et les antres générés restent à tester. Pour l’instant, le jeu entre amis n’a été essayé que dans melonDS, pas sur de vraies consoles.
 
 [Installation et vérification des fichiers](INSTALL.md#français) · [Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Garde ta ROM et tes sauvegardes en privé.
 

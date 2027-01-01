@@ -217,6 +217,10 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 163 | Up to six consoles can play together. The base game has room for four. |
+| 163 | With friends there’s room for six characters in all. The host can bring companions, as long as a place is free for each friend. A friend’s own companions wait at home. |
+| 163 | The host’s difficulty and Modifiers count for everyone: EXP, Gold, Item Drops, Encounters, Battle Speed, Walking Speed, Alchemy and Carry Over. These rows are locked while you’re connected, and after the visit you have your own again. The other rows are always your own. |
+| 163 | Fixed bugs when you play with friends. Doors no longer freeze the game for the others, battles no longer hang, and every console shows the same HP and damage. Second vocations count for everyone. Everybody needs the same version of the mod now. |
 | 162 | Difficulty in Modifiers has four choices: Original, Rebal. (Rebalanced), Rebal.+ (Rebalanced+) and Reimag. (Reimagined). Older saves are on Rebal.+, also if they had Original, or on Reimag. if they had Hard. You can switch any time. [What each one does](#four-difficulties) |
 | 162 | Rebal. is the DQ9 Balance Update Patch (2.2) by Einlanzer0, with a few of its errors corrected, like Paladins learning Buff at level 50. It’s for up to four members with one vocation each. |
 | 162 | Rebal.+ starts from that patch too and has Water’s weapons, skill points, EXP, drops, passives and ten new spells on top, for six members with two vocations. Natural stats, most MP costs, some skills and the levels of most spells are the patch’s. Minstrels and Luminaries have more Strength than there. Treasure Eye Land comes at 42 points in Acquisitiveness instead of Nose for Treasure. |
@@ -297,6 +301,7 @@ These are the numbers of Rebal.+ and Reimagined. The [other two difficulties](#f
 **Difficulty adjusts to your party at the start of each battle.** In affected areas, enemies use their normal stats against one to three party members and get stronger from four on. Scaling is automatic.
 
 - The game counts the hero and permanent party members taking part in the fight, including fallen allies. Story guests are excluded. Four permanent members plus a guest still use the four-member tier.
+- With friends, everyone who’s in the battle when it begins counts. Someone who joins later doesn’t change the tier.
 - A knockout or revival leaves the tier in place. Summoned enemies and transformed bosses use that same tier. Change your lineup and the next battle uses the new party size.
 - Scaling starts in the Stornway region and applies in dungeons and after reloading. The opening, Angel Falls, its surrounding region and the Hexagon keep their normal values, even on return visits. Only the Hexagoon has numbers of his own there. Grottoes use their own maps wherever the entrance lies.
 
@@ -314,7 +319,7 @@ These are the numbers of Rebal.+ and Reimagined. The [other two difficulties](#f
 
 The first five story bosses and Corvus have [their own numbers](#story-bosses-in-rebal-and-reimagined), and some [legacy bosses](#legacy-bosses-in-rebal-and-reimagined) have less HP.
 
-**In Reimagined, bosses have more Attack and Defence on top.** It’s 15% with one to four members, 20% with five and 25% with six. The first five story bosses don’t get this, their own numbers are higher instead. It doesn’t count in Angel Falls, its region and the Hexagon, or in multiplayer.
+**In Reimagined, bosses have more Attack and Defence on top.** It’s 15% with one to four members, 20% with five and 25% with six. The first five story bosses don’t get this, their own numbers are higher instead. It doesn’t count in Angel Falls, its region and the Hexagon.
 
 18 of the strongest monsters in the grottoes have 1.2 times the HP of the table with four members, 1.3 times with five and 1.4 times with six.
 
@@ -666,6 +671,10 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 163 | Jusqu’à six consoles peuvent jouer ensemble. Le jeu de base a de la place pour quatre. |
+| 163 | Avec des amis, il y a de la place pour six personnages en tout. L’hôte peut amener des équipiers tant qu’il reste une place pour chaque ami. Les équipiers d’un ami attendent chez lui. |
+| 163 | La difficulté et les Modificateurs de l’hôte comptent pour tout le monde : Exp., Or, Objets, Rencontres, Combat et Marche de la page Vitesse, Alchimie et Acquis. Ces lignes sont bloquées tant que vous êtes connectés, et après la visite tu retrouves les tiennes. Les autres lignes restent toujours les tiennes. |
+| 163 | Corrections de bugs quand tu joues avec des amis. Les portes ne bloquent plus le jeu des autres, les combats ne restent plus bloqués et chaque console montre les mêmes PV et les mêmes dégâts. Les secondes vocations comptent pour tout le monde. Tout le monde a maintenant besoin de la même version du mod. |
 | 162 | La difficulté des Modificateurs a quatre choix : Origine, Équil. (Équilibré), Équil.+ (Équilibré+) et Reimag. (Reimagined). Les anciennes sauvegardes sont sur Équil.+, même si elles étaient sur Origine, ou sur Reimag. si elles étaient sur Difficile. On peut changer à tout moment. [Ce que fait chacun](#quatre-difficultés) |
 | 162 | Équil. est le DQ9 Balance Update Patch (2.2) d’Einlanzer0, sans quelques erreurs, comme Protection au niveau 50 pour les paladins. Il est fait pour quatre héros au plus avec une seule vocation. |
 | 162 | Équil.+ part aussi de ce patch, avec en plus les armes, les points de compétence, l’EXP, les butins, les talents passifs et les dix nouveaux sorts de Water, pour six héros avec deux vocations. Les statistiques naturelles, la plupart des coûts en PM, certaines aptitudes et le niveau de la plupart des sorts sont ceux du patch. Le troubadour et la sommité ont plus de force que dans celui-ci. Marque-magot s’apprend avec 42 points dans l’arbre du voleur, à la place de Détectrésor. |
@@ -746,6 +755,7 @@ Ce sont les chiffres d’Équil.+ et de Reimagined. Dans les [deux autres diffic
 **La difficulté s’adapte à ton groupe au début de chaque combat.** Dans les zones concernées, les ennemis gardent leurs statistiques normales face à un groupe d’un à trois personnages et deviennent plus forts dès quatre. Aucune option à activer.
 
 - Le jeu compte le héros et les équipiers permanents qui participent au combat, même K.O. Les invités du scénario sont exclus. Un groupe de quatre accompagné d’un invité reste donc au palier de quatre.
+- Avec des amis, tous ceux qui participent au combat quand il commence comptent. Si quelqu’un arrive plus tard, le palier ne change pas.
 - Si un personnage tombe ou revient à la vie, le palier reste le même. Les ennemis invoqués et les transformations gardent aussi ce palier. Une modification du groupe prend effet au combat suivant.
 - Le renforcement commence dans la région d’Ablithia et reste actif dans les donjons et après rechargement. L’introduction, Chérubelle, sa région et l’Hexatère conservent leurs valeurs normales, même au retour. Seul l’hexacorne y a ses propres chiffres. Chaque antre utilise sa propre carte, quel que soit l’emplacement de son entrée.
 
@@ -763,7 +773,7 @@ Ce sont les chiffres d’Équil.+ et de Reimagined. Dans les [deux autres diffic
 
 Les cinq premiers boss de l’histoire et Corvus ont [leurs propres chiffres](#les-boss-de-lhistoire-dans-équil-et-reimagined), et certains [boss des cartes aux trésors](#les-boss-des-cartes-aux-trésors-dans-équil-et-reimagined) ont moins de PV.
 
-**Dans Reimagined, les boss ont en plus davantage d’attaque et de défense.** C’est 15 % d’un à quatre héros, 20 % à cinq et 25 % à six. Les cinq premiers boss de l’histoire n’ont pas ce bonus, leurs propres chiffres sont plus élevés à la place. Il ne compte pas à Chérubelle, dans sa région et dans l’Hexatère, ni en multijoueur.
+**Dans Reimagined, les boss ont en plus davantage d’attaque et de défense.** C’est 15 % d’un à quatre héros, 20 % à cinq et 25 % à six. Les cinq premiers boss de l’histoire n’ont pas ce bonus, leurs propres chiffres sont plus élevés à la place. Il ne compte pas à Chérubelle, dans sa région et dans l’Hexatère.
 
 18 des monstres les plus forts des antres ont 1,2 fois les PV du tableau à quatre héros, 1,3 fois à cinq et 1,4 fois à six.
 

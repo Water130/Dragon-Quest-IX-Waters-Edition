@@ -88,6 +88,7 @@ Both vocations bring their spells. The ten added spells include **Kazap**, **Met
 | Half-Inch | 50% cap | Separate chances for both slots, up to 100% each |
 | Inn and shopping | Local encounters and Wi-Fi | Solo reputation, visitors and a permanent offline catalogue |
 | Alchemy | Return to the inn | Open the Krak Pot in the field once unlocked |
+| Playing with friends | Up to four consoles | Up to six consoles |
 
 ### Four difficulties
 
@@ -97,7 +98,7 @@ The numbers on this page are the ones of **Rebal.+**. Original has the original 
 
 ### Battles and loot
 
-The hero and permanent allies in battle count, even when knocked out. Story guests are excluded. A new lineup takes effect in the next fight.
+The hero and permanent allies in battle count, even when knocked out. Story guests are excluded. A new lineup takes effect in the next fight. With friends, everyone who’s there when it begins counts.
 
 | Party size | Regular enemy HP | Boss HP | Boss Defence | Extra boss turns in 12 rounds |
 | --- | ---: | ---: | ---: | ---: |
@@ -109,6 +110,14 @@ The hero and permanent allies in battle count, even when knocked out. Story gues
 Against four party members, a 1,000 HP boss has **2,000 HP** before variation. Bosses keep their Attack in Rebal.+, and Reimagined gives most of them 15 to 25% more Attack and Defence. The first five story bosses have numbers of their own. In Angel Falls, its region and the Hexagon, other enemies don’t grow with the party. Metal slimes always keep their original HP. [All multipliers and exceptions](CHANGELOG.md#enemy-balance)
 
 **Half-Inch** rolls separately for common and rare items. Miss one and you can try again for that item. Each eligible defeated regular enemy still gets a drop roll, even if you stole both items. Base chances for drops, Half-Inch and the Thief’s scroll are doubled. A **funghoul** can now drop a **belle cap** instead of a medicinal herb. [See both items and drop rates for every updated monster →](LOOT.md#monstres)
+
+### Playing with friends
+
+Up to six consoles can play together at Pavo’s, with six characters in all. The host can bring companions, as long as a place is free for each friend. A friend’s own companions wait at home.
+
+Everyone plays with the host’s difficulty and Modifiers: EXP, Gold, Item Drops, Encounters, Battle Speed, Walking Speed, Alchemy and Carry Over. These rows are locked while you’re connected, and after the visit you have your own again. The other rows are always your own.
+
+All consoles need the same version of the mod.
 
 ## Discover the old online content solo
 
@@ -131,7 +140,7 @@ You can modify Water’s Edition and share your patch for free if you credit **W
 
 ## Compatibility
 
-Build 126 fixed a battle formation refresh that could leave the last two heroes out of the fight. We reproduced the problem and verified the fix on both emulators. An earlier guided **melonDS 1.1 Water 8 MiB** run covered **56 maps, 61 visits and 122 menu cycles** with six heroes and a guest, using software rendering with JIT off. Some story sequences and generated grottoes remain untested.
+Build 126 fixed a battle formation refresh that could leave the last two heroes out of the fight. We reproduced the problem and verified the fix on both emulators. An earlier guided **melonDS 1.1 Water 8 MiB** run covered **56 maps, 61 visits and 122 menu cycles** with six heroes and a guest, using software rendering with JIT off. Some story sequences and generated grottoes remain untested. Playing with friends has only been tried in melonDS so far, not on real consoles.
 
 [Setup and file checks](INSTALL.md#english) · [Report an issue](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Keep game files and saves private.
 

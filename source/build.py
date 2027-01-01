@@ -3,6 +3,7 @@
 Usage: python build.py clean.nds DQIX-Waters-Edition-v0.11.0.xdelta local.xdelta
 """
 import argparse
+import copy
 import hashlib
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zlib
 
 if not __debug__:
     raise SystemExit("Run Python without -O. The source checks require assertions.")
@@ -19,6 +21,7 @@ import ability_icons
 import adventure_log
 import alchemy_page
 import armour_icons
+import consoles
 import descriptions
 import item_icons
 import looks
@@ -34,9 +37,11 @@ import boss_endgame
 import difficulties
 import dual_others
 import enemy_targets
+import friends
 import item_sparkles
 import journal151
 import modifiers
+import multiplayer
 import name_bar
 import new_game
 import party_checks
@@ -56,6 +61,7 @@ import shop_texts
 import skill_title
 import sparkle_depth
 import spell_icons
+import together
 import traits_page
 import tree_icons
 import two_weapons
@@ -102,6 +108,8 @@ BUILD159 = {'en': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487be
 BUILD160 = {'en': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'fr': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'de': '9e5660b33fe37d4c38d3595b62846297f8c543bfed0c910c109d46cbb7a95c8d', 'it': '9c2dcd7421499853b689dd652794150df57b107ae5af37b4274cc7010e361bc6', 'es': 'aa2c720cf65f0e1a42af3a6c5e813b8912c2b94c1fb524f786f26475d2ad9df2'}
 BUILD161 = {'en': '9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377', 'fr': '9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377', 'de': '15fd37f780b7b8f8254cc4c41a2aba2fef272c0865b55dae85fe0ee8557ed763', 'it': '2f83fb8f99c9578823d4604bd750f3f0360fb624bbdf234f5c60551c504aff29', 'es': 'bfa7778fdd1b62d8c51766fe7bd7687fabb00c4eedfebea099bec44cb8e9c1d4'}
 BUILD162 = {'en': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'fr': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'de': '8eb9eb551eb3cb2ddc437c4ef0af40b4e29ee9f64783c608e7cbdcd73e4a9c5c', 'it': '88a195311a5b7200f45e9e35308be2ba6f1559a21abea9af2b030260863a8788', 'es': 'c13b72be31ddbda77ca9536dafd719429ae9e2f1c06ca02eaab89fba860873e3'}
+BUILD163 = {'en': 'c699c84e30f59c5a91b009dfe7b4f2e573407a4004f04517e32498cd91727215', 'fr': 'c699c84e30f59c5a91b009dfe7b4f2e573407a4004f04517e32498cd91727215', 'de': '1b1d076e5ea4b83658b97c949861b2dde52c73123c6e3daa3aaa0730d7b4f2d2', 'it': '2c56df706739992b8439462d8c906e1d27cbe604a32360538fd782c87fa342e7', 'es': '5ee56d97abdf099c30bd5436e5233eb75a29e6cba434c6f742165d2dd2b2fb84'}
+NEWEST = max(int(name[5:]) for name in globals() if name.startswith("BUILD"))
 
 
 def check(path, expected=None):
@@ -110,6 +118,12 @@ def check(path, expected=None):
     if expected and digest != expected:
         raise ValueError(f"{path.name}: expected SHA-256 {expected}, got {digest}")
     return digest
+
+
+def finish(number, image, args):
+    """The end of a build from 163 on. Its number is also the one that consoles compare before a visit."""
+    multiplayer.version(image, mod, number)
+    print(number, args.language, check(image, None if args.custom else globals()[f"BUILD{number}"][args.language]))
 
 
 def program(executable):
@@ -165,6 +179,32 @@ def make_patch(xdelta, clean, image, delta):
         trial.unlink()
         return
     raise ValueError("No patch works without the parts that differ in the North American version.")
+
+
+def difficulties_and_friends(number, image, clean, zig, tmp, language, written, pages):
+    """Build 162's changes to 161, and for 163 also what playing with friends needs."""
+    written = copy.deepcopy(written)
+    everyone = multiplayer.apply(image, mod) if number > 162 else None
+    translate = alchemy_page.translator(difficulties.translation(written, language), language)
+    earlier, written = written, modifiers.apply(image, zig, tmp, mod, number, written, translate)
+    quest_markers.connect(image, mod, written, earlier)
+    vocation_quests.ask(image, mod, written, earlier)
+    new_game.apply(image, zig, tmp, mod, language, 162, pages)
+    if everyone:
+        written["asks"]["everyone"] = everyone
+    places = rebalance.apply(image, zig, tmp, mod, written["asks"])
+    two_weapons.apply(image, zig, tmp, mod, written["asks"]["is_rebalanced"], *places)
+    difficulties.apply(image, clean, zig, tmp, mod, language, written["asks"])
+    traits_page.others(image, mod)
+    written["asks"]["counts"] = vocation_rules.apply(image, zig, tmp, mod, written["asks"])
+    dual_others.apply(image, mod)
+    boss_brain.apply(image, zig, tmp, mod, written["asks"])
+    boss_endgame.apply(image, zig, tmp, mod)
+    abilities.apply(image, zig, tmp, mod, written["asks"], language)
+    if number > 162:
+        friends.apply(image, zig, tmp, mod, written["asks"])
+        together.apply(image, zig, tmp, mod)
+        consoles.apply(image, zig, tmp, mod)
 
 
 def run(args):
@@ -281,24 +321,22 @@ def run(args):
         written = vocation_quests.apply(image, zig, tmp, mod, written, args.language)
         adventure_log.apply(image, mod, args.language)
         print("161", args.language, check(image, None if args.custom else BUILD161[args.language]))
-        translate = alchemy_page.translator(difficulties.translation(written, args.language), args.language)
-        earlier, written = written, modifiers.apply(image, zig, tmp, mod, 162, written, translate)
-        quest_markers.connect(image, mod, written, earlier)
-        vocation_quests.ask(image, mod, written, earlier)
-        new_game.apply(image, zig, tmp, mod, args.language, 162, pages)
-        places = rebalance.apply(image, zig, tmp, mod, written["asks"])
-        two_weapons.apply(image, zig, tmp, mod, written["asks"]["is_rebalanced"], *places)
-        difficulties.apply(image, clean, zig, tmp, mod, args.language, written["asks"])
-        traits_page.others(image, mod)
-        written["asks"]["counts"] = vocation_rules.apply(image, zig, tmp, mod, written["asks"])
-        dual_others.apply(image, mod)
-        boss_brain.apply(image, zig, tmp, mod, written["asks"])
-        boss_endgame.apply(image, zig, tmp, mod)
-        abilities.apply(image, zig, tmp, mod, written["asks"], args.language)
+        # 163 has changes of its own in what 162 changes. So 162 is only made to check it, and 163 starts from 161 too.
+        earlier = tmp / "161.nds"
+        shutil.copyfile(image, earlier)
+        difficulties_and_friends(162, image, clean, zig, tmp, args.language, written, pages)
         print("162", args.language, check(image, None if args.custom else BUILD162[args.language]))
+        earlier.replace(image)
+        difficulties_and_friends(163, image, clean, zig, tmp, args.language, written, pages)
+        finish(163, image, args)
+        if multiplayer.version(image, mod) != NEWEST:
+            raise ValueError(f"Build {NEWEST} has to end with finish({NEWEST}, image, args)")
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
+            if count:   # Battles can work out differently, so only the same edits find each other at Pavo's
+                edits = repr({name: value for name, value in vars(customize).items() if name.isupper()})
+                multiplayer.version(image, mod, zlib.crc32(edits.encode()))
         digest = check(image)
         make_patch(xdelta, clean, image, delta)
         with delta.open("rb") as f:
@@ -321,12 +359,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD162), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD163), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

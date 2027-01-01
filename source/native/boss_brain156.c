@@ -12,7 +12,7 @@ typedef unsigned int u32;
 #define W(p,i) (*(u32*)((u32)(p)+(i)))
 #define FN(n,...) ((u32(*)(__VA_ARGS__))(n))
 #define USED __attribute__((used))
-extern u8 is_rebalanced[],is_reimagined[];
+extern u8 is_rebalanced[],is_reimagined[],everyone[];
 static inline u32 far(const void *p){__asm__("":"+l"(p));return (u32)p;}
 #define rebalanced() FN(far(is_rebalanced),void)()
 #define reimagined() FN(far(is_reimagined),void)()
@@ -28,10 +28,21 @@ static struct {
     u8 swept;               /* and if it already hurt the whole party in this round */
     u8 opened;              /* and its first action */
     u8 heals[6],guarded;    /* Healing in the last rounds, counted down */
+#ifdef BUILD163
+    u8 spare[9];            /* 64 in all, friends.c sends it to somebody who joins later */
+} s __attribute__((aligned(4)));
+#else
 } s;
+#endif
 
 static u32 game(void){return FN(0x200f398,void)();}
-static u32 random(u32 n){return FN(0x2032380,u32)(n);}
+/* The battle's own dice: every console works out the whole battle, and these give all of them the same numbers. */
+#ifdef BUILD163
+static u32 random(u32 battle,u32 n){return FN(0x207430c,u32,u32)(battle,n);}
+#else
+static u32 rolled(u32 n){return FN(0x2032380,u32)(n);}
+#define random(battle,n) rolled(n)
+#endif
 static u32 actor(u32 id){return FN(0x200fe78,u32,u32)(game(),id);}
 static u32 action(u32 move){return FN(0x2079e3c,u32,u32)(FN(0x20797ec,u32)(game()),move);}
 static u32 kind(u32 a){return W(a,24)>>5&127;}
@@ -50,9 +61,25 @@ static u32 strong(u32 id){
     u32 a=id-192<8&&rebalanced()?actor(id):0,at=a?(H(W(a,0x148),0)&1023)-226:26;
     return at<26&&0x3f4fc3du>>at&1?a:0;
 }
+#ifdef BUILD163
+/* Who's on the party's side, one bit for each place in the list of six. While friends are connected, characters 5 and 6
+ * are only here if they're in the game's list of everyone. See multiplayer.py. */
+static u32 here(void){
+    register u32 r0 __asm__("r0"),r1 __asm__("r1");
+    __asm__("blx %2":"=l"(r0),"=l"(r1):"l"(far(everyone)):"r2","r3","r12","lr","cc");
+    const u8 *id=(const u8*)r0;
+    u32 n=r1,bits=0;
+    while(n--)bits|=1<<(id[n]<4?id[n]:id[n]-229);
+    return bits;
+}
+#endif
 /* The state of a living member, by place in the list of six */
 static u32 member(u32 i){
+#ifdef BUILD163
+    u32 a=here()>>i&1?actor(i<4?i:229+i):0,x;
+#else
     u32 a=actor(i<4?i:229+i),x;
+#endif
     if(!a||W(a,0x1c4)||!(x=W(a,0x138))||!H(x,0))return 0;
     return x;
 }
@@ -143,7 +170,7 @@ USED u32 first(u32 ctx,u32 id,u32 count,u32 list){
     static const u8 self[]={3,4,5,22,31,47};
     u32 b=boss(id),i=id&7,battle=W(ctx,0),best=6,sum=0;
     if(!b)return 0;
-    u32 record=W(b,0x148),x=W(b,0x138),luck=random(100),want=0;
+    u32 record=W(b,0x148),x=W(b,0x138),luck=random(battle,100),want=0;
     /* Reimagined: the second half of a story boss starts at half of the HP, not when the move that goes on to it happens to come.
      * It has the number of one of boss_story.py's new records, or for Corvus of the lists with Magic Burst.
      * King Godwyn has to go back to his first list for it. */
@@ -163,7 +190,7 @@ USED u32 first(u32 ctx,u32 id,u32 count,u32 list){
     else if(!(s.asked>>i&1)){                                        /* Only once in a round */
         s.asked|=1<<i;
         if(n>=4&&luck<(n<12?25+n*3:60))want=3;                       /* Wipe */
-        else if(s.guarded&&random(100)<40)want=4;                    /* All of them, so nobody can stand in front */
+        else if(s.guarded&&random(battle,100)<40)want=4;             /* All of them, so nobody can stand in front */
     }
     if(!want)return 0;
     for(u32 k=0;k<6;k++){
@@ -172,7 +199,7 @@ USED u32 first(u32 ctx,u32 id,u32 count,u32 list){
         u32 fits=want==3?move==WAVE:want==4?sweeps(a):want==1?against(a)&&kind(a)==1:0;
         if(want==2&&!against(a))for(u32 j=0;j<sizeof self;j++)fits|=kind(a)==self[j];
         if(want==2&&move==PSYCHE)fits=1;
-        if(fits&&random(++sum)==0)best=k;
+        if(fits&&random(battle,++sum)==0)best=k;
     }
     return best<6&&FN(0x208a04c,u32,u32,u32,u32,u32)(ctx,best,id,count,list)?H(record,0x18+2*best):0;
 }
@@ -191,4 +218,11 @@ USED u32 aim(u32 who,u32 *chance,const u16 *list,u32 n){
     return sum;
 }
 USED __attribute__((section(".start"))) static const u32 header[]={
-    (u32)choose,(u32)chosen,(u32)next,(u32)healed,(u32)first,(u32)aim};
+    (u32)choose,(u32)chosen,(u32)next,(u32)healed,(u32)first,(u32)aim,
+#ifdef BUILD163
+    (u32)&s
+#endif
+};
+#ifdef BUILD163
+_Static_assert(sizeof s==64,"friends.c");
+#endif

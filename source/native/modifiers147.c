@@ -111,7 +111,9 @@ static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,ROWS};
 static const u8 first[PAGES+1]={0,4,7,ROWS};    /* Where each page starts */
 #endif
 
-#ifdef BUILD161    /* The battle writes the phase, see modifiers.py */
+#ifdef BUILD163
+__attribute__((section(".bss.mods"))) static struct {u8 choice[ROWS],phase,page,half,visit,host[ROWS];} mods;
+#elif defined(BUILD161)    /* The battle writes the phase, see modifiers.py */
 __attribute__((section(".bss.mods"))) static struct {u8 choice[ROWS],phase,page,half;} mods;
 #elif defined(BUILD156)    /* The phase stays where the battle writes it, see modifiers.py */
 __attribute__((section(".bss.mods"))) static struct {u8 choice[17],phase,page,half;} mods;
@@ -119,18 +121,41 @@ __attribute__((section(".bss.mods"))) static struct {u8 choice[17],phase,page,ha
 __attribute__((section(".bss.mods"))) static struct {u8 choice[16],page,phase,half;} mods;
 #endif
 
-/* The choices of a row. In multiplayer every row is on its normal choice. */
+/* The choices of a row. Up to Build 162 every row is on its normal choice in multiplayer. Since Build 163 they all count
+ * there too. The rows in SHARED have to be the same for everyone, so a visitor plays with the host's: `visit` is 1 then and
+ * `host` has them, see friends.c. The visitor's own ones stay where they are, and that's what is saved. */
 static u32 multiplayer(void){return FN(0x0202b7e8,u32)(FN(0x0202ae28,void)());}
+#ifdef BUILD163
+enum {SHARED=1<<EXP|1<<GOLD|1<<DROP_CHANCE|1<<DROP_COUNT|1<<BATTLE_SPEED|1<<WALK_SPEED|1<<DIFFICULTY|1<<ENCOUNTERS|
+      1<<INGREDIENTS|1<<ALL_RECIPES|1<<ABILITIES|1<<STATS|1<<PASSIVES|1<<SPELLS};
+_Static_assert(__builtin_offsetof(__typeof__(mods),visit)==28&&ROWS==25,"modifiers.py and friends.c");
+static u32 counting(u32 row){
+    volatile u8 *from=mods.visit&&SHARED>>row&1?mods.host:mods.choice;
+    return from[row];
+}
+#endif
 #ifdef BUILD162
 /* In the save 4 is Original, 5 is Rebal. and 2 is Reimagined, which was Hard in Water's releases. Everything else is Rebal.+. */
-PART(".gap_code") __attribute__((noinline)) static u32 mode(void){
+PART(".gap_code") __attribute__((noinline))
+#ifdef BUILD163
+static u32 named(u32 value){
+#else
+static u32 mode(void){
     u32 value=mods.choice[DIFFICULTY];
+#endif
     return value-ORIGINAL_SAVED<2?value-ORIGINAL_SAVED:value==REIMAGINED_SAVED?REIMAGINED:PLUS;
 }
+#ifdef BUILD163
+static u32 mode(void){return named(counting(DIFFICULTY));}
+#endif
 /* The rows of the Vocations page start on Story in Reimagined, and on Always in the others. They keep 0 for that, 1 for
- * Story, and 2 for Always where that isn't the usual one. */
+ * Story, and 2 for Always where that isn't the usual one. A visitor's go by their own difficulty. */
 static u32 vocations_row(u32 row){return row-ALL_VOCATIONS<2;}
+#ifdef BUILD163
+static u32 usual(void){return named(mods.choice[DIFFICULTY])==REIMAGINED;}
+#else
 static u32 usual(void){return mode()==REIMAGINED;}
+#endif
 __attribute__((noinline))
 #endif
 static u32 chosen(u32 row){
@@ -138,10 +163,18 @@ static u32 chosen(u32 row){
     if(row==DIFFICULTY)return mode();
     if(vocations_row(row))return mods.choice[row]-1u<2?mods.choice[row]&1:usual();
 #endif
+#ifdef BUILD163
+    u32 value=counting(row)^rules[row].normal;
+#else
     u32 value=mods.choice[row]^rules[row].normal;
+#endif
     return value<rules[row].choices?value:rules[row].normal;
 }
+#ifdef BUILD163
+#define mod chosen
+#else
 static u32 mod(u32 row){return multiplayer()?rules[row].normal:chosen(row);}
+#endif
 
 /* Saving: in the 44 bytes that the save extension (DQ9W6SV1) leaves at zero behind the sixth member.
  * The bank's own checksum covers them, and older saves have zeros there, so everything is normal.
@@ -153,7 +186,12 @@ extern void transmog_load(const u8*);
 static u32 extended(const u8 *bank){
     return (u32)bank>=0x02000000&&W(bank,EXTENSION)==0x57395144&&W(bank,EXTENSION+4)==0x31565336;
 }
-USED REST void save(u8 *bank){
+#ifdef BUILD163    /* .rest is full */
+EXTRA
+#else
+REST
+#endif
+USED void save(u8 *bank){
     if(extended(bank))for(u32 i=0;i<ROWS;i++)bank[CHOICES+i]=mods.choice[i];
 }
 USED REST void load(const u8 *data){
@@ -161,13 +199,21 @@ USED REST void load(const u8 *data){
     const u8 *bank=data-0x88;
     u32 good=extended(bank);
     for(u32 i=0;i<ROWS;i++)mods.choice[i]=good?bank[CHOICES+i]:0;
+#ifdef BUILD163
+    mods.visit=0;
+#endif
 #ifdef BUILD162
     FN(W(0x2700000,36),void)();
 #endif
 }
 
 /* At power on, before the title. A console's memory isn't empty then. */
-USED void clear(void){for(u32 i=0;i<ROWS;i++)mods.choice[i]=0;}
+USED void clear(void){
+    for(u32 i=0;i<ROWS;i++)mods.choice[i]=0;
+#ifdef BUILD163
+    mods.visit=0;
+#endif
+}
 
 /* Rewards */
 static u32 scaled(u32 value,u32 row){
@@ -175,7 +221,16 @@ static u32 scaled(u32 value,u32 row){
     return (value*halves[mod(row)]+1)>>1;
 }
 USED u32 battle_exp(u32 number){return scaled(FN(0x0200c630,u32)(number),EXP);}
-USED u32 battle_gold(u32 number){return scaled(FN(0x0200c630,u32)(number),GOLD);}
+#ifdef BUILD163
+LATER
+#endif
+USED u32 battle_gold(u32 number){
+    u32 gold=scaled(FN(0x0200c630,u32)(number),GOLD);
+#ifdef BUILD163    /* The message to friends has 16 bits for it */
+    if(gold>0xffff&&multiplayer())return 0xffff;
+#endif
+    return gold;
+}
 /* Two rolls: a drop below 2 out of n, and one below twice the item's percentage. */
 static u32 roll(u32 value){
     u32 chance=mod(DROP_CHANCE);
@@ -199,12 +254,20 @@ REST
 #endif
 USED u32 difficulty(void){
 #ifdef BUILD162
+#ifdef BUILD163    /* friends.c counts them with friends */
+    u32 members=multiplayer()?B(0x026edc1c,0):B(0x023d6aa4,0);
+#else
     u32 members=B(0x023d6aa4,0);
+#endif
     return mode()<PLUS||members<3||members>6?0:members-3;
 }
 USED REST u32 rebalanced(void){return mode()>=PLUS;}
-/* The fourth difficulty, where bosses have other moves. Online it's Rebal.+, like Hard was in Water's releases. */
+/* The fourth difficulty, where bosses have other moves. In Build 162 it's Rebal.+ online, like Hard was in Water's releases. */
+#ifdef BUILD163
+USED BLOCK u32 reimagined(void){return mode()==REIMAGINED;}
+#else
 USED BLOCK u32 reimagined(void){return mode()==REIMAGINED&&!multiplayer();}
+#endif
 #else
     u32 members=B(0x023d6aa4,0),mode=mod(DIFFICULTY);
     return mode==1?0:mode==2?3:members<3||members>6?0:members-3;
@@ -215,6 +278,10 @@ USED BLOCK u32 reimagined(void){return mode()==REIMAGINED&&!multiplayer();}
  * timing. Fast shows three times as many letters each time, Instant all of them. */
 static u32 member(u32 id){return id<4||id-233<2;}
 USED u32 walk(u32 distance,const u8 *who){
+#ifdef BUILD163    /* The others' characters walk on their own consoles. Only a companion (0x0200ff68) has its player here. */
+    u32 id=(u16)H(who,4),game=FN(0x0200f398,void)();
+    if(multiplayer()&&FN(0x020100b8,u32)(game)!=(FN(0x0200ff68,u32,u32)(game,id)?B(who,0x2d0):id))return distance;
+#endif
     if(!member((u16)H(who,4))||!FN(0x020100cc,u32)(FN(0x0200f398,void)())||W(0x020fb3f0,0x424))return distance;
     return distance*(2+mod(WALK_SPEED))>>1;
 }
@@ -483,8 +550,12 @@ MENU USED void misc_list(void *camp,s16 *out,s16 *count){
     game_misc_list(camp,list,&n);
     u32 shown=0,rows=0;
     for(s16 i=0;i<n;i++)shown|=1<<list[i];
-    if(multiplayer())for(;rows<(u32)n;rows++)out[rows]=list[rows];
-    else{
+    if(multiplayer()){
+        for(;rows<(u32)n;rows++)out[rows]=list[rows];
+#ifdef BUILD163
+        out[rows++]=9;
+#endif
+    }else{
         shown|=1<<9;
         for(u32 i=0;i<10;i++)if(shown>>order[i]&1)out[rows++]=order[i];
     }
@@ -537,6 +608,12 @@ MENU static u32 rows_top(void){static const u8 y[4]={36,30,23,19};return y[rows_
 #ifdef BUILD162
 /* The rows of Carry Over do nothing in Original and Rebal. */
 FULL static u32 idle(u32 row){return row>=ABILITIES&&mode()<PLUS;}
+/* While friends are connected, for the host as soon as their world is open: a visitor could be on the way */
+#ifdef BUILD163
+FULL static u32 locked(u32 row){return SHARED>>row&1&&multiplayer();}
+#else
+#define locked(row) 0
+#endif
 /* From the list of a page behind the first four: the title, a row's name or what its choice does */
 FULL static const char *own(u32 row,u32 what){
     u32 i=row-ALL_VOCATIONS,at;
@@ -581,7 +658,7 @@ MENU static void write_page(char *o,u32 at){
         const char *s=string(text,place(row,1));
 #endif
 #ifdef BUILD162
-        u32 ink=idle(row)?3:15;
+        u32 ink=idle(row)||locked(row)?3:15;
         o=FORMAT(o,"<PLTT=%d><XY=12,%d><N=%d>%s</N>",ink,y,i+1,s);
 #else
         o=FORMAT(o,"<XY=12,%d><N=%d>%s</N>",y,i+1,s);
@@ -606,6 +683,12 @@ MENU static void write_page(char *o,u32 at){
 }
 MENU static void write_tip(char *o,u32 at){
     u32 rows=rows_on_page(),row=at-1<rows?first[mods.page]+at-1:0;
+#ifdef BUILD163    /* difficulty156.c has the names of the difficulties, and what a locked row says */
+    if(at-1<rows&&locked(row)){
+        FN(W(0x2700000,28),char*,const char*,u32)(o,0,row==DIFFICULTY?mode():DIFFICULTIES);
+        return;
+    }
+#endif
 #ifdef BUILD161
     if(row>=ALL_VOCATIONS){
         FORMAT(o,"%s",own(row,2));
@@ -734,7 +817,7 @@ MENU USED void page_update(u8 *camp){
     }else if(step&&row<rows){
         u32 r=first[mods.page]+row,value=chosen(r)+step;
 #ifdef BUILD162
-        if(value<rules[r].choices&&!idle(r)){
+        if(value<rules[r].choices&&!idle(r)&&!locked(r)){
             keep(r,value);
 #else
         if(value<rules[r].choices){
@@ -817,7 +900,11 @@ USED BLOCK u32 equipped(void){
     for(u32 row=SPELLS;row>=ABILITIES;row--)bits=bits*2+mod(row);
     return bits|16;
 }
-USED PART(".block_start") static const u32 block[]={(u32)pick_up,(u32)recipes,(u32)equipped};
+USED PART(".block_start") static const u32 block[]={(u32)pick_up,(u32)recipes,(u32)equipped,
+#ifdef BUILD163
+    SHARED,(u32)&mods.visit
+#endif
+};
 #endif
 
 #ifdef BUILD161

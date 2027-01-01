@@ -80,6 +80,12 @@
 !/source/customize.py
 !/source/descriptions.py
 !/source/difficulties.py
+!/source/friends.py
+!/source/native/friends.c
+!/source/together.py
+!/source/native/together.c
+!/source/consoles.py
+!/source/native/consoles.c
 !/source/dual_others.py
 !/source/enemy_targets.py
 !/source/euro152.py
@@ -393,6 +399,7 @@
 !/source/guest_save.py
 !/source/sell_list.py
 !/source/shop_members.py
+!/source/multiplayer.py
 !/source/shop_texts.py
 !/source/skill_title.py
 !/source/sparkle_depth.py
@@ -435,6 +442,7 @@
 !/source/native/modifiers156.c
 !/source/native/modifiers161.c
 !/source/native/modifiers162.c
+!/source/native/modifiers163.c
 !/source/native/name_bar148.c
 !/source/native/new_game156.c
 !/source/native/new_game162.c

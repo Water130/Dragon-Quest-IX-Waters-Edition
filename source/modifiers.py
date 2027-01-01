@@ -200,6 +200,8 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
         assert len(block) <= BLOCK_END - BLOCK, len(block)
         expand(arm9, BLOCK, block + bytes(-len(block) % 4), 0)
         pick_up, recipes, written["asks"]["equipped"] = struct.unpack_from("<3I", block)
+        if build > 162:     # Which rows are the same for everyone who plays together, and where a visitor has the host's
+            written["asks"].update(zip(("shared", "visit"), struct.unpack_from("<2I", block, 12)))
         patch("field", 0x021AEC08, "bl 0x0207d548", f"bl {pick_up}")
         patch("pot", 0x0215AF50, "bl 0x02153744", f"bl {recipes}")
         ovs[6].data = bytes(pot)

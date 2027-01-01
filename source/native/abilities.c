@@ -157,15 +157,40 @@ USED void hit(u32 ctx,u32 f,u32 a){
 static void normal(u32 x){
     for(u32 i=0;i<7;i++)B(W(x,0x138),0x3e +i)=B(W(x,0x148),0x6c+i);
 }
+#ifdef BUILD163
+static void lower(u32 x){
+    normal(x);
+    for(u32 i=0;i<7;i++){
+        u8 *part=&B(W(x,0x138),0x3e +i);
+        if(*part&&*part<150)*part=*part>130?150:*part+20;
+    }
+}
+/* On the console of a friend who has just joined: the game brings the enemies' conditions along, but not these numbers.
+ * Gives back 0 as long as no enemy is there yet. */
+USED u32 joined(void){
+    u32 seen=0;
+    for(u32 id=192;id<200;id++){
+        u32 x=actor(id);
+        if(!x||!W(x,0x138))continue;
+        seen=1;
+        if(lasting(id,BROKEN))lower(x);
+    }
+    return seen;
+}
+#endif
 USED void after(u32 to,u32 a,u32 ctx){
     u32 x=actor(to),s=x?W(x,0x138):0;
     u8 *results=&B(W(ctx,0x10),0x8e02);
     if(number_of(a)!=FOURCE_BREAK||place(to)-6>7||!s||!H(s,0))return;
+#ifdef BUILD163
+    lower(x);
+#else
     normal(x);
     for(u32 i=0;i<7;i++){
         u8 *part=&B(s,0x3e +i);
         if(*part&&*part<150)*part=*part>130?150:*part+20;
     }
+#endif
     last(to,BROKEN,3);
     ++*results;             /* The game counts the hit's own only after this, and the sentence would take its place */
     say(ctx,x,524);
@@ -449,4 +474,7 @@ USED u32 colour(u32 tree,u32 line,u32 usual){
 
 USED __attribute__((section(".start"))) static const u32 header[]={(u32)add,(u32)row,(u32)gain,(u32)hit,(u32)ripple,(u32)heal,(u32)number,(u32)round,(u32)fallen,(u32)over,(u32)casts,(u32)reading,(u32)bright,(u32)frame,
     (u32)after,(u32)stance,(u32)breath,(u32)trap,(u32)count,(u32)tokens,(u32)judge,(u32)early,(u32)page,(u32)caption,(u32)colour,
+#ifdef BUILD163
+    (u32)joined,
+#endif
     (u32)abilities};
