@@ -2,7 +2,7 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 163, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 163.
+This folder contains the mod’s own code. **To reproduce Build 164, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 164.
 
 Build 163 lets friends play the whole mod together. Some of Build 162’s changes are different in it, so the script makes and checks 162 first, and then goes from 161 to 163. With [friends.py](friends.py) and [friends.c](native/friends.c), the host tells the others the difficulty and the choices in every row that changes the game. A visitor’s own choices stay in their place and in the save, and the rows are locked while friends are connected. The enemies’ strength goes by how many fight when the battle begins. Somebody who joins a battle later gets that number too, along with the conditions of the new abilities and what the bosses remember. [together.py](together.py) and [together.c](native/together.c) make room for six characters. When the host opens their world, the companions move to the numbers 5 and 6 first, so 1 to 3 are free for friends, and the game’s doors, scenes, battles, menus and messages have a place for both. [consoles.py](consoles.py) and [consoles.c](native/consoles.c) are for a fifth and sixth console, whose players have the numbers 5 and 6. Each console sends 84 bytes at a time instead of 116, because the wireless library has 508 for all of them together.
 
@@ -53,8 +53,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 164 game (EN / FR) | `89710ad5581b8e3f3a799c061a20cbe511915d8b282bb269fa4a3e1befbca347` |
+| Build 164 patch (EN / FR) | `9adfc5e9ea4bf3b84062b7cefffd3f63b5c0ef1d6ecf567d27af200a1e5b2593` |
 | Build 163 game (EN / FR) | `c699c84e30f59c5a91b009dfe7b4f2e573407a4004f04517e32498cd91727215` |
-| Build 163 patch (EN / FR) | `a2b8affd6b571ce1b817272c71b9d1879b028d8b301e54cb3e1aca787982ac9a` |
 | Build 162 game (EN / FR) | `164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b` |
 | Published v0.11.30 patch (EN / FR) | `d0042311b3b531cb55db33d0041367cb8386215ab794f67979923ba294ff574c` |
 
@@ -76,7 +77,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-one expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162 and 163. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-two expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 and 164. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

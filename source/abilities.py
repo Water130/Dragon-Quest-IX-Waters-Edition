@@ -604,3 +604,12 @@ def apply(source, zig, work, mod, asks, language):
     rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))
     return len(code), END - CODE
+
+
+def apply164(source, mod):
+    """Thin Air's wind comes before its damage"""
+    rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
+    scripts = ndspy.narc.NARC(rom.getFileByName(SCRIPTS))
+    scripts.setFileByName("sp964.bact", looks.wind_first(scripts.getFileByName("sp964.bact")))
+    rom.setFileByName(SCRIPTS, scripts.save())
+    rom.saveToFile(str(source))
