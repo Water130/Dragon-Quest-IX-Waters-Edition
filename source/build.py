@@ -47,6 +47,7 @@ import multiplayer
 import name_bar
 import new_game
 import opening_clouds
+import page_texts
 import party_checks
 import party_tactics
 import patty
@@ -118,6 +119,7 @@ BUILD165 = {'en': '0d13e62aeaba8aee2e8c1273f95c7f934a5710e1f7b8fe5e4fbd6bca95327
 BUILD166 = {'en': '4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc', 'fr': '4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc', 'de': '41d0abe98c3ce68d3a2dcb39b27dca58d5896dab2c5af56a4699aff960037ee9', 'it': '60a84958aed8d05f870ab09c6ccea1f490762d5ee4d4274bfd56598e117822a7', 'es': 'ca584dd3c8453dbe7d739096e5f03fc2cad55aea3c6810955d1c334e37c19e6b'}
 BUILD167 = {'en': '09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075', 'fr': '09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075', 'de': 'a60e394a429547dac1e727a4334dff87514651d8cc40ed9958cb0c4948631d93', 'it': '39cef6d86d9eb64d0c6e5cea4cbc7c1e717ed48764835a88dc3e2d510bd71c04', 'es': '26942bcc2d9e4768b021db31889fbc519647a18eae7412c4f7889178ded3c43e'}
 BUILD168 = {'en': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'fr': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'de': '07d391ee084892eb79e24b08beff3187a6b7a2f60a889cd652de7c7c1477545e', 'it': 'd6395c66e2cdc89391edb61d96607b919ac87a7e2f7087b4a8f1489f0547570b', 'es': 'e0d21ff01db72b32e33ac7658547e0699ab3ccc649da25e2f496118c63874835'}
+BUILD169 = {'en': '8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b', 'fr': '8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b', 'de': 'da3355d65f64f18388e52c1aac40fae68032a82efc44abbe768499abad506653', 'it': 'adec5cfadc1e1aced6b4be5520483f817ccb10071695e3e15e27ae5e0b9c9875', 'es': '4497a0083108847fea6b3b6a325f9e86ed2d891ac1d4316c3d3f2a72c9d8d38c'}
 NEWEST = max(int(name[5:]) for name in globals() if name.startswith("BUILD"))
 
 
@@ -349,6 +351,8 @@ def run(args):
         finish(167, image, args)
         spell_names.apply(image, mod)
         finish(168, image, args)
+        page_texts.apply(image, zig, tmp, mod, asks)
+        finish(169, image, args)
         if multiplayer.version(image, mod) != NEWEST:
             raise ValueError(f"Build {NEWEST} has to end with finish({NEWEST}, image, args)")
         if args.custom:
@@ -379,12 +383,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD168), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD169), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

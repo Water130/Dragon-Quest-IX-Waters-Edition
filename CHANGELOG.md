@@ -217,6 +217,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 169 | In Attributes, the Spells and Abilities pages say what each one does and how much MP it costs. Up and Down or a tap choose the line, so they don’t zoom there any more. Priests, Mages and Sages have a second page of spells. |
 | 168 | Zap, Zapple and the Luminary’s new Kaswooshle have their names and icons on the Spells page in Attributes. |
 | 167 | The clouds aren’t white squares anymore when you fly over the Observatory in the opening, and blue chests aren’t white after it. |
 | 166 | Everyone who follows you keeps up when Walking Speed is above 1x, also people from the story like Ivor and the host’s companions when you visit. They could get stuck under the ground. |
@@ -677,6 +678,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 169 | Dans les Caractéristiques, les pages Sorts et Aptitudes disent ce que fait chaque ligne et combien de PM elle coûte. Tu choisis avec Haut et Bas ou en touchant une ligne, donc le zoom n’y marche plus. Le Prêtre, le Mage et le Sage ont une deuxième page de sorts. |
 | 168 | Éclair, Superéclair et Ultratornade ont leurs noms et leurs icônes sur la page Sorts des Caractéristiques. |
 | 167 | Les nuages ne sont plus des carrés blancs quand tu survoles l’Observatoire dans l’introduction, et les coffres bleus ne sont plus blancs ensuite. |
 | 166 | Tous ceux qui te suivent gardent le rythme quand Marche est au-dessus de 1x, aussi les personnages de l’histoire et les équipiers de l’hôte pendant une visite. Ils pouvaient rester coincés sous le sol. |

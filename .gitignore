@@ -383,6 +383,7 @@
 !/source/name_bar.py
 !/source/new_game.py
 !/source/opening_clouds.py
+!/source/page_texts.py
 !/source/party_checks.py
 !/source/party_tactics.py
 !/source/patty.py
@@ -453,6 +454,7 @@
 !/source/native/new_game156.c
 !/source/native/new_game162.c
 !/source/native/overview141.c
+!/source/native/page_texts.c
 !/source/native/ratio127.c
 !/source/native/rebalance156.c
 !/source/native/transmog140.c
