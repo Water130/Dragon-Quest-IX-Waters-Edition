@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 170, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 170.
+This folder contains the mod’s own code. **To reproduce Build 171, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 171.
+
+Build 171 brings Ivor and Aquila back into scenes. In the base game they are party member 3, because they fight, and the mod has them as object 206 like everyone else from the story, so the party can have six. But the game’s loops over the party in a scene didn’t know 206. [scene_guests.py](scene_guests.py) adds them to these loops: when a scene starts and ends, when it moves the party, after a night at an inn, when the game heals everyone, and when a scene gets a fallen companion back on their feet.
 
 Build 170 gives the quest bubbles over people’s heads a new look and moves them in time with the game’s own speech bubble. [quest_looks.py](quest_looks.py) has the new pictures. `move` in [quest_bubbles.py](quest_bubbles.py) puts them at the height of that bubble’s picture, so all of them are at the top, one pixel lower or two pixels lower at the same moment. Before, they counted for themselves and were slower. `hide` leaves out the game’s own bubble where somebody with a marker stands.
 
@@ -67,8 +69,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 171 game (EN / FR) | `36b81aa1d81c2cea1c0d5068586f454560d98d50c770c3727a45734578e1e93f` |
+| Build 171 patch (EN / FR) | `59cf5556fa4f0c8d3f445f6f221f76d72aa7f933742ae42584fa42c50db1e79e` |
 | Build 170 game (EN / FR) | `15972c927c30519dc23a4f604047ddf97f21f49a4711554b2143023947041a12` |
-| Build 170 patch (EN / FR) | `f0c50f83e36e14f34195649cfac1a4f43d187d162f23e524393fa97962dba9dc` |
 | Build 169 game (EN / FR) | `8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b` |
 | Build 168 game (EN / FR) | `699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81` |
 | Build 167 game (EN / FR) | `09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075` |
@@ -97,7 +100,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-eight expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169 and 170. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-nine expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170 and 171. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

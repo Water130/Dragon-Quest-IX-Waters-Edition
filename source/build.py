@@ -60,6 +60,7 @@ import reputation_box
 import reputation_discount
 import reputation_score
 import reputation_shop
+import scene_guests
 import sell_list
 import shop_members
 import shop_texts
@@ -122,6 +123,7 @@ BUILD167 = {'en': '09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45
 BUILD168 = {'en': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'fr': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'de': '07d391ee084892eb79e24b08beff3187a6b7a2f60a889cd652de7c7c1477545e', 'it': 'd6395c66e2cdc89391edb61d96607b919ac87a7e2f7087b4a8f1489f0547570b', 'es': 'e0d21ff01db72b32e33ac7658547e0699ab3ccc649da25e2f496118c63874835'}
 BUILD169 = {'en': '8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b', 'fr': '8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b', 'de': 'da3355d65f64f18388e52c1aac40fae68032a82efc44abbe768499abad506653', 'it': 'adec5cfadc1e1aced6b4be5520483f817ccb10071695e3e15e27ae5e0b9c9875', 'es': '4497a0083108847fea6b3b6a325f9e86ed2d891ac1d4316c3d3f2a72c9d8d38c'}
 BUILD170 = {'en': '15972c927c30519dc23a4f604047ddf97f21f49a4711554b2143023947041a12', 'fr': '15972c927c30519dc23a4f604047ddf97f21f49a4711554b2143023947041a12', 'de': 'dade659a7ee327d6b5e0e6c4667fe8b3bcf4cb10dfa7ce432cdc3e4d62c776fc', 'it': '13088b8f03b19647417cd9b1ac0f260905ddbf8115ebcaf856f48af0574040a2', 'es': 'b39c112db504e091f15919a79d14243e465391e247e0c28d41fcf5b3c4785cb7'}
+BUILD171 = {'en': '36b81aa1d81c2cea1c0d5068586f454560d98d50c770c3727a45734578e1e93f', 'fr': '36b81aa1d81c2cea1c0d5068586f454560d98d50c770c3727a45734578e1e93f', 'de': 'cc5c6ee404c02b58836ab2a9309ed60d491c302deee0ec4a8a614f49f564cfb6', 'it': '9178c0b2ccc482bd0ee038a61ffddc2e2a17da1e08c6bbea1e44f27e0d6af7df', 'es': '62023f7ef56f6862f0ed06fc2fc9fed0ef073b4d3e18a98a2dff62b0097fdda5'}
 NEWEST = max(int(name[5:]) for name in globals() if name.startswith("BUILD"))
 
 
@@ -366,6 +368,8 @@ def run(args):
         quest_bubbles.scrolls(image, mod)
         quest_looks.apply(image, mod)
         finish(170, image, args)
+        scene_guests.apply(image, mod)
+        finish(171, image, args)
         if multiplayer.version(image, mod) != NEWEST:
             raise ValueError(f"Build {NEWEST} has to end with finish({NEWEST}, image, args)")
         if args.custom:
@@ -396,12 +400,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD170), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD171), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:
