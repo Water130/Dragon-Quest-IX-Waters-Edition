@@ -2,9 +2,13 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 161, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 161 as v0.11.29. Its patch is the result to compare against.
+This folder contains the mod’s own code. **To reproduce Build 162, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30.
+
+Build 162 adds the four difficulties: their tables come from [difficulties.py](difficulties.py) and [balance_patch.py](balance_patch.py), and [difficulty156.c](native/difficulty156.c) switches between them. [rebalance.py](rebalance.py) and [rebalance156.c](native/rebalance156.c) have the bosses, passives and AI of Rebal.+ and Reimagined, and [two_weapons.py](two_weapons.py), [two_weapons156.c](native/two_weapons156.c) and [left_hand.py](left_hand.py) two weapons or shields; [dual_others.py](dual_others.py) gives axes, hammers, wands, fans, claws and boomerangs their second blow with the left hand, each blow its own hit and number, and boomerangs and whips a step up to the enemy for the other weapon's blow. [boss_brain.py](boss_brain.py) and [boss_brain156.c](native/boss_brain156.c) have how bosses choose their moves in Rebal.+ and Reimagined. [boss_story.py](boss_story.py) has the HP and second halves of the story bosses, and [boss_endgame.py](boss_endgame.py) and [boss_endgame.c](native/boss_endgame.c) the HP of the legacy bosses. The Alchemy page in Modifiers is in [modifiers147.c](native/modifiers147.c) and [modifiers.py](modifiers.py), with its German, Italian and Spanish text in [alchemy_page.py](alchemy_page.py). The Carry Over page is there too, and [vocation_rules.py](vocation_rules.py) and [vocation_rules162.c](native/vocation_rules162.c) do what it sets: the game asks one function if someone has a skill, and that says no while the skill is off. Nothing is unlearned. Its spells are in [difficulty156.c](native/difficulty156.c). [abilities.py](abilities.py), [ability_looks.py](ability_looks.py) and [abilities.c](native/abilities.c) have the twelve new abilities of Reimagined: the first one their numbers and texts, the second one their animations, and the third one who has them, what they do in battle and when allies on tactics use them. [new_game.py](new_game.py), [new_game162.c](native/new_game162.c) and [hero_moves.py](hero_moves.py) ask for the speeds and the difficulty in a new game. The last step in [traits_page.py](traits_page.py) gives Original and Rebal. the same shorter names on the Traits page, with their own critical rates. The movements and the numbers of the original game are made from the player’s own copy when the mod is built.
 
 Build 161 integrates PR #57–#61: [traits_page.py](traits_page.py) (Traits `+` spacing & critical `%`), [weapon_icons.py](weapon_icons.py), [armour_icons.py](armour_icons.py), [type_icons.py](type_icons.py) and [sell_list.py](sell_list.py) (778 redrawn 10×10 icons + normal shops’ sell list fix), [descriptions.py](descriptions.py) (dot-free battle blue line), [vocation_quests.py](vocation_quests.py), [modifiers.py](modifiers.py) and [modifiers161.c](native/modifiers161.c) (Vocations page in Modifiers), and [adventure_log.py](adventure_log.py) (Adventure Log icons & second vocations).
+
+The Vocations page in Modifiers is in [vocation_quests.py](vocation_quests.py) and [modifiers147.c](native/modifiers147.c). With **All Vocations** on Story, the game’s own quest check for the six later vocations counts again, which the mod’s first build turned off. A vocation stays in the list without its quest if somebody in the party or at Patty’s has it as main or second vocation, is above level 1 in it or has used a revocation on it. With **Second Vocation** on Story, the Hero has Jack’s Knack from chapter 7 of the Abbey’s own part of the story, which is when Jack starts to change vocations, or as soon as somebody has a second vocation. Jack’s Knack from the Sage’s skills always works. In Build 162, Reimagined starts with both on Story. Both choices are the player’s own in multiplayer.
 
 Build 160 integrates PR #52–#56: [reputation_discount.py](reputation_discount.py) and [reputation_discount160.c](native/reputation_discount160.c) (progressive 5%–25% Sellma shop discount), [ability_icons.py](ability_icons.py) and [ability_icons160.c](native/ability_icons160.c) (vocation-coloured small ability icons), [traits_page.py](traits_page.py) and [tree_icons.py](tree_icons.py) (Attributes vocation tree icons & Traits margins), [guest_save.py](guest_save.py) (guest church save fix), and [shop_members.py](shop_members.py) (characters 5 & 6 in Sellma’s shop in small parties).
 
@@ -45,8 +49,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 161 game (EN / FR) | `9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377` |
-| Published v0.11.29 patch (EN / FR) | `b4f93ce7c5c990de5bea2d2ec7b6e492b3f647f896add1c8e9d7fd9637e0d9b1` |
+| Build 162 game (EN / FR) | `164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b` |
+| Published v0.11.30 patch (EN / FR) | `d0042311b3b531cb55db33d0041367cb8386215ab794f67979923ba294ff574c` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -66,7 +70,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the twenty-nine expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160 and 161. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161 and 162. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
@@ -74,7 +78,7 @@ xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.
 
 ## Dynamic difficulty
 
-In [mod.py](mod.py), `edits129` applies six fixed-size changes after Build 128. The six entries in `WEIGHTS = [0, 0, 0, 15, 50, 100]` set the percentage of the boost for parties of one to six. Keep the first three at zero. To adjust four- and five-member parties, edit the fourth and fifth values, then build with `--custom`. [Rules and multipliers](../CHANGELOG.md#enemy-balance)
+In [mod.py](mod.py), `edits129` applies six fixed-size changes after Build 128. The six entries in `WEIGHTS = [0, 0, 0, 15, 50, 100]` set the percentage of the boost for parties of one to six. Keep the first three at zero. To adjust four- and five-member parties, edit the fourth and fifth values, then build with `--custom`. The boss numbers of Build 162 are in `rates` in [rebalance156.c](native/rebalance156.c). [Rules and multipliers](../CHANGELOG.md#enemy-balance)
 
 ## Sharing
 

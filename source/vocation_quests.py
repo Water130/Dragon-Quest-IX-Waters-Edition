@@ -8,7 +8,9 @@ list without its quest, so nobody is locked out.
 
 Second Vocation is on Always to begin with: the Hero has Jack's Knack from the start, since Build 61, see
 history/build_v61.py. With Story that starts when Jack changes vocations at Alltrades Abbey, see knack in
-native/modifiers147.c."""
+native/modifiers147.c.
+
+In Build 162 both are on Story to begin with in Reimagined. Its menu has the two answers in other places."""
 import modifiers
 from quest_markers import connect, translator
 
@@ -86,18 +88,30 @@ LISTED = f"""
 def apply(source, zig, work, mod, written, language):
     before = written
     written = modifiers.apply(source, zig, work, mod, 161, before, translator(before["texts"], language))
-    all_vocations, knack = written["vocations"]
+    written["texts"] = before["texts"]
     written = connect(source, mod, written, before)
+    ask(source, mod, written)
+    return written
+
+
+def ask(source, mod, written, earlier=None):
+    """The game's two questions go to the menu's answers. `earlier` is what the menu before this one wrote."""
+    def listed(menu):
+        return mod.asm(LISTED.replace("ALL_VOCATIONS", str(menu["vocations"][0])), START)
+
+    def knack(menu):
+        return mod.asm(f"bls {menu['vocations'][1]}", KNACK)
+
     rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
-    data, code = bytearray(ovs[FIELD].data), mod.asm(LISTED.replace("ALL_VOCATIONS", str(all_vocations)), START)
+    data, code = bytearray(ovs[FIELD].data), listed(written)
     assert ovs[FIELD].ramAddress == BASE and len(code) <= END - START
-    mod._patch_buf142(data, BASE, START, bytes(len(code)), code, "vocation quests")
-    mod._patch_buf142(data, BASE, ASKS, mod.asm("mov r0,#1", ASKS), mod.asm(f"bl {START}", ASKS), "list of vocations")
-    mod._patch_buf142(arm9, 0x02000000, KNACK, mod.asm("movls r0,#1", KNACK), mod.asm(f"bls {knack}", KNACK), "Jack's Knack")
+    mod._patch_buf142(data, BASE, START, listed(earlier) if earlier else bytes(len(code)), code, "vocation quests")
+    if not earlier:
+        mod._patch_buf142(data, BASE, ASKS, mod.asm("mov r0,#1", ASKS), mod.asm(f"bl {START}", ASKS), "list of vocations")
+    mod._patch_buf142(arm9, 0x02000000, KNACK, knack(earlier) if earlier else mod.asm("movls r0,#1", KNACK), knack(written), "Jack's Knack")
     ovs[FIELD].data = bytes(data)
     rom.files[ovs[FIELD].fileID] = ovs[FIELD].save(compress=ovs[FIELD].compressed)
     rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
     rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))
-    return written

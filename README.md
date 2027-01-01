@@ -2,9 +2,9 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.29">v0.11.29 · Build 161</a>　·　Windows x64, Linux x86_64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.30">v0.11.30 · Build 162</a>　·　Windows x64, Linux x86_64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six heroes. Twelve vocations.
 
@@ -13,19 +13,19 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html)** · Open the downloaded HTML file in Chrome or Edge. Choose your language and emulator. Drop **both ZIPs** onto the page together, one containing your original European (YDQP) or North American (YDQE) DQIX game (revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html)** · Open the downloaded HTML file in Chrome or Edge. Choose your language and emulator. Drop **both ZIPs** onto the page together, one containing your original European (YDQP) or North American (YDQE) DQIX game (revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
 
 It also runs on Linux, and there’s a way to [set up melonDS by hand](INSTALL.md#melonds-by-hand-on-windows-or-linux) on Windows or Linux.
 
-**New in Build 161** · **Redrawn equipment & weapon-type icons, new Vocations page in Modifiers, Traits & battle description polish, and Adventure Log fixes** ([PR #57](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/57), [PR #58](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/58), [PR #59](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/59), [PR #60](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/60) & [PR #61](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/61) by [@simplysanatori](https://github.com/simplysanatori)): **all 176 weapon, 587 armour/accessory, 14 weapon-type (colour + dimmed grey) and mini medal icons are redrawn at 10×10** with normal shops’ sell list keeping equipment icons & true blue/purple colours; **Modifiers gains a Vocations page** (`All Vocations` and `Second Vocation`, each `Always` or `Story`, defaulting to `Always`); **Attributes → Traits spaces `+` cleanly and shows critical rate percentages (`3%`)** across all five languages; **battle ability descriptions drop the stray dots before the blue line**; and the **title-screen Adventure Log uses smaller aligned vocation icons, shows every second vocation even with characters waiting at Patty’s, blanks out missing second vocations, and hides icons during delete confirmation**. Play in **English, French, German, Italian or Spanish** using a clean European (`YDQP`) or North American (`YDQE`) game.
+**New in Build 162** · **Four difficulties, dual wielding, twelve new vocation abilities in Reimagined, Alchemy & Carry Over Modifiers pages, and boss AI/phase overhaul** ([PR #50](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/50) by [@simplysanatori](https://github.com/simplysanatori)): pick **Original**, **Rebalanced** (Einlanzer0 patch 2.2 + bugfixes, up to 4 heroes / 1 vocation), **Rebalanced+** (new default: 6 heroes, 2 vocations, dual wielding, smarter bosses with extra turns & scaling HP), or **Reimagined** (Rebalanced+ plus stronger bosses with new move sets & second phases, and **12 new vocation abilities** across all five languages with animations, battle icons & Tactics AI), switchable anytime under Modifiers or at New Game; **dual wielding** lets vocations equip a second weapon (~50% off-hand damage, 100% with Thief’s new 100-pt *Dually Deadly*) or two shields for Paladins, with mirrored left-hand attack animations; and Modifiers adds **Alchemy** (`Ingredients 1x–8x`, `All Recipes`) and **Carry Over** (`Abilities`/`Stats` Permanent by default, `Passives`/`Spells` Equipped by default). Play in **English, French, German, Italian or Spanish** using a clean European (`YDQP`) or North American (`YDQE`) game.
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
-**Already playing?** Save in game, close the emulator and back up your save. Run the assistant with your original European or North American game, import a copy of the save and extract the new ZIP into a separate folder. Open `Water.nds` and choose *Continue*. Avoid old emulator save states. Keep a backup from before the update. Builds before 151 can only read the first eight active quests, so use that backup if you go back.
+**Already playing?** Save in game, close the emulator and back up your save. Run the assistant with your original European or North American game, import a copy of the save and extract the new ZIP into a separate folder. Open `Water.nds` and choose *Continue*. Avoid old emulator save states. Keep a backup from before the update. Builds before 162 cannot load a save with a second weapon equipped (unequip it first), and builds before 151 only read the first eight active quests, so use that backup if you go back.
 
 English and French share one patch; German, Italian and Spanish each have their own. Changing only the emulator language can mix languages.
 
-[Read the full Build 70–161 changelog →](CHANGELOG.md#english)
+[Read the full Build 70–162 changelog →](CHANGELOG.md#english)
 
 ## Player guides
 
@@ -37,7 +37,7 @@ English and French share one patch; German, Italian and Spanish each have their 
 | Sellma’s stock | [512 items, ranks and prices](DQVC.md#catalogue) |
 | Inn upgrades | [Reputation points](DQVC.md#rep) · [All 23 special guests](DQVC.md#vip) |
 | A vocation pairing | [Weapons, passives, skills, spells and stats](VOCATIONS-EN.md) |
-| Editing the mod | [Build 161 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
+| Editing the mod | [Build 162 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
 | Making a video, livestream or modified version | [Terms and sample credit](LICENSE.md#english) |
 
 ## Two vocations, one character
@@ -65,7 +65,7 @@ You can mix the pairs freely. **Weapon bonuses stack.** Try a Mage/Sage with a w
 
 Your primary keeps **100% of its EXP**. The secondary earns another **50%** and adds **25% of its natural stats** at its own level. Green and blue bars show every level crossed. Each vocation earns **450 skill points** by level 99. Press **L/R** to switch trees between vocations. A level 10 vocation can put 28 points into one tree and a level 50 vocation can reach 100. Reset a single tree for free to try another build.
 
-Learned spells carry over. The ten added spells include **Kazap**, **Meteor Shower** and **Meteor**. The battle menu sorts attacks before debuffs, healing and buffs. Seven abilities fit on each page, with coloured icons for their origin.
+Both vocations bring their spells. The ten added spells include **Kazap**, **Meteor Shower** and **Meteor**. The battle menu sorts attacks before debuffs, healing and buffs. Seven abilities fit on each page, with coloured icons for their origin.
 
 > **Returning players** · If you missed a spell, equip its vocation as your secondary. The game checks levels you have already reached. [All spells by vocation →](VOCATIONS-EN.md#spells)
 
@@ -83,24 +83,30 @@ Learned spells carry over. The ten added spells include **Kazap**, **Meteor Show
 | | Original | Water’s Edition |
 | --- | --- | --- |
 | Skills | 200 points per vocation at 99 | 450 per vocation, 900 per pair |
-| Spells | Tied to the current vocation | Keep learned spells when switching |
+| Spells | Tied to the current vocation | From both vocations |
 | Battle EXP | Standard share | Double the individual reward, about triple for metal slimes |
 | Half-Inch | 50% cap | Separate chances for both slots, up to 100% each |
 | Inn and shopping | Local encounters and Wi-Fi | Solo reputation, visitors and a permanent offline catalogue |
 | Alchemy | Return to the inn | Open the Krak Pot in the field once unlocked |
 
+### Four difficulties
+
+A new game asks for **Original**, **Rebal.**, **Rebal.+** or **Reimag.**, and you can switch any time under Difficulty in Modifiers. Older saves are on Rebal.+, also if they had Original, or on Reimag. if they had Hard.
+
+The numbers on this page are the ones of **Rebal.+**. Original has the original game’s stats, spells, skill points, EXP, drops and enemies. Rebal. is the DQ9 Balance Update Patch (2.2) by Einlanzer0, for up to four members with one vocation each. Reimag. is Rebal.+ with stronger bosses. [What each one does](CHANGELOG.md#four-difficulties)
+
 ### Battles and loot
 
 The hero and permanent allies in battle count, even when knocked out. Story guests are excluded. A new lineup takes effect in the next fight.
 
-| Party size | Share of boost | Regular enemy HP | Boss HP | Boss Attack and Defence |
+| Party size | Regular enemy HP | Boss HP | Boss Defence | Extra boss turns in 12 rounds |
 | --- | ---: | ---: | ---: | ---: |
-| 1–3 | 0% | +0% | +0% | +0% |
-| 4 | 15% | +7.5% | +22.5% | +15% |
-| 5 | 50% | +25% | +75% | +50% |
-| 6 | 100% | +50% | +150% | +100% |
+| 1–3 | +0% | +0% | +0% | 0 to 3 |
+| 4 | +7.5% | +100% | +0% | 0 to 4 |
+| 5 | +25% | +160% | +5% | 4 to 6 |
+| 6 | +50% | +220% | +10% | 6 to 9 |
 
-Against four party members, a 1,000 HP boss has **1,225 HP** before variation. The 15% applies to the extra HP from Build 128. A full party of six keeps the Build 128 challenge. Angel Falls, its region and the Hexagon keep their original difficulty. Metal slimes always keep their original HP. [All multipliers and exceptions](CHANGELOG.md#enemy-balance)
+Against four party members, a 1,000 HP boss has **2,000 HP** before variation. Bosses keep their Attack in Rebal.+, and Reimagined gives most of them 15 to 25% more Attack and Defence. The first five story bosses have numbers of their own. In Angel Falls, its region and the Hexagon, other enemies don’t grow with the party. Metal slimes always keep their original HP. [All multipliers and exceptions](CHANGELOG.md#enemy-balance)
 
 **Half-Inch** rolls separately for common and rare items. Miss one and you can try again for that item. Each eligible defeated regular enemy still gets a drop roll, even if you stole both items. Base chances for drops, Half-Inch and the Thief’s scroll are doubled. A **funghoul** can now drop a **belle cap** instead of a medicinal herb. [See both items and drop rates for every updated monster →](LOOT.md#monstres)
 

@@ -40,7 +40,7 @@ enum {
 };
 
 /* The pictures, in the order of battle_icons.py */
-enum { UP = 0, TENSION = 17, MORE = 19, DOWN = 34, EERIE = 51, SPECIAL = 52, FOURCE = 67 };
+enum { UP = 0, TENSION = 17, MORE = 19, DOWN = 34, EERIE = 51, SPECIAL = 52, FOURCE = 67, ABILITIES = 20 };
 enum { STATS = 10, TWICE = 7, SPECIALS = 15 };
 
 /* From battle_icons.py, right before this code in the file */
@@ -93,6 +93,10 @@ static void find(const table_t *t, const u8 *status, list_t *lists) {
         u32 bit = t->special[i];
         if (word(status + (bit & 32 ? 0x18 : 0x14)) >> (bit & 31) & 1) add(special, SPECIAL + i);
     }
+#ifdef BUILD162    /* The turns left, see last() in abilities.c */
+    for (u32 i = 0; i < 3; i++)
+        if (word(status + 0x18) >> (20 + 2 * i) & 3) add(special, ABILITIES + i);
+#endif
 }
 
 #ifdef BUILD150

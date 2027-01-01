@@ -117,26 +117,36 @@ def names161(data, table):
         rows = {values[0]: values[1] for values in _records(old, 103)}
         others = {rows[skill] for skill in rows.keys() - traits}
         ours = {rows[skill] for skill in rows.keys() & traits}
-        rates = {rows[values[0]]: values[5] for values in _records(table, 102) if values[4] in CRITICAL}
-        block, moved, at, kept = bytearray(), {}, 0, 0
+        # Skills that share a name can have different rates, so each rate gets its own one
+        rates = {values[0]: values[5] for values in _records(table, 102) if values[4] in CRITICAL}
+        rated = {}
+        for skill, rate in rates.items():
+            rated.setdefault(rows[skill], set()).add(rate)
+        names_at = {record["offset"] + 8: rates[record["values"][0]] for record in records
+                    if record["tag"] == 103 and record["values"][0] in rates}
+        block, moved, at, kept, added = bytearray(), {}, 0, 0, 0
         for string in old[start:start + size].split(b"\0")[:-1]:
             # Build 160 left zeros behind the names it made shorter
             if string or at in used:
                 text = string.decode("ascii")
                 name = spaced(text, language) if at in ours else text
-                if at in rates and "<u_arrow>" in name:     # Not Critical Crazy
-                    name += f" ({rates[at]}{PERCENT.get(language, '%')})"
-                assert at not in ours or width(name) <= ROOM, name
-                assert name == text or at not in others, name
-                moved[at] = len(block)
-                block += name.encode("ascii") + b"\0"
+                versions = {None: name}
+                if at in rated and "<u_arrow>" in name:     # Not Critical Crazy
+                    versions = {rate: f"{name} ({rate}{PERCENT.get(language, '%')})" for rate in sorted(rated[at])}
+                for rate, name in versions.items():
+                    assert at not in ours or width(name) <= ROOM, name
+                    assert name == text or at not in others, name
+                    moved[at, rate] = len(block)
+                    block += name.encode("ascii") + b"\0"
                 kept += 1
+                added += len(versions) - 1
             at += len(string) + 1
         assert kept == count
         head = bytearray(old[:start])
-        struct.pack_into("<I", head, 8, len(block))
+        struct.pack_into("<2I", head, 8, len(block), count + added)
         for place, value in places:
-            struct.pack_into("<I", head, place, moved[value])
+            rate = names_at.get(place)
+            struct.pack_into("<I", head, place, moved[value, rate if (value, rate) in moved else None])
         new = head + block
         parts[part] = bytes(new + b"\xff" * (-len(new) % 16))
     assert len(parts) == len(SHORT)
@@ -153,4 +163,14 @@ def apply(path, mod):
     rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(path))
     rom.setFileByName(SCRIPT, margins(bytes(rom.getFileByName(SCRIPT))))
     rom.setFileByName(NAMES, names(bytes(rom.getFileByName(NAMES)), bytes(rom.getFileByName(SKILLS))))
+    rom.saveToFile(str(path))
+
+
+def others(path, mod):
+    """Build 162: the same for the names of Original and Rebal., which are in files of their own, see difficulties.py"""
+    rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(path))
+    for folder in ("water/o/", "water/r/"):
+        name = folder + NAMES.rsplit("/", 1)[1]
+        table = bytes(rom.getFileByName(folder + SKILLS.rsplit("/", 1)[1]))
+        rom.setFileByName(name, names161(names(bytes(rom.getFileByName(name)), table), table))
     rom.saveToFile(str(path))

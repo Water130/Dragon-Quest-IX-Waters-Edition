@@ -1,12 +1,12 @@
-# Water’s Edition · v0.11.29 · Build 161
+# Water’s Edition · v0.11.30 · Build 162
 
-[English](#english) · [Français](#français) · [Deutsch](#deutsch) · [Italiano](#italiano) · [Español](#español) · [Release / Publication](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.29) · [Bug report / Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md)
+[English](#english) · [Français](#français) · [Deutsch](#deutsch) · [Italiano](#italiano) · [Español](#español) · [Release / Publication](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.30) · [Bug report / Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md)
 
 ## English
 
-**Windows x64 · [Download the setup assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html)** · **[Linux and by hand](#melonds-by-hand-on-windows-or-linux)**
+**Windows x64 · [Download the setup assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html)** · **[Linux and by hand](#melonds-by-hand-on-windows-or-linux)**
 
-**Updating an existing game?** Build 161 redraws all 778 weapon, armour, accessory, weapon-type and mini medal icons (fixing normal shops’ sell list too), adds a Vocations page to Modifiers (All Vocations & Second Vocation, both Always by default), polishes Traits `+` spacing & critical `%`, removes stray dots before battle blue lines, and upgrades the title-screen Adventure Log icons & second vocations (PR #57–#61). English and French share one patch; German, Italian and Spanish each have their own. Save in game, close the emulator and import a copy of the save. Keep your backup and avoid old emulator save states. The 32-quest log stays intact.
+**Updating an existing game?** Build 162 adds four switchable difficulties (*Original*, *Rebalanced*, *Rebalanced+* default, *Reimagined*), dual wielding (two weapons or two shields for Paladins), twelve new vocation abilities in *Reimagined*, Alchemy & Carry Over pages in Modifiers, updated New Game settings, and boss AI/phase improvements (PR #50). Unequip any second weapon before downgrading to `<= v0.11.29`. English and French share one patch; German, Italian and Spanish each have their own. Save in game, close the emulator and import a copy of the save. Keep your backup and avoid old emulator save states. The 32-quest log stays intact.
 
 Choose either column. Both use the same game patch and **8 MiB** of emulated RAM. The HTML file runs locally in Chrome or Edge and includes the patch. Your game and save stay on your computer.
 
@@ -18,7 +18,7 @@ Choose either column. Both use the same game patch and **8 MiB** of emulated RAM
 | Drop `Water.nds` onto | `DeSmuME.exe` | `melonDS.exe` |
 | Save location | `Battery/Water.dsv` | `Water.sav` beside `Water.nds` |
 
-1. **Open the assistant.** Download [Waters-Edition-Setup-v0.11.29.html](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html) and open it in Chrome or Edge. Choose **EN**, **FR**, **DE**, **IT** or **ES**, then select your emulator.
+1. **Open the assistant.** Download [Waters-Edition-Setup-v0.11.30.html](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html) and open it in Chrome or Edge. Choose **EN**, **FR**, **DE**, **IT** or **ES**, then select your emulator.
 2. **Add the game and emulator.** In File Explorer, select the two ZIP files and drop them together onto the page. You can also click each box separately.
    - **Box 1 · Game** — Use your own original European (`YDQP`) or North American (`YDQE`) Dragon Quest IX (revision 0). Select either the extracted `.nds` or a standard ZIP containing exactly one `.nds`. The uncompressed game must be **256 MiB** (268,435,456 bytes).
    - **Box 2 · Emulator** — Use the official Windows x64 ZIP linked in the table or its original `.exe`. Leave the ZIP intact.
@@ -36,21 +36,21 @@ Water allows you to show his contributions in [monetized installation videos and
 
 <details><summary>Manual DeSmuME installation with xdelta</summary>
 
-Pick the patch in the table below and match the firmware language in `[Firmware]`. Download the [xdelta and SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.29). For manual patching, extract the original `.nds` first. Check the original file against the table below. Patch a copy with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) or the PowerShell example below and check the output hash. Run a separate DeSmuME 0.9.13 x64 once and close it. Set the two options shown below in the existing `[Emulation]` section of `desmume.ini`. Put your save copy in `Battery/Water.dsv` and open `Water.nds`. For melonDS, use the assistant or follow [melonDS by hand](#melonds-by-hand-on-windows-or-linux).
+Pick the patch in the table below and match the firmware language in `[Firmware]`. Download the [xdelta and SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.30). For manual patching, extract the original `.nds` first. Check the original file against the table below. Patch a copy with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) or the PowerShell example below and check the output hash. Run a separate DeSmuME 0.9.13 x64 once and close it. Set the two options shown below in the existing `[Emulation]` section of `desmume.ini`. Put your save copy in `Battery/Water.dsv` and open `Water.nds`. For melonDS, use the assistant or follow [melonDS by hand](#melonds-by-hand-on-windows-or-linux).
 
 </details>
 
 ### melonDS by hand, on Windows or Linux
 
-This is the way without the setup assistant, on Windows x64 or on Linux with an x86_64 processor. You need your original European (`YDQP`) or North American (`YDQE`) game (revision 0) as an `.nds`, the patch for your language from the [v0.11.29 release](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.29), and `melonDS-1.1-windows-x86_64.zip` or `melonDS-1.1-appimage-x86_64.zip` from the official [melonDS 1.1 release](https://github.com/melonDS-emu/melonDS/releases/tag/1.1).
+This is the way without the setup assistant, on Windows x64 or on Linux with an x86_64 processor. You need your original European (`YDQP`) or North American (`YDQE`) game (revision 0) as an `.nds`, the patch for your language from the [v0.11.30 release](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.30), and `melonDS-1.1-windows-x86_64.zip` or `melonDS-1.1-appimage-x86_64.zip` from the official [melonDS 1.1 release](https://github.com/melonDS-emu/melonDS/releases/tag/1.1).
 
 | Game language | Patch | Language in melonDS |
 | --- | --- | --- |
-| English | `DQIX-Waters-Edition-v0.11.29.xdelta` | English |
-| French | `DQIX-Waters-Edition-v0.11.29.xdelta` | French |
-| German | `DQIX-Waters-Edition-v0.11.29-de.xdelta` | German |
-| Italian | `DQIX-Waters-Edition-v0.11.29-it.xdelta` | Italian |
-| Spanish | `DQIX-Waters-Edition-v0.11.29-es.xdelta` | Spanish |
+| English | `DQIX-Waters-Edition-v0.11.30.xdelta` | English |
+| French | `DQIX-Waters-Edition-v0.11.30.xdelta` | French |
+| German | `DQIX-Waters-Edition-v0.11.30-de.xdelta` | German |
+| Italian | `DQIX-Waters-Edition-v0.11.30-it.xdelta` | Italian |
+| Spanish | `DQIX-Waters-Edition-v0.11.30-es.xdelta` | Spanish |
 
 melonDS has 4 MiB of DS memory fixed in the program, with no setting for it, and the mod needs 8 MiB. So you change one byte in your own copy.
 
@@ -59,7 +59,7 @@ melonDS has 4 MiB of DS memory fixed in the program, with no setting for it, and
 ```sh
 mkdir ~/Waters-Edition
 cd ~/Waters-Edition
-xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.29.xdelta Water.nds
+xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.30.xdelta Water.nds
 sha256sum Water.nds
 unzip ~/Downloads/melonDS-1.1-appimage-x86_64.zip
 ./melonDS-x86_64.AppImage --appimage-extract
@@ -113,9 +113,9 @@ The optional ones were only tried on Linux, with a software OpenGL driver instea
 
 ## Français
 
-**Windows x64 · [Télécharger l’assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html)** · **[Linux et à la main](#melonds-à-la-main-sous-windows-ou-linux)**
+**Windows x64 · [Télécharger l’assistant](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html)** · **[Linux et à la main](#melonds-à-la-main-sous-windows-ou-linux)**
 
-**Tu as déjà une partie en cours ?** La v161 redessine les 778 icônes d’armes, armures, accessoires, types d’armes et mini médaille (et corrige la liste de vente des boutiques), ajoute la page Vocations dans Modificateurs (Toujours par défaut), soigne les Attributs (`+` et `%` critiques), enlève les points parasites en combat et améliore le Journal d’aventure de l’écran titre (PR #57–#61). Le français et l’anglais partagent un patch ; l’allemand, l’italien et l’espagnol ont chacun le leur. Sauvegarde en jeu, ferme l’émulateur et importe une copie de ta partie. Garde une sauvegarde séparée et évite les anciens états instantanés. Le journal de 32 quêtes reste intact.
+**Tu as déjà une partie en cours ?** La v162 ajoute quatre difficultés au choix (*Origine*, *Équilibré*, *Équilibré+* par défaut, *Reimagined*), le combat à deux armes (ou deux boucliers pour le Paladin), douze nouvelles aptitudes en *Reimagined*, les pages Alchimie et Acquis dans Modificateurs, les nouveaux réglages de début de partie et la refonte des boss (PR #50). Retire toute deuxième arme avant de revenir en `<= v0.11.29`. Le français et l’anglais partagent un patch ; l’allemand, l’italien et l’espagnol ont chacun le leur. Sauvegarde en jeu, ferme l’émulateur et importe une copie de ta partie. Garde une sauvegarde séparée et évite les anciens états instantanés. Le journal de 32 quêtes reste intact.
 
 Les deux émulateurs utilisent le même patch et **8 Mio** de mémoire émulée. Le fichier HTML inclut le patch et fonctionne localement dans Chrome ou Edge. Ton jeu et ta sauvegarde restent sur ton PC.
 
@@ -127,7 +127,7 @@ Les deux émulateurs utilisent le même patch et **8 Mio** de mémoire émulée.
 | Glisse `Water.nds` sur | `DeSmuME.exe` | `melonDS.exe` |
 | Emplacement du journal | `Battery/Water.dsv` | `Water.sav` à côté de `Water.nds` |
 
-1. **Ouvre l’assistant.** Télécharge [Waters-Edition-Setup-v0.11.29.html](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html) et ouvre-le dans Chrome ou Edge. Choisis **FR**, **EN**, **DE**, **IT** ou **ES**, puis sélectionne ton émulateur.
+1. **Ouvre l’assistant.** Télécharge [Waters-Edition-Setup-v0.11.30.html](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html) et ouvre-le dans Chrome ou Edge. Choisis **FR**, **EN**, **DE**, **IT** ou **ES**, puis sélectionne ton émulateur.
 2. **Ajoute le jeu et l’émulateur.** Dans l’Explorateur de fichiers, sélectionne les deux ZIP et glisse-les ensemble sur la page. Tu peux aussi cliquer sur chaque case séparément.
    - **Case 1 · Jeu** — Utilise ta copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`) de Dragon Quest IX (révision 0). Sélectionne le fichier `.nds` extrait ou un ZIP standard contenant un seul `.nds`. Une fois décompressé, le jeu doit peser **256 Mio** (268 435 456 octets).
    - **Case 2 · Émulateur** — Utilise le ZIP officiel Windows x64 du tableau ou son `.exe` d’origine. Tu peux laisser le ZIP fermé.
@@ -145,21 +145,21 @@ Water t’autorise à montrer ses contributions dans tes [tutoriels vidéo et di
 
 <details><summary>Installation manuelle de DeSmuME avec xdelta</summary>
 
-Choisis le patch du tableau et règle la langue correspondante dans `[Firmware]`. Télécharge [le patch xdelta et SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.29). Pour appliquer le patch manuellement, extrais d’abord le `.nds` d’origine. Vérifie l’empreinte du fichier d’origine dans le tableau ci-dessous. Applique le patch sur une copie avec [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) ou la commande PowerShell ci-dessous, puis vérifie le résultat. Lance une copie séparée de DeSmuME 0.9.13 x64 et ferme-la. Modifie les deux réglages indiqués dans la section `[Emulation]` existante de `desmume.ini`. Place une copie de ta partie dans `Battery/Water.dsv` et ouvre `Water.nds`. Pour melonDS, passe par l’assistant ou suis [melonDS à la main](#melonds-à-la-main-sous-windows-ou-linux).
+Choisis le patch du tableau et règle la langue correspondante dans `[Firmware]`. Télécharge [le patch xdelta et SHA256SUMS.txt](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.30). Pour appliquer le patch manuellement, extrais d’abord le `.nds` d’origine. Vérifie l’empreinte du fichier d’origine dans le tableau ci-dessous. Applique le patch sur une copie avec [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases) ou la commande PowerShell ci-dessous, puis vérifie le résultat. Lance une copie séparée de DeSmuME 0.9.13 x64 et ferme-la. Modifie les deux réglages indiqués dans la section `[Emulation]` existante de `desmume.ini`. Place une copie de ta partie dans `Battery/Water.dsv` et ouvre `Water.nds`. Pour melonDS, passe par l’assistant ou suis [melonDS à la main](#melonds-à-la-main-sous-windows-ou-linux).
 
 </details>
 
 ### melonDS à la main, sous Windows ou Linux
 
-C’est la méthode sans l’assistant, sous Windows x64 ou sous Linux avec un processeur x86_64. Il te faut ta copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`) du jeu (révision 0) en `.nds`, le patch de ta langue depuis la [version v0.11.29](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.29), et `melonDS-1.1-windows-x86_64.zip` ou `melonDS-1.1-appimage-x86_64.zip` depuis la [version 1.1 officielle de melonDS](https://github.com/melonDS-emu/melonDS/releases/tag/1.1).
+C’est la méthode sans l’assistant, sous Windows x64 ou sous Linux avec un processeur x86_64. Il te faut ta copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`) du jeu (révision 0) en `.nds`, le patch de ta langue depuis la [version v0.11.30](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.30), et `melonDS-1.1-windows-x86_64.zip` ou `melonDS-1.1-appimage-x86_64.zip` depuis la [version 1.1 officielle de melonDS](https://github.com/melonDS-emu/melonDS/releases/tag/1.1).
 
 | Langue du jeu | Patch | Langue dans melonDS |
 | --- | --- | --- |
-| Anglais | `DQIX-Waters-Edition-v0.11.29.xdelta` | English |
-| Français | `DQIX-Waters-Edition-v0.11.29.xdelta` | French |
-| Allemand | `DQIX-Waters-Edition-v0.11.29-de.xdelta` | German |
-| Italien | `DQIX-Waters-Edition-v0.11.29-it.xdelta` | Italian |
-| Espagnol | `DQIX-Waters-Edition-v0.11.29-es.xdelta` | Spanish |
+| Anglais | `DQIX-Waters-Edition-v0.11.30.xdelta` | English |
+| Français | `DQIX-Waters-Edition-v0.11.30.xdelta` | French |
+| Allemand | `DQIX-Waters-Edition-v0.11.30-de.xdelta` | German |
+| Italien | `DQIX-Waters-Edition-v0.11.30-it.xdelta` | Italian |
+| Espagnol | `DQIX-Waters-Edition-v0.11.30-es.xdelta` | Spanish |
 
 La mémoire DS est fixée à 4 Mio dans le programme de melonDS, sans réglage pour la changer, et le mod en demande 8. Tu modifies donc un octet dans ta propre copie.
 
@@ -168,7 +168,7 @@ La mémoire DS est fixée à 4 Mio dans le programme de melonDS, sans réglage p
 ```sh
 mkdir ~/Waters-Edition
 cd ~/Waters-Edition
-xdelta3 -d -s ~/Téléchargements/game.nds ~/Téléchargements/DQIX-Waters-Edition-v0.11.29.xdelta Water.nds
+xdelta3 -d -s ~/Téléchargements/game.nds ~/Téléchargements/DQIX-Waters-Edition-v0.11.30.xdelta Water.nds
 sha256sum Water.nds
 unzip ~/Téléchargements/melonDS-1.1-appimage-x86_64.zip
 ./melonDS-x86_64.AppImage --appimage-extract
@@ -222,7 +222,7 @@ Les réglages facultatifs ont seulement été essayés sous Linux, avec un pilot
 
 ## Deutsch
 
-1. Lade den [Installationsassistenten](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html) herunter und öffne die HTML-Datei in Chrome oder Edge unter Windows x64. Wähle **DE** und DeSmuME oder melonDS.
+1. Lade den [Installationsassistenten](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html) herunter und öffne die HTML-Datei in Chrome oder Edge unter Windows x64. Wähle **DE** und DeSmuME oder melonDS.
 2. Wähle dein unverändertes europäisches (`YDQP`) oder nordamerikanisches (`YDQE`) Dragon Quest IX (Revision 0) als `.nds` oder ZIP mit genau einer `.nds` und das offizielle Emulatorarchiv über den Link im Assistenten. Du kannst auch die originale `.exe` verwenden.
 3. Sichere deinen Spielstand und schließe den Emulator. Wähle bei Bedarf eine Kopie der `.dsv` oder bei melonDS auch eine 64-KiB-`.sav`. Verwende keine Emulator-Schnellspeicherstände.
 4. Klicke auf **Spiel vorbereiten**, lade das ZIP herunter und entpacke es vollständig in einen neuen Ordner. Ziehe `Water.nds` auf die enthaltene Emulator-Datei. Lass bei melonDS den Software-Renderer ein- und JIT ausgeschaltet.
@@ -231,12 +231,12 @@ Les réglages facultatifs ont seulement été essayés sous Linux, avec un pilot
 Der Mod läuft auch unter Linux. Wie du melonDS unter Windows oder Linux von Hand einrichtest, steht in der [englischen Anleitung](#melonds-by-hand-on-windows-or-linux). Für die deutsche Version sieht der Patch-Befehl unter Linux so aus, und in melonDS wählst du unter **Config → Firmware settings** die Sprache **German**. Eine neue Kopie hat keine Tasten belegt, das machst du unter **Config → Input and hotkeys**.
 
 ```sh
-xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.29-de.xdelta Water.nds
+xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.30-de.xdelta Water.nds
 ```
 
 ## Italiano
 
-1. Scarica l’[assistente](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html) e apri il file HTML in Chrome o Edge su Windows x64. Seleziona **IT** e DeSmuME o melonDS.
+1. Scarica l’[assistente](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html) e apri il file HTML in Chrome o Edge su Windows x64. Seleziona **IT** e DeSmuME o melonDS.
 2. Scegli la tua copia originale europea (`YDQP`) o nordamericana (`YDQE`) di Dragon Quest IX (revisione 0) in formato `.nds` o ZIP con un solo file `.nds`. Aggiungi lo ZIP ufficiale dell’emulatore dal collegamento nell’assistente o il file `.exe` originale.
 3. Salva nel gioco, chiudi l’emulatore e conserva una copia di sicurezza. Puoi importare una copia del file `.dsv` o, per melonDS, anche un file `.sav` da 64 KiB. Evita gli stati dell’emulatore.
 4. Premi **Prepara il gioco**, scarica lo ZIP ed estrailo interamente in una nuova cartella. Trascina `Water.nds` sull’eseguibile incluso. Con melonDS mantieni il rendering software attivo e il JIT disattivato.
@@ -245,12 +245,12 @@ xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.29-de.x
 Il mod funziona anche su Linux. Per configurare melonDS a mano su Windows o Linux segui la [guida in inglese](#melonds-by-hand-on-windows-or-linux). Per la versione italiana su Linux il comando della patch è questo, e in melonDS scegli **Italian** in **Config → Firmware settings**. Una copia nuova non ha nessun tasto assegnato, li imposti in **Config → Input and hotkeys**.
 
 ```sh
-xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.29-it.xdelta Water.nds
+xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.30-it.xdelta Water.nds
 ```
 
 ## Español
 
-1. Descarga el [asistente](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html) y abre el archivo HTML en Chrome o Edge para Windows x64. Selecciona **ES** y DeSmuME o melonDS.
+1. Descarga el [asistente](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html) y abre el archivo HTML en Chrome o Edge para Windows x64. Selecciona **ES** y DeSmuME o melonDS.
 2. Elige tu copia original europea (`YDQP`) o norteamericana (`YDQE`) de Dragon Quest IX (revisión 0) en formato `.nds` o ZIP con un único archivo `.nds`. Añade el ZIP oficial del emulador desde el enlace del asistente o el archivo `.exe` original.
 3. Guarda la partida dentro del juego, cierra el emulador y conserva una copia de seguridad. Puedes importar una copia del archivo `.dsv` o, para melonDS, también un `.sav` de 64 KiB. Evita los estados del emulador.
 4. Pulsa **Preparar el juego**, descarga el ZIP y extrae todo en una carpeta nueva. Arrastra `Water.nds` al ejecutable incluido. En melonDS mantén el renderizado por software activado y el JIT desactivado.
@@ -259,7 +259,7 @@ xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.29-it.x
 El mod también funciona en Linux. Para configurar melonDS a mano en Windows o Linux, sigue la [guía en inglés](#melonds-by-hand-on-windows-or-linux). Para la versión en español, este es el comando del parche en Linux, y en melonDS elige **Spanish** en **Config → Firmware settings**. Una copia nueva no tiene botones asignados, se configuran en **Config → Input and hotkeys**.
 
 ```sh
-xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.29-es.xdelta Water.nds
+xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.30-es.xdelta Water.nds
 ```
 
 ## Référence technique / Technical reference
@@ -268,25 +268,25 @@ xdelta3 -d -s ~/Downloads/game.nds ~/Downloads/DQIX-Waters-Edition-v0.11.29-es.x
 
 | Language · Langue | Patch | Firmware |
 |---|---|---|
-| English | [DQIX-Waters-Edition-v0.11.29.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/DQIX-Waters-Edition-v0.11.29.xdelta) | `Language=1` |
-| Français | [DQIX-Waters-Edition-v0.11.29.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/DQIX-Waters-Edition-v0.11.29.xdelta) | `Language=2` |
-| Deutsch | [DQIX-Waters-Edition-v0.11.29-de.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/DQIX-Waters-Edition-v0.11.29-de.xdelta) | `Language=3` |
-| Italiano | [DQIX-Waters-Edition-v0.11.29-it.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/DQIX-Waters-Edition-v0.11.29-it.xdelta) | `Language=4` |
-| Español | [DQIX-Waters-Edition-v0.11.29-es.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/DQIX-Waters-Edition-v0.11.29-es.xdelta) | `Language=5` |
+| English | [DQIX-Waters-Edition-v0.11.30.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/DQIX-Waters-Edition-v0.11.30.xdelta) | `Language=1` |
+| Français | [DQIX-Waters-Edition-v0.11.30.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/DQIX-Waters-Edition-v0.11.30.xdelta) | `Language=2` |
+| Deutsch | [DQIX-Waters-Edition-v0.11.30-de.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/DQIX-Waters-Edition-v0.11.30-de.xdelta) | `Language=3` |
+| Italiano | [DQIX-Waters-Edition-v0.11.30-it.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/DQIX-Waters-Edition-v0.11.30-it.xdelta) | `Language=4` |
+| Español | [DQIX-Waters-Edition-v0.11.30-es.xdelta](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/DQIX-Waters-Edition-v0.11.30-es.xdelta) | `Language=5` |
 
 | Fichier / File | Octets / Bytes | SHA-256 |
 | --- | ---: | --- |
-| Assistant / Setup HTML | 17201329 | `34eb54770d66e861cc04cb91c4cdb8fe2557a13677ec8a3a936b9a1db33dbbc7` |
+| Assistant / Setup HTML | 18686709 | `bad102ef5a022c0b18359ca18fb55aae4e8204e707cee371fb6eb7cd50e0ec54` |
 | Original EU (`YDQP`, rev 0) | 268435456 | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
 | Original US (`YDQE`, rev 0) | 268435456 | `a5bbe96f69256d973c145d92e69bb8813b6f07edf28abfd9d69b9c2c75599b32` |
-| Patch EN / FR | 3092110 | `b4f93ce7c5c990de5bea2d2ec7b6e492b3f647f896add1c8e9d7fd9637e0d9b1` |
-| Water's Edition EN / FR | 260061640 | `9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377` |
-| Patch DE | 3101939 | `8f06c54df60fbc2a953131ecc2b369da750e4cfb849d033b1011186014d1181d` |
-| Water's Edition DE | 260068808 | `15fd37f780b7b8f8254cc4c41a2aba2fef272c0865b55dae85fe0ee8557ed763` |
-| Patch IT | 3099263 | `d2259666cfdfa3d65bc2c383c98c03d657f9b1e079c054fb3bd5fe7209db0fcb` |
-| Water's Edition IT | 260068808 | `2f83fb8f99c9578823d4604bd750f3f0360fb624bbdf234f5c60551c504aff29` |
-| Patch ES | 3099587 | `ad22e1946cde85a7167f2e1cf5f55a0db8014c3f72bceb0ab03d6d9013cb1d78` |
-| Water's Edition ES | 260067784 | `bfa7778fdd1b62d8c51766fe7bd7687fabb00c4eedfebea099bec44cb8e9c1d4` |
+| Patch EN / FR | 3366535 | `d0042311b3b531cb55db33d0041367cb8386215ab794f67979923ba294ff574c` |
+| Water's Edition EN / FR | 261773800 | `164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b` |
+| Patch DE | 3384998 | `b713750074e7d26496200fd661770b0eda44d1cd529b06722deba7b002e69855` |
+| Water's Edition DE | 261780968 | `8eb9eb551eb3cb2ddc437c4ef0af40b4e29ee9f64783c608e7cbdcd73e4a9c5c` |
+| Patch IT | 3377048 | `03656e4e006bf99d4c9eb57aaeacdcf9381aafc2dbe6bb7b5dbbad2ed393d178` |
+| Water's Edition IT | 261780968 | `88a195311a5b7200f45e9e35308be2ba6f1559a21abea9af2b030260863a8788` |
+| Patch ES | 3378354 | `8937b9d97547468924ce6c378a3af98bbb60bff991886f6d48124aea366466fd` |
+| Water's Edition ES | 261780456 | `c13b72be31ddbda77ca9536dafd719429ae9e2f1c06ca02eaab89fba860873e3` |
 
 **melonDS 1.1 x64** · [Upstream source / Sources du projet](https://github.com/melonDS-emu/melonDS/tree/1.1) · [License / Licence](https://github.com/melonDS-emu/melonDS/blob/1.1/LICENSE)
 
@@ -300,8 +300,8 @@ Pour DE, IT ou ES, reprends le nom du fichier du tableau. Règle `Language` sur 
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath 'DQIX-EU.nds'
-Get-FileHash -Algorithm SHA256 -LiteralPath 'DQIX-Waters-Edition-v0.11.29.xdelta'
-xdelta3 -d -s "DQIX-EU.nds" "DQIX-Waters-Edition-v0.11.29.xdelta" "Water.nds"
+Get-FileHash -Algorithm SHA256 -LiteralPath 'DQIX-Waters-Edition-v0.11.30.xdelta'
+xdelta3 -d -s "DQIX-EU.nds" "DQIX-Waters-Edition-v0.11.30.xdelta" "Water.nds"
 Get-FileHash -Algorithm SHA256 -LiteralPath 'Water.nds'
 ```
 

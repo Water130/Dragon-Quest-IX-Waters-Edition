@@ -14,8 +14,10 @@ import tempfile
 if not __debug__:
     raise SystemExit("Run Python without -O. The source checks require assertions.")
 
+import abilities
 import ability_icons
 import adventure_log
+import alchemy_page
 import armour_icons
 import descriptions
 import item_icons
@@ -27,6 +29,10 @@ import german_pictures
 import guest_save
 import wipe153
 import ailment154
+import boss_brain
+import boss_endgame
+import difficulties
+import dual_others
 import enemy_targets
 import item_sparkles
 import journal151
@@ -38,6 +44,7 @@ import party_tactics
 import patty
 import quest_bubbles
 import quest_markers
+import rebalance
 import reputation_badges
 import reputation_box
 import reputation_discount
@@ -51,8 +58,10 @@ import sparkle_depth
 import spell_icons
 import traits_page
 import tree_icons
+import two_weapons
 import type_icons
 import vocation_quests
+import vocation_rules
 import weapon_icons
 import customize
 
@@ -92,6 +101,7 @@ BUILD158 = {'en': '15869ff06f8de2f5cc9ff39794907a021971a6b241ebedc6129632f4aa3bf
 BUILD159 = {'en': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'fr': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487beb85', 'de': '2b0cc0fa07b54fe5704ce19c4885d9331bf5793d060533430617c059f2485c9d', 'it': 'a3cea932b51f55854c727d94f7e6b030c7039635f393e78759c738bd992c0736', 'es': 'e013bdae12c5f991e66fbdffa38fde395af7fba1adfd7e071baec4204f99e9d9'}
 BUILD160 = {'en': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'fr': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'de': '9e5660b33fe37d4c38d3595b62846297f8c543bfed0c910c109d46cbb7a95c8d', 'it': '9c2dcd7421499853b689dd652794150df57b107ae5af37b4274cc7010e361bc6', 'es': 'aa2c720cf65f0e1a42af3a6c5e813b8912c2b94c1fb524f786f26475d2ad9df2'}
 BUILD161 = {'en': '9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377', 'fr': '9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377', 'de': '15fd37f780b7b8f8254cc4c41a2aba2fef272c0865b55dae85fe0ee8557ed763', 'it': '2f83fb8f99c9578823d4604bd750f3f0360fb624bbdf234f5c60551c504aff29', 'es': 'bfa7778fdd1b62d8c51766fe7bd7687fabb00c4eedfebea099bec44cb8e9c1d4'}
+BUILD162 = {'en': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'fr': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'de': '8eb9eb551eb3cb2ddc437c4ef0af40b4e29ee9f64783c608e7cbdcd73e4a9c5c', 'it': '88a195311a5b7200f45e9e35308be2ba6f1559a21abea9af2b030260863a8788', 'es': 'c13b72be31ddbda77ca9536dafd719429ae9e2f1c06ca02eaab89fba860873e3'}
 
 
 def check(path, expected=None):
@@ -243,7 +253,7 @@ def run(args):
         patty.apply(image, mod.asm)
         skill_title.apply(image, mod)
         written = item_sparkles.apply(image, zig, tmp, mod, written, args.language)
-        new_game.apply(image, zig, tmp, mod, args.language)
+        pages = new_game.apply(image, zig, tmp, mod, args.language)
         print("156", args.language, check(image, None if args.custom else BUILD156[args.language]))
         battle_squares.apply(image, mod.asm)
         shop_texts.apply(image)
@@ -268,9 +278,24 @@ def run(args):
         type_icons.apply(image, mod)
         sell_list.apply(image, mod)
         descriptions.apply161(image, mod)
-        vocation_quests.apply(image, zig, tmp, mod, written, args.language)
+        written = vocation_quests.apply(image, zig, tmp, mod, written, args.language)
         adventure_log.apply(image, mod, args.language)
         print("161", args.language, check(image, None if args.custom else BUILD161[args.language]))
+        translate = alchemy_page.translator(difficulties.translation(written, args.language), args.language)
+        earlier, written = written, modifiers.apply(image, zig, tmp, mod, 162, written, translate)
+        quest_markers.connect(image, mod, written, earlier)
+        vocation_quests.ask(image, mod, written, earlier)
+        new_game.apply(image, zig, tmp, mod, args.language, 162, pages)
+        places = rebalance.apply(image, zig, tmp, mod, written["asks"])
+        two_weapons.apply(image, zig, tmp, mod, written["asks"]["is_rebalanced"], *places)
+        difficulties.apply(image, clean, zig, tmp, mod, args.language, written["asks"])
+        traits_page.others(image, mod)
+        written["asks"]["counts"] = vocation_rules.apply(image, zig, tmp, mod, written["asks"])
+        dual_others.apply(image, mod)
+        boss_brain.apply(image, zig, tmp, mod, written["asks"])
+        boss_endgame.apply(image, zig, tmp, mod)
+        abilities.apply(image, zig, tmp, mod, written["asks"], args.language)
+        print("162", args.language, check(image, None if args.custom else BUILD162[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -296,12 +321,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD161), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD162), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

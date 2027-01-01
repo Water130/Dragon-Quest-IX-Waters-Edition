@@ -2,7 +2,8 @@
 150 and 151 put a longer version with three more rows in its place, and 155 one with a page for the quest
 markers, see quest_markers.py.
 Build 156 has one more row on that page, for the sparkle over items, see item_sparkles.py, and Build 161 a page
-for vocations, see vocation_quests.py.
+for vocations, see vocation_quests.py. Build 162 has other choices for Difficulty, see difficulties.py, and pages for
+alchemy and what stays with someone who changes vocation, see alchemy_page.py and vocation_rules.py.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
 game for each modifier."""
@@ -18,7 +19,7 @@ MORE, MORE_END = 0x027C1168, 0x027C1400     # And the rest of the code
 # Build 149's looks.py uses what Build 147 left behind its code. A longer version has a part of its code
 # and the small steps between the game and that code behind Build 141's instead.
 LOOKS = 0x027CFD70
-REST, REST_END = 0x027C0D50, 0x027C0F80
+REST, REST_END = 0x027C0D50, 0x027C1000
 # What goes into overlay 2, the menu: the page in space that nothing there uses, and the names
 # behind its end. Overlays 0 and 3 already use that memory, it's free up to overlay 7.
 PAGE, PAGE_END = 0x02181E10, 0x02182B90     # Build 148's party_checks.py has the rest
@@ -28,6 +29,7 @@ GAP, GAP_END = 0x027C8F10, 0x027C9100       # Between two parts of the code, emp
 EXTRA, EXTRA_END = 0x027B4DD8, 0x027B5000   # For Build 161's Vocations page: what mod.py's TM_CODE3 leaves of its part
 EXTRA_TEXT, EXTRA_TEXT_END = 0x027B46A8, 0x027B4800     # And its text, in what compile_impact's code leaves
 EXTRA_FR, EXTRA_FR_END = 0x027C6E00, 0x027C7000         # In French, between Transmog's memory and Levels'
+BLOCK, BLOCK_END = 0x026F2000, 0x026F3400   # For Build 162's pages for alchemy and Carry Over. boss_endgame.py is before it
 API = ("save load clear step battle_exp battle_gold drop_roll percent_roll drop_count difficulty walk letters sight "
        "touch misc_list misc_string misc_height page_open page_update").split()
 CHECKSUM = 0x023DA600                      # Of the longer save, called with its start + 0x88
@@ -75,10 +77,11 @@ def _build(zig, work, source, transmog, asm, build):
     extra = (f"  . = {EXTRA:#x}; .extra : {{ *(.extra_start) *(.extra) . = ALIGN(4); }}\n"
              f"  . = {EXTRA_TEXT:#x}; .extra_text : {{ *(.extra_text) . = ALIGN(4); }}\n"
              f"  . = {EXTRA_FR:#x}; .extra_fr : {{ *(.extra_fr) . = ALIGN(4); }}\n") * (build > 156)
+    extra += f"  . = {BLOCK:#x}; .block : {{ *(.block_start) *(.block .block.*) *(.block_text) }}\n" * (build > 161)
     (folder / "modifiers.ld").write_text(
         "".join(f"{name} = {value:#x};\n" for name, value in known.items()) + f"""
 SECTIONS {{
-  . = {GAP:#x}; .gap : {{ *(.gap) . = ALIGN(4); }}
+  . = {GAP:#x}; .gap : {{ *(.gap) *(.gap_code) . = ALIGN(4); }}
   . = {CODE + 8:#x}; .text : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) *(.tips) . = ALIGN(4); }}
   . = {STATE:#x}; .bss (NOLOAD) : {{ __bss_start = .; *(.bss.mods) . = ALIGN(4); __bss_end = .; }}
   . = {MORE:#x}; .more : {{ *(.more) *(.tips_more) . = ALIGN(4); }}
@@ -93,13 +96,14 @@ SECTIONS {{
     run("ld.lld", "-T", folder / "modifiers.ld", folder / "modifiers.o", "-o", folder / "modifiers.elf")
     parts = []
     for name in ("text", "more", "rest", "french", "page", "names", "old", "gap",
-                 *["extra", "extra_text", "extra_fr"] * (build > 156)):
+                 *["extra", "extra_text", "extra_fr"] * (build > 156), *["block"] * (build > 161)):
         run("objcopy", "-O", "binary", f"--only-section=.{name}", folder / "modifiers.elf", folder / f"{name}.bin")
         parts.append((folder / f"{name}.bin").read_bytes())
     code = asm("push {r4-r11,lr}; b 0x02156084", CODE) + parts[0]
-    api = struct.unpack_from(f"<{len(API) + 3}I", parts[0])
+    names = API + ["rebalanced", "reimagined"] * (build > 161)
+    api = struct.unpack_from(f"<{len(names) + 3}I", parts[0])
     assert api[0] == 0x37343142 and api[-2] == STATE and api[-1] <= CODE_END
-    return code, parts[1:], dict(zip(API, api[1:]))
+    return code, parts[1:], dict(zip(names, api[1:]))
 
 
 def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
@@ -107,18 +111,18 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
     written = {}
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
-    fight, menu, field, battle = (bytearray(ovs[number].data) for number in (0, 2, 17, 23))
+    fight, menu, pot, field, battle = (bytearray(ovs[number].data) for number in (0, 2, 6, 17, 23))
     resident, scaling = (base - _section(arm9, base) for base in (LOADER, SCALING))
     word = lambda at: struct.unpack_from("<I", arm9, at - (resident if at >= LOADER else 0x02000000))[0]
 
     def patch(where, at, old, new):
         """Same number of instructions in and out, and the old ones have to be there."""
         data, base = {"arm9": (arm9, 0x02000000), "resident": (arm9, resident), "scaling": (arm9, scaling),
-                      "fight": (fight, ovs[0].ramAddress), "menu": (menu, ovs[2].ramAddress),
+                      "fight": (fight, ovs[0].ramAddress), "menu": (menu, ovs[2].ramAddress), "pot": (pot, ovs[6].ramAddress),
                       "field": (field, ovs[17].ramAddress), "battle": (battle, ovs[23].ramAddress)}[where]
         old, new = asm(old, at), asm(new, at)
         assert len(old) == len(new), hex(at)
-        old, written[where, at] = earlier[where, at] if earlier else old, new
+        old, written[where, at] = (earlier or {}).get((where, at), old), new
         mod._patch_buf142(data, base, at, old, new, f"{where} modifiers")
 
     # Transmog's two functions, found through the calls of Build 140.
@@ -128,6 +132,7 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
         _target(struct.unpack_from("<I", menu, name_at - ovs[2].ramAddress)[0], name_at))
     code, parts, to = _build(zig, work, mod.NATIVE / f"modifiers{build}.c", transmog, asm, build)
     code, more, rest, french, page, names, texts, gap, *extra = map(translate, (code, *parts))
+    written["asks"] = {f"is_{name}": to.get(name) for name in ("rebalanced", "reimagined")}
     phase = STATE + 17
     if extra:
         *written["vocations"], phase = struct.unpack_from("<3I", extra[0])
@@ -183,10 +188,22 @@ def apply(source, zig, work, mod, build=147, earlier=None, translate=bytes):
         old = earlier.get(("resident", GAP), b"")
         mod._patch_buf142(arm9, resident, GAP, old.ljust(len(gap), b"\0"), gap.ljust(len(old), b"\0"), "modifiers")
         written["resident", GAP] = gap
+
     for data, start, end in zip(extra, (EXTRA, EXTRA_TEXT, EXTRA_FR), (EXTRA_END, EXTRA_TEXT_END, EXTRA_FR_END)):
         assert len(data) <= end - start, f"{start:#x}: {len(data)} bytes"
-        mod._patch_buf142(arm9, resident, start, bytes(len(data)), data, "modifiers")
+        old = earlier.get(("resident", start), b"")
+        mod._patch_buf142(arm9, resident, start, old.ljust(len(data), b"\0"), data.ljust(len(old), b"\0"), "modifiers")
         written["resident", start] = data
+    for block in extra[3:]:
+        # The part of the pages for alchemy and Carry Over, a block of its own in the ARM9 file
+        from rebalance import expand
+        assert len(block) <= BLOCK_END - BLOCK, len(block)
+        expand(arm9, BLOCK, block + bytes(-len(block) % 4), 0)
+        pick_up, recipes, written["asks"]["equipped"] = struct.unpack_from("<3I", block)
+        patch("field", 0x021AEC08, "bl 0x0207d548", f"bl {pick_up}")
+        patch("pot", 0x0215AF50, "bl 0x02153744", f"bl {recipes}")
+        ovs[6].data = bytes(pot)
+        rom.files[ovs[6].fileID] = ovs[6].save(compress=ovs[6].compressed)
 
     # The page and its row in Misc. The list has ten rows now, two bytes more than its readers left
     # room for on the stack.

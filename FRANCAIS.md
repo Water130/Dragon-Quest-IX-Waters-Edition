@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.29">v0.11.29 · Build 161</a>　·　Windows x64, Linux x86_64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.30">v0.11.30 · Build 162</a>　·　Windows x64, Linux x86_64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,19 +13,19 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.29/Waters-Edition-Setup-v0.11.29.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
 Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](INSTALL.md#melonds-à-la-main-sous-windows-ou-linux) sous Windows ou Linux.
 
-**Nouveauté de la v161** · **Icônes d’équipements et de types d’armes redessinées, page Vocations dans Modificateurs, finitions Attributs/combats et Journal d’aventure** ([PR #57](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/57), [PR #58](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/58), [PR #59](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/59), [PR #60](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/60) & [PR #61](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/61) par [@simplysanatori](https://github.com/simplysanatori)) : **les 176 icônes d’armes, 587 d’armures/accessoires, 14 types d’armes (couleur et grisé) et la mini médaille sont redessinées en 10×10**, et la liste de vente des boutiques garde ses icônes et ses couleurs bleu/violet ; **une page Vocations arrive dans Modificateurs** (`Toutes` et `Secondaire` : `Toujours` ou `Histoire`, réglées sur `Toujours` par défaut) ; **la page Attributs espace proprement le `+` et affiche le bonus des coups/sorts critiques (`3 %`)** dans les cinq langues ; **les petits points parasites devant la ligne bleue en combat disparaissent** ; et le **Journal d’aventure de l’écran titre adopte des icônes de vocations plus petites et alignées, affiche toutes les vocations secondaires même avec des alliés à l’auberge, laisse vide sans seconde vocation et masque les icônes lors de la suppression**. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
+**Nouveauté de la v162** · **Quatre difficultés, combat à deux armes, douze nouvelles aptitudes en Reimagined, pages Alchimie & Acquis dans Modificateurs et refonte des boss** ([PR #50](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/50) par [@simplysanatori](https://github.com/simplysanatori)) : choisis **Origine**, **Équilibré** (patch 2.2 d’Einlanzer0 corrigé, jusqu’à 4 héros / 1 vocation), **Équilibré+** (nouveau défaut : 6 héros, 2 vocations, deux armes, boss plus malins avec tours bonus et PV évolutifs) ou **Reimagined** (Équilibré+ avec des boss plus forts aux nouvelles techniques/secondes phases et **12 nouvelles aptitudes de vocation** dans les cinq langues avec animations, icônes et IA Tactique), réglable à tout moment dans Modificateurs ou en nouvelle partie ; **les deux armes** permettent d’équiper une seconde arme (~50 % des dégâts, 100 % avec *Ambidextrie* du Voleur à 100 pts) ou deux boucliers pour le Paladin, avec animations main gauche en miroir ; et Modificateurs ajoute les pages **Alchimie** (`Ingrédients 1x–8x`, `Ttes recettes`) et **Acquis** (`Aptitudes`/`Stats` sur Permanent par défaut, `Passifs`/`Sorts` sur Équipé par défaut). Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
-**Tu as déjà une partie en cours ?** Sauvegarde en jeu, ferme l’émulateur et conserve une copie du journal. Relance l’assistant avec ton jeu d’origine européen ou nord-américain, importe la copie de ta sauvegarde et extrais le nouveau ZIP dans un dossier séparé. Lance `Water.nds` et choisis *Continuer*. Évite les anciens états instantanés de l’émulateur. Garde une copie de ta sauvegarde d’avant la mise à jour. Les versions antérieures à la v151 ne lisent que les huit premières quêtes actives. Si tu reviens en arrière, utilise cette copie.
+**Tu as déjà une partie en cours ?** Sauvegarde en jeu, ferme l’émulateur et conserve une copie du journal. Relance l’assistant avec ton jeu d’origine européen ou nord-américain, importe la copie de ta sauvegarde et extrais le nouveau ZIP dans un dossier séparé. Lance `Water.nds` et choisis *Continuer*. Évite les anciens états instantanés de l’émulateur. Garde une copie de ta sauvegarde d’avant la mise à jour. Les versions antérieures à la v162 ne peuvent pas charger une sauvegarde avec une deuxième arme équipée (retire-la d’abord), et les versions antérieures à la v151 ne lisent que les huit premières quêtes actives. Si tu reviens en arrière, utilise cette copie.
 
 Le français et l’anglais partagent un patch ; l’allemand, l’italien et l’espagnol ont chacun le leur. Changer uniquement la langue de l’émulateur risque de mélanger les langues.
 
-[Voir tous les changements de la v70 à la v161 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v162 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -37,7 +37,7 @@ Le français et l’anglais partagent un patch ; l’allemand, l’italien et l�
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 161](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 162](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage
@@ -65,7 +65,7 @@ Les associations sont libres. **Les bonus d’armes se cumulent.** Un Mage/Sage 
 
 La principale garde **100 % de son EXP**. La secondaire en reçoit **50 % en plus** et apporte **25 % de ses caractéristiques naturelles** à son niveau actuel. Les barres verte et bleue montrent chaque niveau franchi. Chaque vocation gagne **450 points de compétence** au niveau 99. Utilise **L/R** pour passer d’une vocation à l’autre. Tu peux consacrer 28 points à un arbre au niveau 10, puis 100 au niveau 50. Pour essayer une autre spécialisation, réinitialise gratuitement un arbre au choix.
 
-Les sorts appris restent disponibles après une reconversion. **Mégaéclair**, **Pluie de météorites** et **Météore** figurent parmi les dix sorts ajoutés. En combat, les sorts offensifs précèdent les malus, les soins puis les améliorations. Le menu des aptitudes affiche sept techniques par page avec leurs icônes en couleur.
+Les deux vocations apportent leurs sorts. **Mégaéclair**, **Pluie de météorites** et **Météore** figurent parmi les dix sorts ajoutés. En combat, les sorts offensifs précèdent les malus, les soins puis les améliorations. Le menu des aptitudes affiche sept techniques par page avec leurs icônes en couleur.
 
 > **Sur une ancienne partie** · S’il te manque un sort, équipe la vocation qui l’enseigne en secondaire. Le jeu tient compte des niveaux déjà atteints. [Tous les sorts par vocation →](VOCATIONS.md#sorts)
 
@@ -83,24 +83,30 @@ Les sorts appris restent disponibles après une reconversion. **Mégaéclair**, 
 | | Jeu d’origine | Water’s Edition |
 | --- | --- | --- |
 | Compétences | 200 points par vocation au niveau 99 | 450 par vocation, 900 par duo |
-| Sorts | Liés à la vocation active | Conservés après un changement de vocation |
+| Sorts | Liés à la vocation active | Ceux des deux vocations |
 | EXP de combat | Part habituelle | Gain individuel doublé, environ triplé sur les gluants de métal |
 | Fauche | Plafond de 50 % | Deux essais indépendants, jusqu’à 100 % chacun |
 | Auberge et boutique | Rencontres locales et Wi-Fi | Réputation, voyageurs et catalogue permanent en solo |
 | Alchimie | Retour à l’auberge | Accès depuis le menu une fois l’Alchimarmite débloquée |
 
+### Quatre difficultés
+
+Une nouvelle partie propose **Origine**, **Équil.**, **Équil.+** ou **Reimag.**, et tu peux changer à tout moment sous Difficulté dans Modificateurs. Les anciennes sauvegardes sont sur Équil.+, même si elles étaient sur Origine, ou sur Reimag. si elles étaient sur Difficile.
+
+Les chiffres de cette page sont ceux d’**Équil.+**. Origine a les statistiques, les sorts, les points de compétence, l’EXP, les butins et les ennemis du jeu d’origine. Équil. est le DQ9 Balance Update Patch (2.2) d’Einlanzer0, pour quatre héros au plus avec une seule vocation. Reimag. est Équil.+ avec des boss plus forts. [Ce que fait chacun](CHANGELOG.md#quatre-difficultés)
+
 ### Combats et butin
 
 Le héros et ses équipiers permanents engagés dans le combat comptent, même K.O. Les invités du scénario sont exclus. Un changement de groupe s’applique au prochain combat.
 
-| Effectif | Part du bonus | PV des ennemis ordinaires | PV des boss | Attaque et défense des boss |
+| Effectif | PV des ennemis ordinaires | PV des boss | Défense des boss | Tours de plus des boss en 12 tours |
 | --- | ---: | ---: | ---: | ---: |
-| 1 à 3 | 0 % | +0 % | +0 % | +0 % |
-| 4 | 15 % | +7,5 % | +22,5 % | +15 % |
-| 5 | 50 % | +25 % | +75 % | +50 % |
-| 6 | 100 % | +50 % | +150 % | +100 % |
+| 1 à 3 | +0 % | +0 % | +0 % | 0 à 3 |
+| 4 | +7,5 % | +100 % | +0 % | 0 à 4 |
+| 5 | +25 % | +160 % | +5 % | 4 à 6 |
+| 6 | +50 % | +220 % | +10 % | 6 à 9 |
 
-À quatre, un boss de 1 000 PV passe à **1 225 PV** avant variation. Les 15 % portent sur les PV supplémentaires de la v128. À six, tu retrouves toute la difficulté de la v128. Chérubelle, sa région et l’Hexatère gardent leurs valeurs d’origine. Les gluants métalliques conservent toujours leurs PV d’origine. [Toutes les statistiques et les exceptions](CHANGELOG.md#équilibrage-des-ennemis)
+À quatre, un boss de 1 000 PV passe à **2 000 PV** avant variation. Les boss gardent leur attaque dans Équil.+, et Reimagined donne à la plupart 15 à 25 % d’attaque et de défense en plus. Les cinq premiers boss de l’histoire ont leurs propres chiffres. À Chérubelle, dans sa région et dans l’Hexatère, les autres ennemis ne changent pas avec l’effectif. Les gluants métalliques conservent toujours leurs PV d’origine. [Toutes les statistiques et les exceptions](CHANGELOG.md#équilibrage-des-ennemis)
 
 **Fauche** tente séparément l’objet commun et l’objet rare. Si l’un des deux t’échappe, tu peux réessayer pour celui-ci. Chaque ennemi ordinaire vaincu qui peut lâcher du butin conserve son propre tirage, même si tu as volé les deux objets. Les chances de base du butin, de Fauche et du parchemin du Voleur sont doublées. Le **champigoule** peut par exemple lâcher une **russule jolie** à la place de l’herbe médicinale. [Voir les deux objets de chaque monstre modifié et leurs chances de butin →](BUTIN.md#monstres)
 
