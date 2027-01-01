@@ -64,6 +64,7 @@ import shop_texts
 import skill_title
 import sparkle_depth
 import spell_icons
+import spell_names
 import together
 import traits_page
 import tree_icons
@@ -116,6 +117,7 @@ BUILD164 = {'en': '89710ad5581b8e3f3a799c061a20cbe511915d8b282bb269fa4a3e1befbca
 BUILD165 = {'en': '0d13e62aeaba8aee2e8c1273f95c7f934a5710e1f7b8fe5e4fbd6bca953276ee', 'fr': '0d13e62aeaba8aee2e8c1273f95c7f934a5710e1f7b8fe5e4fbd6bca953276ee', 'de': 'de2821677de535cf7f17a6137bf7ad28a4c3086b7ff98c87c09b32fc63b10a5b', 'it': 'aea4881faf67e95aeeba2faf66815d537e1fd9aa6f4661bd0ea92f82c5fd1b55', 'es': 'cab76dfb276caa4b4a21b4a60d7081a0956e4c2d2b64d867b302db4605bc448c'}
 BUILD166 = {'en': '4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc', 'fr': '4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc', 'de': '41d0abe98c3ce68d3a2dcb39b27dca58d5896dab2c5af56a4699aff960037ee9', 'it': '60a84958aed8d05f870ab09c6ccea1f490762d5ee4d4274bfd56598e117822a7', 'es': 'ca584dd3c8453dbe7d739096e5f03fc2cad55aea3c6810955d1c334e37c19e6b'}
 BUILD167 = {'en': '09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075', 'fr': '09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075', 'de': 'a60e394a429547dac1e727a4334dff87514651d8cc40ed9958cb0c4948631d93', 'it': '39cef6d86d9eb64d0c6e5cea4cbc7c1e717ed48764835a88dc3e2d510bd71c04', 'es': '26942bcc2d9e4768b021db31889fbc519647a18eae7412c4f7889178ded3c43e'}
+BUILD168 = {'en': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'fr': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'de': '07d391ee084892eb79e24b08beff3187a6b7a2f60a889cd652de7c7c1477545e', 'it': 'd6395c66e2cdc89391edb61d96607b919ac87a7e2f7087b4a8f1489f0547570b', 'es': 'e0d21ff01db72b32e33ac7658547e0699ab3ccc649da25e2f496118c63874835'}
 NEWEST = max(int(name[5:]) for name in globals() if name.startswith("BUILD"))
 
 
@@ -345,6 +347,8 @@ def run(args):
         finish(166, image, args)
         opening_clouds.apply(image, mod)
         finish(167, image, args)
+        spell_names.apply(image, mod)
+        finish(168, image, args)
         if multiplayer.version(image, mod) != NEWEST:
             raise ValueError(f"Build {NEWEST} has to end with finish({NEWEST}, image, args)")
         if args.custom:
@@ -375,12 +379,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD167), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD168), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

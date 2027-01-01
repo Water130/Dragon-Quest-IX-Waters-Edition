@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 167, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.30 distribue la version 162. Le script la vérifie avant de passer à la version 167.
+Ce dossier contient le code du mod. **Pour reconstruire la version 168, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.30 distribue la version 162. Le script la vérifie avant de passer à la version 168.
+
+La v168 donne à la page Sorts des Caractéristiques les mêmes noms qu’en combat, dans les cinq langues. [spell_names.py](spell_names.py) les écrit dans la liste propre à cette page, où les nouveaux sorts du mod avaient encore d’anciens restes ou rien du tout. Les icônes viennent avec les noms.
 
 La v167 rend leur image aux nuages au-dessus de l’Observatoire dans l’introduction, et les coffres bleus gardent leurs couleurs ensuite. [opening_clouds.py](opening_clouds.py) remplace le code de [sky126.py](history/sky126.py), qui prête à l’introduction la place inutilisée du personnage 6 dans la mémoire des textures. Il ne connaissait qu’une des deux images qui en ont besoin.
 
@@ -59,8 +61,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Jeu en version 168 (EN / FR) | `699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81` |
+| Patch de la version 168 (EN / FR) | `6e348a10aa47d878dcebd0f506f0cd92ad1fe557346318a00e1e3a460f770f96` |
 | Jeu en version 167 (EN / FR) | `09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075` |
-| Patch de la version 167 (EN / FR) | `c9c8e34685b69ca219fa4f4c4de1e6717a58e1b08bdbd3a853c95f39fd803f36` |
 | Jeu en version 166 (EN / FR) | `4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc` |
 | Jeu en version 165 (EN / FR) | `0d13e62aeaba8aee2e8c1273f95c7f934a5710e1f7b8fe5e4fbd6bca953276ee` |
 | Jeu en version 164 (EN / FR) | `89710ad5581b8e3f3a799c061a20cbe511915d8b282bb269fa4a3e1befbca347` |
@@ -86,7 +89,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-cinq empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166 et 167. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-six empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167 et 168. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds
