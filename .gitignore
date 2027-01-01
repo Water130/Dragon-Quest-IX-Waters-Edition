@@ -374,6 +374,7 @@
 !/source/item_sparkles.py
 !/source/journal151.py
 !/source/left_hand.py
+!/source/level_ups.py
 !/source/locale152.py
 !/source/looks.py
 !/source/mod.py
@@ -434,6 +435,7 @@
 !/source/native/effects148.c
 !/source/native/effects151.c
 !/source/native/gauges79.inc
+!/source/native/level_ups.c
 !/source/native/makeover139.c
 !/source/native/modifiers147.c
 !/source/native/modifiers150.c

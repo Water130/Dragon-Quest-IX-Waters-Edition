@@ -217,6 +217,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 165 | Level-ups also say which spells the second vocation learns, and its ability in Reimagined. |
 | 164 | Thin Air’s damage comes after the wind now. |
 | 163 | Up to six consoles can play together. The base game has room for four. |
 | 163 | With friends there’s room for six characters in all. The host can bring companions, as long as a place is free for each friend. A friend’s own companions wait at home. |
@@ -673,6 +674,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 165 | Les montées de niveau annoncent aussi les sorts que la seconde vocation apprend, et son aptitude dans Reimagined. |
 | 164 | Les dégâts de Trou d’air arrivent maintenant après le vent. |
 | 163 | Jusqu’à six consoles peuvent jouer ensemble. Le jeu de base a de la place pour quatre. |
 | 163 | Avec des amis, il y a de la place pour six personnages en tout. L’hôte peut amener des équipiers tant qu’il reste une place pour chaque ami. Les équipiers d’un ami attendent chez lui. |

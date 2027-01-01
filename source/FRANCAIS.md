@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 164, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.30 distribue la version 162. Le script la vérifie avant de passer à la version 164.
+Ce dossier contient le code du mod. **Pour reconstruire la version 165, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.30 distribue la version 162. Le script la vérifie avant de passer à la version 165.
+
+La v165 annonce aussi ce que la seconde vocation apprend avec une montée de niveau. [level_ups.py](level_ups.py) et [level_ups.c](native/level_ups.c) ajoutent ses sorts, et son aptitude dans Reimagined, derrière les lignes de la première vocation sur la même page, sans ceux que le personnage a déjà. La v164 change seulement le moment des dégâts de Trou d’air, dans `apply164` d’[abilities.py](abilities.py).
 
 La v163 permet de jouer à tout le mod entre amis. Certains changements de la v162 y sont différents, donc le script construit et vérifie d’abord la v162, puis repart de la v161 pour la v163. Avec [friends.py](friends.py) et [friends.c](native/friends.c), l’hôte envoie aux autres la difficulté et les choix de chaque ligne qui change le jeu. Les choix d’un visiteur restent à leur place et dans sa sauvegarde, et ces lignes sont bloquées tant que des amis sont connectés. La force des ennemis dépend du nombre de combattants au début du combat. Celui qui arrive plus tard reçoit aussi ce nombre, avec les effets des nouvelles aptitudes et ce que les boss ont en mémoire. [together.py](together.py) et [together.c](native/together.c) font de la place pour six personnages. Quand l’hôte ouvre son monde, ses équipiers prennent d’abord les numéros 5 et 6, donc 1 à 3 restent libres pour les amis, et les portes, les scènes, les combats, les menus et les messages du jeu ont une place pour les deux. [consoles.py](consoles.py) et [consoles.c](native/consoles.c) servent à une cinquième et une sixième console, dont les joueurs ont les numéros 5 et 6. Chaque console envoie 84 octets à la fois au lieu de 116, car la bibliothèque sans fil en a 508 pour toutes ensemble.
 
@@ -53,8 +55,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Jeu en version 165 (EN / FR) | `0d13e62aeaba8aee2e8c1273f95c7f934a5710e1f7b8fe5e4fbd6bca953276ee` |
+| Patch de la version 165 (EN / FR) | `97960e41d63aa951f4c0226b15fa074c3be2fa3ebcf446fca97df4803019a868` |
 | Jeu en version 164 (EN / FR) | `89710ad5581b8e3f3a799c061a20cbe511915d8b282bb269fa4a3e1befbca347` |
-| Patch de la version 164 (EN / FR) | `9adfc5e9ea4bf3b84062b7cefffd3f63b5c0ef1d6ecf567d27af200a1e5b2593` |
 | Jeu en version 163 (EN / FR) | `c699c84e30f59c5a91b009dfe7b4f2e573407a4004f04517e32498cd91727215` |
 | Jeu en version 162 (EN / FR) | `164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b` |
 | Patch v0.11.30 publié | `d0042311b3b531cb55db33d0041367cb8386215ab794f67979923ba294ff574c` |
@@ -77,7 +80,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-deux empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 et 164. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-trois empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164 et 165. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds
