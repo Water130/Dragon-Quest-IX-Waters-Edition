@@ -52,6 +52,7 @@ import party_checks
 import party_tactics
 import patty
 import quest_bubbles
+import quest_looks
 import quest_markers
 import rebalance
 import reputation_badges
@@ -120,7 +121,7 @@ BUILD166 = {'en': '4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1f
 BUILD167 = {'en': '09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075', 'fr': '09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075', 'de': 'a60e394a429547dac1e727a4334dff87514651d8cc40ed9958cb0c4948631d93', 'it': '39cef6d86d9eb64d0c6e5cea4cbc7c1e717ed48764835a88dc3e2d510bd71c04', 'es': '26942bcc2d9e4768b021db31889fbc519647a18eae7412c4f7889178ded3c43e'}
 BUILD168 = {'en': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'fr': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'de': '07d391ee084892eb79e24b08beff3187a6b7a2f60a889cd652de7c7c1477545e', 'it': 'd6395c66e2cdc89391edb61d96607b919ac87a7e2f7087b4a8f1489f0547570b', 'es': 'e0d21ff01db72b32e33ac7658547e0699ab3ccc649da25e2f496118c63874835'}
 BUILD169 = {'en': '8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b', 'fr': '8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b', 'de': 'da3355d65f64f18388e52c1aac40fae68032a82efc44abbe768499abad506653', 'it': 'adec5cfadc1e1aced6b4be5520483f817ccb10071695e3e15e27ae5e0b9c9875', 'es': '4497a0083108847fea6b3b6a325f9e86ed2d891ac1d4316c3d3f2a72c9d8d38c'}
-BUILD170 = {'en': '36733ddfa34b5eab5f4d8ddced858f11998fe1f5c3cada2b99e58a0a8b15efc7', 'fr': '36733ddfa34b5eab5f4d8ddced858f11998fe1f5c3cada2b99e58a0a8b15efc7', 'de': '55e597a4cf03c539f1abb0d62e7731c3ac1df5c230c88f60b94efa95af986cd8', 'it': 'bc56d1b9662b0471ff9c1b8b5729226217d1107a5e193a4c124d6c43b375772b', 'es': 'f0e84e946213aa84f0fab28a009bf7764d3a4ea06a56aca1cef7ffbec9dfd610'}
+BUILD170 = {'en': '15972c927c30519dc23a4f604047ddf97f21f49a4711554b2143023947041a12', 'fr': '15972c927c30519dc23a4f604047ddf97f21f49a4711554b2143023947041a12', 'de': 'dade659a7ee327d6b5e0e6c4667fe8b3bcf4cb10dfa7ce432cdc3e4d62c776fc', 'it': '13088b8f03b19647417cd9b1ac0f260905ddbf8115ebcaf856f48af0574040a2', 'es': 'b39c112db504e091f15919a79d14243e465391e247e0c28d41fcf5b3c4785cb7'}
 NEWEST = max(int(name[5:]) for name in globals() if name.startswith("BUILD"))
 
 
@@ -193,11 +194,21 @@ def make_patch(xdelta, clean, image, delta):
     raise ValueError("No patch works without the parts that differ in the North American version.")
 
 
+SINCE_163 = (    # What each build after 163 changes
+    (164, lambda image, zig, tmp, asks: abilities.apply164(image, mod)),
+    (165, lambda image, zig, tmp, asks: level_ups.apply(image, zig, tmp, mod, asks)),
+    (166, lambda image, zig, tmp, asks: followers.apply(image, zig, tmp, mod)),
+    (167, lambda image, zig, tmp, asks: opening_clouds.apply(image, mod)),
+    (168, lambda image, zig, tmp, asks: spell_names.apply(image, mod)),
+    (169, lambda image, zig, tmp, asks: page_texts.apply(image, zig, tmp, mod, asks)),
+)
+
+
 def difficulties_and_friends(number, image, clean, zig, tmp, language, written, pages):
-    """Build 162's changes to 161, and for 163 also what playing with friends needs. Gives back where its questions are."""
+    """Build 162's changes to 161, and since 163 also what playing with friends needs. Gives back where its questions are."""
     written = copy.deepcopy(written)
     everyone = multiplayer.apply(image, mod) if number > 162 else None
-    translate = alchemy_page.translator(difficulties.translation(written, language), language)
+    translate = alchemy_page.translator(difficulties.translation(written, language), language, number)
     earlier, written = written, modifiers.apply(image, zig, tmp, mod, number, written, translate)
     quest_markers.connect(image, mod, written, earlier)
     vocation_quests.ask(image, mod, written, earlier)
@@ -339,22 +350,21 @@ def run(args):
         shutil.copyfile(image, earlier)
         difficulties_and_friends(162, image, clean, zig, tmp, args.language, written, pages)
         print("162", args.language, check(image, None if args.custom else BUILD162[args.language]))
-        earlier.replace(image)
+        shutil.copyfile(earlier, image)
         asks = difficulties_and_friends(163, image, clean, zig, tmp, args.language, written, pages)
         finish(163, image, args)
-        abilities.apply164(image, mod)
-        finish(164, image, args)
-        level_ups.apply(image, zig, tmp, mod, asks)
-        finish(165, image, args)
-        followers.apply(image, zig, tmp, mod)
-        finish(166, image, args)
-        opening_clouds.apply(image, mod)
-        finish(167, image, args)
-        spell_names.apply(image, mod)
-        finish(168, image, args)
-        page_texts.apply(image, zig, tmp, mod, asks)
-        finish(169, image, args)
+        for number, change in SINCE_163:
+            change(image, zig, tmp, asks)
+            finish(number, image, args)
+        # 170 has a longer Modifiers menu. All of this is connected to the menu, so it's done again from 161 on.
+        earlier.replace(image)
+        asks = difficulties_and_friends(170, image, clean, zig, tmp, args.language, written, pages)
+        for _, change in SINCE_163:
+            change(image, zig, tmp, asks)
         quest_bubbles.move(image, mod)
+        quest_bubbles.hide(image, mod)
+        quest_bubbles.scrolls(image, mod)
+        quest_looks.apply(image, mod)
         finish(170, image, args)
         if multiplayer.version(image, mod) != NEWEST:
             raise ValueError(f"Build {NEWEST} has to end with finish({NEWEST}, image, args)")

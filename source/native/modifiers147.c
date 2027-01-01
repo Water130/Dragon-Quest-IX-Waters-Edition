@@ -1,6 +1,7 @@
 /* The Modifiers menu in Misc., Build 147 by @simplysanatori. Builds 150 and 151 add three rows to Battle,
  * Build 155 a page for the quest markers, and Build 156 a row there for the sparkle over items. Build 161 has a
  * page for vocations, and Build 162 has pages for alchemy and for what stays with someone who changes vocation (Carry Over).
+ * Build 170 has a third row on the page for alchemy, for the markers at bookshelves.
  *
  * .text, .more, .rest and .bss.mods stay in memory: the choices, what goes into the save, and the
  * places in the game that ask for a choice. .page and .names are the page and only exist while
@@ -61,6 +62,9 @@ enum {EXP,GOLD,DROP_CHANCE,DROP_COUNT,BATTLE_SPEED,WALK_SPEED,TEXT_SPEED,
       INGREDIENTS,ALL_RECIPES,
       ABILITIES,STATS,PASSIVES,SPELLS,    /* What stays with someone who changes vocation, read by vocation_rules162.c */
 #endif
+#ifdef BUILD170
+      BOOKSHELVES,    /* Read by the step in quest_bubbles.py */
+#endif
       ROWS};
 #ifdef BUILD162
 enum {PAGES=7,TITLES=4};    /* The last three pages have their text in lists of their own */
@@ -99,10 +103,18 @@ static const Rule rules[ROWS]={{5,2},{5,2},{5,2},{5,1},{5,0},{5,0},{3,0},{DIFFIC
                               {4,0},{2,0},
                               {2,0},{2,0},{2,1},{2,1},    /* Permanent or Equipped */
 #endif
+#ifdef BUILD170
+                              {2,0},
+#endif
 };
 #ifdef BUILD162
 /* Where each page starts and how many rows it has. The order in the save isn't the one of the pages. */
-BLOCK_WORDS static const u8 first[PAGES]={0,4,7,WORLD_MAP,INGREDIENTS,ALL_VOCATIONS,ABILITIES},shown_on[PAGES]={4,3,5,5,2,2,4};
+#ifdef BUILD170
+enum {ON_ALCHEMY=3};
+#else
+enum {ON_ALCHEMY=2};
+#endif
+BLOCK_WORDS static const u8 first[PAGES]={0,4,7,WORLD_MAP,INGREDIENTS,ALL_VOCATIONS,ABILITIES},shown_on[PAGES]={4,3,5,5,ON_ALCHEMY,2,4};
 #elif defined(BUILD161)
 static const u8 first[PAGES+1]={0,4,7,WORLD_MAP,ALL_VOCATIONS,ROWS};
 #elif defined(BUILD155)
@@ -128,7 +140,7 @@ static u32 multiplayer(void){return FN(0x0202b7e8,u32)(FN(0x0202ae28,void)());}
 #ifdef BUILD163
 enum {SHARED=1<<EXP|1<<GOLD|1<<DROP_CHANCE|1<<DROP_COUNT|1<<BATTLE_SPEED|1<<WALK_SPEED|1<<DIFFICULTY|1<<ENCOUNTERS|
       1<<INGREDIENTS|1<<ALL_RECIPES|1<<ABILITIES|1<<STATS|1<<PASSIVES|1<<SPELLS};
-_Static_assert(__builtin_offsetof(__typeof__(mods),visit)==28&&ROWS==25,"modifiers.py and friends.c");
+_Static_assert(__builtin_offsetof(__typeof__(mods),host)==__builtin_offsetof(__typeof__(mods),visit)+1,"friends.c");
 static u32 counting(u32 row){
     volatile u8 *from=mods.visit&&SHARED>>row&1?mods.host:mods.choice;
     return from[row];
@@ -496,14 +508,24 @@ PART(".extra_fr") static const char pages_fr[]=
 /* The pages for alchemy and Carry Over: the title, each row with its choices, then what every choice does. The last text is
  * for difficulties where the rows of Carry Over do nothing. English is the last thing in its part, so another language can
  * be longer, see alchemy_page.py. */
+#ifdef BUILD170
+enum {ALCHEMY_ROW=1,BOOKSHELVES_ROW=9,ALCHEMY_TIP=12,BOOKSHELVES_TIP=18,CARRY=20,CARRY_ROW=21,CARRY_TIP=33,CARRY_NONE=41};
+#else
 enum {ALCHEMY_ROW=1,ALCHEMY_TIP=9,CARRY=15,CARRY_ROW=16,CARRY_TIP=28,CARRY_NONE=36};
+#endif
 #define KEPT "Permanent\0" "Equipped\0"
 #define KEPT_FR "Permanent\0" "<'E>quip<'e>\0"
 PART(".block_text") static const char block_en[]=
     "Alchemy\0" "Ingredients\0" "1x\0" "2x\0" "4x\0" "8x\0" "All Recipes\0" "Off\0" "On\0"
+#ifdef BUILD170
+    "Recipe Markers\0" "On\0" "Off\0"
+#endif
     "Twinkly spots give one item, as usual.\0" "Twinkly spots give two items.\0"
     "Twinkly spots give four items.\0" "Twinkly spots give eight items.\0"
     "You can only use recipes you know.\0" "You can use every recipe, even if you don<1>t know it.\0"
+#ifdef BUILD170
+    "Bookshelves with a new recipe have a marker.\0" "Bookshelves don<1>t have markers.\0"
+#endif
     "Carry Over\0" "Abilities\0" KEPT "Stats\0" KEPT "Passives\0" KEPT "Spells\0" KEPT
     "Abilities from skill points stay when someone changes vocation.\0" "Abilities from skill points only count with their vocation.\0"
     "Stats from skill points stay when someone changes vocation.\0" "Only stats from skill points of the current vocations count.\0"
@@ -512,9 +534,15 @@ PART(".block_text") static const char block_en[]=
     "Only for Rebal.+ and Reimag.\0";
 BLOCK_WORDS static const char block_fr[]=
     "Alchimie\0" "Ingr<'e>dients\0" "1x\0" "2x\0" "4x\0" "8x\0" "Ttes recettes\0" "Non\0" "Oui\0"
+#ifdef BUILD170
+    "Marqueurs\0" "Oui\0" "Non\0"
+#endif
     "Les endroits lumineux donnent un objet, comme d<1>habitude.\0" "Les endroits lumineux donnent deux objets.\0"
     "Les endroits lumineux donnent quatre objets.\0" "Les endroits lumineux donnent huit objets.\0"
     "Vous pouvez faire les recettes que vous connaissez.\0" "Vous pouvez faire chaque recette, m<^e>me inconnue.\0"
+#ifdef BUILD170
+    "Les biblioth<`e>ques avec une nouvelle recette ont un marqueur.\0" "Les biblioth<`e>ques n<1>ont pas de marqueurs.\0"
+#endif
     "Acquis\0" "Aptitudes\0" KEPT_FR "Stats\0" KEPT_FR "Passifs\0" KEPT_FR "Sorts\0" KEPT_FR
     "Les aptitudes des pts de comp<'e>tence restent toujours.\0"
     "Les aptitudes des pts de comp<'e>tence ne comptent qu<1>avec leur vocation.\0"
@@ -576,6 +604,12 @@ MORE USED u32 misc_height(u32 rows){
 /* The page is a window over Misc. and writes its descriptions into the box that Misc. has. There is
  * no room for another box. */
 #define SOUND(n) FN(0x0205eab0,u32,u32,u32)(0x02108760,n,0)
+/* Which row is at a place of the page. The third one for alchemy is newer than the rows behind it. */
+#ifdef BUILD170
+FULL static u32 row_at(u32 i){return mods.page==4&&i==2?BOOKSHELVES:first[mods.page]+i;}
+#else
+#define row_at(i) (first[mods.page]+(i))
+#endif
 #ifdef BUILD162
 MENU static u32 rows_on_page(void){return shown_on[mods.page];}
 #else
@@ -607,7 +641,11 @@ MENU static u32 rows_top(void){static const u8 y[4]={36,30,23,19};return y[rows_
 
 #ifdef BUILD162
 /* The rows of Carry Over do nothing in Original and Rebal. */
+#ifdef BUILD170
+FULL static u32 idle(u32 row){return row-ABILITIES<4&&mode()<PLUS;}
+#else
 FULL static u32 idle(u32 row){return row>=ABILITIES&&mode()<PLUS;}
+#endif
 /* While friends are connected, for the host as soon as their world is open: a visitor could be on the way */
 #ifdef BUILD163
 FULL static u32 locked(u32 row){return SHARED>>row&1&&multiplayer();}
@@ -619,6 +657,9 @@ FULL static const char *own(u32 row,u32 what){
     u32 i=row-ALL_VOCATIONS,at;
     if(vocations_row(row))return string(TEXT(pages),!what?0:what==1?VOCATIONS_ROW+3*i:VOCATIONS_TIP+2*i+chosen(row));
     if(row<ABILITIES)i=row-INGREDIENTS,at=!what?0:what==1?ALCHEMY_ROW+5*i:ALCHEMY_TIP+4*i+chosen(row);
+#ifdef BUILD170
+    else if(row==BOOKSHELVES)at=what==1?BOOKSHELVES_ROW:BOOKSHELVES_TIP+chosen(row);
+#endif
     else i=row-ABILITIES,at=!what?CARRY:what==1?CARRY_ROW+3*i:idle(row)?CARRY_NONE:CARRY_TIP+2*i+chosen(row);
     return string(TEXT(block),at);
 }
@@ -651,7 +692,7 @@ MENU static void write_page(char *o,u32 at){
     o=FORMAT(o,"<SDRC=15,79,16,1,%d>",FOOT-16);
 #endif
     for(u32 i=0;i<rows;i++,y+=line()){
-        u32 row=first[mods.page]+i,count=rules[row].choices,now=chosen(row);
+        u32 row=row_at(i),count=rules[row].choices,now=chosen(row);
 #ifdef BUILD161
         const char *s=row<ALL_VOCATIONS?string(text,place(row,1)):own(row,1);
 #else
@@ -682,7 +723,7 @@ MENU static void write_page(char *o,u32 at){
 #endif
 }
 MENU static void write_tip(char *o,u32 at){
-    u32 rows=rows_on_page(),row=at-1<rows?first[mods.page]+at-1:0;
+    u32 rows=rows_on_page(),row=at-1<rows?row_at(at-1):0;
 #ifdef BUILD163    /* difficulty156.c has the names of the difficulties, and what a locked row says */
     if(at-1<rows&&locked(row)){
         FN(W(0x2700000,28),char*,const char*,u32)(o,0,row==DIFFICULTY?mode():DIFFICULTIES);
@@ -754,9 +795,9 @@ FULL static u32 touched(u32 *row,u32 *choice,int *turn){
     u32 rows=rows_on_page(),end=line();
     for(*row=0;*row<rows&&(u32)y>=end;end+=line())++*row;
     if(*row==rows)return 0;
-    *choice=chosen(first[mods.page]+*row);
+    *choice=chosen(row_at(*row));
     if(x<82)return 1;
-    u32 count=rules[first[mods.page]+*row].choices;
+    u32 count=rules[row_at(*row)].choices;
     const u8 *middle=COLUMNS(count);
     for(*choice=0;*choice<count-1&&x>(middle[*choice]+middle[*choice+1])/2;)++*choice;
     return 1;
@@ -798,7 +839,7 @@ MENU USED void page_update(u8 *camp){
     if(touched(&row,&choice,&turn)){
         if(!turn){
             at=row+1;
-            step=(int)(choice-chosen(first[mods.page]+row));
+            step=(int)(choice-chosen(row_at(row)));
             cursor(manager,rows+2,at);
             moved=1;
         }
@@ -815,7 +856,7 @@ MENU USED void page_update(u8 *camp){
         SOUND(CONFIRM);
         moved=1;
     }else if(step&&row<rows){
-        u32 r=first[mods.page]+row,value=chosen(r)+step;
+        u32 r=row_at(row),value=chosen(r)+step;
 #ifdef BUILD162
         if(value<rules[r].choices&&!idle(r)&&!locked(r)){
             keep(r,value);

@@ -4,6 +4,7 @@ markers, see quest_markers.py.
 Build 156 has one more row on that page, for the sparkle over items, see item_sparkles.py, and Build 161 a page
 for vocations, see vocation_quests.py. Build 162 has other choices for Difficulty, see difficulties.py, and pages for
 alchemy and what stays with someone who changes vocation, see alchemy_page.py and vocation_rules.py.
+Build 170 has a third row on the page for alchemy.
 
 This puts the code into the game and connects it: the row in Misc., the save, and one place in the
 game for each modifier."""
