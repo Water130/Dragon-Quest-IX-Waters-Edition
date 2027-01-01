@@ -217,6 +217,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 167 | The clouds aren’t white squares anymore when you fly over the Observatory in the opening, and blue chests aren’t white after it. |
 | 166 | Everyone who follows you keeps up when Walking Speed is above 1x, also people from the story like Ivor and the host’s companions when you visit. They could get stuck under the ground. |
 | 165 | Level-ups also say which spells the second vocation learns, and its ability in Reimagined. |
 | 164 | Thin Air’s damage comes after the wind now. |
@@ -675,6 +676,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 167 | Les nuages ne sont plus des carrés blancs quand tu survoles l’Observatoire dans l’introduction, et les coffres bleus ne sont plus blancs ensuite. |
 | 166 | Tous ceux qui te suivent gardent le rythme quand Marche est au-dessus de 1x, aussi les personnages de l’histoire et les équipiers de l’hôte pendant une visite. Ils pouvaient rester coincés sous le sol. |
 | 165 | Les montées de niveau annoncent aussi les sorts que la seconde vocation apprend, et son aptitude dans Reimagined. |
 | 164 | Les dégâts de Trou d’air arrivent maintenant après le vent. |

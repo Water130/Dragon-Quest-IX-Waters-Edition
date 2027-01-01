@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 166, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 166.
+This folder contains the mod’s own code. **To reproduce Build 167, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 167.
+
+Build 167 gives the clouds over the Observatory their picture back in the opening, and blue chests keep their colours after it. [opening_clouds.py](opening_clouds.py) replaces the code of [sky126.py](history/sky126.py), which lends the unused place of character 6 in texture memory to the opening. It only knew one of the two pictures that need it.
 
 Build 166 lets followers keep up when Walking Speed is above 1x. [followers.py](followers.py) and [followers.c](native/followers.c) give each of them the original game’s step two or three times for each picture, with the search for the ground every time. Longer steps alone aren’t enough, because they go past the next place on the hero’s way. At 1x and in scenes it’s still one step.
 
@@ -57,8 +59,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 167 game (EN / FR) | `09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075` |
+| Build 167 patch (EN / FR) | `c9c8e34685b69ca219fa4f4c4de1e6717a58e1b08bdbd3a853c95f39fd803f36` |
 | Build 166 game (EN / FR) | `4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc` |
-| Build 166 patch (EN / FR) | `72e62ff76ccb7b2ec3d838e07e1efec4bd4c7ee09d99c82a08689ec021199ff7` |
 | Build 165 game (EN / FR) | `0d13e62aeaba8aee2e8c1273f95c7f934a5710e1f7b8fe5e4fbd6bca953276ee` |
 | Build 164 game (EN / FR) | `89710ad5581b8e3f3a799c061a20cbe511915d8b282bb269fa4a3e1befbca347` |
 | Build 163 game (EN / FR) | `c699c84e30f59c5a91b009dfe7b4f2e573407a4004f04517e32498cd91727215` |
@@ -83,7 +86,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-four expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165 and 166. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-five expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166 and 167. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
