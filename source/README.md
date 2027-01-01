@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 165, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 165.
+This folder contains the mod’s own code. **To reproduce Build 166, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 166.
+
+Build 166 lets followers keep up when Walking Speed is above 1x. [followers.py](followers.py) and [followers.c](native/followers.c) give each of them the original game’s step two or three times for each picture, with the search for the ground every time. Longer steps alone aren’t enough, because they go past the next place on the hero’s way. At 1x and in scenes it’s still one step.
 
 Build 165 also tells what the second vocation learns from a level-up. [level_ups.py](level_ups.py) and [level_ups.c](native/level_ups.c) put its spells, and its ability in Reimagined, behind the first vocation’s lines on the same page, without those the character can already use. Build 164 only moves the moment of Thin Air’s damage, in `apply164` of [abilities.py](abilities.py).
 
@@ -55,8 +57,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 166 game (EN / FR) | `4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc` |
+| Build 166 patch (EN / FR) | `72e62ff76ccb7b2ec3d838e07e1efec4bd4c7ee09d99c82a08689ec021199ff7` |
 | Build 165 game (EN / FR) | `0d13e62aeaba8aee2e8c1273f95c7f934a5710e1f7b8fe5e4fbd6bca953276ee` |
-| Build 165 patch (EN / FR) | `97960e41d63aa951f4c0226b15fa074c3be2fa3ebcf446fca97df4803019a868` |
 | Build 164 game (EN / FR) | `89710ad5581b8e3f3a799c061a20cbe511915d8b282bb269fa4a3e1befbca347` |
 | Build 163 game (EN / FR) | `c699c84e30f59c5a91b009dfe7b4f2e573407a4004f04517e32498cd91727215` |
 | Build 162 game (EN / FR) | `164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b` |
@@ -80,7 +83,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-three expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164 and 165. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-four expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165 and 166. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

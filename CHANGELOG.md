@@ -217,6 +217,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 166 | Everyone who follows you keeps up when Walking Speed is above 1x, also people from the story like Ivor and the host’s companions when you visit. They could get stuck under the ground. |
 | 165 | Level-ups also say which spells the second vocation learns, and its ability in Reimagined. |
 | 164 | Thin Air’s damage comes after the wind now. |
 | 163 | Up to six consoles can play together. The base game has room for four. |
@@ -674,6 +675,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 166 | Tous ceux qui te suivent gardent le rythme quand Marche est au-dessus de 1x, aussi les personnages de l’histoire et les équipiers de l’hôte pendant une visite. Ils pouvaient rester coincés sous le sol. |
 | 165 | Les montées de niveau annoncent aussi les sorts que la seconde vocation apprend, et son aptitude dans Reimagined. |
 | 164 | Les dégâts de Trou d’air arrivent maintenant après le vent. |
 | 163 | Jusqu’à six consoles peuvent jouer ensemble. Le jeu de base a de la place pour quatre. |
