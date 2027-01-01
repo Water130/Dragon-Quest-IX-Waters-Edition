@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 169, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 169.
+This folder contains the mod’s own code. **To reproduce Build 170, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 170.
+
+Build 170 moves the quest bubbles over people’s heads in time with the game’s own speech bubble. `move` in [quest_bubbles.py](quest_bubbles.py) puts them at the height of that bubble’s picture, so all of them are at the top, one pixel lower or two pixels lower at the same moment. Before, they counted for themselves and were slower.
 
 Build 169 adds what the chosen line does and its MP to the Spells and Abilities pages in Attributes. [page_texts.py](page_texts.py) puts the code of [page_texts.c](native/page_texts.c) behind the menu’s own code in the same overlay, so it’s only in memory while the menu is. The MP come from the game’s files, because this menu doesn’t have the data of every move.
 
@@ -63,8 +65,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 170 game (EN / FR) | `36733ddfa34b5eab5f4d8ddced858f11998fe1f5c3cada2b99e58a0a8b15efc7` |
+| Build 170 patch (EN / FR) | `a231a41d2bdb377f9201e92728d094d895072fc4b454e6d1ba993cd2319988b4` |
 | Build 169 game (EN / FR) | `8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b` |
-| Build 169 patch (EN / FR) | `a0cd67151ec33bbb7f199eb199d6a8f7e2e0e723560ca14b16903b2129b38217` |
 | Build 168 game (EN / FR) | `699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81` |
 | Build 167 game (EN / FR) | `09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075` |
 | Build 166 game (EN / FR) | `4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc` |
@@ -92,7 +95,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-seven expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168 and 169. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-eight expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169 and 170. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

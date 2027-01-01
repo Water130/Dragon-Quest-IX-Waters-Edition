@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 169, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.30 distribue la version 162. Le script la vérifie avant de passer à la version 169.
+Ce dossier contient le code du mod. **Pour reconstruire la version 170, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.30 distribue la version 162. Le script la vérifie avant de passer à la version 170.
+
+La v170 fait bouger les bulles de quêtes au-dessus des gens au même rythme que la bulle du jeu d’origine. `move` dans [quest_bubbles.py](quest_bubbles.py) les met à la hauteur de l’image de cette bulle, donc toutes sont au même moment en haut, un pixel plus bas ou deux pixels plus bas. Avant, elles comptaient de leur côté et étaient plus lentes.
 
 La v169 ajoute aux pages Sorts et Aptitudes des Caractéristiques ce que fait la ligne choisie et ses PM. [page_texts.py](page_texts.py) met le code de [page_texts.c](native/page_texts.c) derrière celui du menu, dans le même overlay, donc il n’est en mémoire que pendant que le menu y est. Les PM viennent des fichiers du jeu, car ce menu n’a pas les données de chaque action.
 
@@ -63,8 +65,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Jeu en version 170 (EN / FR) | `36733ddfa34b5eab5f4d8ddced858f11998fe1f5c3cada2b99e58a0a8b15efc7` |
+| Patch de la version 170 (EN / FR) | `a231a41d2bdb377f9201e92728d094d895072fc4b454e6d1ba993cd2319988b4` |
 | Jeu en version 169 (EN / FR) | `8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b` |
-| Patch de la version 169 (EN / FR) | `a0cd67151ec33bbb7f199eb199d6a8f7e2e0e723560ca14b16903b2129b38217` |
 | Jeu en version 168 (EN / FR) | `699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81` |
 | Jeu en version 167 (EN / FR) | `09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075` |
 | Jeu en version 166 (EN / FR) | `4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc` |
@@ -92,7 +95,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-sept empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168 et 169. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-huit empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169 et 170. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

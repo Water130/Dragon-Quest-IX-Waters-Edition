@@ -6,7 +6,9 @@ but its sign is white and there's a small R. Only the four markers in quest_mk.s
 pictures there, the scroll for recipes and the sparkle for loot, stay exactly as they are.
 
 The maps have small ones with the same colours. Where there's more than one new quest on the world map, the
-sign is their number."""
+sign is their number.
+
+Build 170: the ones over people's heads move up and down with the game's own, see move()."""
 import struct
 
 import ndspy.narc
@@ -87,6 +89,12 @@ MAP_FILE, MAP_BASE = "water/qmark.bin", 0x02780000
 MAPS, MAP_COLOURS, NUMBERED = 0x02784000, 0x02780E00, 0x0278A2AC
 PLACES = (0x02784200, 4), (0x0278A7AC, 10)      # For each one, how far it's moved, its size and its tiles
 
+# The code that draws the bubbles and the scroll, from history/party6_quest_markers.py. It counted for itself and took
+# 16 steps of a counter for each pixel, so the bubbles were slower than the game's own.
+BOB, SCROLLS, STEP, STEP_END = 0x02780854, 0x0278097C, 0x02780CE0, 0x02780E00    # The last two are an empty place behind it
+COUNTER, SHELVES = 0x02780E8C, 0x02784240
+TURN = 0x0204725C    # Takes a picture's animation one step further when it's time
+
 
 def picture(sign, left, top, tones, badge=""):
     tones = TONES | dict(zip("123", tones))
@@ -160,6 +168,26 @@ def markers(old):
     assert struct.unpack_from("<I", data, at)[0] == len(COLOURS)
     struct.pack_into("<16H", data, at + 4, *(r | g << 5 | b << 10 for r, g, b in COLOURS))
     return bytes(data)
+
+
+def move(source, mod):
+    """The game's speech bubble has four steps: up, one pixel lower, two pixels lower, one pixel lower. Its picture comes right
+    after the markers' in memory (r8), and the game only takes it a step further while it's over somebody. Now that
+    happens for the markers too, and they're as high as its step. So all of them move together with the game's own. The
+    scroll had the same counter as the markers and keeps it."""
+    asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
+    data = bytearray(rom.getFileByName(MAP_FILE))
+    height = "lsr r0,r0,#4; and r0,r0,#3; cmp r0,#3; moveq r0,#1; rsb r9,r0,#0"
+    step = asm(f"ldr r0,={COUNTER}; ldr r0,[r0]; {height}; ldr r10,={SHELVES}; bx lr", STEP)
+    assert STEP + len(step) <= STEP_END
+    for at, before, after in (
+            (BOB, asm("ldr r0,[r11,#12]; " + height, BOB),
+             asm(f"add r0,r8,#0x88; bl {TURN}; ldr r0,[r8,#{0x88 + 0x70}]; cmp r0,#3; moveq r0,#1; sub r9,r0,#2", BOB)),
+            (SCROLLS, struct.pack("<I", 0xE59FA058), asm(f"bl {STEP}", SCROLLS)),
+            (STEP, bytes(len(step)), step)):
+        mod._patch_buf142(data, MAP_BASE, at, before, after, "quest bubbles")
+    rom.setFileByName(MAP_FILE, bytes(data))
+    rom.saveToFile(str(source))
 
 
 def apply(source, mod):
