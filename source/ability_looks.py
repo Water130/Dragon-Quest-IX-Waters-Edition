@@ -147,22 +147,53 @@ def again(raw, numbers):
     return new
 
 
+# Crackerwhack's rocks, and the ones for laying the trap and for the trap itself. The last two are made in abilities.py
+CRACKERWHACK, LAID, ROCKS = "effect/et0940.chr", "effect/w/laid.chr", "effect/w/rocks.chr"
+
+
+def no_middle(model):
+    """The rocks without the tall one in the middle: its part of the model is switched off"""
+    part = (model.index(b"a_04_1\0") - model.index(b"out\0")) // 16
+    shown = bytes([0x66, part, 0, 0, part, 0, 0x02, part])
+    assert model.count(shown + b"\1") == 1
+    return model.replace(shown + b"\1", shown + b"\0")
+
+
+def no_spray(fading):
+    """The rocks without the dust that sprays up with the tall one, in pictures 22 and 23"""
+    for shown in ((10, 11, 17, 18, 22, 23), (19, 20, 22, 23)):
+        old, new = (bytes(25 * (i in shown and i < end) for i in range(44)) for end in (44, 22))
+        assert fading.count(old) == 1
+        fading = fading.replace(old, new)
+    return fading
+
+
+def at_once(settings):
+    """The rocks without the half second before the first one comes out of the ground"""
+    settings = bytearray(settings)
+    assert struct.unpack_from("<3f", settings, 0x20) == (1.0, 43.0, 0.25)      # The first picture, the last one and the speed
+    struct.pack_into("<f", settings, 0x20, 9.0)
+    return bytes(settings)
+
+
 def trap(raw, numbers):
-    """Rubblerouser's trap goes off: the rock of Crackerwhack under whoever's in the picture"""
+    """Rubblerouser's trap goes off: the rocks come up under whoever's in the picture, and the tall one in the middle, the
+    last one, hurts. The game shows the damage when the script gets to 3D, so that waits for the rock."""
     script = Script(raw)
     (number, like), = numbers.items()
     at = script.ops.index((0x01, [like]))
     ops = script.ops[at + 1:next(i for i in range(at, len(script.ops)) if script.ops[i][0] == 0x02) + 1]
     assert [op for op, _ in ops[:6]] == [0x16, 0x16, 0x0C, 0x3D, 0x4E, 0x5D]
-    script.ops += ([(0x01, [number]), (0x12, ["effect/et0940.chr"]), (0x13, []), (0x14, [100, "effect/et0940.chr"]), (0x45, [258, 258])]
-                   + ops[:3] + [(0x46, [0]), (0x3D, []), (0x42, [100]), (0x3F, [300]), (0x50, [0.25, 300])] + ops[4:])
+    script.ops += ([(0x01, [number]), (0x12, [ROCKS]), (0x13, []), (0x14, [100, ROCKS]), (0x45, [258, 258])] + ops[:3]
+                   + [(0x46, [0]), (0x15, [100, 28, "0"]), (0x29, [28, 255]), (0x2A, [28, 7, 24]), (0x2B, [28, 0]), (0x08, [900]),
+                      (0x3D, []), (0x50, [0.25, 300])] + ops[4:])
     return script.save()
 
 
 def rubblerouser(raw):
-    """Crackerwhack without the damage, and with only one enemy in the picture"""
+    """Crackerwhack without the damage and the tall rock in the middle, and with only one enemy in the picture"""
     script = Script(raw)
-    ops = script.ops
+    script.ops = ops = _swap(script.ops, CRACKERWHACK, LAID)
     at = _find(ops, 0x16, 1, 1)
     assert [op for op, _ in ops[at:at + 6]] == [0x16, 0x4F, 0x15, 0x29, 0x2A, 0x2B]
     ops[at], ops[at + 1] = (0x16, [15, 1]), (0x0C, [6])

@@ -393,13 +393,18 @@ def _branch(word, at, start=CODE - 0x1000, end=CODE):
 
 
 def _effects(rom, folder):
-    """Heal's ring in green, for Reheal"""
-    effect = ndspy.narc.NARC(rom.getFileByName("data/effect/em1500.chr"))
-    effect.setFileByName("em1500.nsbmd", looks.green(effect.getFileByName("em1500.nsbmd")))
-    place = rom.filenames["data"]["effect"]
+    """Heal's ring in green for Reheal, and the rocks for laying Rubblerouser's trap and for the trap"""
+    place, files = rom.filenames["data"]["effect"], []
+    for name, like, changes in (("reheal.chr", "em1500", dict(nsbmd=looks.green)),
+                                ("laid.chr", "et0940", dict(nsbmd=looks.no_middle, nsbma=looks.no_spray)),
+                                ("rocks.chr", "et0940", dict(bcfg=looks.at_once))):
+        effect = ndspy.narc.NARC(rom.getFileByName(f"data/effect/{like}.chr"))
+        for part, change in changes.items():
+            effect.setFileByName(f"{like}.{part}", change(effect.getFileByName(f"{like}.{part}")))
+        files.append((name, effect.save()))
     assert not any(name == EFFECTS for name, _ in place.folders)
-    place.folders.append((EFFECTS, folder(files=["reheal.chr"], firstID=len(rom.files))))
-    rom.files.append(effect.save())
+    place.folders.append((EFFECTS, folder(files=[name for name, _ in files], firstID=len(rom.files))))
+    rom.files += [data for _, data in files]
 
 
 def apply(source, zig, work, mod, asks, language):
