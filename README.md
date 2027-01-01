@@ -2,9 +2,9 @@
 
 <p align="center"><strong>This mod was created with the help of AI.</strong></p>
 
-<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.30">v0.11.30 · Build 162</a>　·　Windows x64, Linux x86_64</p>
+<p align="center"><b>English</b>　·　<a href="FRANCAIS.md" lang="fr">Français</a>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.31">v0.11.31 · Build 163</a>　·　Windows x64, Linux x86_64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.31/Waters-Edition-Setup-v0.11.31.html"><b>Download setup</b></a>　✦　<a href="INSTALL.md#english">Setup guide</a>　✦　<a href="VOCATIONS-EN.md">Vocations &amp; spells</a>　✦　<a href="CHANGELOG.md#english">All changes</a>　✦　<a href="source/README.md">Mod source</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Report a bug</a></p>
 
 # Six heroes. Twelve vocations.
 
@@ -13,11 +13,11 @@ Make a Mage who hits harder with a sword thanks to an Armamentalist’s magic. P
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Trailer preview with six vocation pairs, battle commands, Kazap and two EXP bars"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Download the full trailer</a></strong>　·　English　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html)** · Open the downloaded HTML file in Chrome or Edge. Choose your language and emulator. Drop **both ZIPs** onto the page together, one containing your original European (YDQP) or North American (YDQE) DQIX game (revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
+**[Get started on DeSmuME or melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.31/Waters-Edition-Setup-v0.11.31.html)** · Open the downloaded HTML file in Chrome or Edge. Choose your language and emulator. Drop **both ZIPs** onto the page together, one containing your original European (YDQP) or North American (YDQE) DQIX game (revision 0) and the other containing the official emulator. You can also use an extracted `.nds`. [Full setup guide →](INSTALL.md#english)
 
 It also runs on Linux, and there’s a way to [set up melonDS by hand](INSTALL.md#melonds-by-hand-on-windows-or-linux) on Windows or Linux.
 
-**New in Build 162** · **Four difficulties, dual wielding, twelve new vocation abilities in Reimagined, Alchemy & Carry Over Modifiers pages, and boss AI/phase overhaul** ([PR #50](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/50) by [@simplysanatori](https://github.com/simplysanatori)): pick **Original**, **Rebalanced** (Einlanzer0 patch 2.2 + bugfixes, up to 4 heroes / 1 vocation), **Rebalanced+** (new default: 6 heroes, 2 vocations, dual wielding, smarter bosses with extra turns & scaling HP), or **Reimagined** (Rebalanced+ plus stronger bosses with new move sets & second phases, and **12 new vocation abilities** across all five languages with animations, battle icons & Tactics AI), switchable anytime under Modifiers or at New Game; **dual wielding** lets vocations equip a second weapon (~50% off-hand damage, 100% with Thief’s new 100-pt *Dually Deadly*) or two shields for Paladins, with mirrored left-hand attack animations; and Modifiers adds **Alchemy** (`Ingredients 1x–8x`, `All Recipes`) and **Carry Over** (`Abilities`/`Stats` Permanent by default, `Passives`/`Spells` Equipped by default). Play in **English, French, German, Italian or Spanish** using a clean European (`YDQP`) or North American (`YDQE`) game.
+**New in Build 163** · **Fix Slime Stack, King Slime & monster transformation battle freeze** ([Issue #70](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/70), reported by [@CelestrianIX](https://github.com/CelestrianIX)): in Build 162 (`v0.11.30`), dual wielding’s 488-byte left-hand animation helper in `ov025` (`0x021E75A4–0x021E778C`) overwrote both battle script command `0x62` (`0x021E75A4`, the Slime merge-and-converge animation that runs right after *“The— The slimes… They’re…”*) and the first 112 bytes of the live battle helper at `0x021E771C` called by command `0x63` (`0x021E7A2C`, **Slime Stack** / **King Slime** swap) and `0x021E7C8C` (monster splits/transformations). Build 163 restores `ov025` `0x021E75A4–0x021E778C` to exact vanilla bytes and relocates the 488-byte left-hand helper cleanly to the end of `ov025` (`0x021F00D8–0x021F02C0`, zero extra RAM, >63 KiB headroom before `ov031`), fixing the softlock across all five languages while keeping every Build 162 feature intact. Play in **English, French, German, Italian or Spanish** using a clean European (`YDQP`) or North American (`YDQE`) game.
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
@@ -25,7 +25,7 @@ It also runs on Linux, and there’s a way to [set up melonDS by hand](INSTALL.m
 
 English and French share one patch; German, Italian and Spanish each have their own. Changing only the emulator language can mix languages.
 
-[Read the full Build 70–162 changelog →](CHANGELOG.md#english)
+[Read the full Build 70–163 changelog →](CHANGELOG.md#english)
 
 ## Player guides
 
@@ -37,7 +37,7 @@ English and French share one patch; German, Italian and Spanish each have their 
 | Sellma’s stock | [512 items, ranks and prices](DQVC.md#catalogue) |
 | Inn upgrades | [Reputation points](DQVC.md#rep) · [All 23 special guests](DQVC.md#vip) |
 | A vocation pairing | [Weapons, passives, skills, spells and stats](VOCATIONS-EN.md) |
-| Editing the mod | [Build 162 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
+| Editing the mod | [Build 163 from the 126 patch](source/README.md) · [Code index](source/history/README.md) |
 | Making a video, livestream or modified version | [Terms and sample credit](LICENSE.md#english) |
 
 ## Two vocations, one character

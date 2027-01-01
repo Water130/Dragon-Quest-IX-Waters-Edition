@@ -1,8 +1,12 @@
-# Water’s Edition · v0.11.30
+# Water’s Edition · v0.11.31
 
-[English](#english) · [Français](#français) · **Build 162** · Builds 70–162
+[English](#english) · [Français](#français) · **Build 163** · Builds 70–163
 
 ## English
+
+### v0.11.31 · Build 163 · Fix Slime Stack / King Slime Merge & Monster Transformation Battle Freeze (Issue #70)
+
+- **Fix Slime Stack, King Slime & Monster Transformation Battle Softlock ([Issue #70](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/70), `source/slime_merge163.py`)** — In Build 162 (`v0.11.30`), `dual_others.py` wrote 488 bytes of left-hand attack code into `ov025` at `0x021E75A4–0x021E778C`, overwriting both battle script command `0x62` (`0x021E75A4`, the Slime merge-and-converge animation played right after *“The— The slimes… They’re…”*) and the first 112 bytes of the live battle helper at `0x021E771C` called by command `0x63` (`0x021E7A2C`, **Slime Stack** [`aid=794`] / **King Slime** [`aid=339`]) and `0x021E7C8C` (monster split / transformation / reinforcement). Build 163 restores exact vanilla bytes to `ov025` `0x021E75A4–0x021E778C` and relocates the 488-byte left-hand helper cleanly to the aligned end of `ov025` (`0x021F00D8–0x021F02C0`, leaving `65,184 B` headroom before `ov031 @ 0x02200160`, zero extra RAM), updating both `BOTH_AT` (`0x021E3B70`) and `HITS` (`0x021ECCD0`) hooks across all five languages. Thanks to [@CelestrianIX](https://github.com/CelestrianIX) for the clear bug report! Verified with live BEFORE/AFTER reproduction on DeSmuME (EN & FR) and cold-boot melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.30 · Build 162 · Four Difficulties, Dual Wielding, 12 New Vocation Abilities, Alchemy & Carry Over (PR #50)
 
@@ -217,6 +221,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 163 | Fixed the v0.11.30 battle softlock when Slimes merge into a Slime Stack or King Slime and during monster splits/transformations (`ov025 @ 0x021E771C`, Issue #70) by restoring vanilla `ov025` `0x021E75A4–0x021E778C` and relocating `dual_others.py`’s 488-byte left-hand helper to `0x021F00D8–0x021F02C0` (zero extra RAM, all five languages). |
 | 162 | Difficulty in Modifiers has four choices: Original, Rebal. (Rebalanced), Rebal.+ (Rebalanced+) and Reimag. (Reimagined). Older saves are on Rebal.+, also if they had Original, or on Reimag. if they had Hard. You can switch any time. [What each one does](#four-difficulties) |
 | 162 | Rebal. is the DQ9 Balance Update Patch (2.2) by Einlanzer0, with a few of its errors corrected, like Paladins learning Buff at level 50. It’s for up to four members with one vocation each. |
 | 162 | Rebal.+ starts from that patch too and has Water’s weapons, skill points, EXP, drops, passives and ten new spells on top, for six members with two vocations. Natural stats, most MP costs, some skills and the levels of most spells are the patch’s. Minstrels and Luminaries have more Strength than there. Treasure Eye Land comes at 42 points in Acquisitiveness instead of Nose for Treasure. |
@@ -453,6 +458,10 @@ This archive describes earlier releases. See the current compatibility notes and
 
 ## Français
 
+### v0.11.31 · Version 163 · Correctif du blocage Aggluantin / Roi gluant et transformations de monstres (Issue #70)
+
+- **Correction du blocage en combat lors de la fusion des gluants et transformations de monstres ([Issue #70](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/70), `source/slime_merge163.py`)** — Dans la v162 (`v0.11.30`), `dual_others.py` écrivait 488 octets d’animation main gauche dans `ov025` en `0x021E75A4–0x021E778C`, écrasant à la fois la commande de script `0x62` (`0x021E75A4`, l’animation de regroupement des gluants jouée juste après *« Les… les gluants… ils… »*) et les 112 premiers octets de la routine active en `0x021E771C` appelée par la commande `0x63` (`0x021E7A2C`, **Aggluantin** [`aid=794`] ou **Roi gluant** [`aid=339`]) et `0x021E7C8C` (séparation / transformation / renfort de monstre). La v163 restaure les octets d’origine exacts en `0x021E75A4–0x021E778C` et déplace proprement la routine de 488 octets en fin d’`ov025` (`0x021F00D8–0x021F02C0`, laissant `65 184 o` de marge avant `ov031 @ 0x02200160`, 0 octet de RAM supplémentaire), avec mise à jour des deux branchements `BOTH_AT` (`0x021E3B70`) et `HITS` (`0x021ECCD0`) dans les cinq langues. Merci à [@CelestrianIX](https://github.com/CelestrianIX) pour le signalement précis ! Vérifié par reproduction AVANT/APRÈS sur DeSmuME (EN et FR) et démarrage à froid melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.30 · Version 162 · Quatre difficultés, deux armes, 12 nouvelles aptitudes, pages Alchimie & Acquis et refonte des boss (PR #50)
 
 - **Quatre difficultés au choix ([PR #50](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/50), `source/difficulties.py`, `source/balance_patch.py`, `source/native/difficulty156.c`, `source/rebalance.py`, `source/native/rebalance156.c`)** — Choisis entre **Origine**, **Équilibré** (patch 2.2 d’Einlanzer0 corrigé, 4 héros / 1 vocation), **Équilibré+** (nouveau défaut : 6 héros, 2 vocations, deux armes, boss plus malins avec tours bonus et PV évolutifs) et **Reimagined** (Équilibré+ avec des boss plus forts aux nouvelles techniques/secondes phases et 12 nouvelles aptitudes), réglable à tout moment dans Modificateurs ou en nouvelle partie (`source/new_game.py`, `source/native/new_game162.c`, `source/hero_moves.py`). Les sauvegardes existantes passent en Équilibré+ (ou Reimagined si elles étaient sur Difficile).
@@ -666,6 +675,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 163 | Correction du blocage en combat de la v0.11.30 lors de la fusion en Aggluantin / Roi gluant et des transformations de monstres (`ov025 @ 0x021E75A4–0x021E778C`, Issue #70) en restaurant `ov025` `0x021E75A4–0x021E778C` et en déplaçant la routine main gauche de `dual_others.py` (488 o) vers `0x021F00D8–0x021F02C0` (0 octet de RAM supplémentaire, cinq langues). |
 | 162 | La difficulté des Modificateurs a quatre choix : Origine, Équil. (Équilibré), Équil.+ (Équilibré+) et Reimag. (Reimagined). Les anciennes sauvegardes sont sur Équil.+, même si elles étaient sur Origine, ou sur Reimag. si elles étaient sur Difficile. On peut changer à tout moment. [Ce que fait chacun](#quatre-difficultés) |
 | 162 | Équil. est le DQ9 Balance Update Patch (2.2) d’Einlanzer0, sans quelques erreurs, comme Protection au niveau 50 pour les paladins. Il est fait pour quatre héros au plus avec une seule vocation. |
 | 162 | Équil.+ part aussi de ce patch, avec en plus les armes, les points de compétence, l’EXP, les butins, les talents passifs et les dix nouveaux sorts de Water, pour six héros avec deux vocations. Les statistiques naturelles, la plupart des coûts en PM, certaines aptitudes et le niveau de la plupart des sorts sont ceux du patch. Le troubadour et la sommité ont plus de force que dans celui-ci. Marque-magot s’apprend avec 42 points dans l’arbre du voleur, à la place de Détectrésor. |

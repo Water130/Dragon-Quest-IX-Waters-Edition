@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 162, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30.
+This folder contains the mod’s own code. **To reproduce Build 163, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 163 as v0.11.31.
+
+Build 163 adds [slime_merge163.py](slime_merge163.py) after Build 162 to fix [Issue #70](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/70): it restores exact vanilla bytes to `ov025` `0x021E75A4..0x021E778C` (repairing both script command `0x62`’s Slime merge animation and the live battle helper at `0x021E771C` used by Slime Stack / King Slime merges and monster transformations) and relocates `dual_others.py`’s 488-byte left-hand helper cleanly to the aligned end of `ov025` (`0x021F00D8..0x021F02C0`, zero extra RAM).
 
 Build 162 adds the four difficulties: their tables come from [difficulties.py](difficulties.py) and [balance_patch.py](balance_patch.py), and [difficulty156.c](native/difficulty156.c) switches between them. [rebalance.py](rebalance.py) and [rebalance156.c](native/rebalance156.c) have the bosses, passives and AI of Rebal.+ and Reimagined, and [two_weapons.py](two_weapons.py), [two_weapons156.c](native/two_weapons156.c) and [left_hand.py](left_hand.py) two weapons or shields; [dual_others.py](dual_others.py) gives axes, hammers, wands, fans, claws and boomerangs their second blow with the left hand, each blow its own hit and number, and boomerangs and whips a step up to the enemy for the other weapon's blow. [boss_brain.py](boss_brain.py) and [boss_brain156.c](native/boss_brain156.c) have how bosses choose their moves in Rebal.+ and Reimagined. [boss_story.py](boss_story.py) has the HP and second halves of the story bosses, and [boss_endgame.py](boss_endgame.py) and [boss_endgame.c](native/boss_endgame.c) the HP of the legacy bosses. The Alchemy page in Modifiers is in [modifiers147.c](native/modifiers147.c) and [modifiers.py](modifiers.py), with its German, Italian and Spanish text in [alchemy_page.py](alchemy_page.py). The Carry Over page is there too, and [vocation_rules.py](vocation_rules.py) and [vocation_rules162.c](native/vocation_rules162.c) do what it sets: the game asks one function if someone has a skill, and that says no while the skill is off. Nothing is unlearned. Its spells are in [difficulty156.c](native/difficulty156.c). [abilities.py](abilities.py), [ability_looks.py](ability_looks.py) and [abilities.c](native/abilities.c) have the twelve new abilities of Reimagined: the first one their numbers and texts, the second one their animations, and the third one who has them, what they do in battle and when allies on tactics use them. [new_game.py](new_game.py), [new_game162.c](native/new_game162.c) and [hero_moves.py](hero_moves.py) ask for the speeds and the difficulty in a new game. The last step in [traits_page.py](traits_page.py) gives Original and Rebal. the same shorter names on the Traits page, with their own critical rates. The movements and the numbers of the original game are made from the player’s own copy when the mod is built.
 
@@ -49,8 +51,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 162 game (EN / FR) | `164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b` |
-| Published v0.11.30 patch (EN / FR) | `d0042311b3b531cb55db33d0041367cb8386215ab794f67979923ba294ff574c` |
+| Build 163 game (EN / FR) | `5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b` |
+| Published v0.11.31 patch (EN / FR) | `e8c91f67afdf1292e74a5d25877f46ae63c9bcae4db9928ffe39bbc438eb0e21` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -70,7 +72,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161 and 162. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-one expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162 and 163. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

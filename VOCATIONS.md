@@ -4,7 +4,7 @@
 
 # Les douze vocations · Water’s Edition
 
-**Build 162**
+**Build 163**
 
 Ce sont les chiffres d’Équil.+ et de Reimagined. [Origine et Équil.](CHANGELOG.md#quatre-difficultés) ont leurs propres statistiques, sorts et talents passifs.
 
