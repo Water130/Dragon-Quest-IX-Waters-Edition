@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 170, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 170.
+Ce dossier contient le code du mod. **Pour reconstruire la version 171, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 171.
+
+La v171 ajoute les 13 % de mort instantanée à la ligne bleue de Porte et pique et de Coup de l’assassin ([instant_kill.py](instant_kill.py)). C’est la même chance que pour Flèche magique, qui l’indique déjà.
 
 La v170 compte la deuxième arme dans l’attaque montrée par les menus ([off_hand.py](off_hand.py), [off_hand.c](native/off_hand.c)) : Caractéristiques, Tactique, Toute l’équipe, la page Équipement, les boutiques et la page des points de compétence. L’attaque du personnage elle-même ne change pas, car les combats, la tactique et les messages multijoueurs s’en servent. En combat, la deuxième arme frappe maintenant avec le bonus d’aptitude de son propre type au lieu de celui de la main principale. Seules les paires de types différents changent donc.
 
@@ -93,7 +95,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-huit empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169 et 170. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-neuf empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170 et 171. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

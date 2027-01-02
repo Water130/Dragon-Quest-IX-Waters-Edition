@@ -231,6 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 171 | The descriptions of Pressure Pointer and Assassin’s Stab show their 13% chance of an instant kill, like Needle Shot’s does. |
 | 170 | With two weapons, the Attack shown in menus and shops also counts the off hand. A shield instead of it shows less Attack and more Defence. In battle, each weapon now uses its own kind’s skill bonus. |
 | 169 | Tactics shows the right vocation icon for the fifth and sixth member to join, wherever they stand in line, and the icons are in colour. In shops, the line under Attack and Defence no longer cuts off the first name with five or six characters. |
 | 168 | Recruiting a friend at Patty’s or a makeover no longer mixes up the party’s colours. Faces, helmets, shields and weapons could turn black or take on someone else’s colours. |
@@ -714,6 +715,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 171 | Les descriptions de Porte et pique et de Coup de l’assassin indiquent leurs 13 % de mort instantanée, comme celle de Flèche magique. |
 | 170 | Avec deux armes, l’attaque montrée dans les menus et les boutiques compte aussi la deuxième. Un bouclier à sa place montre moins d’attaque et plus de défense. En combat, chaque arme utilise maintenant le bonus d’aptitude de son propre type. |
 | 169 | La page Tactique montre la bonne icône de vocation pour le cinquième et le sixième membre à rejoindre l’équipe, quelle que soit leur place, et les icônes sont en couleur. Dans les boutiques, la ligne sous Attaque et Défense ne coupe plus le premier nom avec cinq ou six personnages. |
 | 168 | Recruter quelqu’un chez Bérangère ou faire un relooking ne mélange plus les couleurs du groupe. Des visages, casques, boucliers et armes pouvaient devenir noirs ou prendre les couleurs de quelqu’un d’autre. |

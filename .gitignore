@@ -379,6 +379,7 @@
 !/source/mod.py
 !/source/menu_windows.py
 !/source/off_hand.py
+!/source/instant_kill.py
 !/source/modifiers.py
 !/source/multiplayer.py
 !/source/name_bar.py
