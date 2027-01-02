@@ -232,6 +232,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 | Build | Changes |
 | --- | --- |
 | 180 | In Reimagined, the Priest can also use Divination in battle, for 4 MP. It tells what an enemy will do next turn. |
+| 179 | The guests at the inn in Stornway are 3D characters like your party, and your companions stay out of sight in their rooms. Men and women have fitting names and titles, with capitals in English. |
 | 178 | In Reimagined, each of the first five story bosses has [a trick that needs an answer](#the-first-five-story-bosses-in-reimagined), and new numbers to go with it. The Master of Nu’un changes between the stances of six vocations, with a message and a colour for each. Nothing changes in the other three difficulties. |
 | 177 | In 20 rooms of the inn in Stornway, Attributes, Equip and Transmog no longer freeze the game. |
 | 176 | In French, Spanish and Italian, Tactics no longer has white lines all over it with a larger party. |
@@ -751,6 +752,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 | Version | Changements |
 | --- | --- |
 | 180 | Dans Reimagined, le Prêtre peut aussi utiliser Divination en combat, pour 4 PM. Elle révèle ce que fera un ennemi au prochain tour. |
+| 179 | Les clients de l’auberge d’Ablithia sont des personnages en 3D comme ton équipe, et tes compagnons ne sont pas visibles dans leurs chambres. Hommes et femmes ont des noms et des titres qui leur vont, avec des majuscules en anglais. |
 | 178 | Dans Reimagined, chacun des cinq premiers boss de l’histoire a [une tactique qui demande une réponse](#les-cinq-premiers-boss-de-lhistoire-dans-reimagined), et de nouveaux chiffres. Blaisephème passe entre les postures de six vocations, avec un message et une couleur pour chacune. Rien ne change dans les trois autres difficultés. |
 | 177 | Dans 20 pièces de l’auberge d’Ablithia, Caractéristiques, Équiper et Transmog ne bloquent plus le jeu. |
 | 176 | En français, en espagnol et en italien, la page Tactique n’est plus couverte de lignes blanches avec une grande équipe. |
