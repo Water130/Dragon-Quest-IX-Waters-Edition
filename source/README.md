@@ -4,9 +4,9 @@
 
 This folder contains the mod’s own code. **To reproduce Build 170, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 162 as v0.11.30. The script checks that build on the way to 170.
 
-Build 170 gives the quest bubbles over people’s heads a new look and moves them in time with the game’s own speech bubble. [quest_looks.py](quest_looks.py) has the new pictures. `move` in [quest_bubbles.py](quest_bubbles.py) puts them at the height of that bubble’s picture, so all of them are at the top, one pixel lower or two pixels lower at the same moment. Before, they counted for themselves and were slower. `hide` leaves out the game’s own bubble where somebody with a marker stands.
+Build 170 moves the quest bubbles over people’s heads in time with the game’s own speech bubble. Their pictures don’t change. `move` in [quest_bubbles.py](quest_bubbles.py) puts them at the height of that bubble’s picture, so all of them are at the top, one pixel lower or two pixels lower at the same moment. Before, they counted for themselves and were slower. `hide` leaves out the game’s own bubble where somebody with a marker stands, also if the game has that person there twice.
 
-The marker at a bookshelf with a new recipe is now a bubble too, and `scrolls` puts it at the top of the shelf. Recipe Markers on the Alchemy page in Modifiers turns it off, see [modifiers170.c](native/modifiers170.c). This menu is longer, and everything since Build 162 is connected to the menu. So `build.py` starts from Build 161 again and does those steps with the new one.
+The scroll at a bookshelf with a new recipe moves the same way, and `scrolls` puts it at the top of the shelf. Recipe Markers on the Alchemy page in Modifiers turns it off, see [modifiers170.c](native/modifiers170.c). This menu is longer, and everything since Build 162 is connected to the menu. So `build.py` starts from Build 161 again and does those steps with the new one.
 
 Build 169 adds what the chosen line does and its MP to the Spells and Abilities pages in Attributes. [page_texts.py](page_texts.py) puts the code of [page_texts.c](native/page_texts.c) behind the menu’s own code in the same overlay, so it’s only in memory while the menu is. The MP come from the game’s files, because this menu doesn’t have the data of every move.
 

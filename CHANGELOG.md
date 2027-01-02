@@ -217,9 +217,9 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
-| 170 | The quest bubbles over people’s heads have a new look and bob in time with the game’s own speech bubble. |
-| 170 | The scroll at a bookshelf with a new recipe is now a bubble too, at the top of the shelf. Recipe Markers on the Alchemy page in Modifiers turns it off. |
-| 170 | The game’s own speech bubble no longer shows through a quest bubble. |
+| 170 | The quest bubbles over people’s heads bob in time with the game’s own speech bubble. |
+| 170 | The scroll at a bookshelf with a new recipe is at the top of the shelf and bobs the same way. Recipe Markers on the Alchemy page in Modifiers turns it off. |
+| 170 | The game’s own speech bubble no longer shows behind a quest bubble. |
 | 169 | In Attributes, the Spells and Abilities pages say what each one does and how much MP it costs. Up and Down or a tap choose the line, so they don’t zoom there any more. Priests, Mages and Sages have a second page of spells. |
 | 168 | Zap, Zapple and the Luminary’s new Kaswooshle have their names and icons on the Spells page in Attributes. |
 | 167 | The clouds aren’t white squares anymore when you fly over the Observatory in the opening, and blue chests aren’t white after it. |
@@ -681,9 +681,9 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
-| 170 | Les bulles de quêtes au-dessus des gens ont un nouveau dessin et bougent au même rythme que la bulle du jeu. |
-| 170 | Le parchemin d’une bibliothèque avec une nouvelle recette est maintenant une bulle aussi, en haut du meuble. Marqueurs, à la page Alchimie des Modificateurs, la désactive. |
-| 170 | La bulle du jeu ne se voit plus à travers une bulle de quête. |
+| 170 | Les bulles de quêtes au-dessus des gens bougent au même rythme que la bulle du jeu. |
+| 170 | Le parchemin d’une bibliothèque avec une nouvelle recette est en haut du meuble et bouge de la même façon. Marqueurs, à la page Alchimie des Modificateurs, le désactive. |
+| 170 | La bulle du jeu ne se voit plus derrière une bulle de quête. |
 | 169 | Dans les Caractéristiques, les pages Sorts et Aptitudes disent ce que fait chaque ligne et combien de PM elle coûte. Tu choisis avec Haut et Bas ou en touchant une ligne, donc le zoom n’y marche plus. Le Prêtre, le Mage et le Sage ont une deuxième page de sorts. |
 | 168 | Éclair, Superéclair et Ultratornade ont leurs noms et leurs icônes sur la page Sorts des Caractéristiques. |
 | 167 | Les nuages ne sont plus des carrés blancs quand tu survoles l’Observatoire dans l’introduction, et les coffres bleus ne sont plus blancs ensuite. |

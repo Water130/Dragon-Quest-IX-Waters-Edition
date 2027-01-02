@@ -8,9 +8,8 @@ pictures there, the scroll for recipes and the sparkle for loot, stay exactly as
 The maps have small ones with the same colours. Where there's more than one new quest on the world map, the
 sign is their number.
 
-Build 170: the ones over people's heads move up and down with the game's own, see move(). They have a new look
-since then, see quest_looks.py. The ones on the maps stay as they are. The scroll is at the top of its bookshelf, see
-scrolls()."""
+Build 170: the ones over people's heads move up and down with the game's own, see move(). The scroll is at the top
+of its bookshelf, see scrolls(). The pictures are still those of Build 155."""
 import struct
 
 import ndspy.narc
@@ -96,13 +95,14 @@ PLACES = (0x02784200, 4), (0x0278A7AC, 10)      # For each one, how far it's mov
 # The code that draws the bubbles and the scroll, from history/party6_quest_markers.py. It counted for itself and took
 # 16 steps of a counter for each pixel, so the bubbles were slower than the game's own.
 BOB, COUNTED = 0x02780854, "lsr r0,r0,#4; and r0,r0,#3; cmp r0,#3; moveq r0,#1; rsb r9,r0,#0"
-LISTED, SAME_PLACE, RAISED, END = 0x02780CE0, 0x02780D0C, 0x02780D80, 0x02780E00     # An empty place behind it
+LISTED, RAISED, END = 0x02780CE0, 0x02780D80, 0x02780E00     # An empty place behind it
 SCROLLS, SHELVES, SPARKLES = 0x0278097C, 0x02784240, 0x02788800     # Takes the list of bookshelves, and what comes after them
 DRAWN, LEFT_OUT = 0x02780924, 0x0278096C    # Before a picture is drawn, and behind that
 OWN, HIGHER = 0x110, 28     # Where the game's own "!" is behind the markers' picture, and how many pixels a scroll is higher now
 BOOKSHELVES = 25            # The row's number in modifiers147.c
 TURN = 0x0204725C    # Takes a picture's animation one step further when it's time
 HIDE, HIDDEN = 0x02780784, 0x027807B8    # Where the game's own bubble is left out, and its end
+SAME_PLACE, SAME_PLACE_END, NEAR = 0x027AC2C0, 0x027AC400, 0x400     # An empty place in the same file, and a quarter of a unit
 MARKED, PEOPLE, PERSON = 0x02780E80, 0x0203CF5C, 0x0203DF88    # The list of markers, and how the game finds a person
 
 
@@ -157,7 +157,7 @@ def maps(data):
             data[i + 2] = 1
 
 
-def markers(old, pictures):
+def markers(old):
     """Each picture is made of a few parts: where one goes, its size, and its pixels, two a byte."""
     data = bytearray(old)
     assert struct.unpack_from("<H", data)[0] == COUNT
@@ -166,7 +166,7 @@ def markers(old, pictures):
         width, height, parts = struct.unpack_from("<2HI", data, at)
         assert (width, height) == (SIZE, SIZE)
         at += 8
-        new = pictures[number] if number < len(pictures) else None
+        new = picture(*STATES[number]) if number < len(STATES) else None
         for _ in range(parts):
             left, top, wide, high = struct.unpack_from("<4H", data, at)
             wide, high, at = 8 << wide, 8 << high, at + 8
@@ -233,7 +233,7 @@ def scrolls(source, mod):
         bxhs lr
         b {LEFT_OUT}
     """, RAISED)
-    assert LISTED + len(listed) <= SAME_PLACE and RAISED + len(raised) <= END
+    assert LISTED + len(listed) <= RAISED and RAISED + len(raised) <= END
     for at, before, after in (
             (SCROLLS, struct.pack("<I", 0xE59FA058), asm(f"bl {LISTED}", SCROLLS)),
             (DRAWN, asm("mov r0,#1", DRAWN), asm(f"bl {RAISED}", DRAWN)),
@@ -246,7 +246,8 @@ def scrolls(source, mod):
 def hide(source, mod):
     """The game's own bubble isn't drawn over somebody with a marker. That was decided by the person's number, but some
     people are there twice at the same place, like Erinn at the inn in Stornway after the ending. The marker is for one
-    of them and the game's bubble for the other, so both were drawn into each other. Now it's their place that counts."""
+    of them and the game's bubble for the other, so both were drawn into each other. Now it's their place that counts:
+    less than a quarter of a unit apart, which two different people never are, and on the same floor."""
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     data = bytearray(rom.getFileByName(MAP_FILE))
     code = asm(f"""
@@ -265,12 +266,21 @@ def hide(source, mod):
         beq next
         ldr r1, [r0, #0x24]
         ldr r2, [r7, #0x24]
-        cmp r1, r2
-        ldreq r1, [r0, #0x2C]
-        ldreq r2, [r7, #0x2C]
-        cmpeq r1, r2
-        moveq r4, #0
-        beq done
+        sub r1, r1, r2
+        add r1, r1, #{NEAR}
+        cmp r1, #{2 * NEAR}
+        ldrlo r1, [r0, #0x2C]
+        ldrlo r2, [r7, #0x2C]
+        sublo r1, r1, r2
+        addlo r1, r1, #{NEAR}
+        cmplo r1, #{2 * NEAR}
+        ldrlo r1, [r0, #0x28]           @ The height
+        ldrlo r2, [r7, #0x28]
+        sublo r1, r1, r2
+        addlo r1, r1, #{4 * NEAR}
+        cmplo r1, #{8 * NEAR}
+        movlo r4, #0
+        blo done
     next:
         subs r5, r5, #1
         bne again
@@ -279,7 +289,7 @@ def hide(source, mod):
         b {HIDDEN}
         .ltorg
     """, SAME_PLACE)
-    assert SAME_PLACE + len(code) <= RAISED
+    assert SAME_PLACE + len(code) <= SAME_PLACE_END
     for at, before, after in (
             (HIDE, asm("ldr r0,[r0,#8]", HIDE), asm(f"b {SAME_PLACE}", HIDE)),
             (SAME_PLACE, bytes(len(code)), code)):
@@ -288,17 +298,14 @@ def hide(source, mod):
     rom.saveToFile(str(source))
 
 
-def put_markers(rom, pictures):
+def apply(source, mod):
+    rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     icons = ndspy.narc.NARC(rom.getFileByName(ICONS))
-    icons.setFileByName(MARKERS, markers(icons.getFileByName(MARKERS), pictures))
+    old = icons.getFileByName(MARKERS)
+    icons.setFileByName(MARKERS, markers(old))
     packed = icons.save()
     assert len(packed) == len(rom.getFileByName(ICONS))
     rom.setFileByName(ICONS, packed)
-
-
-def apply(source, mod):
-    rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
-    put_markers(rom, [picture(*state) for state in STATES])
     data = bytearray(rom.getFileByName(MAP_FILE))
     maps(data)
     rom.setFileByName(MAP_FILE, bytes(data))

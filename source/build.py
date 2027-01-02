@@ -52,7 +52,6 @@ import party_checks
 import party_tactics
 import patty
 import quest_bubbles
-import quest_looks
 import quest_markers
 import rebalance
 import reputation_badges
@@ -364,7 +363,6 @@ def run(args):
         quest_bubbles.move(image, mod)
         quest_bubbles.hide(image, mod)
         quest_bubbles.scrolls(image, mod)
-        quest_looks.apply(image, mod)
         finish(170, image, args)
         if multiplayer.version(image, mod) != NEWEST:
             raise ValueError(f"Build {NEWEST} has to end with finish({NEWEST}, image, args)")
