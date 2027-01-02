@@ -119,7 +119,7 @@ def multislice(raw):
 
 
 def one_movement(raw):
-    """Build 184: Multislice with Falcon Slash's movement. multislice() loaded Blockenspiel's, and played it twice. Two cuts are
+    """Build 181: Multislice with Falcon Slash's movement. multislice() loaded Blockenspiel's, and played it twice. Two cuts are
     enough: with a second weapon the game makes them one with each hand, see left_hand.py and slices(). The white trails start with
     the movement, like in Falcon Slash, so they fit. The cuts are at 400 and about 640. The camera is a bit further away and higher,
     because the movement starts with a leap."""
@@ -175,7 +175,7 @@ def wind_first(raw):
 
 
 def for_two(raw, party):
-    """Build 173: a spell for one ally, the way the game shows `party`, which is for everybody: all its targets in the picture and
+    """Build 170: a spell for one ally, the way the game shows `party`, which is for everybody: all its targets in the picture and
     the effect on each. The effect, its sound and when it shows are this spell's."""
     one, script = Script(raw), Script(party)
     own = {op: args for op, args in one.ops if op in (0x12, 0x45, 0x75)}
@@ -186,7 +186,7 @@ def for_two(raw, party):
 
 
 def then_both(raw, party, effect):
-    """Build 173: an ability for its user, and then a short effect on both allies, like in `party`. The ability's own effect takes
+    """Build 170: an ability for its user, and then a short effect on both allies, like in `party`. The ability's own effect takes
     too long for a second time."""
     script, scene = Script(raw), Script(party).ops
     start = script.ops[:_find(script.ops, 0x3D)]

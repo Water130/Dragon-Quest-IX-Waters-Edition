@@ -1,4 +1,4 @@
-"""Build 186, Rebal.+ and Reimagined: two whips, and two claws. Claws don't go together with other weapons any more.
+"""Build 183, Rebal.+ and Reimagined: two whips, and two claws. Claws don't go together with other weapons any more.
 
 Two whips are for the vocations with their own skill for them, like two swords for a Minstrel. The first lash is the game's own one.
 Then the feet change sides, and the left hand does the same in a mirror, with its own whip. At the enemies, its white streak and its
