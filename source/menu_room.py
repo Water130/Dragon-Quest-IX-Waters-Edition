@@ -1,4 +1,4 @@
-"""Build 176: Tactics fits into the menu's memory in every language.
+"""Build 173: Tactics fits into the menu's memory in every language.
 
 The open windows of the menu share 0x8000 bytes of tiles, each behind the one before. Misc. has two more rows than in the base
 game and the page is taller with five and six characters, so in French, Spanish and Italian it ran into the tiles of the frames.

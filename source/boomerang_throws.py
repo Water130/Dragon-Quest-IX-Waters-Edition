@@ -1,4 +1,4 @@
-"""Build 185: the second of two boomerangs leaves the left hand like the first one leaves the right, and comes from the other side.
+"""Build 182: the second of two boomerangs leaves the left hand like the first one leaves the right, and comes from the other side.
 
 Its file starts with the hand drawing back, so its clock has to run along with the left arm. The script of dual_others.py started
 it behind the game's own wait for half of the movement, six pictures too late: the boomerang stayed in the air behind the arm,

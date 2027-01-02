@@ -1,4 +1,4 @@
-"""Build 174: in Rebal.+ and Reimagined a party of five meets at least one enemy more than a party of four would, and a party of
+"""Build 171: in Rebal.+ and Reimagined a party of five meets at least one enemy more than a party of four would, and a party of
 six at least two more. history/party6_enemy_density.py (v20) already has more enemies for them, but with six a single enemy only
 became two and a pair became three. With five it was nearly always one more already. Original and Rebal. stay that way.
 
