@@ -37,6 +37,8 @@ static u32 here,made,memory;    /* Guests in this room, how many have their memo
 static struct guest{u32 model,parts[PARTS];} guests[ROOM];
 static u32 heaps[ROOM][5],textures[ROOM][28];
 
+static u32 company(void){return CALL(0x0202c550,CALL(0x0202ae28));}     /* Connected with other players */
+
 /* The guests' pools have to leave the game's list of pools before their memory goes back, or the game hangs on a later map */
 static void forget(void){
     for(u32 i=0;i<ROOM;i++){CALL(0x02032740,heaps[i]);guests[i].model=0;}
@@ -51,7 +53,7 @@ void enter(void){
     forget();
     if(!CALL(0x020981f4,inn,map)||CALL(0x02098250,inn,map))return;
     if((floor=CALL(0x02098294,inn,map))<2||floor>6)return;
-    if(CALL(0x0202c550,CALL(0x0202ae28)))return;
+    if(company())return;
     here=CALL(0x020984ec,inn,floor,list);
     if(here&&!(memory=CALL(0x02012d98,HEAP,here*(BLOCK+MODELS))))here=0;
     else alone=1;
@@ -103,9 +105,10 @@ void update(u32 person){
     H(m,0x2d0)|=2;
     CALL(0x0203db44,m,W(m,0x50),CALL(0x02030f40,now+way),W(m,0x58));
 }
-/* The game doesn't show the members while they stand in the hero after a door, until they walk. Here it stays like that. */
+/* The game doesn't show the members while they stand in the hero after a door, until they walk. Here it stays like that, but
+ * not for players who join while the hero is in the room. */
 u32 unseen(u32 member){
-    if(!alone||!(H(member,0)&0x1000))return 0;
+    if(!alone||!(H(member,0)&0x1000)||company())return 0;
     B(member,0x1ce)|=4;
     return 1;
 }
