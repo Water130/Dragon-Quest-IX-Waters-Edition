@@ -87,6 +87,7 @@
 !/source/dual_others.py
 !/source/enemy_targets.py
 !/source/euro152.py
+!/source/first_bosses.py
 !/source/followers.py
 !/source/formats.py
 !/source/friends.py
@@ -452,6 +453,7 @@
 !/source/native/effects146.c
 !/source/native/effects148.c
 !/source/native/effects151.c
+!/source/native/first_bosses.c
 !/source/native/followers.c
 !/source/native/friends.c
 !/source/native/gauges79.inc

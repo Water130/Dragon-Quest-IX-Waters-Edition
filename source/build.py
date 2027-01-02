@@ -41,6 +41,7 @@ import difficulties
 import divination
 import dual_others
 import enemy_targets
+import first_bosses
 import followers
 import friends
 import inn_rooms
@@ -142,6 +143,7 @@ BUILD174 = {'en': '5baaa77316822d3c02312a29abfad04fd71e70e94c082fe0281287f0da80c
 BUILD175 = {'en': 'ec9b5a01aa465269931aa908368bdc33b5ed2f90668c071edccadd35559251c4', 'fr': 'ec9b5a01aa465269931aa908368bdc33b5ed2f90668c071edccadd35559251c4', 'de': '890fed9c350da0e675e423541dff6f19a00b5eb676bd6dcce27673abe1458ac6', 'it': '19fa401478c150b90a7e483478e0975146cfe9f73f27d2fa3d1ffc65b6dc5580', 'es': 'b361ed5fbba6e0e2b1eae086b824afe1d8639f804a559b1bbae9de7f24720980'}
 BUILD176 = {'en': 'af5c23710e4acf9d6d8c8c1447d9980c8ab804ff41403f53ea7126736df37b94', 'fr': 'af5c23710e4acf9d6d8c8c1447d9980c8ab804ff41403f53ea7126736df37b94', 'de': 'c84d46282ffea70231c307068f4994bd4775841dbc46b997976d198d36a76c1f', 'it': '9b1def7738de9c61f271decbfc029f55168be6b70817d3d55f21b2df705754ea', 'es': '25b909b92b0bac70b5bd16df798154fc60c2987d3ccdbedeac51b814f7d276fc'}
 BUILD177 = {'en': '032c0a2fd399e7a9f13aa2046d0d32f4f77a2115ad179b61bf7982ea8bb5bfac', 'fr': '032c0a2fd399e7a9f13aa2046d0d32f4f77a2115ad179b61bf7982ea8bb5bfac', 'de': '4d5d0c0e5cd6de5dc0b59281ff94328b817303e1c652b1e81e9da73bb2e59c12', 'it': '4eee55931b147bba1bf458145673957ccf64e277307a9d786c33fb01e8960eb9', 'es': 'eca1387611cb1ce90d851f1e3a56582927549d8967ddad52b42a823be4c063a1'}
+BUILD178 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 BUILD180 = {'en': 'b8591762dc6da3c5d5980ff20d056793711ff2a13c9f0d4a47f4ef26ed83c78b', 'fr': 'b8591762dc6da3c5d5980ff20d056793711ff2a13c9f0d4a47f4ef26ed83c78b', 'de': 'd1df2833a5cabf01252877d8fbe2a5529933fc8853a2886d9199d6bc33a354f3', 'it': '1a12c425ec80b02e8b23150f24356c1c75855056777b7951a4fa3f32c8783f12', 'es': 'c4815bc893e39442897a02a74be32622693d9e3a90b0caf8bbf06988a0e3eac9'}
 
 
@@ -418,6 +420,9 @@ def run(args):
         inn_rooms.apply(image, mod)
         multiplayer.version(image, mod, 177)
         print("177", args.language, check(image, None if args.custom else BUILD177[args.language]))
+        first_bosses.apply(image, zig, tmp, mod, asks)
+        multiplayer.version(image, mod, 178)
+        print("178", args.language, check(image, None if args.custom else BUILD178[args.language]))
         divination.apply(image, zig, tmp, mod, asks, args.language)
         multiplayer.version(image, mod, 180)
         print("180", args.language, check(image, None if args.custom else BUILD180[args.language]))
@@ -454,7 +459,7 @@ if __name__ == "__main__":
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/180 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/178/180 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:
