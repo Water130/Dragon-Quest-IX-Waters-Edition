@@ -7,11 +7,22 @@ import subprocess
 
 import abilities
 import scene_guests
+from descriptions import LAST, lines, repack
+from formats import archive, u32
 from modifiers import LOADER, _section
 from rebalance import expand
 
 CODE, END = 0x026F7000, 0x026F7800      # Before scene_guests.py, also in what abilities.py keeps free
 EXTRA = 0x026E0000, 0x027D0000          # Where the steps of this mod can be
+
+# What the battle's list says about them in Rebal.+ and Reimagined, in the letters of the game. All but English are drafts.
+TEXTS, LONGER = "data/prm/actexp.gp2", 0x800        # LONGER like in thief.c
+DESCRIPTIONS = {509: {
+    "en": "Guarantees an item<,> and the user<1>s ailments ignore immunities for three turns.",
+    "fr": "Assure un butin<,> et les alt<'e>rations de l<1>utilisateur ignorent les immunit<'e>s pendant 3 tours.",
+    "de": "Sichert Beute<,> und Statuseffekte des Nutzers ignorieren drei Runden lang Immunit<:a>ten.",
+    "it": "Assicura un oggetto<,> e le anomalie inflitte dall<1>utente ignorano le immunit<`a> per tre turni.",
+    "es": "Asegura un objeto<,> y sus efectos de estado ignoran las inmunidades durante tres turnos."}}
 
 
 def _build(zig, work, source, names):
@@ -35,8 +46,22 @@ def _build(zig, work, source, names):
     run("ld.lld", "-T", folder / "thief.ld", folder / "thief.o", "-o", folder / "thief.elf")
     run("objcopy", "-O", "binary", "--only-section=.text", folder / "thief.elf", folder / "thief.bin")
     code = (folder / "thief.bin").read_bytes()
-    names = ("lift", "back", "used", "first", "count", "stays")
+    names = ("lift", "back", "used", "first", "count", "stays", "says")
     return code, {name: address - 1 for name, address in zip(names, struct.unpack_from(f"<{len(names)}I", code))}     # Thumb
+
+
+def _descriptions(table, language):
+    """One language's table with these behind the last one. The game looks for a number by halves, so they stay in order."""
+    count, size = u32(table) & 4095, u32(table) >> 12
+    start = 4 + 8 * count
+    assert len(table) == start + size and u32(table, start - 8) < min(DESCRIPTIONS) + LONGER
+    texts, new = bytearray(table[start:]), b""
+    for number, words in sorted(DESCRIPTIONS.items()):
+        assert len(lines(words[language])) <= LAST, (number, language)
+        new += struct.pack("<2I", number + LONGER, len(texts))
+        texts += words[language].encode("ascii") + b"\0"
+    texts += bytes(-len(texts) % 4)
+    return struct.pack("<I", count + len(DESCRIPTIONS) | len(texts) << 12) + table[4:start] + new + bytes(texts)
 
 
 def apply(source, zig, work, mod, asks):
@@ -82,6 +107,11 @@ def apply(source, zig, work, mod, asks):
     # What a confused enemy does without others around: one more choice outside of the story, running away
     here = step(f"push {{r3,lr}}; blx {to['stays']}; pop {{r3,pc}}")
     patch(battle, 0, 0x0215F760, "bl 0x020A36A4", f"bl {here}")
+
+    # The description in the battle's list
+    patch(battle, 0, 0x02179D78, "bl 0x020DD050", f"blx {to['says']}")
+    data = rom.getFileByName(TEXTS)
+    rom.setFileByName(TEXTS, repack(data, {name: _descriptions(bytes(table), name[7:9]) for name, table in archive(data)[1]}))
 
     for overlay, data in ((0, battle), (24, action)):
         ovs[overlay].data = bytes(data)

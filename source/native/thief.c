@@ -13,7 +13,8 @@
  *   used()   somebody did a Coup de Grace
  *   first()  the number that the order of a round goes by
  *   count()  the end of a round
- *   stays()  a confused enemy on its own can't think of running away */
+ *   stays()  a confused enemy on its own can't think of running away
+ *   says()   the description in the battle's list of Coups de Grace */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -155,4 +156,12 @@ USED u32 stays(u32 battle){
     return any;
 }
 
-USED __attribute__((section(".start"))) static const u32 header[]={(u32)lift,(u32)back,(u32)used,(u32)first,(u32)count,(u32)stays};
+/* The file with the descriptions is the same for all four difficulties. thief.py puts the longer ones for these two behind the
+ * game's own, under the action's number plus this. */
+enum {LONGER=0x800};
+USED u32 says(u32 action,char *to){
+    if(action==ITEMISED_KILL&&rebalanced())action+=LONGER;
+    return FN(0x20dd050,u32,char*)(action,to);
+}
+
+USED __attribute__((section(".start"))) static const u32 header[]={(u32)lift,(u32)back,(u32)used,(u32)first,(u32)count,(u32)stays,(u32)says};
