@@ -4,7 +4,8 @@
  * poison, instead of the main one's.
  *
  * Persecutter and the others that hit with both hands aren't in the list, and neither are Assassin's Stab, Whopper Chop and
- * Gigathrow. Gigaslash and the like don't use Attack. */
+ * Gigathrow. Whip moves and boomerang throws already hit several enemies or several times, so they stay as they are. Spears,
+ * staves and bows take both hands. Gigaslash and the like don't use Attack. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -24,9 +25,7 @@ extern u8 both[],second[],hand[],own[];     /* Of two_weapons156.c, and the Atta
 enum {ATTACK=0x70,DEADLY=163,COUNTER=0x27cc048,METAL=4096,AGAIN=1<<20,MULTISLICE=962};
 static const u16 moves[]={
     65,79,175,112,113,MULTISLICE,   /* Miracle Slash, HP Hoover, Double-Edged Slash, Hatchet Man, Axes of Evil, Multislice */
-    99,107,                         /* Flailing Nails, Fan Dango */
-    86,87,89,90,91,94,              /* Lashings of Love, Hit the Hay, Schadenfreude, Twin Dragon Lash, Serpent's Bite, Party Pooper */
-    121,122,123,125,126};           /* Crosscutter, Power, Ooze Bruiser, Firebird and Metalicker, the throws */
+    99,107};                        /* Flailing Nails, Fan Dango */
 
 static u32 actor(u32 id){return FN(0x200fe78,u32,u32)(FN(0x200f398,void)(),id);}
 /* Who does it with two weapons, if it's one of those */
