@@ -1,6 +1,6 @@
 """Rebal.+ and Reimagined, for the Thief. A Thief's 15% more for ailments and lowered stats counts for abilities too, like Toxic Dagger, not only for
-spells. And Itemised Kill, the Coup de Grace, lets the Thief who used it past all immunities for three rounds, as the first
-one to act. See native/thief.c. Instant death stays as it is."""
+spells. And Itemised Kill, the Coup de Grace, lets the Thief who used it past all immunities for three rounds.
+See native/thief.c. Instant death stays as it is."""
 import os
 import struct
 import subprocess
@@ -46,7 +46,7 @@ def _build(zig, work, source, names):
     run("ld.lld", "-T", folder / "thief.ld", folder / "thief.o", "-o", folder / "thief.elf")
     run("objcopy", "-O", "binary", "--only-section=.text", folder / "thief.elf", folder / "thief.bin")
     code = (folder / "thief.bin").read_bytes()
-    names = ("lift", "back", "used", "first", "count", "stays", "says")
+    names = ("lift", "back", "used", "count", "stays", "says")
     return code, {name: address - 1 for name, address in zip(names, struct.unpack_from(f"<{len(names)}I", code))}     # Thumb
 
 
@@ -93,10 +93,6 @@ def apply(source, zig, work, mod, asks):
     before = abilities._branch(struct.unpack_from("<I", arm9, at)[0], 0x027C8264, *EXTRA)
     here = step(f"push {{r0-r3,r12,lr}}; mov r0,r1; mov r1,r2; blx {to['used']}; pop {{r0-r3,r12,lr}}; b {before}")
     arm9[at:at + 4] = asm(f"bl {here}", 0x027C8264)
-
-    # The order of a round: Agility times a number from the dice. The one with the highest goes first.
-    here = step(f"push {{r3,lr}}; bl 0x0200C7D4; add r1,r7,r9,lsl #1; ldrsh r1,[r1]; blx {to['first']}; pop {{r3,pc}}")
-    patch(battle, 0, 0x0215D83C, "bl 0x0200C7D4", f"bl {here}")
 
     # The end of a round, after the poison, so it still hurts in the last one
     at = 0x0215E7DC

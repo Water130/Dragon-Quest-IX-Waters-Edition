@@ -45,7 +45,7 @@ Each pair can finish every tree with the **900 points** earned by two level 99 v
 
 Both passives apply. When a coup de grâce becomes available, choose either vocation’s move. They share one charge. Cancelling the selection keeps the charge.
 
-In *Rebal.+* and *Reimagined*, the Thief’s **Itemised Kill** also gets its user past all immunities for the next three turns. Their ailments and lowered stats land at the move’s normal rate on every enemy, with the Thief’s 1.15 on top, and they go first. Whatever the enemy normally resists more than half the time ends after the three turns. Sleep, confusion, paralysis and stun only work once each on such an enemy, and cost it one turn. Instant death isn’t part of it.
+In *Rebal.+* and *Reimagined*, the Thief’s **Itemised Kill** also gets its user past all immunities for the next three turns. Their ailments and lowered stats land at the move’s normal rate on every enemy, with the Thief’s 1.15 on top. Whatever the enemy normally resists more than half the time ends after the three turns. Sleep, confusion, paralysis and stun only work once each on such an enemy, and cost it one turn. Instant death isn’t part of it.
 
 | Vocation | Battle effect |
 | --- | --- |

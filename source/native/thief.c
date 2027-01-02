@@ -4,14 +4,13 @@
  * in percent: 100 is the normal chance and 0 is immune. A Thief's target has 15% more of it during such a step.
  *
  * Itemised Kill, the Coup de Grace, also lets its Thief past all immunities for the next three rounds: every number below 100 counts as
- * 100 for this Thief's own moves, and this Thief goes first. What an enemy with less than 50 got in that time ends with the
+ * 100 for this Thief's own moves. What an enemy with less than 50 got in that time ends with the
  * three rounds. Instant death is never part of any of this. Sleep, confusion, stun and paralysis cost turns: an enemy with less
  * than 50 gets each of them once at the most while an Itemised Kill counts, and it ends with the first round that it cost them
  * an action. See thief.py for the rest.
  *   lift()   before the game looks at the target's numbers, puts them up
  *   back()   after it, puts them back
  *   used()   somebody did a Coup de Grace
- *   first()  the number that the order of a round goes by
  *   count()  the end of a round
  *   stays()  a confused enemy on its own can't think of running away
  *   says()   the description in the battle's list of Coups de Grace */
@@ -113,8 +112,6 @@ USED void used(u32 f,u32 action){
     part(id)[LEFT]=ROUNDS+1;
 }
 
-USED u32 first(u32 speed,u32 id){return coup(id)?FN(0x200c7d4,u32,u32)(speed,0x47800000):speed;}    /* x 65536 */
-
 /* It got one of the four after its last action of this round, so it's for the next one. The game counts these turns down from
  * three, one and three after each action. */
 static u32 waits(u32 state,u32 kind){
@@ -164,4 +161,4 @@ USED u32 says(u32 action,char *to){
     return FN(0x20dd050,u32,char*)(action,to);
 }
 
-USED __attribute__((section(".start"))) static const u32 header[]={(u32)lift,(u32)back,(u32)used,(u32)first,(u32)count,(u32)stays,(u32)says};
+USED __attribute__((section(".start"))) static const u32 header[]={(u32)lift,(u32)back,(u32)used,(u32)count,(u32)stays,(u32)says};
