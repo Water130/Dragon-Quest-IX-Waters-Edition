@@ -29,13 +29,31 @@ DESCRIPTIONS = dict(en="Reveals what a single enemy will do next turn.",
                     it="Rivela cosa far<`a> un nemico nel prossimo turno.",
                     es="Revela lo que har<'a> un enemigo en el pr<'o>ximo turno.")
 # What comes in front of the game's own sentence for the move: for the first turn and the ones after it. Then the word between an
-# attack, a move with a name or a spell and who it's for, and what comes behind the sentences where that doesn't fit. Last what
+# attack, a move with a name or a spell and who it's for, and what comes behind the sentences where that doesn't fit. Then what
 # comes behind "Next turn" when a sentence doesn't begin with the monster's name.
-WORDS = dict(en=("Next turn<,> ", "Then ", "", " on", " on", " Target: ", ": "),
-             fr=("Au prochain tour<,> ", "Puis ", "", " sur", " sur", " Cible<:> ", "<:> "),
-             de=("N<:a>chste Runde: ", "Danach: ", "", " gegen", " auf", " Ziel: ", ": "),
-             it=("Nel prossimo turno ", "Poi ", "", " su", " su", " Bersaglio: ", ": "),
-             es=("En el pr<'o>ximo turno<,> ", "Luego<,> ", " a", " contra", " contra", " Objetivo: ", ": "))
+# Last the sentences that are too long for the window's two lines with "Next turn" in front, for at least one of the monsters that
+# use them. They come on a page of their own behind it, like the target. The game doesn't show a third line.
+PAGE = "<AUTO=30>"
+WORDS = dict(en=("Next turn<,> ", "Then ", "", " on", " on", PAGE + "Target: ", ": ", (185, 551)),
+             fr=("Au prochain tour<,> ", "Puis ", "", " sur", " sur", PAGE + "Cible<:> ", "<:> ",
+                 (154, 185, 239, 271, 300, 305, 309, 397, 398, 411, 414, 551, 584)),
+             de=("N<:a>chste Runde: ", "Danach: ", "", " gegen", " auf", PAGE + "Ziel: ", ": ",
+                 (11, 17, 18, 46, 48, 154, 185, 190, 228, 239, 271, 280, 283, 300, 305, 307, 312, 313, 329, 358, 386, 388, 392,
+                  397, 398, 402, 410, 411, 551)),
+             it=("Nel prossimo turno ", "Poi ", "", " su", " su", PAGE + "Bersaglio: ", ": ",
+                 (48, 154, 190, 228, 264, 280, 300, 305, 308, 310, 312, 358, 397, 402, 551, 584)),
+             es=("En el pr<'o>ximo turno<,> ", "Luego<,> ", " a", " contra", " contra", PAGE + "Objetivo: ", ": ",
+                 (11, 44, 46, 154, 185, 207, 228, 239, 300, 302, 303, 305, 306, 309, 313, 358, 398, 408, 551)))
+
+
+def _steps(numbers):
+    """Each as the distance to the one before, in a byte"""
+    out, at = "", 0
+    for n in numbers:
+        while n > at:
+            step = min(n - at, 255)
+            out, at = out + f"{step},", at + step
+    return out
 
 
 def _build(zig, work, source, asks, language):
@@ -50,7 +68,8 @@ def _build(zig, work, source, asks, language):
 
     rows = (WORDS[one] for one in ("en" if language == "fr" else language, "fr"))
     (folder / "divination.inc").write_text("".join(
-        '{{"{}","{}",{{"{}","{}","{}"}},"{}","{}"}},\n'.format(*row) for row in rows), encoding="utf-8")
+        '{{"{}","{}",{{"{}","{}","{}"}},"{}","{}",(const u8[]){{{}0}}}},\n'.format(*row[:7], _steps(row[7]))
+        for row in rows), encoding="utf-8")
     run("cc", "-target", "thumb-freestanding-eabi", "-mcpu=arm946e_s", "-mthumb", "-Oz", "-fno-builtin",
         "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
         "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-I", folder, "-c", source, "-o", folder / "divination.o")

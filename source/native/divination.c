@@ -196,7 +196,7 @@ SECOND static void tell(u32 battle){
         H(who,0x24)=H(W(actor(p->who),0x138),2);
     }
 }
-typedef struct {const char *first,*then,*on[3],*target,*colon;} words_t;
+typedef struct {const char *first,*then,*on[3],*target,*colon;const u8 *pages;} words_t;
 static const words_t words[2]={             /* This build's language and French */
 #include "divination.inc"
 };
@@ -230,10 +230,14 @@ USED SECOND const char *sentence(u32 texts,u32 number,u32 names,char *to){
     }
     if(n==all)stop="";
     end=put(end,p->turn&~(LATE|DONE)?w->then:w->first,99);
+    i=0;                                    /* Too long for two lines? It gets its own page then */
+    for(const u8 *q=w->pages;*q&&i!=number;)i+=*q++;
+    i=i==number;
     if(end[-2]!=':'){                       /* A capital letter only comes behind a colon */
-        if(own[1]=='C')own+=5,n-=5;
+        if(own[1]=='C'&&!i)own+=5,n-=5;
         else end=put(end-(end[-2]=='>'?4:1),w->colon,99);
     }
+    if(i)end=put(end,w->target,9);          /* <AUTO=30>, which waits and then begins a new page */
     at=number==1?0:number==11||number==13||number==231?1:number==46?2:3;
     if(single(p,a)){
         if(at==3){
