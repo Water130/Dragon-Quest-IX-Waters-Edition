@@ -380,6 +380,7 @@
 !/source/recruit_colours.py
 !/source/mod.py
 !/source/menu_windows.py
+!/source/menu_room.py
 !/source/off_hand.py
 !/source/instant_kill.py
 !/source/modifiers.py

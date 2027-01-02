@@ -45,6 +45,7 @@ import friends
 import item_sparkles
 import journal151
 import level_ups
+import menu_room
 import menu_windows
 import modifiers
 import more_enemies
@@ -137,6 +138,7 @@ BUILD172 = {'en': '3244e25cd6a68cae278d7c38332cde20f478cd754f95f8d1a5d0f7315afa6
 BUILD173 = {'en': '27d6bb73506acc0cce256135f8199bfa968cc745dc7d373f72a7e898006322ab', 'fr': '27d6bb73506acc0cce256135f8199bfa968cc745dc7d373f72a7e898006322ab', 'de': '29e94ea57c8a649453c53ed8a79ae6527abbbcf86138e5915ac16024a96ffdae', 'it': 'f4cf32c1344e54dda9d85d9ff82913a7644bdf986dcd9c8437dbf78bcc44be6d', 'es': 'c22d5c2ea76235ad61820bc562ffe633de001d4239d6fab64c1e569fc7787598'}
 BUILD174 = {'en': '5baaa77316822d3c02312a29abfad04fd71e70e94c082fe0281287f0da80cf90', 'fr': '5baaa77316822d3c02312a29abfad04fd71e70e94c082fe0281287f0da80cf90', 'de': '1ab562a684697c54401ca257d3cc6a112f3278492dcb8ff4dd60b19816627461', 'it': 'f723018411d555bb0d8c04e6b2d4a096fdd130115a85fc81b6288a6515931507', 'es': '2063445421c98e74d739f031ccf16167451aaac8460bf23b40016ecc3a903cd4'}
 BUILD175 = {'en': 'ec9b5a01aa465269931aa908368bdc33b5ed2f90668c071edccadd35559251c4', 'fr': 'ec9b5a01aa465269931aa908368bdc33b5ed2f90668c071edccadd35559251c4', 'de': '890fed9c350da0e675e423541dff6f19a00b5eb676bd6dcce27673abe1458ac6', 'it': '19fa401478c150b90a7e483478e0975146cfe9f73f27d2fa3d1ffc65b6dc5580', 'es': 'b361ed5fbba6e0e2b1eae086b824afe1d8639f804a559b1bbae9de7f24720980'}
+BUILD176 = {'en': 'af5c23710e4acf9d6d8c8c1447d9980c8ab804ff41403f53ea7126736df37b94', 'fr': 'af5c23710e4acf9d6d8c8c1447d9980c8ab804ff41403f53ea7126736df37b94', 'de': 'c84d46282ffea70231c307068f4994bd4775841dbc46b997976d198d36a76c1f', 'it': '9b1def7738de9c61f271decbfc029f55168be6b70817d3d55f21b2df705754ea', 'es': '25b909b92b0bac70b5bd16df798154fc60c2987d3ccdbedeac51b814f7d276fc'}
 
 
 def check(path, expected=None):
@@ -406,6 +408,9 @@ def run(args):
         damage_colours.apply(image, zig, tmp, mod)
         multiplayer.version(image, mod, 175)
         print("175", args.language, check(image, None if args.custom else BUILD175[args.language]))
+        menu_room.apply(image, mod)
+        multiplayer.version(image, mod, 176)
+        print("176", args.language, check(image, None if args.custom else BUILD176[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -434,12 +439,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD175), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD176), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

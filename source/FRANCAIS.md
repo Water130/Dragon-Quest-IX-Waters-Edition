@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 175, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 175.
+Ce dossier contient le code du mod. **Pour reconstruire la version 176, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 176.
+
+La v176 fait de la place pour Tactique dans le menu ([menu_room.py](menu_room.py)). Les fenêtres ouvertes se partagent 1 024 tuiles. Divers a deux lignes de plus que dans le jeu d’origine : en français, en espagnol et en italien, la page dépassait la fin et écrasait les tuiles des cadres. S’il n’y a pas assez de place, elle commence maintenant plus tôt, dans la partie de Divers qu’elle recouvre. L’écran y montre une tuile vide jusqu’à ce que la page soit dessinée.
 
 La v175 fait briller l’éclat derrière les dégâts quand un coup est très efficace ([damage_colours.py](damage_colours.py), [damage_colours.c](native/damage_colours.c)). Le jeu d’origine multiplie les dégâts par la résistance de l’ennemi, le bonus de l’arme contre sa famille et 1,5 pour les techniques comme Lame du dragon, mais ne garde pas ce résultat. Le code redemande les mêmes valeurs après chaque coup et marque le résultat à partir de 150 %. Lame de métal et Boométal ajoutent seulement 1 aux dégâts, donc ils comptent toujours sur les ennemis de métal. La marque va jusqu’au nombre à l’écran par le bit le plus haut de sa valeur, et l’éclat reçoit une deuxième palette, 32 octets de la mémoire des palettes 3D.
 
@@ -103,7 +105,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les quarante-trois empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174 et 175. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les quarante-quatre empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175 et 176. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

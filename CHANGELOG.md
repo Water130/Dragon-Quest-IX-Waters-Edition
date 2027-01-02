@@ -231,6 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 176 | In French, Spanish and Italian, Tactics no longer has white lines all over it with a larger party. |
 | 175 | The burst behind the damage glows when a hit does at least 50% more because of the enemy’s family or its weakness to an element, in all four difficulties. |
 | 174 | In Rebal.+ and Reimagined, six characters meet more enemies in normal battles: at least two more than four would, and seven at most. Bosses and chest monsters stay the same, and there are no extra metal slimes. |
 | 173 | In Rebal.+ and Reimagined, the second ally reached by a Minstrel’s buff or a Priest’s healing is now shown like the first. Using a buff again when it’s already at its highest level starts its turns over. Among allies with the same raised level, the Minstrel’s second buff goes to the one whose buff ends first. |
@@ -719,6 +720,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 176 | En français, en espagnol et en italien, la page Tactique n’est plus couverte de lignes blanches avec une grande équipe. |
 | 175 | L’éclat derrière les dégâts brille quand un coup fait au moins 50 % de dégâts en plus à cause de la famille de l’ennemi ou de sa faiblesse à un élément, dans les quatre difficultés. |
 | 174 | En Équil.+ et Reimagined, six personnages rencontrent plus d’ennemis dans les combats normaux : au moins deux de plus qu’à quatre, et sept au maximum. Les boss et les coffres-monstres ne changent pas, et il n’y a pas plus de gluants métalliques. |
 | 173 | En Équil.+ et Reimagined, le second allié touché par un bonus du Troubadour ou un soin du Prêtre est maintenant montré comme le premier. Un bonus sur un allié qui l’a déjà au niveau maximal fait repartir sa durée du début. Entre alliés au même niveau augmenté, le second bonus du Troubadour va à celui dont le bonus se termine en premier. |
