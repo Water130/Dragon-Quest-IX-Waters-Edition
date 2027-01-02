@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 187, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 187.
+Ce dossier contient le code du mod. **Pour reconstruire la version 188, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 188.
+
+La v188 montre de nouveau chaque allié quand une Force va à tout le groupe ([fource_for_all.py](fource_for_all.py)). Les cinq scripts du jeu tournent la caméra vers chaque cible. La v134 a accéléré tous les bonus pour deux alliés ou plus et saute ce mouvement, donc on ne voyait que le premier allié pendant que les autres noms défilaient. Les Forces le retrouvent, avec environ une demi-seconde par allié au lieu de 1,2 seconde dans le jeu. Tous les autres bonus, et une Force pour un seul allié, ne changent pas.
 
 La v187 concerne les mains nues et Glace pilée en *Équil.+* et *Reimagined* ([fists_and_staves.py](fists_and_staves.py)). Une seule fonction du jeu donne ce que quelqu’un a appris pour un type d’arme, et les mains nues y ont leur propre type. Elle y ajoute maintenant le niveau de la vocation actuelle. L’attaque et les nombres de l’écran d’équipement et des boutiques viennent d’elle, donc les combats et les menus suivent, et tout est recalculé quand la difficulté change. Deux boucliers ne comptent pas comme des mains nues. Glace pilée utilise maintenant la formule de Multipoing, la moitié d’une attaque par coup, et sa description existe deux fois, une avec chaque nombre.
 
@@ -131,7 +133,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les cinquante-cinq empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186 et 187. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les cinquante-six empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187 et 188. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

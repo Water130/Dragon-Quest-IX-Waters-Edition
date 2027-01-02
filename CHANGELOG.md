@@ -231,6 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 188 | When a Fource is for the whole party, the battle shows every ally again, one after another. Since Build 134, only the first one was in the picture. |
 | 187 | In *Rebal.+* and *Reimagined*, bare hands get 1 more Attack for each level of the current vocation. |
 | 187 | In the same two difficulties, each of Crushed Ice’s four hits does 50% of an Attack instead of 30%. |
 | 186 | In *Rebal.+* and *Reimagined*, Minstrels, Armamentalists and Luminaries can use two whips. Everyone who can use claws can use two of them, for 75% of the damage with each hand. Claws don’t go together with other weapons any more. If someone has both on, the second one goes back in the bag. |
@@ -765,6 +766,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 188 | Quand une Force (comme Pyroforce) va à tout le groupe, le combat montre de nouveau chaque allié, l’un après l’autre. Depuis la version 134, on ne voyait que le premier. |
 | 187 | En *Équil.+* et *Reimagined*, les mains nues ont 1 point d’attaque en plus par niveau de la vocation actuelle. |
 | 187 | Dans ces deux difficultés, chacun des quatre coups de Glace pilée fait 50 % des dégâts d’une attaque au lieu de 30 %. |
 | 186 | En *Équil.+* et *Reimagined*, les Troubadours, Armagiciens et Sommités peuvent utiliser deux fouets. Tous ceux qui peuvent utiliser des griffes peuvent en utiliser deux, avec 75 % des dégâts par main. Les griffes ne vont plus avec d’autres armes. Si quelqu’un a les deux, la seconde arme retourne dans le sac. |

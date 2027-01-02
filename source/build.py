@@ -45,6 +45,7 @@ import dual_others
 import enemy_targets
 import first_bosses
 import fists_and_staves
+import fource_for_all
 import followers
 import friends
 import inn_guests
@@ -161,6 +162,7 @@ BUILD184 = {'en': '93c685dde4f7e53b83d2e80f1913b1db111da13efc9fe6fa7131ec6e13cf3
 BUILD185 = {'en': 'b3ed6adbbc479abb7e7afc3a985b50cf8961bf4dfe9210fdf790ceed4a335723', 'fr': 'b3ed6adbbc479abb7e7afc3a985b50cf8961bf4dfe9210fdf790ceed4a335723', 'de': 'dfe65d8153a5449199a4a4b664c95251f755be80d7555f323870836733c8cad6', 'it': 'ddae4bd0afe9bca08d8b8c7de3c0d3a0eedf15f8282529af6a8e0eb8e345b989', 'es': '4852e45db1361094a556d71b90db5d9ba9c6ab7de1ad29b539a41f711eeb8f99'}
 BUILD186 = {'en': '0ccffec8ca9cd2b522b70ed500dec6c4798bdd2a9841402d8ede173cd8fa1ea5', 'fr': '0ccffec8ca9cd2b522b70ed500dec6c4798bdd2a9841402d8ede173cd8fa1ea5', 'de': '6673119f332f95b5cfe1d0fe3365781f847b493802be83c7ea39955ee2383118', 'it': '6c95954c7592e881bf95780ef955a4d680bf6d6145342174334ea260f95ab7eb', 'es': 'da1d314c8dd3db3f94e00401177022d686dc66359e73e896aa15dd0933df96fa'}
 BUILD187 = {'en': '1a87f4c055108553e83e8bee41403c6a4b2294efcf6a30cb29d656566fb0a8cd', 'fr': '1a87f4c055108553e83e8bee41403c6a4b2294efcf6a30cb29d656566fb0a8cd', 'de': '959fe9b93a49be748b696e53c7494b82a393b28510a6f511371c686375a1ebb6', 'it': '21e44c4cabb416a62614dd809876abbe5295f4597ecf8c87f427cb67f2043eeb', 'es': '517c8cde0cdd4bf5b6d71711ca965e3252959b44f870a12e36f2d4910c9dca0f'}
+BUILD188 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 
 
 def check(path, expected=None):
@@ -471,6 +473,9 @@ def run(args):
         fists_and_staves.apply(image, mod, asks, args.language)
         multiplayer.version(image, mod, 187)
         print("187", args.language, check(image, None if args.custom else BUILD187[args.language]))
+        fource_for_all.apply(image, mod)
+        multiplayer.version(image, mod, 188)
+        print("188", args.language, check(image, None if args.custom else BUILD188[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -499,12 +504,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD187), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD188), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/178/179/180/181/182/183/184/185/186/187 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/178/179/180/181/182/183/184/185/186/187/188 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:
