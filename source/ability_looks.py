@@ -312,3 +312,16 @@ def salvation(raw):
     script.ops = (dance + [(0x45, [175, 175]), (0x16, [4, 0]), (0x16, [24, 1]), (0x0C, [5]), (0x3D, []), (0x4E, [1]), (0x5D, [1]),
                            (0x6D, [101]), (0x41, [1500]), (0x3F, [2800]), (0x6E, [0]), (0x3E, []), (0x43, []), (0x08, [300]), (0x02, [])])
     return script.save()
+
+
+def divination():
+    """Praying, and the light from above of Choir of Angels: on the user, then on the enemy"""
+    light = "effect/ex0210.chr"
+    script = Script(bytes(16))
+    script.ops = [
+        (0x01, []), (0x12, [light]), (0x12, ["chara/ms_inori.chr"]), (0x13, []), (0x14, [100, light]), (0x21, [7, "chara/ms_inori.chr"]),
+        (0x45, [293, 293]), (0x16, [4, 0]), (0x16, [7, 1]), (0x16, [34, 0]), (0x0C, [5]), (0x60, [0.5, 500]), (0x03, [7, "skill"]),
+        (0x08, [200]), (0x15, [100, 26, "0"]), (0x46, [0]), (0x1A, [7, 100]), (0x08, [1900]),
+        (0x16, [4, 0]), (0x16, [15, 1]), (0x0C, [6]), (0x15, [100, 27, "0"]), (0x29, [27, 255]), (0x2A, [27, 7, 15]), (0x2B, [27, 0]),
+        (0x08, [1100]), (0x3D, []), (0x5D, [5]), (0x3E, []), (0x43, []), (0x08, [300]), (0x02, [])]
+    return script.save()

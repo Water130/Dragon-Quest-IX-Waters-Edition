@@ -1,10 +1,13 @@
 /* Divination in battle, Reimagined only: what the enemy that a Priest looked at does in the next round is settled when this
  * round is over, and then it does exactly that.
+ *   known()   the battle list of somebody with Divination gets the one for battles
  *   ended()   after a round: picks the moves and targets with the game's own choice, once for every turn
  *   begins()  the start of a round: what these moves use up (once in a round, what the bosses remember) counts already
  *   turns()   how many more turns an enemy gets
  *   level()   at an enemy's turn: does it still have to pick?
  *   pick()    before the game's own choice: hands out the move for this turn
+ *   sentence() what the window says about it
+ *   joins()   somebody joins: nothing is kept any more, their console doesn't have it
  * All of this happens while the round is worked out, which every console does for itself with the battle's own dice, so they
  * all see the same. An enemy that nobody looked at picks at its turn as always, and no dice are rolled for it. */
 typedef unsigned char u8;
@@ -15,10 +18,15 @@ typedef unsigned int u32;
 #define W(p,i) (*(u32*)((u32)(p)+(i)))
 #define FN(n,...) ((u32(*)(__VA_ARGS__))(n))
 #define USED __attribute__((used))
+#define SECOND __attribute__((noinline,section(".second")))     /* In the other part of the memory */
 extern u8 is_reimagined[];
 static inline u32 far(const void *p){__asm__("":"+l"(p));return (u32)p;}
 enum {ROUND=0x8e20,OVER=0x8e14,MARKS=0x81bf,GROUPS=3,GROUP=0x18,ROWS=0x8e18};
 enum {SWITCH=34,PLAIN=2,LATE=128,DONE=64,PICKS=32,TURNS=4,MEMORY=64};
+enum {TENSION=1<<23,SUPER=1<<24,BOUNCE=1<<9,BURN=1<<28};    /* What's on a fighter, in +0x14. +0x24 is the stage of the tension */
+enum {FIELD=208,DIVINATION=971,STEPS=0x821c,STEP=0x28,COUNT=0x8e24};    /* A round's steps: what was done, who did it and to whom */
+enum {PICK=10,SENTENCE=1023,PARTY=285,JUST_TEXT=936};   /* A sentence's number here: the move's own one, and above it the
+                         * pick + 1. 285 and 287 say who's hit. 936 is the game's step for an effect that ends */
 enum {BRAIN=0x26f3c00};                 /* boss_brain156.c's list: 2 is next(), 6 is what the bosses remember */
 
 static struct {
@@ -70,14 +78,27 @@ static void waiting(u32 battle,u32 id,u32 x){
 }
 static u32 planned(u32 battle){return s.round&&s.round==H(battle,ROUND);}
 
-USED void look(u32 id){if(id-192<8u)s.looked|=1<<(id&7);}
+USED u32 known(u16 *list,u32 n){
+    while(n--)if(list[n]==FIELD&&FN(far(is_reimagined),void)())list[n]=DIVINATION;
+    return 0;
+}
+USED void joins(void){s.looked=s.count=s.round=0;}
+/* Everyone who was looked at in the round that's just been worked out */
+static u32 seen(u32 battle){
+    u32 bits=s.looked;
+    for(u32 i=0;i<W(battle,COUNT);i++){
+        u32 step=battle+STEPS+STEP*i,to=W(step,0x14);
+        if(H(step,0)==DIVINATION&&to&&H(to,14)-192<8u)bits|=1<<(H(to,14)&7);
+    }
+    return bits;
+}
 
 static __typeof__(*s.picks) *add(u32 x,u32 id,u32 turn,u32 move){
     __typeof__(*s.picks) *p=s.picks+s.count++;
     p->who=id;p->turn=turn;p->mark=0;p->move=move;p->record=record(x);
     return p;
 }
-static __typeof__(*s.picks) *last(u32 id,u32 turn){
+static __attribute__((noinline)) __typeof__(*s.picks) *last(u32 id,u32 turn){
     for(u32 i=s.count;i--;)if(s.picks[i].who==id&&s.picks[i].turn==turn)return s.picks+i;
     return 0;
 }
@@ -88,12 +109,30 @@ static void targets(__typeof__(*s.picks) *p,u32 n,const u16 *list){
     p->targets=n;
     for(u32 i=0;i<8;i++)p->to[i]=i<from?old->to[i]:list[i-from];
 }
+/* What a move changes about the enemy itself, so its next turn is picked like in any other round: without this a boss still had
+ * the tension that its first attack uses up, and went for its strongest moves twice. */
+SECOND static void acted(u32 id,u32 x,__typeof__(*s.picks) *p){
+    u32 a=action(p->move),state=W(x,0x138),mp=H(state,2),cost,now;
+    if(!a)return;
+    cost=FN(0x23d4c38,u32,u32)(id,a)&255;
+    H(state,2)=cost<mp?mp-cost:0;
+    if(W(a,16)&0x2000)W(state,0x14)&=~(TENSION|SUPER),B(state,0x24)=0;
+    if((W(a,8)>>8&3)==1||(p->targets&&p->to[0]!=id))return;
+    switch(kind(a)){
+        case 2: now=H(state,0)+500;H(state,0)=now<H(state,4)?now:H(state,4);break;     /* Meditation's 500, the others are close enough */
+        case 15: W(state,0x14)|=TENSION;B(state,0x24)+=B(state,0x24)<3;break;
+        case 31: W(state,0x14)|=BOUNCE;break;
+        case 47: W(state,0x14)|=BURN;
+    }
+}
 /* One enemy: all of its turns, or nothing at all. The same as the game does: with AI 0 and 1 it picks for all of them when the
  * round begins, with AI 2 at the turn itself. Another list can have another AI. An enemy that goes from 2 to a lower one in
  * the middle of a round hasn't picked for the turns behind it, and the game lets it attack there. */
 static void plan(u32 battle,u32 id,u32 x){
-    u32 from=s.count,before=W(x,0x148),more=FN(0x215f57c,u32,u32)(battle,id);
-    u16 first=H(W(x,0x138),0x36);
+    u32 from=s.count,before=W(x,0x148),more=FN(0x215f57c,u32,u32)(battle,id),state=W(x,0x138);
+    u32 life=W(state,0),on=W(state,0x14);
+    u16 first=H(state,0x36);
+    u8 tension=B(state,0x24);
     for(u32 n=0;n<=2*more+1;n++){
         u32 late=n>more,turn=late?n-more-1:n,a;
         u16 list[8];
@@ -115,7 +154,10 @@ static void plan(u32 battle,u32 id,u32 x){
             p->mark=*marks(battle,x)&~was;
             targets(p,count,list);
             a=goes_on(p->move);
-            if(!a)break;
+            if(!a){
+                if(late)acted(id,x,p);
+                break;
+            }
             /* The same as the game does then. It gets its old list back below, the change comes at its turn. */
             u32 to=row(battle,H(a,0x30));
             if(to)FN(0x204888c,u32,u32)(x,to);
@@ -124,10 +166,89 @@ static void plan(u32 battle,u32 id,u32 x){
     s.more[id&7]=more;
 done:
     W(x,0x148)=before;
-    H(W(x,0x138),0x36)=first;
+    H(state,0x36)=first;
+    W(state,0)=life;
+    W(state,0x14)=on;
+    B(state,0x24)=tension;
+}
+/* Against one of the party, and it's known who: moves with several hits roll that when they hit */
+SECOND static u32 single(__typeof__(*s.picks) *p,u32 a){
+    u32 reach=W(a,20)>>28;
+    return p->targets&&(W(a,8)>>8&3)==1&&(reach==2||reach==5)&&!(0xdb8>>(W(a,28)>>14&31)&1);
+}
+/* A sentence for every turn, as the last steps of the round. The names in it are the step's: who does it, and the targets. */
+SECOND static void tell(u32 battle){
+    for(u32 i=0;i<s.count&&i<PICKS-1;i++){
+        __typeof__(*s.picks) *p=s.picks+i;
+        u32 a=action(p->move),n=W(battle,COUNT),many=0,who;
+        u16 to[8],text;
+        u8 texts[8];
+        if(!a||goes_on(p->move)||(!(p->turn&LATE)&&last(p->who,p->turn|LATE)))continue;
+        text=(i+1)<<PICK|(W(a,32)>>10&SENTENCE);
+        if(single(p,a)||(text&SENTENCE&~2)==PARTY)for(;many<p->targets&&many<8;many++)to[many]=p->to[many],texts[many]=!many;
+        if(!many)to[0]=p->who,texts[0]=many=1;
+        FN(0x215cac8,u32,u16*,u32,u32,u16*,u8*)(battle,to,many,JUST_TEXT,&text,texts);
+        if(W(battle,COUNT)==n)return;           /* The list is full */
+        who=W(battle+STEPS+STEP*n,16);
+        H(who,0x20)=p->who;
+        H(who,0x22)=H(W(actor(p->who),0x138),0);
+        H(who,0x24)=H(W(actor(p->who),0x138),2);
+    }
+}
+typedef struct {const char *first,*then,*on[3],*target;} words_t;
+static const words_t words[2]={             /* This build's language and French */
+#include "divination.inc"
+};
+SECOND static char *put(char *to,const char *from,u32 n){
+    while(n--&&*from)*to++=*from++;
+    *to=0;
+    return to;
+}
+/* The game's own sentence for the move, with when it happens and who it's for. `to` has 512 bytes on the game's stack. */
+USED SECOND const char *sentence(u32 texts,u32 number,u32 names,char *to){
+    u32 i=number>>PICK,a,at,n=0;
+    const char *own=(const char*)FN(0x216fcfc,u32,u32)(texts,number&=SENTENCE);
+    if(!i||!own)return own;
+    __typeof__(*s.picks) *p=s.picks+i-1;
+    a=action(p->move);
+    if(i>s.count||!a)return 0;
+    FN(0x20e4e48,u32,u32)(W(names,8),a);    /* What <ACTION> is, it has the step's at this point */
+    const words_t *w=words+(FN(0x200fb10,u32)(game())==2);
+    const char *stop=".";
+    char *end=to;
+    if(own[1]=='^')own+=4;                  /* A Spanish sentence can start with an exclamation mark */
+    while(own[n])n++;
+    /* These are only an announcement, so they end with a full stop: it's "!", and "<!>" in French */
+    if(own[n-1]=='!')n--;
+    else if(own[n-2]=='!')n-=3;
+    else if(own[n-1]=='.')n--;
+    else stop="";
+    end=put(end,p->turn&~(LATE|DONE)?w->then:w->first,99);
+    if(end[-2]!=':'&&own[1]=='C')own+=5,n-=5;   /* No capital letter in the middle, only behind a colon */
+    at=number==1?0:number==11||number==13||number==231?1:number==46?2:3;
+    if(single(p,a)){
+        if(at==3){
+            for(i=0;i<n;i++)if(own[i]=='T'&&own[i+1]=='A'&&own[i+2]=='R')break;
+            if(i==n){                       /* It doesn't name them already */
+                end=put(put(end,own,n),stop,1);
+                own=w->target;
+                n=99;
+                stop="<TARGET>.";
+            }
+        }else{                              /* In front of the German "an" or "ein" */
+            i=0;
+            if(own[n-1]=='n')i=own[n-2]=='a'?3:own[n-2]=='i'?4:0;
+            end=put(put(end,own,n-i),w->on[at],99);
+            end=put(end," <TARGET>",99);
+            own+=n-i;
+            n=i;
+        }
+    }
+    put(put(end,own,n),stop,99);
+    return to;
 }
 USED void ended(u32 battle){
-    u32 looked=s.looked;
+    u32 looked=seen(battle);
     /* Somebody who was called in this round and took the place of one that fell isn't the one that was looked at */
     for(u32 i=0;i<8;i++){
         u32 x=looked>>i&1?actor(192+i):0;
@@ -146,6 +267,7 @@ USED void ended(u32 battle){
         if(x&&H(W(x,0x138),0)&&!(W(W(x,0x138),0x14)&1)&&!FN(0x2153c0c,u32)(x))plan(battle,192+i,x);
     }
     copy((u32)s.memory,W(BRAIN,24));
+    tell(battle);
 }
 USED void begins(u32 battle){
     if(!W(battle,ROUND))s.looked=s.count=s.round=0;     /* A new battle */
@@ -211,4 +333,4 @@ USED u32 pick(u32 *ctx,u32 battle,u32 id,u32 *count,u32 extra,u32 step,u16 *list
     waiting(battle,id,x);
     return 0;
 }
-USED __attribute__((section(".start"))) static const u32 header[]={(u32)ended,(u32)begins,(u32)turns,(u32)pick,(u32)look,(u32)&s,(u32)level};
+USED __attribute__((section(".start"))) static const u32 header[]={(u32)ended,(u32)begins,(u32)turns,(u32)pick,(u32)&s,(u32)level,(u32)known,(u32)joins,(u32)sentence};
