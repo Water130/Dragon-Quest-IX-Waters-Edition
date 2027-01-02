@@ -1,4 +1,4 @@
-"""Build 183: in Rebal.+ and Reimagined, a boss no longer hits the wrong character, or itself, when it changes lists in a round.
+"""Build 181: in Rebal.+ and Reimagined, a boss no longer hits the wrong character, or itself, when it changes lists in a round.
 
 A boss's list of moves says when it picks them: for the whole round when it begins, or each one at the boss's own turn. In the base
 game, all lists of a boss say the same. _smarter() in difficulties.py changed most of them to the boss's own turn, but not the
