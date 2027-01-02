@@ -377,6 +377,7 @@
 !/source/looks.py
 !/source/recruit_colours.py
 !/source/mod.py
+!/source/menu_windows.py
 !/source/modifiers.py
 !/source/multiplayer.py
 !/source/name_bar.py
