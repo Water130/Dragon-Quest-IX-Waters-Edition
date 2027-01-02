@@ -1,4 +1,4 @@
-"""Build 172: the effect icons leave together with the battle cards.
+"""Build 169: the effect icons leave together with the battle cards.
 
 After a victory the game turns the cards' layers off, and for each page after that it turns all the layers of the battle on
 again for a moment. The icons are on a layer of their own, and it still had them, so they showed up without their cards.
