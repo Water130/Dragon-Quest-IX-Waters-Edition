@@ -33,7 +33,7 @@ TEXTS, LANGUAGES = "data/prm/actexp.gp2", ("en", "de", "fr", "it", "es")
 PICTURES, PICTURES_START, PICTURES_END = "water/qmark.bin", 0x027911B0, 0x02791800
 POOL, POOLS = 0x30000, (0x021D66D0, 0x021D6718, 0x021D6790)
 API = """add row gain hit ripple heal number round fallen over casts reading bright frame after stance breath trap count tokens judge
-         early page caption colour""".split()
+         early page caption colour""".split()    # From Build 163 on "joined" comes after these
 
 # The parts of a record: word, lowest bit and how many. There are three chances in percent with seven bits each: an enemy's,
 # a member's and the highest.
@@ -366,7 +366,8 @@ def _build(zig, work, source, asks, language, names):
     (folder / "ability_names.inc").write_text("".join(f'{{"{a}","{b}"}},\n' for a, b in zip(*names)), encoding="ascii")
     run("cc", "-target", "thumb-freestanding-eabi", "-mcpu=arm946e_s", "-mthumb", "-Oz", "-fno-builtin",
         "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
-        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-I", folder, "-c", source, "-o", folder / "abilities.o")
+        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-I", folder,
+        *["-DBUILD163"] * ("everyone" in asks), "-c", source, "-o", folder / "abilities.o")
     (folder / "abilities.ld").write_text(f"""is_reimagined = {asks['is_reimagined']:#x};
 equipped = {asks['equipped']:#x};
 counts = {asks['counts']:#x};
@@ -381,8 +382,9 @@ SECTIONS {{
     run("objcopy", "-O", "binary", "--only-section=.text", folder / "abilities.elf", folder / "abilities.bin")
     code = (folder / "abilities.bin").read_bytes()
     # In the short form of instructions (Thumb)
-    places = struct.unpack_from(f"<{len(API) + 1}I", code)
-    return code, dict({name: address - 1 for name, address in zip(API, places)}, list=places[-1])
+    names = API + ["joined"] * ("everyone" in asks)
+    places = struct.unpack_from(f"<{len(names) + 1}I", code)
+    return code, dict({name: address - 1 for name, address in zip(names, places)}, list=places[-1])
 
 
 def _branch(word, at, start=CODE - 0x1000, end=CODE):
@@ -602,3 +604,12 @@ def apply(source, zig, work, mod, asks, language):
     rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))
     return len(code), END - CODE
+
+
+def apply164(source, mod):
+    """Thin Air's wind comes before its damage"""
+    rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
+    scripts = ndspy.narc.NARC(rom.getFileByName(SCRIPTS))
+    scripts.setFileByName("sp964.bact", looks.wind_first(scripts.getFileByName("sp964.bact")))
+    rom.setFileByName(SCRIPTS, scripts.save())
+    rom.saveToFile(str(source))

@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.31">v0.11.31 · Build 163</a>　·　Windows x64, Linux x86_64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.32">v0.11.32 · Build 164</a>　·　Windows x64, Linux x86_64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.31/Waters-Edition-Setup-v0.11.31.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.32/Waters-Edition-Setup-v0.11.32.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,11 +13,11 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.31/Waters-Edition-Setup-v0.11.31.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.32/Waters-Edition-Setup-v0.11.32.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
 Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](INSTALL.md#melonds-à-la-main-sous-windows-ou-linux) sous Windows ou Linux.
 
-**Nouveauté de la v163** · **Correctif du blocage en combat lors de la fusion en Aggluantin / Roi gluant et des transformations de monstres** ([Issue #70](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/70), signalée par [@CelestrianIX](https://github.com/CelestrianIX)) : dans la v162 (`v0.11.30`), la routine d’animation main gauche des deux armes dans `ov025` (`0x021E75A4–0x021E778C`, 488 o) écrasait à la fois la commande de script `0x62` (`0x021E75A4`, l’animation de regroupement des gluants jouée juste après *« Les… les gluants… ils… »*) et les 112 premiers octets de la routine active en `0x021E771C` appelée par la commande `0x63` (`0x021E7A2C`, remplacement en **Aggluantin** / **Roi gluant**) et `0x021E7C8C` (séparations/transformations de monstres). La v163 restaure `ov025` `0x021E75A4–0x021E778C` à l’identique du jeu d’origine et déplace proprement la routine de 488 octets en fin d’`ov025` (`0x021F00D8–0x021F02C0`, 0 octet de RAM supplémentaire, >63 Kio de marge avant `ov031`), corrigeant le blocage dans les cinq langues sans rien changer aux fonctionnalités de la v162. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
+**Nouveauté de la v164** · **Multijoueur jusqu’à 6 consoles / 6 personnages, descriptions, PM et noms exacts des sorts/aptitudes dans Caractéristiques, montées de niveau de la seconde vocation, suivi en vitesse de marche, nuages d’intro et Trou d’air** ([PR #62](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/62) à [#68](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/68) par [@simplysanatori](https://github.com/simplysanatori)) : joue jusqu’à **six consoles** et **six personnages** chez Paona avec la difficulté, les Modificateurs, les secondes vocations, les deux armes, les douze aptitudes *Reimagined* et l’IA des boss de l’hôte synchronisés (identifiant de version par build) ; les pages **Sorts et Aptitudes des Caractéristiques** affichent désormais descriptions, coût en PM, curseur Haut/Bas/tactile, noms et icônes exacts des 10 sorts ajoutés dans les cinq langues (plus DE Flau et IT Morte multipla) et une **2ᵉ page de sorts** pour le Prêtre, le Mage et le Sage ; les **montées de niveau** annoncent aussi les sorts et l’aptitude *Reimagined* de la seconde vocation ; ceux qui **te suivent** (invités, groupe et équipiers de l’hôte) gardent le rythme au-dessus de 1x ; les **nuages de l’Observatoire et les coffres bleus** retrouvent leurs couleurs ; **Trou d’air** affiche le vent avant les dégâts ; et le correctif Aggluantin de la v163 est conservé. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
@@ -25,7 +25,7 @@ Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](IN
 
 Le français et l’anglais partagent un patch ; l’allemand, l’italien et l’espagnol ont chacun le leur. Changer uniquement la langue de l’émulateur risque de mélanger les langues.
 
-[Voir tous les changements de la v70 à la v163 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v164 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -37,7 +37,7 @@ Le français et l’anglais partagent un patch ; l’allemand, l’italien et l�
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 163](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 164](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage
@@ -88,6 +88,7 @@ Les deux vocations apportent leurs sorts. **Mégaéclair**, **Pluie de météori
 | Fauche | Plafond de 50 % | Deux essais indépendants, jusqu’à 100 % chacun |
 | Auberge et boutique | Rencontres locales et Wi-Fi | Réputation, voyageurs et catalogue permanent en solo |
 | Alchimie | Retour à l’auberge | Accès depuis le menu une fois l’Alchimarmite débloquée |
+| Jouer avec des amis | Jusqu’à quatre consoles | Jusqu’à six consoles |
 
 ### Quatre difficultés
 
@@ -97,7 +98,7 @@ Les chiffres de cette page sont ceux d’**Équil.+**. Origine a les statistique
 
 ### Combats et butin
 
-Le héros et ses équipiers permanents engagés dans le combat comptent, même K.O. Les invités du scénario sont exclus. Un changement de groupe s’applique au prochain combat.
+Le héros et ses équipiers permanents engagés dans le combat comptent, même K.O. Les invités du scénario sont exclus. Un changement de groupe s’applique au prochain combat. Avec des amis, tous ceux qui sont là au début du combat comptent.
 
 | Effectif | PV des ennemis ordinaires | PV des boss | Défense des boss | Tours de plus des boss en 12 tours |
 | --- | ---: | ---: | ---: | ---: |
@@ -109,6 +110,14 @@ Le héros et ses équipiers permanents engagés dans le combat comptent, même K
 À quatre, un boss de 1 000 PV passe à **2 000 PV** avant variation. Les boss gardent leur attaque dans Équil.+, et Reimagined donne à la plupart 15 à 25 % d’attaque et de défense en plus. Les cinq premiers boss de l’histoire ont leurs propres chiffres. À Chérubelle, dans sa région et dans l’Hexatère, les autres ennemis ne changent pas avec l’effectif. Les gluants métalliques conservent toujours leurs PV d’origine. [Toutes les statistiques et les exceptions](CHANGELOG.md#équilibrage-des-ennemis)
 
 **Fauche** tente séparément l’objet commun et l’objet rare. Si l’un des deux t’échappe, tu peux réessayer pour celui-ci. Chaque ennemi ordinaire vaincu qui peut lâcher du butin conserve son propre tirage, même si tu as volé les deux objets. Les chances de base du butin, de Fauche et du parchemin du Voleur sont doublées. Le **champigoule** peut par exemple lâcher une **russule jolie** à la place de l’herbe médicinale. [Voir les deux objets de chaque monstre modifié et leurs chances de butin →](BUTIN.md#monstres)
+
+### Jouer avec des amis
+
+Jusqu’à six consoles peuvent jouer ensemble chez Paona, avec six personnages en tout. L’hôte peut amener des équipiers tant qu’il reste une place pour chaque ami. Les équipiers d’un ami attendent chez lui.
+
+Tout le monde joue avec la difficulté et les Modificateurs de l’hôte : Exp., Or, Objets, Rencontres, Combat et Marche de la page Vitesse, Alchimie et Acquis. Ces lignes sont bloquées tant que vous êtes connectés, et après la visite tu retrouves les tiennes. Les autres lignes restent toujours les tiennes.
+
+Toutes les consoles ont besoin de la même version du mod.
 
 ## Retrouve le contenu en ligne en jouant seul
 
@@ -131,7 +140,7 @@ Tu peux modifier Water’s Edition et partager gratuitement ton patch en crédit
 
 ## Compatibilité
 
-La v126 a corrigé un recalcul de formation qui pouvait exclure les deux derniers héros du combat. Le problème a été reproduit et le correctif vérifié sur les deux émulateurs. Le parcours guidé réalisé précédemment sous **melonDS 1.1 Water 8 Mio** a couvert **56 cartes, 61 visites et 122 ouvertures et fermetures du menu** à six avec un invité, en rendu logiciel et JIT désactivé. Certaines séquences de l’histoire et les antres générés restent à tester.
+La v126 a corrigé un recalcul de formation qui pouvait exclure les deux derniers héros du combat. Le problème a été reproduit et le correctif vérifié sur les deux émulateurs. Le parcours guidé réalisé précédemment sous **melonDS 1.1 Water 8 Mio** a couvert **56 cartes, 61 visites et 122 ouvertures et fermetures du menu** à six avec un invité, en rendu logiciel et JIT désactivé. Certaines séquences de l’histoire et les antres générés restent à tester. Pour l’instant, le jeu entre amis n’a été essayé que dans melonDS, pas sur de vraies consoles.
 
 [Installation et vérification des fichiers](INSTALL.md#français) · [Signaler un bug](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md) · Garde ta ROM et tes sauvegardes en privé.
 

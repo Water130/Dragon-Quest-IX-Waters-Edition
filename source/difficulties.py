@@ -448,6 +448,20 @@ LEAVE = {
     "es": ("Los héroes 5 y 6 irán equipados a Pedranía, con Petricia. El resto, a la bolsa.",
            "Solo para cuatro héroes, pero Petricia no tiene sitio. No cambiará nada."),
 }
+# From Build 163 on, for every row that's the same for everyone while friends are connected: what a visitor reads, and what the
+# host reads
+LOCKED = {
+    "en": ("Set by the host while you visit another world.",
+           "Locked while your world is open to friends."),
+    "fr": ("Choisi par l<1>h<^o>te pendant votre visite.",
+           "Bloqu<'e> tant que votre monde est ouvert <`a> vos amis."),
+    "de": ("In einer anderen Welt bestimmt das der Gastgeber.",
+           "Gesperrt, solange die eigene Welt für Freunde offen ist."),
+    "it": ("Lo decide l<1>host mentre si visita un altro mondo.",
+           "Bloccato finché il proprio mondo è aperto agli amici."),
+    "es": ("Lo decide el anfitrión mientras se visita otro mundo.",
+           "Bloqueado mientras el mundo propio está abierto a los amigos."),
+}
 
 # native/difficulty156.c and the gates go into a part of the extra memory that nothing uses, and what it reads into
 # another one. New blocks of the ARM9 file take them there.
@@ -493,10 +507,22 @@ KNOWN = {0x020839EC: "push {r4-r6,lr}", 0x02083BD0: "asr r2,r1,#2", 0x02083BF8: 
 EXP = 0x1718            # In water/btl*.bin: battles give twice the EXP
 
 
-def _gate(neutral):
-    """Jumps to `neutral` for Original and Rebalanced and changes no register, also not the flags."""
-    return (f"push {{r1,r12}}; mrs r12,cpsr; mov r1,#0x27C0000; orr r1,r1,#0xFF00; ldrb r1,[r1,#0xC7]; sub r1,r1,#4; "
-            f"cmp r1,#2; blo other; msr cpsr_f,r12; pop {{r1,r12}}; STAY; other: msr cpsr_f,r12; pop {{r1,r12}}; {neutral}")
+# The difficulty in r1: the player's own choice in Modifiers, or the host's while visiting. Changes r2 and the flags.
+MODE = ("mov r1,#0x27C0000; orr r1,r1,#0xFF00; ldrb r2,[r1,#0xDC]; cmp r2,#0; ldrbeq r1,[r1,#0xC7]; "
+        "ldrbne r1,[r1,#0xE4]")
+
+
+# Goes back to where it was called, or in Original and Rebalanced to the instruction after that. Leaves the flags alone.
+CHECK = f"mrs r12,cpsr; {MODE}; sub r1,r1,#4; cmp r1,#2; addlo lr,lr,#4; msr cpsr_f,r12; bx lr"
+
+
+def _gate(check, neutral, stay):
+    """Goes on with `neutral` in Original and Rebalanced and changes no register, also not the flags."""
+    if not check:   # Build 162
+        return (f"push {{r1,r12}}; mrs r12,cpsr; mov r1,#0x27C0000; orr r1,r1,#0xFF00; ldrb r1,[r1,#0xC7]; sub r1,r1,#4; "
+                f"cmp r1,#2; blo other; msr cpsr_f,r12; pop {{r1,r12}}; {stay}; other: msr cpsr_f,r12; pop {{r1,r12}}; {neutral}")
+    return (f"push {{r1,r2,r12,lr}}; bl {check}; b stay; pop {{r1,r2,r12,lr}}; {neutral}; "
+            f"stay: pop {{r1,r2,r12,lr}}; {stay}")
 
 
 def _build(zig, work, source, opened, texts, asks):
@@ -511,10 +537,12 @@ def _build(zig, work, source, opened, texts, asks):
 
     run("cc", "-target", "thumb-freestanding-eabi", "-mcpu=arm946e_s", "-mthumb", "-Oz", "-fno-builtin",
         "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
-        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / "difficulty.o")
+        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror",
+        *["-DBUILD163"] * ("visit" in asks), "-c", source, "-o", folder / "difficulty.o")
     (folder / "difficulty.ld").write_text(f"""opened = {opened:#x};
 is_reimagined = {asks['is_reimagined']:#x};
 equipped = {asks['equipped']:#x};
+visit = {asks.get('visit', 0):#x};
 texts = {texts:#x};
 memory = {DATA + 16:#x};
 SECTIONS {{
@@ -593,7 +621,9 @@ def apply(source, clean, zig, work, mod, language, asks):
         taught[spell >> 3] |= 1 << (spell & 7)
     numbers = {letter: _numbers(files[letter]["actdt_a.gp2"]) for letter in FOLDERS + "w"}
     changed = sorted(key for key in numbers["w"] if len({part[key] for part in numbers.values()}) > 1)
-    notices = col([text for own in ("en" if language == "fr" else language, "fr") for text in (*NAMES[own], *LEAVE[own])])    # Behind the tables
+    friends = "visit" in asks   # From Build 163 on
+    notices = col([text for own in ("en" if language == "fr" else language, "fr")    # Behind the tables
+                   for text in (*NAMES[own], *LEAVE[own], *LOCKED[own] * friends)])
     notices += bytes(-len(notices) % 4)
     words = DATA + ROOM - len(notices)
 
@@ -635,13 +665,15 @@ def apply(source, clean, zig, work, mod, language, asks):
         assert len(old) == len(new), hex(place)
         mod._patch_buf142(arm9, where[part], place, old, new, f"{part} difficulty")
 
+    check = friends and step(CHECK)
     for place, (neutral, first) in GATES.items():
         part = "resident" if place >= LOADER else "growth"
         stay = f"{first}; b {place + 4}" if first != "ldr r0,[pc]" else "mov r0,#0x3E000000; orr r0,r0,#0xB00000; bx lr"
-        patch_in(part, place, first, f"b {step(_gate(neutral).replace('STAY', stay))}")
+        patch_in(part, place, first, f"b {step(_gate(check, neutral, stay))}")
     patch_in("growth", ENEMY_COST, "push {r4-r6,lr}; ldr r4,[r1,#8]", "ldr r0,[r1,#8]; bx lr")
     for place, (name, first) in SECOND.items():
         patch_in("resident", place, first, asm("ldr pc,[pc,#-4]", 0) + struct.pack("<I", to[name]))
+    # A choice there goes into the player's own save, so it's always their own difficulty that counts
     here = step("push {r1,lr}; mov r1,#0x27C0000; orr r1,r1,#0xFF00; ldrb r1,[r1,#0xC7]; cmp r1,#5; pop {r1,lr}; "
                 f"moveq r0,#10; bxeq lr; push {{r4-r7,r11,lr}}; b {ALLTRADES + 4}")
     patch_in("resident", ALLTRADES, "push {r4-r7,r11,lr}", f"b {here}")
@@ -688,7 +720,7 @@ def apply(source, clean, zig, work, mod, language, asks):
     patch_in("resident", READ[0], f"bl {READ[1]}", f"bl {here}")
 
     # Twice the EXP, only in Rebal.+ and Reimagined
-    exp = step(_gate("bx lr").replace("STAY", "adds r0,r0,r0; mvnvs r0,#0x80000000; bx lr"))
+    exp = step(_gate(check, "bx lr", "adds r0,r0,r0; mvnvs r0,#0x80000000; bx lr"))
     for name in rom.filenames["water"].files:
         if name.startswith("btl"):
             number = rom.filenames.idOf(f"water/{name}")

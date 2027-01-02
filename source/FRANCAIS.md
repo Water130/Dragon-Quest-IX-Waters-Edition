@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 163, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.31 distribue la version 163.
+Ce dossier contient le code du mod. **Pour reconstruire la version 164, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164.
+
+La v164 intègre les PR #62 à #68 tout en conservant le correctif [slime_merge163.py](slime_merge163.py) de la v163 : [multiplayer.py](multiplayer.py), [friends.py](friends.py)/[friends.c](native/friends.c), [together.py](together.py)/[together.c](native/together.c), [consoles.py](consoles.py)/[consoles.c](native/consoles.c) et [modifiers163.c](native/modifiers163.c) prennent en charge jusqu’à six consoles et six personnages avec difficulté, Modificateurs, secondes vocations, deux armes, aptitudes Reimagined et numéro de version `164` (`apply164` dans [abilities.py](abilities.py) décale les dégâts de Trou d’air de 300 ms) ; [level_ups.py](level_ups.py)/[level_ups.c](native/level_ups.c) annoncent les sorts et l’aptitude Reimagined appris par la seconde vocation ; [followers.py](followers.py)/[followers.c](native/followers.c) font avancer les suiveurs sur plusieurs pas avec recherche du sol au-dessus de 1x ; [opening_clouds.py](opening_clouds.py) remplace [sky126.py](history/sky126.py) pour couvrir les deux nuages de l’Observatoire et protéger la palette des coffres bleus ; [spell_names.py](spell_names.py) synchronise `str_sta.gp2` avec `actdt_a/b.gp2` dans les cinq langues (les 10 sorts ajoutés ainsi que DE Flau et IT Morte multipla) ; et [page_texts.py](page_texts.py)/[page_texts.c](native/page_texts.c) ajoutent descriptions, coûts en PM, sélection Haut/Bas/tactile et 2ᵉ page de sorts dans `ov004`.
 
 La v163 ajoute [slime_merge163.py](slime_merge163.py) après la v162 pour corriger l’[Issue #70](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/70) : elle restaure les octets d’origine exacts d’`ov025` en `0x021E75A4..0x021E778C` (réparant la commande `0x62` d’animation de fusion et la routine de combat active en `0x021E771C` utilisées par les fusions en Aggluantin / Roi gluant et transformations de monstres) et déplace proprement la routine main gauche de 488 octets de `dual_others.py` en fin d’`ov025` (`0x021F00D8..0x021F02C0`, 0 octet de RAM supplémentaire).
 
@@ -51,8 +53,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Jeu en version 163 (EN / FR) | `5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b` |
-| Patch v0.11.31 publié | `e8c91f67afdf1292e74a5d25877f46ae63c9bcae4db9928ffe39bbc438eb0e21` |
+| Jeu en version 164 (EN / FR) | `fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d` |
+| Patch v0.11.32 publié | `3ca5b2b458c92c89c4cdcb8f65cd3ee11d3ea7d4a16c259b3fa4f278d7f85d74` |
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
@@ -72,7 +74,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-et-une empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162 et 163. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-deux empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 et 164. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

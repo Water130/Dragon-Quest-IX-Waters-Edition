@@ -40,9 +40,11 @@ def _build(zig, work, source, asks):
 
     run("cc", "-target", "thumb-freestanding-eabi", "-mcpu=arm946e_s", "-mthumb", "-Oz", "-fno-builtin",
         "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
-        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / "rebalance.o")
+        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror",
+        *["-DBUILD163"] * ("everyone" in asks), "-c", source, "-o", folder / "rebalance.o")
     (folder / "rebalance.ld").write_text(f"""is_rebalanced = {asks['is_rebalanced']:#x};
 is_reimagined = {asks['is_reimagined']:#x};
+everyone = {asks.get('everyone', 0):#x};
 SECTIONS {{
   . = {CODE:#x}; .text : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) *(.data .data.*) *(.bss .bss.*) . = ALIGN(4); }}
   /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}

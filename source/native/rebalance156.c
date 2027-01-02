@@ -46,7 +46,26 @@ enum {POISON=1<<1,PARALYSIS=1<<3,AILMENTS=0x8017a,LOWERED=0x24924924};
 __attribute__((naked,used)) void __aeabi_uidiv(void){__asm__("swi #9\n bx lr");}
 __attribute__((naked,used)) void __aeabi_idiv(void){__asm__("swi #9\n bx lr");}
 static u32 game(void){return FN(0x200f398,void)();}
-static u32 random(u32 n){return FN(0x2032380,u32)(n);}
+#ifdef BUILD163
+extern u8 everyone[];
+/* The battle's own dice. Every console works out the whole battle, and these give all of them the same numbers. */
+static u32 random(u32 battle,u32 n){return battle?FN(0x207430c,u32,u32)(battle,n):0;}
+/* Everyone on the party's side, the same on every console: the mod's list of six, or the game's while friends are connected.
+ * See multiplayer.py. */
+typedef struct {const u8 *id; u32 count;} List;
+static inline List party(void){
+    register u32 r0 __asm__("r0"),r1 __asm__("r1");
+    __asm__("blx %2":"=l"(r0),"=l"(r1):"l"(far(everyone)):"r2","r3","r12","lr","cc");
+    return (List){(const u8*)r0,r1};
+}
+#define ID(k) all.id[k]
+#else
+static u32 rolled(u32 n){return FN(0x2032380,u32)(n);}
+#define random(battle,n) rolled(n)
+typedef struct {u32 count;} List;
+static inline List party(void){return (List){6};}
+#define ID(k) (k<4?k:229+k)
+#endif
 static u32 min(u32 a,u32 b){return a<b?a:b;}
 static u32 member(u32 id){return id<4||id-233<2;}
 static u32 enemy(u32 id){return id-192<8;}
@@ -106,17 +125,21 @@ USED const u16 *rates(const u16 *table,u32 row,const u8 *stats){
  * with four from 0 to 4, with five from 4 to 6 and with six from 6 to 9. count is how many turns the boss has after
  * its first, 2 at most, and one more on top of that is meant too: up to four turns in a round. */
 USED u32 turns(u32 count,const u8 *monster){
+#ifdef BUILD163
+    u32 battle=W(W(0x2184224,0),0x29c);
+#endif
     u32 id=H(monster,0)&1023;
     if(id-509<2||id-776<4)return count;    /* Mortamor's claws, he has turns of his own */
     const u8 *mine=numbers(id);
-    if(mine)return count?count:(mine[2]+random(12))/12;    /* On top of the first one, so two at most */
+    if(mine)return count?count:(mine[2]+random(battle,12))/12;    /* On top of the first one, so two at most */
     if(!(monster[0x27]&16)||!rebalanced()||!FN(0x23d2000,void)())return count;
     u32 size=FN(0x23d2004,void)(),both=0;    /* 1 is four members */
-    for(u32 i=0;i<6;i++){
-        u32 p=live(actor(i<4?i:229+i));
+    List all=party();
+    for(u32 i=0;i<all.count;i++){
+        u32 p=live(actor(ID(i)));
         both+=p&&second(p)-1<12;
     }
-    return random(12)<(size>1?size*2+both/2:both)?count+1:count;
+    return random(battle,12)<(size>1?size*2+both/2:both)?count+1:count;
 }
 static u32 boss(u32 id){
     u32 a=enemy(id)&&rebalanced()?actor(id):0;
@@ -141,7 +164,11 @@ USED u32 protection(void){return rebalanced()?85:92;}
 /* Vocation, spell and level of what doesn't fit in the game's own table, only for Rebal.+ and Reimagined */
 USED const void *spell_list(void){
     static const u8 spells[][4]={{2,65,55},{3,0x47,10},{3,0x19,34},{3,0x44,66},{10,0x42,46},{10,0x45,72},{2,0x46,68},{0}};
+#ifdef BUILD163
+    return spells[rebalanced()?0:7];
+#else
     return spells[B(0x27cffc7,0)-4u<2?7:0];
+#endif
 }
 /* The game works out someone's stats again, and where Build 97 gave Mages their new spells: now in difficulty156.c */
 USED void refresh(u32 p){FN(W(0x2700000,4),u32)(p);}
@@ -170,8 +197,9 @@ USED u32 targets(u32 count,u32 order,u16 *list){
     if(count!=1||!member(id)||!member(list[0])||!has(live(actor(id)),MINSTREL)||!rebalanced())return count;
     u32 a=FN(0x2079e3c,u32,u32)(FN(0x20797ec,u32)(game()),H(order,0)),i=a?buff(a):8,best=8;
     if(i==8)return count;
-    for(u32 k=0;k<6;k++){
-        u32 other=k<4?k:229+k,who=actor(other);
+    List all=party();
+    for(u32 k=0;k<all.count;k++){
+        u32 other=ID(k),who=actor(other);
         if(other==list[0]||!live(who)||!W(who,0x138)||!H(W(who,0x138),0))continue;
         u32 now=stage(W(who,0x138),i)+4&7;    /* Lowered ones come first */
         if(now<best)best=now,list[1]=other,count=2;
@@ -183,11 +211,12 @@ USED u32 targets(u32 count,u32 order,u16 *list){
 USED u32 cover(u32 target,u32 from,u32 a,u32 battle){
     u32 reach=W(a,20)>>28,who=member(target)&&enemy(from)?actor(target):0,hurt=who?W(who,0x138):0;
     if(!hurt||kind(a)!=1||!(W(a,16)&8)||(reach!=2&&reach!=5)||!H(hurt,0)||H(hurt,0)*4u>=H(hurt,4)||!rebalanced())return target;
-    for(u32 k=0;k<6;k++){
-        u32 id=k<4?k:229+k;
+    List all=party();
+    for(u32 k=0;k<all.count;k++){
+        u32 id=ID(k);
         who=actor(id);
         if(id==target||!has(live(who),WARRIOR)||H(W(who,0x138),0)<=H(hurt,0)||FN(0x2155f9c,u32,u32,u32)(battle,id,0))continue;
-        return random(100)<35?id:target;
+        return random(battle,100)<35?id:target;
     }
     return target;
 }
@@ -199,7 +228,7 @@ USED u32 ailment(u32 chance,u32 id,u32 target){
 /* After everything else has changed the damage. Healing comes through here too. */
 USED void damage(u32 ctx,u32 f,u32 a,u32 hits){
     u32 plus=rebalanced(),*echo=&W(0x27cc040,0);    /* If this spell is one of the Mage's stronger ones: 0 is not known yet */
-    if(plus&&!*echo)*echo=1+(random(100)<10);
+    if(plus&&!*echo)*echo=1+(random(W(ctx,16),100)<10);
     if(plus)FN(0x27c0a90,u32,u32,u32,u32)(ctx,f,a,hits);    /* Water's passives */
     u32 n=W(f,0x54),from=H(f,0xd2),to=H(f,0xd0);
     if(!plus||!a||!n)return;
@@ -207,7 +236,7 @@ USED void damage(u32 ctx,u32 f,u32 a,u32 hits){
     if(!who||!target)return;
     u32 own=W(who,0x138),state=W(target,0x138);
     if(!own||!state)return;
-    if(kind(a)==2&&p&&move==HUSTLE_DANCE)n=min(70+(W(own,16)&1023)*35/100,300)*(95+random(11))/100;
+    if(kind(a)==2&&p&&move==HUSTLE_DANCE)n=min(70+(W(own,16)&1023)*35/100,300)*(95+random(W(ctx,16),11))/100;
     if(kind(a)!=1)goto end;
     if(member(to)){
         const u8 *mine=enemy(from)?numbers(H(W(who,0x148),0)&1023):0;
@@ -220,7 +249,7 @@ USED void damage(u32 ctx,u32 f,u32 a,u32 hits){
     if(move==MAGIC_BURST)n=min(n*5/3,9999);    /* 2.5 times the MP, 1.5 in the game */
     if(move==VICTIMISER&&bad&(POISON|PARALYSIS))n=min(n*7/3,1499);    /* 3.5 times the damage, also 1.5 in the game */
     if(move==PERSECUTTER&&has(p,THIEF)){
-        u32 thief=min(((W(p,4)&1023)+(H(own,12)&1023)/2)*5/8,700)*(95+random(11))/100;
+        u32 thief=min(((W(p,4)&1023)+(H(own,12)&1023)/2)*5/8,700)*(95+random(W(ctx,16),11))/100;
         if(thief>n)n=thief;
     }
     /* Damage of its own, or only from the level, but no spells */

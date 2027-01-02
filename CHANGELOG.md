@@ -1,8 +1,18 @@
-# Water’s Edition · v0.11.31
+# Water’s Edition · v0.11.32
 
-[English](#english) · [Français](#français) · **Build 163** · Builds 70–163
+[English](#english) · [Français](#français) · **Build 164** · Builds 70–164
 
 ## English
+
+### v0.11.32 · Build 164 · 6-Console Multiplayer, Attributes Spell/Ability Texts & Exact Names, Level-Up & Follower Fixes (PR #62–#68)
+
+- **Play with Friends: Up to 6 Consoles, 6 Characters & Full Mod Synced ([PR #62](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/62), `source/multiplayer.py`, `source/friends.py`, `source/together.py`, `source/consoles.py`, `source/native/{friends,together,consoles,modifiers163}.c`)** — Up to six consoles can connect at Pavo’s with up to six characters in total (host companions move to slots 5 & 6 so friends use 1–3; visitors’ own companions wait at home). Every console plays with the host’s Difficulty and Modifiers (EXP, Gold, Item Drops, Encounters, Battle/Walking Speed, Alchemy, Carry Over — locked during visits and restored afterwards), full second-vocation stats/passives/level-ups, dual wielding, the 12 *Reimagined* abilities, and boss AI/phases. Fixes door freezes, battle stalls, HP/damage desyncs, drop-in battles, and assigns Build `164` as the multiplayer version ID at Pavo’s (canvassing still matches all versions).
+- **Thin Air Animation Timing ([PR #63](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/63), `source/ability_looks.py`, `source/abilities.py`)** — Adds a 0.3 s wait before damage in `sp964.bact` so the wind builds up before enemies flinch.
+- **Second-Vocation Level-Up Announcements ([PR #64](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/64), `source/level_ups.py`, `source/native/level_ups.c`)** — Post-battle level-up screens now also announce spells and *Reimagined* vocation abilities newly learned by the second vocation.
+- **Followers Keep Up Above 1x Walking Speed ([PR #65](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/65), `source/followers.py`, `source/native/followers.c`)** — Party followers, story guests (such as Ivor), and host companions take matched sub-steps with ground checks when Walking Speed is above 1x so they stay in line without falling under hills.
+- **Opening Observatory Clouds & Blue Chest Colours ([PR #66](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/66), `source/opening_clouds.py`)** — Extends `sky126.py`’s texture-slot loan in `0x027B4800–0x027B4900` to both opening cloud textures (`cut43_cloud_n` and `ev1_c46_clo_1`), restoring the clouds over the Observatory and keeping blue chests’ palette intact afterwards.
+- **Exact Battle Spell Names & Icons on Attributes → Spells ([PR #67](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/67), `source/spell_names.py`)** — Syncs `data/bin/menu/str_sta.gp2` with `actdt_a/b.gp2` across all five languages, fixing all ten added custom spells (`Zap`, `Zapple`, `Kazap`, `Sizz`, `Sizzle`, `Inferno`, `Meteor`, `Meteor Shower`, `Emerald Gale`, `Kaswooshle` — removing vanilla `DUMMY KOIRURA`, `DUMMY TOHEROSU`, `Tick-tock`, `Bazoom` leftovers and blank entries) plus German Blunt (`Flau`) and Italian Thwack (`Morte multipla`), restoring their icons automatically.
+- **Descriptions, MP Costs & 2nd Spells Page in Attributes ([PR #68](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/68), `source/page_texts.py`, `source/native/page_texts.c`)** — Adds description, centred blue formula, and real MP cost (for the active/host difficulty) at the bottom of Attributes → Spells & Abilities, controlled with Up/Down or touch, and adds a second Spells page for Priests, Mages, and Sages so all spells beyond 16 (including overflow custom spells) are visible. Credit to [@simplysanatori](https://github.com/simplysanatori) for all seven PRs! Preserves Build 163’s Slime Stack / `ov025` fix. Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.31 · Build 163 · Fix Slime Stack / King Slime Merge & Monster Transformation Battle Freeze (Issue #70)
 
@@ -221,10 +231,18 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 164 | In Attributes, the Spells and Abilities pages say what each one does and how much MP it costs. Up and Down or a tap choose the line, so they don’t zoom there any more. Priests, Mages and Sages have a second page of spells. |
+| 164 | All ten added spells (including Zap, Zapple, Kazap, Sizz, Sizzle, Inferno, Meteor, Meteor Shower, Emerald Gale and Kaswooshle) plus German Blunt and Italian Thwack have their exact battle names and icons on the Spells page in Attributes across all five languages. |
+| 164 | The clouds aren’t white squares anymore when you fly over the Observatory in the opening, and blue chests aren’t white after it. |
+| 164 | Everyone who follows you keeps up when Walking Speed is above 1x, also people from the story like Ivor and the host’s companions when you visit. They could get stuck under the ground. |
+| 164 | Level-ups also say which spells the second vocation learns, and its ability in Reimagined. |
+| 164 | Thin Air’s damage comes after the wind now. |
+| 164 | Up to six consoles can play together with room for six characters in all. The host’s difficulty and Modifiers count for everyone (locked while connected, restored after the visit), second vocations and all mod features work together, door/battle freezes and desyncs are fixed, and all consoles must run the same build. |
 | 163 | Fixed the v0.11.30 battle softlock when Slimes merge into a Slime Stack or King Slime and during monster splits/transformations (`ov025 @ 0x021E771C`, Issue #70) by restoring vanilla `ov025` `0x021E75A4–0x021E778C` and relocating `dual_others.py`’s 488-byte left-hand helper to `0x021F00D8–0x021F02C0` (zero extra RAM, all five languages). |
 | 162 | Difficulty in Modifiers has four choices: Original, Rebal. (Rebalanced), Rebal.+ (Rebalanced+) and Reimag. (Reimagined). Older saves are on Rebal.+, also if they had Original, or on Reimag. if they had Hard. You can switch any time. [What each one does](#four-difficulties) |
 | 162 | Rebal. is the DQ9 Balance Update Patch (2.2) by Einlanzer0, with a few of its errors corrected, like Paladins learning Buff at level 50. It’s for up to four members with one vocation each. |
 | 162 | Rebal.+ starts from that patch too and has Water’s weapons, skill points, EXP, drops, passives and ten new spells on top, for six members with two vocations. Natural stats, most MP costs, some skills and the levels of most spells are the patch’s. Minstrels and Luminaries have more Strength than there. Treasure Eye Land comes at 42 points in Acquisitiveness instead of Nose for Treasure. |
+| 162 | Characters have less max. MP than in v0.11.29 in all four difficulties. It’s the base game’s in Original and the patch’s in the others. |
 | 162 | Bosses in Rebal.+ have improved stats with four or more members (but not Attack), extra turns and improved AI. The first five have [numbers of their own](#story-bosses-in-rebal-and-reimagined) and can hit harder. Allies on tactics have improved AI too. |
 | 162 | Reimag. is Rebal.+ with stronger bosses. Most have 15 to 25% more Attack and Defence, also against one to three members. Six story bosses have other moves and a second half: Garth Goyle, the Dreadmaster, Goreham-Hogg, King Godwyn, Barbarus and Corvus. The first five only have other numbers so far. |
 | 162 | Some [passives](VOCATIONS-EN.md#passives) are different: Warriors take hits for allies in danger, Gladiators deal and take 10% more damage, and a Minstrel’s buffs reach a second ally. |
@@ -302,6 +320,7 @@ These are the numbers of Rebal.+ and Reimagined. The [other two difficulties](#f
 **Difficulty adjusts to your party at the start of each battle.** In affected areas, enemies use their normal stats against one to three party members and get stronger from four on. Scaling is automatic.
 
 - The game counts the hero and permanent party members taking part in the fight, including fallen allies. Story guests are excluded. Four permanent members plus a guest still use the four-member tier.
+- With friends, everyone who’s in the battle when it begins counts. Someone who joins later doesn’t change the tier.
 - A knockout or revival leaves the tier in place. Summoned enemies and transformed bosses use that same tier. Change your lineup and the next battle uses the new party size.
 - Scaling starts in the Stornway region and applies in dungeons and after reloading. The opening, Angel Falls, its surrounding region and the Hexagon keep their normal values, even on return visits. Only the Hexagoon has numbers of his own there. Grottoes use their own maps wherever the entrance lies.
 
@@ -319,7 +338,7 @@ These are the numbers of Rebal.+ and Reimagined. The [other two difficulties](#f
 
 The first five story bosses and Corvus have [their own numbers](#story-bosses-in-rebal-and-reimagined), and some [legacy bosses](#legacy-bosses-in-rebal-and-reimagined) have less HP.
 
-**In Reimagined, bosses have more Attack and Defence on top.** It’s 15% with one to four members, 20% with five and 25% with six. The first five story bosses don’t get this, their own numbers are higher instead. It doesn’t count in Angel Falls, its region and the Hexagon, or in multiplayer.
+**In Reimagined, bosses have more Attack and Defence on top.** It’s 15% with one to four members, 20% with five and 25% with six. The first five story bosses don’t get this, their own numbers are higher instead. It doesn’t count in Angel Falls, its region and the Hexagon.
 
 18 of the strongest monsters in the grottoes have 1.2 times the HP of the table with four members, 1.3 times with five and 1.4 times with six.
 
@@ -457,6 +476,16 @@ This archive describes earlier releases. See the current compatibility notes and
 </details>
 
 ## Français
+
+### v0.11.32 · Version 164 · Multijoueur 6 consoles, descriptions/PM et noms exacts dans Caractéristiques, montées de niveau et suivi (PR #62 à #68)
+
+- **Jouer avec des amis : jusqu’à 6 consoles, 6 personnages et tout le mod synchronisé ([PR #62](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/62), `source/multiplayer.py`, `source/friends.py`, `source/together.py`, `source/consoles.py`, `source/native/{friends,together,consoles,modifiers163}.c`)** — Jusqu’à six consoles peuvent se connecter chez Paona avec six personnages au total (les équipiers de l’hôte passent en 5 et 6 pour laisser 1 à 3 aux amis ; les équipiers d’un visiteur attendent chez lui). Tout le monde joue avec la difficulté et les Modificateurs de l’hôte (Exp., Or, Objets, Rencontres, Combat/Marche, Alchimie, Acquis — verrouillés pendant la visite puis restitués), les secondes vocations, les deux armes, les 12 aptitudes *Reimagined* et l’IA des boss. Corrige les blocages aux portes, les combats figés et les désynchronisations, et fixe l’identifiant de version multijoueur `164` chez Paona (le démarchage reste compatible toutes versions).
+- **Timing d’animation de Trou d’air ([PR #63](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/63), `source/ability_looks.py`, `source/abilities.py`)** — Ajoute une attente de 0,3 s avant les dégâts dans `sp964.bact` pour que le tourbillon se forme avant l’impact.
+- **Annonces de montée de niveau de la seconde vocation ([PR #64](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/64), `source/level_ups.py`, `source/native/level_ups.c`)** — L’écran de montée de niveau annonce désormais aussi les sorts et l’aptitude *Reimagined* nouvellement appris par la seconde vocation.
+- **Suivi en vitesse de marche au-dessus de 1x ([PR #65](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/65), `source/followers.py`, `source/native/followers.c`)** — Les équipiers, les invités du scénario (comme Ivor) et les compagnons de l’hôte effectuent des sous-pas avec détection du sol au-dessus de 1x pour rester alignés sans passer sous le relief.
+- **Nuages de l’Observatoire dans l’introduction et coffres bleus ([PR #66](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/66), `source/opening_clouds.py`)** — Étend le prêt de texture de `sky126.py` (`0x027B4800–0x027B4900`) aux deux nuages de l’introduction (`cut43_cloud_n` et `ev1_c46_clo_1`), supprimant les carrés blancs et préservant la palette des coffres bleus.
+- **Noms et icônes exacts des sorts sur Caractéristiques → Sorts ([PR #67](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/67), `source/spell_names.py`)** — Synchronise `data/bin/menu/str_sta.gp2` avec `actdt_a/b.gp2` dans les cinq langues, corrigeant les dix sorts ajoutés (`Éclair`, `Superéclair`, `Mégaéclair`, `Crame`, `Supercrame`, `Fournaise`, `Météore`, `Pluie de météorites`, `Vent émeraude`, `Ultratornade` — suppression des restes `DUMMY KOIRURA`, `DUMMY TOHEROSU`, `Tic-tac`, `Propulsort` et des lignes vides) ainsi que l’allemand `Flau` et l’italien `Morte multipla`, avec leurs icônes.
+- **Descriptions, coûts en PM et 2ᵉ page de sorts dans Caractéristiques ([PR #68](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/68), `source/page_texts.py`, `source/native/page_texts.c`)** — Ajoute la description, la ligne bleue centrée et le coût réel en PM (selon la difficulté active/hôte) en bas des pages Sorts et Aptitudes des Caractéristiques avec choix par Haut/Bas ou tactile, ainsi qu’une 2ᵉ page de sorts pour le Prêtre, le Mage et le Sage afin d’afficher tous les sorts au-delà du 16ᵉ. Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces sept PR ! Conserve le correctif Aggluantin (`ov025`) de la v163. Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
 
 ### v0.11.31 · Version 163 · Correctif du blocage Aggluantin / Roi gluant et transformations de monstres (Issue #70)
 
@@ -675,10 +704,18 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 164 | Dans les Caractéristiques, les pages Sorts et Aptitudes disent ce que fait chaque ligne et combien de PM elle coûte. Tu choisis avec Haut et Bas ou en touchant une ligne, donc le zoom n’y marche plus. Le Prêtre, le Mage et le Sage ont une deuxième page de sorts. |
+| 164 | Les dix sorts ajoutés (Éclair, Superéclair, Mégaéclair, Crame, Supercrame, Fournaise, Météore, Pluie de météorites, Vent émeraude et Ultratornade) ainsi que Flau (DE) et Morte multipla (IT) affichent leurs noms et icônes exacts sur la page Sorts des Caractéristiques dans les cinq langues. |
+| 164 | Les nuages ne sont plus des carrés blancs quand tu survoles l’Observatoire dans l’introduction, et les coffres bleus ne sont plus blancs ensuite. |
+| 164 | Tous ceux qui te suivent gardent le rythme quand Marche est au-dessus de 1x, aussi les personnages de l’histoire et les équipiers de l’hôte pendant une visite. Ils pouvaient rester coincés sous le sol. |
+| 164 | Les montées de niveau annoncent aussi les sorts que la seconde vocation apprend, et son aptitude dans Reimagined. |
+| 164 | Les dégâts de Trou d’air arrivent maintenant après le vent. |
+| 164 | Jusqu’à six consoles peuvent jouer ensemble avec six personnages en tout. La difficulté et les Modificateurs de l’hôte comptent pour tout le monde (bloqués pendant la visite puis restitués), les secondes vocations et tout le mod fonctionnent ensemble, les blocages/désynchronisations sont corrigés et toutes les consoles doivent avoir la même version. |
 | 163 | Correction du blocage en combat de la v0.11.30 lors de la fusion en Aggluantin / Roi gluant et des transformations de monstres (`ov025 @ 0x021E75A4–0x021E778C`, Issue #70) en restaurant `ov025` `0x021E75A4–0x021E778C` et en déplaçant la routine main gauche de `dual_others.py` (488 o) vers `0x021F00D8–0x021F02C0` (0 octet de RAM supplémentaire, cinq langues). |
 | 162 | La difficulté des Modificateurs a quatre choix : Origine, Équil. (Équilibré), Équil.+ (Équilibré+) et Reimag. (Reimagined). Les anciennes sauvegardes sont sur Équil.+, même si elles étaient sur Origine, ou sur Reimag. si elles étaient sur Difficile. On peut changer à tout moment. [Ce que fait chacun](#quatre-difficultés) |
 | 162 | Équil. est le DQ9 Balance Update Patch (2.2) d’Einlanzer0, sans quelques erreurs, comme Protection au niveau 50 pour les paladins. Il est fait pour quatre héros au plus avec une seule vocation. |
 | 162 | Équil.+ part aussi de ce patch, avec en plus les armes, les points de compétence, l’EXP, les butins, les talents passifs et les dix nouveaux sorts de Water, pour six héros avec deux vocations. Les statistiques naturelles, la plupart des coûts en PM, certaines aptitudes et le niveau de la plupart des sorts sont ceux du patch. Le troubadour et la sommité ont plus de force que dans celui-ci. Marque-magot s’apprend avec 42 points dans l’arbre du voleur, à la place de Détectrésor. |
+| 162 | Les héros ont moins de PM max. que dans la v0.11.29, dans les quatre difficultés. Ce sont ceux du jeu de base dans Origine et ceux du patch dans les autres. |
 | 162 | Les boss d’Équil.+ ont de meilleures stats dès quatre héros (sauf l’attaque), des tours en plus et une IA améliorée. Les cinq premiers ont [leurs propres chiffres](#les-boss-de-lhistoire-dans-équil-et-reimagined) et peuvent frapper plus fort. Les alliés qui suivent une tactique ont aussi une meilleure IA. |
 | 162 | Reimag. est Équil.+ avec des boss plus forts. La plupart ont 15 à 25 % d’attaque et de défense en plus, même face à un, deux ou trois héros. Six boss de l’histoire ont d’autres techniques et une seconde moitié de combat : le garde Gouille, le Directueur, le général Mac Assin, le roi Govin, Barbarus et Corvus. Les cinq premiers n’ont pour l’instant que d’autres chiffres. |
 | 162 | Certains [talents passifs](VOCATIONS.md#passifs) changent : le guerrier encaisse des coups pour un allié en danger, le gladiateur inflige et subit 10 % de dégâts en plus, et les bonus du troubadour touchent un deuxième allié. |
@@ -756,6 +793,7 @@ Ce sont les chiffres d’Équil.+ et de Reimagined. Dans les [deux autres diffic
 **La difficulté s’adapte à ton groupe au début de chaque combat.** Dans les zones concernées, les ennemis gardent leurs statistiques normales face à un groupe d’un à trois personnages et deviennent plus forts dès quatre. Aucune option à activer.
 
 - Le jeu compte le héros et les équipiers permanents qui participent au combat, même K.O. Les invités du scénario sont exclus. Un groupe de quatre accompagné d’un invité reste donc au palier de quatre.
+- Avec des amis, tous ceux qui participent au combat quand il commence comptent. Si quelqu’un arrive plus tard, le palier ne change pas.
 - Si un personnage tombe ou revient à la vie, le palier reste le même. Les ennemis invoqués et les transformations gardent aussi ce palier. Une modification du groupe prend effet au combat suivant.
 - Le renforcement commence dans la région d’Ablithia et reste actif dans les donjons et après rechargement. L’introduction, Chérubelle, sa région et l’Hexatère conservent leurs valeurs normales, même au retour. Seul l’hexacorne y a ses propres chiffres. Chaque antre utilise sa propre carte, quel que soit l’emplacement de son entrée.
 
@@ -773,7 +811,7 @@ Ce sont les chiffres d’Équil.+ et de Reimagined. Dans les [deux autres diffic
 
 Les cinq premiers boss de l’histoire et Corvus ont [leurs propres chiffres](#les-boss-de-lhistoire-dans-équil-et-reimagined), et certains [boss des cartes aux trésors](#les-boss-des-cartes-aux-trésors-dans-équil-et-reimagined) ont moins de PV.
 
-**Dans Reimagined, les boss ont en plus davantage d’attaque et de défense.** C’est 15 % d’un à quatre héros, 20 % à cinq et 25 % à six. Les cinq premiers boss de l’histoire n’ont pas ce bonus, leurs propres chiffres sont plus élevés à la place. Il ne compte pas à Chérubelle, dans sa région et dans l’Hexatère, ni en multijoueur.
+**Dans Reimagined, les boss ont en plus davantage d’attaque et de défense.** C’est 15 % d’un à quatre héros, 20 % à cinq et 25 % à six. Les cinq premiers boss de l’histoire n’ont pas ce bonus, leurs propres chiffres sont plus élevés à la place. Il ne compte pas à Chérubelle, dans sa région et dans l’Hexatère.
 
 18 des monstres les plus forts des antres ont 1,2 fois les PV du tableau à quatre héros, 1,3 fois à cinq et 1,4 fois à six.
 

@@ -41,7 +41,14 @@ static u32 game(void){return FN(0x200f398,void)();}
 static u32 actor(u32 id){return FN(0x200fe78,u32,u32)(game(),id);}
 static u32 online(void){return FN(0x202b7e8,u32)(FN(0x202ae28,void)());}
 static u32 rules(void){return FN(far(equipped),void)();}    /* See vocation_rules162.c, 8 is the spells' */
+#ifdef BUILD163
+/* Everyone's difficulty is the host's while friends are connected: for a visitor `visit` is 1, and the host's choices are
+ * behind it. The one in the save stays the visitor's own. */
+extern volatile u8 visit[];
+static u32 which(void){u32 mode=visit[0]?visit[1+7]:*(volatile u8*)0x27cffc7;return mode-ORIGINAL<2?mode:0;}
+#else
 static u32 which(void){u32 mode=*(volatile u8*)0x27cffc7;return mode-ORIGINAL<2?mode:0;}
+#endif
 static const char *starts(const char *s,const char *with){
     while(*with)if(*s++!=*with++)return 0;
     return s;
@@ -163,10 +170,22 @@ static const char *text(const char *s,u32 i){
     return s;
 }
 /* What the Modifiers menu says about a choice: its full name in the middle of the first line, then what it does. While it
- * would send someone away, it says that instead. For each language `texts` has the four names and then those two. */
+ * would send someone away, or friends are connected, it says that instead. Without a name (4) it's for another row that's
+ * locked. For each language `texts` has the four names, then the two for a party that's too large, a visitor's and the host's. */
 USED void tip(char *to,const char *about,u32 choice){
+#ifdef BUILD163
+    const char *own=text(texts,FN(0x200fb10,u32)(game())==2?8:0),*name=text(own,choice);
+    if(online())about=text(own,6+FN(0x202c518,u32)(FN(0x202ae28,void)()));
+    else if(others())about=text(own,4+!room());
+    if(choice>3){
+        while(*about)*to++=*about++;
+        *to=0;
+        return;
+    }
+#else
     const char *own=text(texts,FN(0x200fb10,u32)(game())==2?6:0),*name=text(own,choice);
     if(others())about=text(own,4+!room());
+#endif
     FN(0x2003ce8,char*,const char*,int,const char*,const char*)
         (to,"<X=%d>%s\n%s",48-(int)FN(0x20420f8,const char*,u32)(name,0)/2,name,about);
 }

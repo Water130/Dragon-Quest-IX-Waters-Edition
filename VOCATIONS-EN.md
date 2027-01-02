@@ -4,7 +4,7 @@
 
 # The twelve vocations · Water’s Edition
 
-**Build 163**
+**Build 164**
 
 These are the numbers of Rebal.+ and Reimagined. [Original and Rebal.](CHANGELOG.md#four-difficulties) have their own stats, spells and passives.
 
@@ -195,7 +195,7 @@ Each vocation learns one more ability when it reaches a certain level. The Spell
 | Luminary | 42 | 36 | Song of Salvation | 50% chance for every fallen ally to rise with 50% HP. Once per battle |
 | Ranger | 15 | 8 | Backdraft | Sends the next breath attack on a single ally straight back. It waits for 3 turns |
 
-Absorb Magic gives 12 MP at most for each spell. Fource Break stops at 150% damage from an element and doesn’t touch immunity. In multiplayer, these abilities aren’t there.
+Absorb Magic gives 12 MP at most for each spell. Fource Break stops at 150% damage from an element and doesn’t touch immunity. With friends, these abilities are there when the host plays Reimagined.
 
 ## Spells
 

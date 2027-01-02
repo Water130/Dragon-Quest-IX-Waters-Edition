@@ -126,6 +126,13 @@ def thin_air(raw):
     return script.save()
 
 
+def wind_first(raw):
+    """Build 164: Thin Air's damage waits until the whirl is strong, 300 ms after it starts"""
+    script = Script(raw)
+    script.ops.insert(_find(script.ops, 0x3D), (0x08, [300]))
+    return script.save()
+
+
 def reheal(raw):
     """Heal with a green ring"""
     script = Script(raw)
