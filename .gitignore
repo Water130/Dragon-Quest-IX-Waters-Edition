@@ -378,6 +378,7 @@
 !/source/recruit_colours.py
 !/source/mod.py
 !/source/menu_windows.py
+!/source/off_hand.py
 !/source/modifiers.py
 !/source/multiplayer.py
 !/source/name_bar.py
@@ -458,6 +459,7 @@
 !/source/native/name_bar148.c
 !/source/native/new_game156.c
 !/source/native/new_game162.c
+!/source/native/off_hand.c
 !/source/native/overview141.c
 !/source/native/page_texts.c
 !/source/native/ratio127.c

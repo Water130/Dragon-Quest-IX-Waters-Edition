@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 169, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 169.
+This folder contains the mod’s own code. **To reproduce Build 170, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 170.
+
+Build 170 counts the off hand in the Attack the menus show ([off_hand.py](off_hand.py), [off_hand.c](native/off_hand.c)). That’s Attributes, Tactics, Whole Party, the Equip page, shops and the skill points page. The character’s own Attack stays the same, because battles, Tactics and multiplayer messages use it.
 
 Build 169 fixes two windows with six characters ([menu_windows.py](menu_windows.py)). Tactics’ vocation icon is the one from the battle cards, and characters 5 and 6 have their own. Their numbers, 233 and 234, are read as negative there, and the icon’s function stopped at any negative number. The icon borrows sprite colour set 13, which nothing else uses while the window is open. In the shops, the rows under Attack and Defence are 2 pixels further down with five or six characters.
 
@@ -91,7 +93,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-seven expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168 and 169. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-eight expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169 and 170. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
