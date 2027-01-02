@@ -8,7 +8,7 @@ pictures there, the scroll for recipes and the sparkle for loot, stay exactly as
 The maps have small ones with the same colours. Where there's more than one new quest on the world map, the
 sign is their number.
 
-Build 170: the ones over people's heads move up and down with the game's own, see move(). The scroll is at the top
+Build 165: the ones over people's heads move up and down with the game's own, see move(). The scroll is at the top
 of its bookshelf, see scrolls(). The pictures are still those of Build 155."""
 import struct
 

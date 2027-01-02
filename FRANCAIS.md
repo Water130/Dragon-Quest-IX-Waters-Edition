@@ -2,9 +2,9 @@
 
 <p align="center"><strong>Ce mod a été créé avec l’aide de l’IA.</strong></p>
 
-<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.30">v0.11.30 · Build 162</a>　·　Windows x64, Linux x86_64</p>
+<p align="center"><a href="README.md" lang="en">English</a>　·　<b>Français</b>　·　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/tag/v0.11.32">v0.11.32 · Build 164</a>　·　Windows x64, Linux x86_64</p>
 
-<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
+<p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.32/Waters-Edition-Setup-v0.11.32.html"><b>Télécharger l’assistant</b></a>　✦　<a href="INSTALL.md#français">Installation</a>　✦　<a href="VOCATIONS.md">Vocations et sorts</a>　✦　<a href="CHANGELOG.md#français">Toutes les nouveautés</a>　✦　<a href="source/FRANCAIS.md">Code du mod</a>　✦　<a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/issues/new?template=bug.md">Signaler un bug</a></p>
 
 # Six héros, douze vocations
 
@@ -13,11 +13,11 @@ Associe ton Mage à l’Armagicien pour transformer sa puissance magique en dég
 <p align="center"><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4"><img src="media/dual-vocations.gif" width="720" alt="Extrait de la bande-annonce avec les six duos, les commandes de combat, Mégaéclair et les deux barres d’EXP"></a></p>
 <p align="center"><strong><a href="https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.0/Waters-Edition-v0.11.0-Trailer-EN.mp4">Télécharger la bande-annonce</a></strong>　·　Anglais　·　1080p　·　MP4　·　1 min 59 s</p>
 
-**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.30/Waters-Edition-Setup-v0.11.30.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
+**[Installer le mod sur DeSmuME ou melonDS](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/releases/download/v0.11.32/Waters-Edition-Setup-v0.11.32.html)** · Ouvre le fichier HTML téléchargé dans Chrome ou Edge. Choisis ta langue et ton émulateur. Glisse **les deux ZIP** ensemble sur la page, celui de ton jeu d’origine européen (YDQP) ou nord-américain (YDQE), révision 0 et celui de l’émulateur officiel. Tu peux aussi utiliser un fichier `.nds` déjà extrait. [Guide d’installation →](INSTALL.md#français)
 
 Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](INSTALL.md#melonds-à-la-main-sous-windows-ou-linux) sous Windows ou Linux.
 
-**Nouveauté de la v162** · **Quatre difficultés, combat à deux armes, douze nouvelles aptitudes en Reimagined, pages Alchimie & Acquis dans Modificateurs et refonte des boss** ([PR #50](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/50) par [@simplysanatori](https://github.com/simplysanatori)) : choisis **Origine**, **Équilibré** (patch 2.2 d’Einlanzer0 corrigé, jusqu’à 4 héros / 1 vocation), **Équilibré+** (nouveau défaut : 6 héros, 2 vocations, deux armes, boss plus malins avec tours bonus et PV évolutifs) ou **Reimagined** (Équilibré+ avec des boss plus forts aux nouvelles techniques/secondes phases et **12 nouvelles aptitudes de vocation** dans les cinq langues avec animations, icônes et IA Tactique), réglable à tout moment dans Modificateurs ou en nouvelle partie ; **les deux armes** permettent d’équiper une seconde arme (~50 % des dégâts, 100 % avec *Ambidextrie* du Voleur à 100 pts) ou deux boucliers pour le Paladin, avec animations main gauche en miroir ; et Modificateurs ajoute les pages **Alchimie** (`Ingrédients 1x–8x`, `Ttes recettes`) et **Acquis** (`Aptitudes`/`Stats` sur Permanent par défaut, `Passifs`/`Sorts` sur Équipé par défaut). Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
+**Nouveauté de la v164** · **Multijoueur jusqu’à 6 consoles / 6 personnages, descriptions, PM et noms exacts des sorts/aptitudes dans Caractéristiques, montées de niveau de la seconde vocation, suivi en vitesse de marche, nuages d’intro et Trou d’air** ([PR #62](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/62) à [#68](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/68) par [@simplysanatori](https://github.com/simplysanatori)) : joue jusqu’à **six consoles** et **six personnages** chez Paona avec la difficulté, les Modificateurs, les secondes vocations, les deux armes, les douze aptitudes *Reimagined* et l’IA des boss de l’hôte synchronisés (identifiant de version par build) ; les pages **Sorts et Aptitudes des Caractéristiques** affichent désormais descriptions, coût en PM, curseur Haut/Bas/tactile, noms et icônes exacts des 10 sorts ajoutés dans les cinq langues (plus DE Flau et IT Morte multipla) et une **2ᵉ page de sorts** pour le Prêtre, le Mage et le Sage ; les **montées de niveau** annoncent aussi les sorts et l’aptitude *Reimagined* de la seconde vocation ; ceux qui **te suivent** (invités, groupe et équipiers de l’hôte) gardent le rythme au-dessus de 1x ; les **nuages de l’Observatoire et les coffres bleus** retrouvent leurs couleurs ; **Trou d’air** affiche le vent avant les dégâts ; et le correctif Aggluantin de la v163 est conservé. Joue en **français, anglais, allemand, italien ou espagnol** avec une copie d’origine européenne (`YDQP`) ou nord-américaine (`YDQE`).
 
 [Deutsch](INSTALL.md#deutsch) · [Italiano](INSTALL.md#italiano) · [Español](INSTALL.md#español)
 
@@ -25,7 +25,7 @@ Le mod fonctionne aussi sous Linux, et tu peux [installer melonDS à la main](IN
 
 Le français et l’anglais partagent un patch ; l’allemand, l’italien et l’espagnol ont chacun le leur. Changer uniquement la langue de l’émulateur risque de mélanger les langues.
 
-[Voir tous les changements de la v70 à la v162 →](CHANGELOG.md#français)
+[Voir tous les changements de la v70 à la v164 →](CHANGELOG.md#français)
 
 ## Guides de jeu
 
@@ -37,7 +37,7 @@ Le français et l’anglais partagent un patch ; l’allemand, l’italien et l�
 | Acheter chez Vanda | [512 articles, rangs et prix](VPC.md#catalogue) |
 | Agrandir l’auberge | [Calcul de la réputation](VPC.md#rep) · [Les 23 invités spéciaux](VPC.md#vip) |
 | Préparer un duo de vocations | [Armes, passifs, compétences, sorts et statistiques](VOCATIONS.md) |
-| Modifier le code du mod | [Compiler la version 162](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
+| Modifier le code du mod | [Compiler la version 164](source/FRANCAIS.md) · [Index du code](source/history/README.md) |
 | Créer une vidéo, un direct ou une version modifiée | [Conditions et exemple de crédit](LICENSE.md#français) |
 
 ## Deux vocations par personnage

@@ -1,7 +1,7 @@
 /* The Modifiers menu in Misc., Build 147 by @simplysanatori. Builds 150 and 151 add three rows to Battle,
  * Build 155 a page for the quest markers, and Build 156 a row there for the sparkle over items. Build 161 has a
  * page for vocations, and Build 162 has pages for alchemy and for what stays with someone who changes vocation (Carry Over).
- * Build 170 has a third row on the page for alchemy, for the markers at bookshelves.
+ * Build 165 has a third row on the page for alchemy, for the markers at bookshelves.
  *
  * .text, .more, .rest and .bss.mods stay in memory: the choices, what goes into the save, and the
  * places in the game that ask for a choice. .page and .names are the page and only exist while
