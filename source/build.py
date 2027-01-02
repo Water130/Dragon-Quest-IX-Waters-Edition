@@ -55,6 +55,7 @@ import patty
 import quest_bubbles
 import quest_markers
 import rebalance
+import recruit_colours
 import reputation_badges
 import reputation_box
 import reputation_discount
@@ -121,6 +122,7 @@ BUILD164 = {'en': 'fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78d
 BUILD165 = {'en': '4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad', 'fr': '4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad', 'de': 'bc1cb75a9f3d0879bf4a04be4353243ced96d06c9f8f426140ac49a0264ee9c1', 'it': '031a9375066c53688e9bdb07bfa23b82cc99545cc94bbfe120269e7868c3dccc', 'es': '5e9fc380fdaddf645c7a6ff90ff73addb6b16fcba11c01b9317c52e53f1c5905'}
 BUILD166 = {'en': '5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94', 'fr': '5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94', 'de': 'dddfc63eb79206ceccae0d8ccda09eaf085193ba788ad2f372a31fbde3aa7199', 'it': '08984840ddac0102e4311bb8687e6dc54dc5d12ed842549d5ce33f9f5f44997c', 'es': 'd2018dfe05990d1666c4d380960d1eae2c9ba24b39c383ece8c8e2fdf5a34aa0'}
 BUILD167 = {'en': '9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e71d7', 'fr': '9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e71d7', 'de': 'd1ef44d5cf7e3be962ad6816b84dbcc77616a9e6e0615ea3f21178b7f13cb9d5', 'it': 'c690a5b84dc1ad67173c072d32dd24fc708e702ace62990a5cd3bf7118058f61', 'es': 'ca3c9d76fd7873b2a8e4f96d6c070e48c6d19c50fc974b5526ca7feb27cf970f'}
+BUILD168 = {'en': '3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0', 'fr': '3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0', 'de': '058384c32aa9ed5884167941ca270bd897c300d6e8bb4f2f91ab1df02a8b4222', 'it': 'ae65e7802e4b9e1d057038bd5860a9b0e075821702ee7d6cbb3ee0798d84fa17', 'es': '427009fa27111f1db53c4a7543ab2a2e0c4d623c3467eb4ce2a7a41138b3e524'}
 
 
 def check(path, expected=None):
@@ -366,6 +368,9 @@ def run(args):
         battle_texts.apply(image, clean, mod)
         multiplayer.version(image, mod, 167)
         print("167", args.language, check(image, None if args.custom else BUILD167[args.language]))
+        recruit_colours.apply(image, mod)
+        multiplayer.version(image, mod, 168)
+        print("168", args.language, check(image, None if args.custom else BUILD168[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -394,12 +399,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD167), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD168), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

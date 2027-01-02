@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 167, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 167.
+Ce dossier contient le code du mod. **Pour reconstruire la version 168, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 168.
+
+La v168 garde les bonnes couleurs du groupe après l’éditeur de personnage chez Bérangère. Avec six personnages, le mod répartit lui-même la mémoire des palettes 3D ([party6_palette_pool.py](history/party6_palette_pool.py)). L’éditeur vidait la partie de la carte, mais son personnage allait là où la dernière fenêtre de texte s’était arrêtée, donc dans la partie du groupe. [recruit_colours.py](recruit_colours.py) le met dans la partie de la carte, comme la page Équipement.
 
 La v167 rend leurs propres phrases en combat à Pluie bénéfique et à l’attaque où un moaï mutant, un moaïaïaï ou un gluant ténérium écrase l’équipe. Le jeu n’enregistre qu’une fois les phrases identiques, donc les deux que [abilities.py](abilities.py) utilise avaient changé celles-là aussi. [battle_texts.py](battle_texts.py) leur redonne le texte d’origine à une place à elles.
 
@@ -61,8 +63,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Jeu en version 168 (EN / FR) | `3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0` |
+| Patch de la version 168 (EN / FR) | `9ea4193bb7d8e293d04c373a051d48cb5f38a8c81f06e7b8286083129ca4e484` |
 | Jeu en version 167 (EN / FR) | `9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e71d7` |
-| Patch de la version 167 (EN / FR) | `fb4a2e12295e37ced145771d92d029861c4e577c2baaaf83fcc3eb9bb3949225` |
 | Jeu en version 166 (EN / FR) | `5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94` |
 | Jeu en version 165 (EN / FR) | `4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad` |
 | Jeu en version 164 (EN / FR) | `fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d` |
@@ -86,7 +89,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-cinq empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166 et 167. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-six empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167 et 168. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

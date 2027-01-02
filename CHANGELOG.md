@@ -231,6 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 168 | Recruiting a friend at Patty’s or a makeover no longer mixes up the party’s colours. Faces, helmets, shields and weapons could turn black or take on someone else’s colours. |
 | 167 | Right as Rain has its own line in battle again. Since v0.11.30 it showed the one for the end of Reheal. |
 | 167 | So does the attack where a mad moai, a mega moai or a darkonium slime squishes the party. It showed Fource Break’s line. |
 | 166 | Ivor and Aquila take part in scenes again. Ivor looked the wrong way in some of them, like in the mayor’s house, and could stay behind when a scene moved the party. |
@@ -711,6 +712,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 168 | Recruter quelqu’un chez Bérangère ou faire un relooking ne mélange plus les couleurs du groupe. Des visages, casques, boucliers et armes pouvaient devenir noirs ou prendre les couleurs de quelqu’un d’autre. |
 | 167 | Pluie bénéfique a de nouveau sa propre phrase en combat. Depuis la v0.11.30, c’était celle de la fin de Soins réguliers. |
 | 167 | L’attaque où un moaï mutant, un moaïaïaï ou un gluant ténérium écrase l’équipe a aussi de nouveau la sienne. C’était celle de Brise-force. |
 | 166 | Les personnages de l’histoire qui se battent à tes côtés participent de nouveau aux scènes. Ils regardaient parfois du mauvais côté, comme dans la maison du maire, et pouvaient rester en arrière quand une scène déplaçait le groupe. |

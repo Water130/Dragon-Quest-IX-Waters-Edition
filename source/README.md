@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 167, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 167.
+This folder contains the mod’s own code. **To reproduce Build 168, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 168.
+
+Build 168 keeps the party’s colours right after the character creator at Patty’s. With six characters the mod hands out the 3D palette memory itself ([party6_palette_pool.py](history/party6_palette_pool.py)). The creator emptied the map’s part of it, but its figure went wherever the last text box had left off, which is the party’s part. [recruit_colours.py](recruit_colours.py) puts it in the map’s part, like the Equip page does.
 
 Build 167 gives Right as Rain and the body slam of the mad moai, the mega moai and the darkonium slime their own messages in battle back. The game stores messages with the same text only once, so the two that [abilities.py](abilities.py) uses had changed these as well. [battle_texts.py](battle_texts.py) gives them the original text in a place of their own.
 
@@ -61,8 +63,9 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 168 game (EN / FR) | `3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0` |
+| Build 168 patch (EN / FR) | `9ea4193bb7d8e293d04c373a051d48cb5f38a8c81f06e7b8286083129ca4e484` |
 | Build 167 game (EN / FR) | `9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e71d7` |
-| Build 167 patch (EN / FR) | `fb4a2e12295e37ced145771d92d029861c4e577c2baaaf83fcc3eb9bb3949225` |
 | Build 166 game (EN / FR) | `5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94` |
 | Build 165 game (EN / FR) | `4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad` |
 | Build 164 game (EN / FR) | `fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d` |
@@ -86,7 +89,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-five expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166 and 167. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-six expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167 and 168. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
