@@ -38,6 +38,7 @@ import boss_brain
 import boss_endgame
 import cards_away
 import difficulties
+import divination
 import dual_others
 import enemy_targets
 import followers
@@ -416,6 +417,8 @@ def run(args):
         inn_rooms.apply(image, mod)
         multiplayer.version(image, mod, 177)
         print("177", args.language, check(image, None if args.custom else BUILD177[args.language]))
+        # Its number is given when it's its turn
+        divination.apply(image, zig, tmp, mod, asks)
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
