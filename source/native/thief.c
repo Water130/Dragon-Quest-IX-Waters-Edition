@@ -13,6 +13,7 @@
  *   used()   somebody did a Coup de Grace
  *   count()  the end of a round
  *   stays()  a confused enemy on its own can't think of running away
+ *   tells()  a text about the next three rounds, right after the move's own
  *   says()   the description in the battle's list of Coups de Grace
  *
  * With ARMAMENTALIST, also Voice of Experience, that vocation's Coup de Grace: every Fource of whoever used it is for the whole
@@ -133,6 +134,19 @@ USED void used(u32 f,u32 action){
     part(id)[LEFT]=ROUNDS+1;
 }
 
+/* The round is a list of steps, and this one only shows a text, in the name of whoever did the last one. So it also comes when
+ * there's nothing to loot. */
+enum {JUST_TEXT=936,TEXT=911-ITEMISED_KILL};
+USED void tells(u32 battle,u32 last){
+    u32 move=H(last,0),text=TEXT+move,one=1;
+    if((move!=ITEMISED_KILL
+#ifdef ARMAMENTALIST
+        &&move!=VOICE_OF_EXPERIENCE
+#endif
+        )||!rebalanced())return;
+    FN(0x215cac8,u32,u32,u32,u32,u32*,u32*)(battle,W(last,0x10)+0x20,1,JUST_TEXT,&text,&one);
+}
+
 /* It got one of the four after its last action of this round, so it's for the next one. The game counts these turns down from
  * three, one and three after each action. */
 static u32 waits(u32 state,u32 kind){
@@ -191,7 +205,7 @@ USED u32 says(u32 action,char *to){
     return FN(0x20dd050,u32,char*)(action,to);
 }
 
-USED __attribute__((section(".start"))) static const u32 header[]={(u32)lift,(u32)back,(u32)used,(u32)count,(u32)stays,(u32)says
+USED __attribute__((section(".start"))) static const u32 header[]={(u32)lift,(u32)back,(u32)used,(u32)count,(u32)stays,(u32)says,(u32)tells
 #ifdef ARMAMENTALIST
     ,(u32)all
 #endif
