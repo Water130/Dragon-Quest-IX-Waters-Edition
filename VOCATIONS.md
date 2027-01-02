@@ -45,7 +45,7 @@ Chaque duo peut maximiser ses arbres avec les **900 points** des deux vocations 
 
 Les deux passifs sont actifs. Si un coup de grâce devient disponible, choisis celui de l’une des deux vocations. Les deux partagent une seule charge. Annuler la sélection la conserve.
 
-En *Équil.+* et *Reimagined*, avec **Pille-dépouille**, le Voleur ignore aussi toutes les immunités pendant les trois tours suivants. Ses altérations et ses baisses de statistiques réussissent aussi souvent que sur n’importe quel ennemi, avec son bonus de 1,15, et il agit en premier. Ce que l’ennemi évite normalement plus d’une fois sur deux s’arrête après ces trois tours. La mort instantanée n’en fait pas partie.
+En *Équil.+* et *Reimagined*, avec **Pille-dépouille**, le Voleur ignore aussi toutes les immunités pendant les trois tours suivants. Ses altérations et ses baisses de statistiques réussissent aussi souvent que sur n’importe quel ennemi, avec son bonus de 1,15, et il agit en premier. Ce que l’ennemi évite normalement plus d’une fois sur deux s’arrête après ces trois tours. Le sommeil, la confusion, la paralysie et l’étourdissement ne marchent qu’une fois chacun sur un tel ennemi, et lui coûtent un tour. La mort instantanée n’en fait pas partie.
 
 | Vocation | Effet en combat |
 | --- | --- |

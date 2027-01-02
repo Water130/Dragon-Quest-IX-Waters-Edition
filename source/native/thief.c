@@ -5,7 +5,9 @@
  *
  * Itemised Kill, the Coup de Grace, also lets its Thief past all immunities for the next three rounds: every number below 100 counts as
  * 100 for this Thief's own moves, and this Thief goes first. What an enemy with less than 50 got in that time ends with the
- * three rounds. Instant death is never part of any of this. See thief.py for the rest.
+ * three rounds. Instant death is never part of any of this. Sleep, confusion, stun and paralysis cost turns: an enemy with less
+ * than 50 gets each of them once at the most while an Itemised Kill counts, and it ends with the first round that it cost them
+ * an action. See thief.py for the rest.
  *   lift()   before the game looks at the target's numbers, puts them up
  *   back()   after it, puts them back
  *   used()   somebody did a Coup de Grace
@@ -38,8 +40,9 @@ static u32 thief(u32 id){
 }
 
 /* What's left is in the block of abilities.c, in what it keeps free of a fighter's eight bytes: a member's rounds, and an enemy's
- * ailments that end with them. A bit in the member's own conditions says that it counts, so it's over when they fall. */
-enum {FIGHTERS=16,LEFT=4,ONLY=4,ROUNDS=3,COUP=30};
+ * ailments that end with them and the ones that it can't get again. A bit in the member's own conditions says that it counts, so
+ * it's over when they fall. */
+enum {FIGHTERS=16,LEFT=4,ONLY=4,HAD=6,ROUNDS=3,COUP=30};
 static u8 *part(u32 id){return turns+FIGHTERS+8*(id<4?id:id-233<2?id-229:id-186);}
 static u32 *conditions(u32 id){
     u32 a=member(id)?actor(id):0;
@@ -52,13 +55,21 @@ static u32 coup(u32 id){
 
 /* The numbers: dazzle, sleep, instant death, MP loss, confusion, fizzle, stun, poison, paralysis, lowered Attack, Defence
  * and Agility, and lowered resistance to magic. Not the third and the fourth. */
-enum {FROM=0x46,COUNT=13,KINDS=0x1ff3,CONFUSION=4,POISON=7,STATS=9};
+enum {FROM=0x46,COUNT=13,KINDS=0x1ff3,SLEEP=1,CONFUSION=4,STUN=6,POISON=7,PARALYSIS=8,STATS=9};
+enum {TURNS=1<<SLEEP|1<<CONFUSION|1<<STUN|1<<PARALYSIS};
 static u32 has(u32 state,u32 kind){
     static const u32 bit[STATS]={0x40,0x10,0,0,0x20,0x100,0x80000,0,8};
     static const u8 stage[COUNT-STATS]={0,1,2,6};
     return kind==POISON?H(state,0x22)&3:kind<STATS?W(state,0x14)&bit[kind]:W(state,0x58)>>(3*stage[kind-STATS]+2)&1;
 }
-static struct {u32 state;u8 was[COUNT];} kept;
+static struct {u32 state,target,tried;u8 was[COUNT];} kept;
+/* One of the four that cost turns, for an enemy with n, less than 50: the number for this try */
+static u32 once(u32 kind,u32 n){
+    if(H(part(kept.target),HAD)>>kind&1)return 0;
+    if(has(kept.state,kind))return n;           /* It's from someone else, and stays like that */
+    kept.tried|=1<<kind;
+    return 100;
+}
 USED void lift(u32 id,u32 target,u32 ability){
     u32 all,more;
     kept.state=0;
@@ -67,18 +78,29 @@ USED void lift(u32 id,u32 target,u32 ability){
     more=ability&&thief(id)&&rebalanced();
     if(!all&&!more)return;
     kept.state=W(actor(target),0x138);
+    kept.target=target;
+    kept.tried=0;
     for(u32 i=0;i<COUNT;i++){
         u8 *now=&B(kept.state,FROM+i);
         u32 n=kept.was[i]=*now;
         if(!(KINDS>>i&1))continue;
-        if(all&&n<50&&!has(kept.state,i))H(part(target),ONLY)|=1<<i;
-        if(all&&n<100)n=100;
+        if(all&&n<50&&TURNS>>i&1)n=once(i,n);
+        else{
+            if(all&&n<50&&!has(kept.state,i))H(part(target),ONLY)|=1<<i;
+            if(all&&n<100)n=100;
+        }
         if(more)n=n>221?255:(n*115+50)/100;
         *now=n;
     }
 }
 USED void back(void){
-    if(kept.state)for(u32 i=0;i<COUNT;i++)B(kept.state,FROM+i)=kept.was[i];
+    if(kept.state)for(u32 i=0;i<COUNT;i++){
+        B(kept.state,FROM+i)=kept.was[i];
+        if(kept.tried>>i&1&&has(kept.state,i)){
+            H(part(kept.target),HAD)|=1<<i;
+            if(i!=STUN)H(part(kept.target),ONLY)|=1<<i; /* Stun already ends with the enemy's next action */
+        }
+    }
     kept.state=0;
 }
 
@@ -92,6 +114,11 @@ USED void used(u32 f,u32 action){
 
 USED u32 first(u32 speed,u32 id){return coup(id)?FN(0x200c7d4,u32,u32)(speed,0x47800000):speed;}    /* x 65536 */
 
+/* It got one of the four after its last action of this round, so it's for the next one. The game counts these turns down from
+ * three, one and three after each action. */
+static u32 waits(u32 state,u32 kind){
+    return kind==PARALYSIS?B(state,0x5c)==3:kind==SLEEP?B(state,0x5d)==1:kind==CONFUSION&&B(state,0x5e)==3;
+}
 USED void count(u32 battle){
     static const u32 over[COUNT]={0x2088884,0x20883a0,0,0,0x208840c,0x20888d4,0x2088508,0x2088654,0x20882ec,
                                   0x2087848,0x208793c,0x2087a30,0x2087e00};
@@ -103,14 +130,20 @@ USED void count(u32 battle){
         else if(!*left||!--*left)*conditions(id)&=~(1u<<COUP);
         any|=*left;
     }
-    if(!any)for(u32 id=192;id<200;id++){
+    for(u32 id=192;id<200;id++){
         u16 *only=&H(part(id),ONLY);
-        u32 a=*only?actor(id):0,state=a?W(a,0x138):0;
-        if(state&&H(state,0)){
-            for(u32 i=0;i<COUNT;i++)if(*only>>i&1&&has(state,i))FN(over[i],u32)(state);
-            FN(0x2155e44,u32,u32)(battle,id);           /* The numbers that come from them */
+        u32 ends=any?*only&TURNS:*only,a=ends?actor(id):0,state=a?W(a,0x138):0;
+        *only&=~ends;
+        if(!any)H(part(id),HAD)=0;
+        if(!state||!H(state,0))continue;
+        /* One of the things that a confused enemy can do is paralyse itself, whatever its number says. That's over as well */
+        u32 self=ends>>CONFUSION&1&&!(has(state,CONFUSION)&&waits(state,CONFUSION))&&B(state,FROM+PARALYSIS)<50;
+        ends|=self<<PARALYSIS;
+        for(u32 i=0;i<COUNT;i++)if(ends>>i&1&&has(state,i)){
+            if(waits(state,i)&&!(self&&i==PARALYSIS))*only|=1<<i;
+            else FN(over[i],u32)(state);
         }
-        *only=0;
+        FN(0x2155e44,u32,u32)(battle,id);               /* The numbers that come from them */
     }
 }
 
