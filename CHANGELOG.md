@@ -231,6 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 174 | In Rebal.+ and Reimagined, six characters meet more enemies in normal battles: at least two more than four would, and seven at most. Bosses and chest monsters stay the same, and there are no extra metal slimes. |
 | 173 | In Rebal.+ and Reimagined, the second ally reached by a Minstrel’s buff or a Priest’s healing is now shown like the first. Using a buff again when it’s already at its highest level starts its turns over. Among allies with the same raised level, the Minstrel’s second buff goes to the one whose buff ends first. |
 | 172 | The effect icons no longer stay on the lower screen after a battle. They go away together with the battle cards. |
 | 171 | The descriptions of Pressure Pointer and Assassin’s Stab show their 13% chance of an instant kill, like Needle Shot’s does. |
@@ -717,6 +718,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 174 | En Équil.+ et Reimagined, six personnages rencontrent plus d’ennemis dans les combats normaux : au moins deux de plus qu’à quatre, et sept au maximum. Les boss et les coffres-monstres ne changent pas, et il n’y a pas plus de gluants métalliques. |
 | 173 | En Équil.+ et Reimagined, le second allié touché par un bonus du Troubadour ou un soin du Prêtre est maintenant montré comme le premier. Un bonus sur un allié qui l’a déjà au niveau maximal fait repartir sa durée du début. Entre alliés au même niveau augmenté, le second bonus du Troubadour va à celui dont le bonus se termine en premier. |
 | 172 | Les icônes d’effet ne restent plus sur l’écran du bas après un combat. Elles disparaissent en même temps que les cadres. |
 | 171 | Les descriptions de Porte et pique et de Coup de l’assassin indiquent leurs 13 % de mort instantanée, comme celle de Flèche magique. |
