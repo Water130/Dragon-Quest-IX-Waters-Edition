@@ -4,6 +4,8 @@
 
 Ce dossier contient le code du mod. **Pour reconstruire la version 177, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 177.
 
+La v181 concerne le Voleur en *Équil.+* et *Reimagined* ([thief.py](thief.py), [thief.c](native/thief.c)). Les 15 % de chances en plus pour les altérations et les baisses de statistiques n’étaient que dans la fonction des sorts. Les aptitudes d’armes font leur tirage après les dégâts, dans une étape par altération. Les résistances de la cible sont donc changées autour de l’appel de cette étape, puis remises. Après Pille-dépouille, c’est aussi le cas pendant trois tours pour tout ce à quoi l’ennemi résiste. Les tours sont comptés dans le bloc d’[abilities.py](abilities.py), et un bit dans l’état du Voleur dit qu’ils comptent, donc ils s’arrêtent s’il tombe. Ce bit le place aussi en premier dans l’ordre du tour. Les tirages sont ceux du combat, comme partout dans ce code, donc plusieurs consoles ont le même résultat.
+
 La v177 fait de la place pour le personnage de Caractéristiques, Équiper et Transmog à l’auberge ([inn_rooms.py](inn_rooms.py)). Le jeu a six façons de répartir la mémoire d’un lieu, et la liste des cartes indique laquelle chaque carte utilise. Dans 20 pièces de l’auberge d’Ablithia, la partie du personnage est la plus petite. Dans Équiper, il n’y reste que 52 octets dans le jeu d’origine. [two_weapons.py](two_weapons.py) en demande 3 760 de plus, et ces pages bloquaient le jeu. Cette partie a maintenant 12 Ko de plus, et au moins 8 Ko restent libres.
 
 La v176 fait de la place pour Tactique dans le menu ([menu_room.py](menu_room.py)). Les fenêtres ouvertes se partagent 1 024 tuiles. Divers a deux lignes de plus que dans le jeu d’origine : en français, en espagnol et en italien, la page dépassait la fin et écrasait les tuiles des cadres. S’il n’y a pas assez de place, elle commence maintenant plus tôt, dans la partie de Divers qu’elle recouvre. L’écran y montre une tuile vide jusqu’à ce que la page soit dessinée.
@@ -81,8 +83,10 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Jeu en version 170 (EN / FR) | `2629d88357899dff6fc15fa1bc051a4795ae21a8b4e29422813754b327f6b676` |
+| Patch de la version 170 (EN / FR) | `c82f61054b04a9ade0a4edaeb1dd4d2247369cfc5674b929ecd70f01a4ac082d` |
+| Jeu en version 169 (EN / FR) | `fb9c7267019838400bf7c56dbf21e5c1ce1c6cb04aa55456c94477aa9fbb8c8e` |
 | Jeu en version 168 (EN / FR) | `3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0` |
-| Patch de la version 168 (EN / FR) | `9ea4193bb7d8e293d04c373a051d48cb5f38a8c81f06e7b8286083129ca4e484` |
 | Jeu en version 167 (EN / FR) | `9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e71d7` |
 | Jeu en version 166 (EN / FR) | `5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94` |
 | Jeu en version 165 (EN / FR) | `4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad` |

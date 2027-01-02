@@ -4,7 +4,7 @@
 
 # Les douze vocations · Water’s Edition
 
-**Build 177**
+**Build 181**
 
 Ce sont les chiffres d’Équil.+ et de Reimagined. [Origine et Équil.](CHANGELOG.md#quatre-difficultés) ont leurs propres statistiques, sorts et talents passifs.
 
@@ -44,6 +44,8 @@ Chaque duo peut maximiser ses arbres avec les **900 points** des deux vocations 
 ## Passifs
 
 Les deux passifs sont actifs. Si un coup de grâce devient disponible, choisis celui de l’une des deux vocations. Les deux partagent une seule charge. Annuler la sélection la conserve.
+
+En *Équil.+* et *Reimagined*, avec **Pille-dépouille**, le Voleur ignore aussi toutes les immunités pendant les trois tours suivants. Ses altérations et ses baisses de statistiques réussissent aussi souvent que sur n’importe quel ennemi, avec son bonus de 1,15, et il agit en premier. Ce que l’ennemi évite normalement plus d’une fois sur deux s’arrête après ces trois tours. La mort instantanée n’en fait pas partie.
 
 | Vocation | Effet en combat |
 | --- | --- |

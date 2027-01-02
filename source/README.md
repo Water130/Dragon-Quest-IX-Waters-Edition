@@ -4,6 +4,8 @@
 
 This folder contains the mod’s own code. **To reproduce Build 177, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 177.
 
+Build 181 is about the Thief in *Rebal.+* and *Reimagined* ([thief.py](thief.py), [thief.c](native/thief.c)). The 15% better chance for ailments and lowered stats was only in the function that spells go through. Weapon skills roll after their damage, in one step for each ailment, so the target’s resistances are changed around the call of that step and put back after it. After Itemised Kill, the same is done for three rounds with everything that the enemy resists. The rounds are counted in the block of [abilities.py](abilities.py), and a bit in the Thief’s conditions says that they count, so they end when the Thief falls. That bit also puts the Thief first in the order of a round. The dice are the battle’s own, like everywhere in there, so several consoles get the same.
+
 Build 177 makes room for the person on Attributes, Equip and Transmog in the inn ([inn_rooms.py](inn_rooms.py)). The game has six ways to divide the memory for a place, and the map list says which one each map uses. In 20 rooms of the inn in Stornway the part for the person is the smallest. On Equip the base game only has 52 bytes left there. [two_weapons.py](two_weapons.py) needs 3,760 more, so the pages froze the game. That part is now 12 KB larger, and at least 8 KB stay free.
 
 Build 176 makes room for Tactics in the menu ([menu_room.py](menu_room.py)). The open windows share 1,024 tiles. Misc. has two more rows than in the base game, so in French, Spanish and Italian the page ran over the end and into the tiles of the frames. If there isn’t enough room, the page now starts early, in the part of Misc. that it covers. The screen shows an empty tile there until the page is drawn.
@@ -81,8 +83,10 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 170 game (EN / FR) | `2629d88357899dff6fc15fa1bc051a4795ae21a8b4e29422813754b327f6b676` |
+| Build 170 patch (EN / FR) | `c82f61054b04a9ade0a4edaeb1dd4d2247369cfc5674b929ecd70f01a4ac082d` |
+| Build 169 game (EN / FR) | `fb9c7267019838400bf7c56dbf21e5c1ce1c6cb04aa55456c94477aa9fbb8c8e` |
 | Build 168 game (EN / FR) | `3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0` |
-| Build 168 patch (EN / FR) | `9ea4193bb7d8e293d04c373a051d48cb5f38a8c81f06e7b8286083129ca4e484` |
 | Build 167 game (EN / FR) | `9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e71d7` |
 | Build 166 game (EN / FR) | `5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94` |
 | Build 165 game (EN / FR) | `4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad` |

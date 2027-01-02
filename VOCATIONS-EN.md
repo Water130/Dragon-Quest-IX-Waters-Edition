@@ -4,7 +4,7 @@
 
 # The twelve vocations · Water’s Edition
 
-**Build 177**
+**Build 181**
 
 These are the numbers of Rebal.+ and Reimagined. [Original and Rebal.](CHANGELOG.md#four-difficulties) have their own stats, spells and passives.
 
@@ -44,6 +44,8 @@ Each pair can finish every tree with the **900 points** earned by two level 99 v
 ## Passives
 
 Both passives apply. When a coup de grâce becomes available, choose either vocation’s move. They share one charge. Cancelling the selection keeps the charge.
+
+In *Rebal.+* and *Reimagined*, the Thief’s **Itemised Kill** also gets its user past all immunities for the next three turns. Their ailments and lowered stats land at the move’s normal rate on every enemy, with the Thief’s 1.15 on top, and they go first. Whatever the enemy normally resists more than half the time ends after the three turns. Instant death isn’t part of it.
 
 | Vocation | Battle effect |
 | --- | --- |
