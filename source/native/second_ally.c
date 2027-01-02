@@ -1,4 +1,4 @@
-/* Build 165: the second ally of a Minstrel's buff and a Priest's healing, and buffs at their highest stage. See second_ally.py. */
+/* Build 173: the second ally of a Minstrel's buff and a Priest's healing, and buffs at their highest stage. See second_ally.py. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;

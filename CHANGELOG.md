@@ -231,6 +231,19 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 173 | In Rebal.+ and Reimagined, the second ally reached by a Minstrel’s buff or a Priest’s healing is now shown like the first. Using a buff again when it’s already at its highest level starts its turns over. Among allies with the same raised level, the Minstrel’s second buff goes to the one whose buff ends first. |
+| 172 | The effect icons no longer stay on the lower screen after a battle. They go away together with the battle cards. |
+| 171 | The descriptions of Pressure Pointer and Assassin’s Stab show their 13% chance of an instant kill, like Needle Shot’s does. |
+| 170 | With two weapons, the Attack shown in menus and shops also counts the off hand. A shield instead of it shows less Attack and more Defence. In battle, each weapon now uses its own kind’s skill bonus. |
+| 169 | Tactics shows the right vocation icon for the fifth and sixth member to join, wherever they stand in line, and the icons are in colour. In shops, the line under Attack and Defence no longer cuts off the first name with five or six characters. |
+| 168 | Recruiting a friend at Patty’s or a makeover no longer mixes up the party’s colours. Faces, helmets, shields and weapons could turn black or take on someone else’s colours. |
+| 167 | Right as Rain has its own line in battle again. Since v0.11.30 it showed the one for the end of Reheal. |
+| 167 | So does the attack where a mad moai, a mega moai or a darkonium slime squishes the party. It showed Fource Break’s line. |
+| 166 | Ivor and Aquila take part in scenes again. Ivor looked the wrong way in some of them, like in the mayor’s house, and could stay behind when a scene moved the party. |
+| 166 | Ivor and Aquila get their HP back again when the game heals the party. If they fell in battle, scenes can get them back on their feet again. |
+| 165 | The quest bubbles over people’s heads bob in time with the game’s own speech bubble. |
+| 165 | The scroll at a bookshelf with a new recipe is at the top of the shelf and bobs the same way. Recipe Markers on the Alchemy page in Modifiers turns it off. |
+| 165 | The game’s own speech bubble no longer shows behind a quest bubble. |
 | 164 | In Attributes, the Spells and Abilities pages say what each one does and how much MP it costs. Up and Down or a tap choose the line, so they don’t zoom there any more. Priests, Mages and Sages have a second page of spells. |
 | 164 | All ten added spells (including Zap, Zapple, Kazap, Sizz, Sizzle, Inferno, Meteor, Meteor Shower, Emerald Gale and Kaswooshle) plus German Blunt and Italian Thwack have their exact battle names and icons on the Spells page in Attributes across all five languages. |
 | 164 | The clouds aren’t white squares anymore when you fly over the Observatory in the opening, and blue chests aren’t white after it. |
@@ -423,7 +436,7 @@ The extra turns are a chance, so these are averages. The first number is for a p
   | Fans | Minstrel, Luminary |
   | Boomerangs | Ranger, Luminary |
 
-- The off hand hits with its own Attack for about half the damage, and never more than half of what the main hand does. With Dually Deadly, and Thief as the main or second vocation, it does full damage, but never more than the main hand.
+- The off hand hits with its own Attack and its own weapon skill’s bonus for about half the damage, and never more than half of what the main hand does. With Dually Deadly, and Thief as the main or second vocation, it does full damage, but never more than the main hand.
 - Each weapon’s effects only count for its own hits. A Falcon blade in each hand makes four hits.
 - With two swords or knives, both hands cut in turns, with a cut for every hit.
 - Behind a boomerang or a whip, most off-hand weapons only hit the first enemy.
@@ -704,6 +717,19 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 173 | En Équil.+ et Reimagined, le second allié touché par un bonus du Troubadour ou un soin du Prêtre est maintenant montré comme le premier. Un bonus sur un allié qui l’a déjà au niveau maximal fait repartir sa durée du début. Entre alliés au même niveau augmenté, le second bonus du Troubadour va à celui dont le bonus se termine en premier. |
+| 172 | Les icônes d’effet ne restent plus sur l’écran du bas après un combat. Elles disparaissent en même temps que les cadres. |
+| 171 | Les descriptions de Porte et pique et de Coup de l’assassin indiquent leurs 13 % de mort instantanée, comme celle de Flèche magique. |
+| 170 | Avec deux armes, l’attaque montrée dans les menus et les boutiques compte aussi la deuxième. Un bouclier à sa place montre moins d’attaque et plus de défense. En combat, chaque arme utilise maintenant le bonus d’aptitude de son propre type. |
+| 169 | La page Tactique montre la bonne icône de vocation pour le cinquième et le sixième membre à rejoindre l’équipe, quelle que soit leur place, et les icônes sont en couleur. Dans les boutiques, la ligne sous Attaque et Défense ne coupe plus le premier nom avec cinq ou six personnages. |
+| 168 | Recruter quelqu’un chez Bérangère ou faire un relooking ne mélange plus les couleurs du groupe. Des visages, casques, boucliers et armes pouvaient devenir noirs ou prendre les couleurs de quelqu’un d’autre. |
+| 167 | Pluie bénéfique a de nouveau sa propre phrase en combat. Depuis la v0.11.30, c’était celle de la fin de Soins réguliers. |
+| 167 | L’attaque où un moaï mutant, un moaïaïaï ou un gluant ténérium écrase l’équipe a aussi de nouveau la sienne. C’était celle de Brise-force. |
+| 166 | Les personnages de l’histoire qui se battent à tes côtés participent de nouveau aux scènes. Ils regardaient parfois du mauvais côté, comme dans la maison du maire, et pouvaient rester en arrière quand une scène déplaçait le groupe. |
+| 166 | Ils récupèrent de nouveau leurs PV quand le jeu soigne le groupe. S’ils sont tombés au combat, une scène peut de nouveau les relever. |
+| 165 | Les bulles de quêtes au-dessus des gens bougent au même rythme que la bulle du jeu. |
+| 165 | Le parchemin d’une bibliothèque avec une nouvelle recette est en haut du meuble et bouge de la même façon. Marqueurs, à la page Alchimie des Modificateurs, le désactive. |
+| 165 | La bulle du jeu ne se voit plus derrière une bulle de quête. |
 | 164 | Dans les Caractéristiques, les pages Sorts et Aptitudes disent ce que fait chaque ligne et combien de PM elle coûte. Tu choisis avec Haut et Bas ou en touchant une ligne, donc le zoom n’y marche plus. Le Prêtre, le Mage et le Sage ont une deuxième page de sorts. |
 | 164 | Les dix sorts ajoutés (Éclair, Superéclair, Mégaéclair, Crame, Supercrame, Fournaise, Météore, Pluie de météorites, Vent émeraude et Ultratornade) ainsi que Flau (DE) et Morte multipla (IT) affichent leurs noms et icônes exacts sur la page Sorts des Caractéristiques dans les cinq langues. |
 | 164 | Les nuages ne sont plus des carrés blancs quand tu survoles l’Observatoire dans l’introduction, et les coffres bleus ne sont plus blancs ensuite. |
@@ -896,7 +922,7 @@ Ces tours sont une probabilité, donc une moyenne. Le premier chiffre vaut pour 
   | Éventails | Troubadour, sommité |
   | Boomerangs | Ranger, sommité |
 
-- L’autre main frappe avec sa propre attaque pour environ la moitié des dégâts, et jamais plus de la moitié de ceux de la main principale. Avec Ambidextrie, et voleur comme vocation principale ou secondaire, elle fait tous ses dégâts, mais jamais plus que la main principale.
+- L’autre main frappe avec sa propre attaque et le bonus de sa propre aptitude d’arme pour environ la moitié des dégâts, et jamais plus de la moitié de ceux de la main principale. Avec Ambidextrie, et voleur comme vocation principale ou secondaire, elle fait tous ses dégâts, mais jamais plus que la main principale.
 - Les effets d’une arme ne comptent que pour ses propres coups. Une lame du Faucon dans chaque main frappe quatre fois.
 - Avec deux épées ou deux poignards, les deux mains frappent tour à tour, avec un coup visible pour chaque dégât.
 - Derrière un boomerang ou un fouet, la plupart des deuxièmes armes ne touchent que le premier ennemi.

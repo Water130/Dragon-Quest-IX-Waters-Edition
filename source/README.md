@@ -2,7 +2,27 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 164, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32.
+This folder contains the mod’s own code. **To reproduce Build 173, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 173.
+
+Build 173 shows the second ally of the Minstrel’s buffs and the Priest’s healing like the first, in the scenes of Kabuff and Multiheal ([second_ally.py](second_ally.py), [second_ally.c](native/second_ally.c)). In Rebal.+ and Reimagined, using a buff again when it’s already at its highest level starts its turns over, and among allies with the same raised level, the Minstrel’s second buff goes to the one whose buff ends first.
+
+Build 172 empties the layer of the effect icons when the battle cards go ([cards_away.py](cards_away.py)). After a victory, the game shows all layers again for a moment when the EXP page and each level-up page close, and the icons were still there.
+
+Build 171 adds the 13% chance of an instant kill to the blue lines of Pressure Pointer and Assassin’s Stab ([instant_kill.py](instant_kill.py)). It’s the same chance as Needle Shot’s, and Needle Shot already says it.
+
+Build 170 counts the off hand in the Attack the menus show ([off_hand.py](off_hand.py), [off_hand.c](native/off_hand.c)). That’s Attributes, Tactics, Whole Party, the Equip page, shops and the skill points page. The character’s own Attack stays the same, because battles, Tactics and multiplayer messages use it. In battle, the off hand now hits with its own kind’s skill bonus instead of the main hand’s, so only pairs of different kinds change.
+
+Build 169 fixes two windows with six characters ([menu_windows.py](menu_windows.py)). Tactics’ vocation icon is the one from the battle cards, and characters 5 and 6 have their own. Their numbers, 233 and 234, are read as negative there, and the icon’s function stopped at any negative number. The icon borrows sprite colour set 13, which nothing else uses while the window is open. In the shops, the rows under Attack and Defence are 2 pixels further down with five or six characters.
+
+Build 168 keeps the party’s colours right after the character creator at Patty’s. With six characters the mod hands out the 3D palette memory itself ([party6_palette_pool.py](history/party6_palette_pool.py)). The creator emptied the map’s part of it, but its figure went wherever the last text box had left off, which is the party’s part. [recruit_colours.py](recruit_colours.py) puts it in the map’s part, like the Equip page does.
+
+Build 167 gives Right as Rain and the body slam of the mad moai, the mega moai and the darkonium slime their own messages in battle back. The game stores messages with the same text only once, so the two that [abilities.py](abilities.py) uses had changed these as well. [battle_texts.py](battle_texts.py) gives them the original text in a place of their own.
+
+Build 166 brings Ivor and Aquila back into scenes. In the base game they are party member 3, because they fight, and the mod has them as object 206 like everyone else from the story, so the party can have six. But the game’s loops over the party in a scene didn’t know 206. [scene_guests.py](scene_guests.py) adds them to these loops: when a scene starts and ends, when it moves the party, after a night at an inn, when the game heals everyone, and when a scene gets a fallen companion back on their feet.
+
+Build 165 moves the quest bubbles over people’s heads in time with the game’s own speech bubble. Their pictures don’t change. `move` in [quest_bubbles.py](quest_bubbles.py) puts them at the height of that bubble’s picture, so all of them are at the top, one pixel lower or two pixels lower at the same moment. Before, they counted for themselves and were slower. `hide` leaves out the game’s own bubble where somebody with a marker stands, also if the game has that person there twice.
+
+The scroll at a bookshelf with a new recipe moves the same way, and `scrolls` puts it at the top of the shelf. Recipe Markers on the Alchemy page in Modifiers turns it off, see [modifiers170.c](native/modifiers170.c). This menu is longer, and everything since Build 162 is connected to the menu. So `build.py` starts from Build 161 again and does those steps with the new one.
 
 Build 164 integrates PR #62–#68 while keeping Build 163’s [slime_merge163.py](slime_merge163.py) fix intact: [multiplayer.py](multiplayer.py), [friends.py](friends.py)/[friends.c](native/friends.c), [together.py](together.py)/[together.c](native/together.c), [consoles.py](consoles.py)/[consoles.c](native/consoles.c), and [modifiers163.c](native/modifiers163.c) enable up to six consoles and six characters with host-synced difficulty, Modifiers, second vocations, dual wielding, Reimagined abilities, and per-build version ID `164` (`apply164` in [abilities.py](abilities.py) delays Thin Air’s damage by 300 ms); [level_ups.py](level_ups.py)/[level_ups.c](native/level_ups.c) announce spells & Reimagined abilities learned by the second vocation; [followers.py](followers.py)/[followers.c](native/followers.c) step followers multiple times with ground checks above 1x Walking Speed; [opening_clouds.py](opening_clouds.py) replaces [sky126.py](history/sky126.py) to cover both Observatory cloud textures and protect blue chest palettes; [spell_names.py](spell_names.py) syncs `str_sta.gp2` with `actdt_a/b.gp2` across all five languages (all 10 custom spells plus DE Blunt & IT Thwack); and [page_texts.py](page_texts.py)/[page_texts.c](native/page_texts.c) add descriptions, MP costs, Up/Down/touch selection, and a 2nd Spells page in `ov004`.
 
@@ -53,6 +73,11 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
+| Build 168 game (EN / FR) | `3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0` |
+| Build 168 patch (EN / FR) | `9ea4193bb7d8e293d04c373a051d48cb5f38a8c81f06e7b8286083129ca4e484` |
+| Build 167 game (EN / FR) | `9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e71d7` |
+| Build 166 game (EN / FR) | `5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94` |
+| Build 165 game (EN / FR) | `4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad` |
 | Build 164 game (EN / FR) | `fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d` |
 | Published v0.11.32 patch (EN / FR) | `3ca5b2b458c92c89c4cdcb8f65cd3ee11d3ea7d4a16c259b3fa4f278d7f85d74` |
 
@@ -74,7 +99,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-two expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 and 164. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the forty-one expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172 and 173. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
