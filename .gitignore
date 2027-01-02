@@ -415,6 +415,9 @@
 !/source/inn_rooms.py
 !/source/divination.py
 !/source/boss_targets.py
+!/source/boomerang_throws.py
+!/source/whips_and_claws.py
+!/source/native/whips_and_claws.c
 !/source/sell_list.py
 !/source/shop_members.py
 !/source/shop_texts.py
