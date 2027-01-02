@@ -73,6 +73,7 @@
 !/source/battle_squares.py
 !/source/boss_brain.py
 !/source/boss_endgame.py
+!/source/cards_away.py
 !/source/abilities.py
 !/source/ability_looks.py
 !/source/boss_story.py
