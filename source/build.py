@@ -27,9 +27,11 @@ import item_icons
 import looks
 import mod
 import battle_squares
+import battle_texts
 import euro152
 import german_pictures
 import guest_save
+import instant_kill
 import wipe153
 import ailment154
 import boss_brain
@@ -43,10 +45,12 @@ import friends
 import item_sparkles
 import journal151
 import level_ups
+import menu_windows
 import modifiers
 import multiplayer
 import name_bar
 import new_game
+import off_hand
 import opening_clouds
 import page_texts
 import party_checks
@@ -55,12 +59,14 @@ import patty
 import quest_bubbles
 import quest_markers
 import rebalance
+import recruit_colours
 import reputation_badges
 import reputation_box
 import reputation_discount
 import reputation_score
 import reputation_shop
 import sell_list
+import scene_guests
 import shop_members
 import shop_texts
 import skill_title
@@ -117,7 +123,14 @@ BUILD161 = {'en': '9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24
 BUILD162 = {'en': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'fr': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'de': '8eb9eb551eb3cb2ddc437c4ef0af40b4e29ee9f64783c608e7cbdcd73e4a9c5c', 'it': '88a195311a5b7200f45e9e35308be2ba6f1559a21abea9af2b030260863a8788', 'es': 'c13b72be31ddbda77ca9536dafd719429ae9e2f1c06ca02eaab89fba860873e3'}
 BUILD163 = {'en': '5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b', 'fr': '5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b', 'de': '9e879670fadce515bfa040a0a15be164ad0f40081d2d0c00fb1ceea37b95e387', 'it': '8991459925973d8adafc3c7ba26f5253ac2addcf7cf2229e546038d190d6ca41', 'es': '5247acc78469b18cb6d6c36c86f4035b02b211897f4f9dae9957c0bad566fcc3'}
 BUILD164 = {'en': 'fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d', 'fr': 'fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d', 'de': 'da8a1bfd83a57556aa7289116c24dff8c04f87f1d8ae6f28b324ca160247d232', 'it': '22a9a4c3163c1d77f09e713219820fa6b7d13a14d17ead13484a9ec5f46da53c', 'es': '3b675e2aa0987f1640b631bcba2d61c4aebc32cb1fec31d630c4f7d1c6f63ae3'}
-BUILD165 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
+BUILD165 = {'en': '4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad', 'fr': '4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad', 'de': 'bc1cb75a9f3d0879bf4a04be4353243ced96d06c9f8f426140ac49a0264ee9c1', 'it': '031a9375066c53688e9bdb07bfa23b82cc99545cc94bbfe120269e7868c3dccc', 'es': '5e9fc380fdaddf645c7a6ff90ff73addb6b16fcba11c01b9317c52e53f1c5905'}
+BUILD166 = {'en': '5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94', 'fr': '5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94', 'de': 'dddfc63eb79206ceccae0d8ccda09eaf085193ba788ad2f372a31fbde3aa7199', 'it': '08984840ddac0102e4311bb8687e6dc54dc5d12ed842549d5ce33f9f5f44997c', 'es': 'd2018dfe05990d1666c4d380960d1eae2c9ba24b39c383ece8c8e2fdf5a34aa0'}
+BUILD167 = {'en': '9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e71d7', 'fr': '9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e71d7', 'de': 'd1ef44d5cf7e3be962ad6816b84dbcc77616a9e6e0615ea3f21178b7f13cb9d5', 'it': 'c690a5b84dc1ad67173c072d32dd24fc708e702ace62990a5cd3bf7118058f61', 'es': 'ca3c9d76fd7873b2a8e4f96d6c070e48c6d19c50fc974b5526ca7feb27cf970f'}
+BUILD168 = {'en': '3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0', 'fr': '3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0', 'de': '058384c32aa9ed5884167941ca270bd897c300d6e8bb4f2f91ab1df02a8b4222', 'it': 'ae65e7802e4b9e1d057038bd5860a9b0e075821702ee7d6cbb3ee0798d84fa17', 'es': '427009fa27111f1db53c4a7543ab2a2e0c4d623c3467eb4ce2a7a41138b3e524'}
+BUILD169 = {'en': 'fb9c7267019838400bf7c56dbf21e5c1ce1c6cb04aa55456c94477aa9fbb8c8e', 'fr': 'fb9c7267019838400bf7c56dbf21e5c1ce1c6cb04aa55456c94477aa9fbb8c8e', 'de': 'c6dc23a56a2a96125744088aaa4ce3c65ab85ebf6d3a8c286ad27f76e33a303f', 'it': '98da06eded9cfe69cd8e68768e9cea08b1982fc04ba7ceebde63e2f8d130b013', 'es': 'b7c93dd35c3f6595eddd29cabaf935661c044b6ea8b3688f2ebeef06ad8b21eb'}
+BUILD170 = {'en': 'fec4bcf2a9d24304a747cd14a87dc986f4504945369098cc405173ce4f7417f1', 'fr': 'fec4bcf2a9d24304a747cd14a87dc986f4504945369098cc405173ce4f7417f1', 'de': '9c0db9690b9ab370a599b9205b761891e694e7d965e85e564ca114676407acdc', 'it': '6af25406cc224010fce52c6085ad9141035de6be16bb53ff6ff1b4e3a2fe4da0', 'es': '8ad627f0e440a359266b71186a5e5f122ea4fb50069c5c44a8dfc8b0f86306fc'}
+BUILD171 = {'en': '8daed9ca46a7ebefb02009bb25c7671d4b8712e3f551b2044f0c4d43599be491', 'fr': '8daed9ca46a7ebefb02009bb25c7671d4b8712e3f551b2044f0c4d43599be491', 'de': '7d84f3163ecda8eb1e4b83b94409e563605a01633e58ef3553b5e296e323d2e6', 'it': '8cca2187d1d7bbb3f89310b4f09e2c8d182ade8485609ab38f509a2abed801d0', 'es': '4f253b21b2f60942b78e3d3ac35a264cc7ee7eacc030be16fdfcc521ce7a7a8f'}
+BUILD172 = {'en': '3244e25cd6a68cae278d7c38332cde20f478cd754f95f8d1a5d0f7315afa69a1', 'fr': '3244e25cd6a68cae278d7c38332cde20f478cd754f95f8d1a5d0f7315afa69a1', 'de': '04f9a55437ced5b16d63ad2825caa2eb4d2477343c04af71e4b5989ae79cfe86', 'it': '875819b88d5ebedc963ed5ac308d29f0ba6c01e2b0accb9424dce3aacb81510e', 'es': '586754fc8866e7a3fd717d11e45818045839797400b3db10b54b5b66fd767953'}
 
 
 def check(path, expected=None):
@@ -187,7 +200,7 @@ def difficulties_and_friends(number, image, clean, zig, tmp, language, written, 
     """Build 162's changes to 161, plus Build 163's Issue #70 ov025 fix and (for 163+) playing with friends."""
     written = copy.deepcopy(written)
     everyone = multiplayer.apply(image, mod) if number > 162 else None
-    translate = alchemy_page.translator(difficulties.translation(written, language), language)
+    translate = alchemy_page.translator(difficulties.translation(written, language), language, number)
     earlier, written = written, modifiers.apply(image, zig, tmp, mod, number, written, translate)
     quest_markers.connect(image, mod, written, earlier)
     vocation_quests.ask(image, mod, written, earlier)
@@ -210,6 +223,16 @@ def difficulties_and_friends(number, image, clean, zig, tmp, language, written, 
         together.apply(image, zig, tmp, mod)
         consoles.apply(image, zig, tmp, mod)
     return written["asks"]
+
+
+def since_163(image, zig, tmp, asks):
+    """The rest of Build 164, after difficulties_and_friends."""
+    abilities.apply164(image, mod)
+    level_ups.apply(image, zig, tmp, mod, asks)
+    followers.apply(image, zig, tmp, mod)
+    opening_clouds.apply(image, mod)
+    spell_names.apply(image, mod)
+    page_texts.apply(image, zig, tmp, mod, asks)
 
 
 def run(args):
@@ -333,19 +356,41 @@ def run(args):
         print("162", args.language, check(image, None if args.custom else BUILD162[args.language]))
         slime_merge163.apply(image, clean, mod)
         print("163", args.language, check(image, None if args.custom else BUILD163[args.language]))
-        earlier_161.replace(image)
+        shutil.copyfile(earlier_161, image)
         asks = difficulties_and_friends(163, image, clean, zig, tmp, args.language, written, pages)
-        abilities.apply164(image, mod)
-        level_ups.apply(image, zig, tmp, mod, asks)
-        followers.apply(image, zig, tmp, mod)
-        opening_clouds.apply(image, mod)
-        spell_names.apply(image, mod)
-        page_texts.apply(image, zig, tmp, mod, asks)
+        since_163(image, zig, tmp, asks)
         multiplayer.version(image, mod, 164)
         print("164", args.language, check(image, None if args.custom else BUILD164[args.language]))
-        cards_away.apply(image, mod)
+        # 165 has a longer Modifiers menu, modifiers170.c. All of this is connected to the menu, so it's done again from 161 on.
+        earlier_161.replace(image)
+        asks = difficulties_and_friends(170, image, clean, zig, tmp, args.language, written, pages)
+        since_163(image, zig, tmp, asks)
+        quest_bubbles.move(image, mod)
+        quest_bubbles.hide(image, mod)
+        quest_bubbles.scrolls(image, mod)
         multiplayer.version(image, mod, 165)
         print("165", args.language, check(image, None if args.custom else BUILD165[args.language]))
+        scene_guests.apply(image, mod)
+        multiplayer.version(image, mod, 166)
+        print("166", args.language, check(image, None if args.custom else BUILD166[args.language]))
+        battle_texts.apply(image, clean, mod)
+        multiplayer.version(image, mod, 167)
+        print("167", args.language, check(image, None if args.custom else BUILD167[args.language]))
+        recruit_colours.apply(image, mod)
+        multiplayer.version(image, mod, 168)
+        print("168", args.language, check(image, None if args.custom else BUILD168[args.language]))
+        menu_windows.apply(image, mod)
+        multiplayer.version(image, mod, 169)
+        print("169", args.language, check(image, None if args.custom else BUILD169[args.language]))
+        off_hand.apply(image, zig, tmp, mod)
+        multiplayer.version(image, mod, 170)
+        print("170", args.language, check(image, None if args.custom else BUILD170[args.language]))
+        instant_kill.apply(image, mod)
+        multiplayer.version(image, mod, 171)
+        print("171", args.language, check(image, None if args.custom else BUILD171[args.language]))
+        cards_away.apply(image, mod)
+        multiplayer.version(image, mod, 172)
+        print("172", args.language, check(image, None if args.custom else BUILD172[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -374,12 +419,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD165), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD172), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:
