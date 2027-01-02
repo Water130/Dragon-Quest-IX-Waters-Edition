@@ -43,10 +43,12 @@ import friends
 import item_sparkles
 import journal151
 import level_ups
+import menu_windows
 import modifiers
 import multiplayer
 import name_bar
 import new_game
+import off_hand
 import opening_clouds
 import page_texts
 import party_checks
@@ -120,6 +122,8 @@ BUILD162 = {'en': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c7844
 BUILD163 = {'en': '5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b', 'fr': '5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b', 'de': '9e879670fadce515bfa040a0a15be164ad0f40081d2d0c00fb1ceea37b95e387', 'it': '8991459925973d8adafc3c7ba26f5253ac2addcf7cf2229e546038d190d6ca41', 'es': '5247acc78469b18cb6d6c36c86f4035b02b211897f4f9dae9957c0bad566fcc3'}
 BUILD164 = {'en': 'fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d', 'fr': 'fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d', 'de': 'da8a1bfd83a57556aa7289116c24dff8c04f87f1d8ae6f28b324ca160247d232', 'it': '22a9a4c3163c1d77f09e713219820fa6b7d13a14d17ead13484a9ec5f46da53c', 'es': '3b675e2aa0987f1640b631bcba2d61c4aebc32cb1fec31d630c4f7d1c6f63ae3'}
 BUILD165 = {'en': '615c76010f141a313eb9a0423196e6fb42ebae3b35ffc2370eedb5de259995b3', 'fr': '615c76010f141a313eb9a0423196e6fb42ebae3b35ffc2370eedb5de259995b3', 'de': '8766a362d0f65620f942bacd01470f313acae07c7fac50a1da35ed0fe794aff3', 'it': '2968b3510aaa4aa42159412e7896c0ff7f58dd1664ab51a22dcf6634c70be68b', 'es': '3cf051a79ff7f2ef6e571e6003c5e21d22bc96ce495737bb9cde25d8f9852354'}
+BUILD166 = {'en': 'bd8cb727b63866fafcd49aff7a6aead3946d689da9c6cb2c3c826f3b9def76e0', 'fr': 'bd8cb727b63866fafcd49aff7a6aead3946d689da9c6cb2c3c826f3b9def76e0', 'de': '6b173f39fc7d589026c09b86bd5846ee34867897bccd197d5cd65d3257832822', 'it': '0f99005ac149d130f0a3973a95b05063a002121be5cc01c1e84b68a135a57da4', 'es': 'beaba385176c7f3c577ab960904aa09ef393e6a027ac1b677ac1055a3ea10c92'}
+BUILD167 = {'en': '7a0e24050388df5b8db7c4ac4483ead2930a6eb748966200b200d78371c28f4e', 'fr': '7a0e24050388df5b8db7c4ac4483ead2930a6eb748966200b200d78371c28f4e', 'de': 'b3e14b0a5c3a7537113599ac34fa02ab37e1bcc010be800d74ac77a39742c373', 'it': '79d0b7fce595c6d9392debd6c6dfa1be5a1d1a4cdceb64228279b0f38808a882', 'es': '3a22e1c0c32e0fa4b3add91c2212fd2ef872a20b8609288f71b0829219c449bc'}
 
 
 def check(path, expected=None):
@@ -362,6 +366,12 @@ def run(args):
         recruit_colours.apply(image, mod)
         multiplayer.version(image, mod, 165)
         print("165", args.language, check(image, None if args.custom else BUILD165[args.language]))
+        menu_windows.apply(image, mod)
+        multiplayer.version(image, mod, 166)
+        print("166", args.language, check(image, None if args.custom else BUILD166[args.language]))
+        off_hand.apply(image, zig, tmp, mod)
+        multiplayer.version(image, mod, 167)
+        print("167", args.language, check(image, None if args.custom else BUILD167[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -390,12 +400,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD165), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD167), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

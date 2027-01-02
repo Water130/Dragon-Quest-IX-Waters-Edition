@@ -2,7 +2,11 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 165, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 165 as v0.11.33.
+This folder contains the mod’s own code. **To reproduce Build 167, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 165 as v0.11.33. The script checks that build on the way to 167.
+
+Build 167 counts the off hand in the Attack the menus show ([off_hand.py](off_hand.py), [off_hand.c](native/off_hand.c)). That’s Attributes, Tactics, Whole Party, the Equip page, shops and the skill points page. The character’s own Attack stays the same, because battles, Tactics and multiplayer messages use it. In battle, the off hand now hits with its own kind’s skill bonus instead of the main hand’s, so only pairs of different kinds change.
+
+Build 166 fixes two windows with six characters ([menu_windows.py](menu_windows.py)). Tactics’ vocation icon is the one from the battle cards, and characters 5 and 6 have their own. Their numbers, 233 and 234, are read as negative there, and the icon’s function stopped at any negative number. The icon borrows sprite colour set 13, which nothing else uses while the window is open. In the shops, the rows under Attack and Defence are 2 pixels further down with five or six characters.
 
 Build 165 integrates PR #69, #71, #72 and #73 (with multiplayer version ID `165`): `move`, `hide` and `scrolls` in [quest_bubbles.py](quest_bubbles.py) sync NPC quest bubbles and bookshelf recipe scrolls with the base game’s speech bubble, hide the game’s own bubble even on duplicate NPCs, raise recipe scrolls to the top of the shelf, and add a local **Recipe Markers** row to **Modifiers → Alchemy** via [modifiers170.c](native/modifiers170.c) and [alchemy_page.py](alchemy_page.py); [scene_guests.py](scene_guests.py) adds fighting story guest slot `206` (Ivor and Aquila) back to scene start/end, regrouping, inn wake-up, party heal and revival loops in a new autoload block at `0x026F8400–0x026F8600`; [battle_texts.py](battle_texts.py) restores original `data/prm/actmsg.gp2` messages `240` (Right as Rain) and `287` (body slam) into unshared entries across all five languages without touching `521` (Reheal) or `524` (Fource Break); and [recruit_colours.py](recruit_colours.py) resets the 3D palette cursor into the map range (`0x027CB620–0x027CB640`, `ov003 @ 0x0217E88C`) before opening the Character Creator so Recruit a Friend and Makeover preserve the six-party palette pool.
 
@@ -76,7 +80,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-three expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164 and 165. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-five expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166 and 167. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
