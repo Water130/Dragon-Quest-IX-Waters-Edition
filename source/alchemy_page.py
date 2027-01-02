@@ -4,7 +4,7 @@ and All Recipes lets the Krak Pot use every recipe, also those that nobody has f
 The code and the English and French text are in modifiers147.c, and modifiers.py connects them. This has the other
 languages: the page's title, each row with its choices, then a description for every choice.
 
-Build 170 has a third row, which turns off the markers at bookshelves with a new recipe, see quest_bubbles.py."""
+Build 165 has a third row, which turns off the markers at bookshelves with a new recipe, see quest_bubbles.py."""
 from euro152 import col
 import vocation_rules
 
@@ -38,7 +38,7 @@ def translator(others, language, number):
         if at < 0 or language not in TEXT:
             return part
         rows, tips = TEXT[language]
-        if number > 169:
+        if number > 169:    # The menu of modifiers170.c
             rows, tips = ("|".join(both) for both in zip(TEXT[language], BOOKSHELVES[language]))
         old, new = part[at:].rstrip(b"\0") + b"\0", col("|".join((rows, tips, *vocation_rules.TEXT[language])).split("|"))
         assert old.count(b"\0") == new.count(b"\0")

@@ -52,7 +52,6 @@ import party_checks
 import party_tactics
 import patty
 import quest_bubbles
-import quest_looks
 import quest_markers
 import rebalance
 import reputation_badges
@@ -60,11 +59,12 @@ import reputation_box
 import reputation_discount
 import reputation_score
 import reputation_shop
-import scene_guests
 import sell_list
+import scene_guests
 import shop_members
 import shop_texts
 import skill_title
+import slime_merge163
 import sparkle_depth
 import spell_icons
 import spell_names
@@ -115,16 +115,10 @@ BUILD159 = {'en': '45fbc8d3a130be2b6e870ca278a206e9ee5ccd5307babb081a3175b1487be
 BUILD160 = {'en': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'fr': '7c52eca52bc1922316a69c9e28de6b436ba4f3e232ff3f2a9ea275f688783bb2', 'de': '9e5660b33fe37d4c38d3595b62846297f8c543bfed0c910c109d46cbb7a95c8d', 'it': '9c2dcd7421499853b689dd652794150df57b107ae5af37b4274cc7010e361bc6', 'es': 'aa2c720cf65f0e1a42af3a6c5e813b8912c2b94c1fb524f786f26475d2ad9df2'}
 BUILD161 = {'en': '9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377', 'fr': '9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24377', 'de': '15fd37f780b7b8f8254cc4c41a2aba2fef272c0865b55dae85fe0ee8557ed763', 'it': '2f83fb8f99c9578823d4604bd750f3f0360fb624bbdf234f5c60551c504aff29', 'es': 'bfa7778fdd1b62d8c51766fe7bd7687fabb00c4eedfebea099bec44cb8e9c1d4'}
 BUILD162 = {'en': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'fr': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'de': '8eb9eb551eb3cb2ddc437c4ef0af40b4e29ee9f64783c608e7cbdcd73e4a9c5c', 'it': '88a195311a5b7200f45e9e35308be2ba6f1559a21abea9af2b030260863a8788', 'es': 'c13b72be31ddbda77ca9536dafd719429ae9e2f1c06ca02eaab89fba860873e3'}
-BUILD163 = {'en': 'c699c84e30f59c5a91b009dfe7b4f2e573407a4004f04517e32498cd91727215', 'fr': 'c699c84e30f59c5a91b009dfe7b4f2e573407a4004f04517e32498cd91727215', 'de': '1b1d076e5ea4b83658b97c949861b2dde52c73123c6e3daa3aaa0730d7b4f2d2', 'it': '2c56df706739992b8439462d8c906e1d27cbe604a32360538fd782c87fa342e7', 'es': '5ee56d97abdf099c30bd5436e5233eb75a29e6cba434c6f742165d2dd2b2fb84'}
-BUILD164 = {'en': '89710ad5581b8e3f3a799c061a20cbe511915d8b282bb269fa4a3e1befbca347', 'fr': '89710ad5581b8e3f3a799c061a20cbe511915d8b282bb269fa4a3e1befbca347', 'de': 'f2470d99f888c871af2b13cb45db7644d70ab87eee9285ebae6429c7f02ed8d7', 'it': '9a6582951b4def9d5a9f23f418533e075562d536f9504269c0b10b1c10bb69cd', 'es': '7bd09bf9a7c97864e826e14b798b89de5d7bd421daccb48cd6424bc96cd490c6'}
-BUILD165 = {'en': '0d13e62aeaba8aee2e8c1273f95c7f934a5710e1f7b8fe5e4fbd6bca953276ee', 'fr': '0d13e62aeaba8aee2e8c1273f95c7f934a5710e1f7b8fe5e4fbd6bca953276ee', 'de': 'de2821677de535cf7f17a6137bf7ad28a4c3086b7ff98c87c09b32fc63b10a5b', 'it': 'aea4881faf67e95aeeba2faf66815d537e1fd9aa6f4661bd0ea92f82c5fd1b55', 'es': 'cab76dfb276caa4b4a21b4a60d7081a0956e4c2d2b64d867b302db4605bc448c'}
-BUILD166 = {'en': '4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc', 'fr': '4086ca56e9b280b82c69b51867e85b8f1d15b07301f8b61d0967f2b181b1ffcc', 'de': '41d0abe98c3ce68d3a2dcb39b27dca58d5896dab2c5af56a4699aff960037ee9', 'it': '60a84958aed8d05f870ab09c6ccea1f490762d5ee4d4274bfd56598e117822a7', 'es': 'ca584dd3c8453dbe7d739096e5f03fc2cad55aea3c6810955d1c334e37c19e6b'}
-BUILD167 = {'en': '09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075', 'fr': '09ac55677ada88043030c68ce99e2cb213a1addaccee8aa7342b408448b45075', 'de': 'a60e394a429547dac1e727a4334dff87514651d8cc40ed9958cb0c4948631d93', 'it': '39cef6d86d9eb64d0c6e5cea4cbc7c1e717ed48764835a88dc3e2d510bd71c04', 'es': '26942bcc2d9e4768b021db31889fbc519647a18eae7412c4f7889178ded3c43e'}
-BUILD168 = {'en': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'fr': '699add2485b996a072ba6367e43d1f09c8ac844e85bf61b7d9da90e3d1b6ba81', 'de': '07d391ee084892eb79e24b08beff3187a6b7a2f60a889cd652de7c7c1477545e', 'it': 'd6395c66e2cdc89391edb61d96607b919ac87a7e2f7087b4a8f1489f0547570b', 'es': 'e0d21ff01db72b32e33ac7658547e0699ab3ccc649da25e2f496118c63874835'}
-BUILD169 = {'en': '8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b', 'fr': '8132f6d3e7f68aeffa84b0617e793f44df5643359a0777e902dd7c0d3adafe3b', 'de': 'da3355d65f64f18388e52c1aac40fae68032a82efc44abbe768499abad506653', 'it': 'adec5cfadc1e1aced6b4be5520483f817ccb10071695e3e15e27ae5e0b9c9875', 'es': '4497a0083108847fea6b3b6a325f9e86ed2d891ac1d4316c3d3f2a72c9d8d38c'}
-BUILD170 = {'en': '15972c927c30519dc23a4f604047ddf97f21f49a4711554b2143023947041a12', 'fr': '15972c927c30519dc23a4f604047ddf97f21f49a4711554b2143023947041a12', 'de': 'dade659a7ee327d6b5e0e6c4667fe8b3bcf4cb10dfa7ce432cdc3e4d62c776fc', 'it': '13088b8f03b19647417cd9b1ac0f260905ddbf8115ebcaf856f48af0574040a2', 'es': 'b39c112db504e091f15919a79d14243e465391e247e0c28d41fcf5b3c4785cb7'}
-BUILD171 = {'en': '36b81aa1d81c2cea1c0d5068586f454560d98d50c770c3727a45734578e1e93f', 'fr': '36b81aa1d81c2cea1c0d5068586f454560d98d50c770c3727a45734578e1e93f', 'de': 'cc5c6ee404c02b58836ab2a9309ed60d491c302deee0ec4a8a614f49f564cfb6', 'it': '9178c0b2ccc482bd0ee038a61ffddc2e2a17da1e08c6bbea1e44f27e0d6af7df', 'es': '62023f7ef56f6862f0ed06fc2fc9fed0ef073b4d3e18a98a2dff62b0097fdda5'}
-NEWEST = max(int(name[5:]) for name in globals() if name.startswith("BUILD"))
+BUILD163 = {'en': '5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b', 'fr': '5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b', 'de': '9e879670fadce515bfa040a0a15be164ad0f40081d2d0c00fb1ceea37b95e387', 'it': '8991459925973d8adafc3c7ba26f5253ac2addcf7cf2229e546038d190d6ca41', 'es': '5247acc78469b18cb6d6c36c86f4035b02b211897f4f9dae9957c0bad566fcc3'}
+BUILD164 = {'en': 'fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d', 'fr': 'fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d', 'de': 'da8a1bfd83a57556aa7289116c24dff8c04f87f1d8ae6f28b324ca160247d232', 'it': '22a9a4c3163c1d77f09e713219820fa6b7d13a14d17ead13484a9ec5f46da53c', 'es': '3b675e2aa0987f1640b631bcba2d61c4aebc32cb1fec31d630c4f7d1c6f63ae3'}
+BUILD165 = {'en': '4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad', 'fr': '4cf5f8048bde1edfb7ebf3184173d500260d4cde6d05e2a78ad8dab7d70cb7ad', 'de': 'bc1cb75a9f3d0879bf4a04be4353243ced96d06c9f8f426140ac49a0264ee9c1', 'it': '031a9375066c53688e9bdb07bfa23b82cc99545cc94bbfe120269e7868c3dccc', 'es': '5e9fc380fdaddf645c7a6ff90ff73addb6b16fcba11c01b9317c52e53f1c5905'}
+BUILD166 = {'en': '5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94', 'fr': '5b54fa88c864ccac86203806ac80fd99b9fad3164dc4ef7ac4a9f1cb66001b94', 'de': 'dddfc63eb79206ceccae0d8ccda09eaf085193ba788ad2f372a31fbde3aa7199', 'it': '08984840ddac0102e4311bb8687e6dc54dc5d12ed842549d5ce33f9f5f44997c', 'es': 'd2018dfe05990d1666c4d380960d1eae2c9ba24b39c383ece8c8e2fdf5a34aa0'}
 
 
 def check(path, expected=None):
@@ -133,12 +127,6 @@ def check(path, expected=None):
     if expected and digest != expected:
         raise ValueError(f"{path.name}: expected SHA-256 {expected}, got {digest}")
     return digest
-
-
-def finish(number, image, args):
-    """The end of a build from 163 on. Its number is also the one that consoles compare before a visit."""
-    multiplayer.version(image, mod, number)
-    print(number, args.language, check(image, None if args.custom else globals()[f"BUILD{number}"][args.language]))
 
 
 def program(executable):
@@ -196,18 +184,8 @@ def make_patch(xdelta, clean, image, delta):
     raise ValueError("No patch works without the parts that differ in the North American version.")
 
 
-SINCE_163 = (    # What each build after 163 changes
-    (164, lambda image, zig, tmp, asks: abilities.apply164(image, mod)),
-    (165, lambda image, zig, tmp, asks: level_ups.apply(image, zig, tmp, mod, asks)),
-    (166, lambda image, zig, tmp, asks: followers.apply(image, zig, tmp, mod)),
-    (167, lambda image, zig, tmp, asks: opening_clouds.apply(image, mod)),
-    (168, lambda image, zig, tmp, asks: spell_names.apply(image, mod)),
-    (169, lambda image, zig, tmp, asks: page_texts.apply(image, zig, tmp, mod, asks)),
-)
-
-
 def difficulties_and_friends(number, image, clean, zig, tmp, language, written, pages):
-    """Build 162's changes to 161, and since 163 also what playing with friends needs. Gives back where its questions are."""
+    """Build 162's changes to 161, plus Build 163's Issue #70 ov025 fix and (for 163+) playing with friends."""
     written = copy.deepcopy(written)
     everyone = multiplayer.apply(image, mod) if number > 162 else None
     translate = alchemy_page.translator(difficulties.translation(written, language), language, number)
@@ -223,6 +201,8 @@ def difficulties_and_friends(number, image, clean, zig, tmp, language, written, 
     traits_page.others(image, mod)
     written["asks"]["counts"] = vocation_rules.apply(image, zig, tmp, mod, written["asks"])
     dual_others.apply(image, mod)
+    if number > 162:
+        slime_merge163.apply(image, clean, mod)
     boss_brain.apply(image, zig, tmp, mod, written["asks"])
     boss_endgame.apply(image, zig, tmp, mod)
     abilities.apply(image, zig, tmp, mod, written["asks"], language)
@@ -231,6 +211,16 @@ def difficulties_and_friends(number, image, clean, zig, tmp, language, written, 
         together.apply(image, zig, tmp, mod)
         consoles.apply(image, zig, tmp, mod)
     return written["asks"]
+
+
+def since_163(image, zig, tmp, asks):
+    """The rest of Build 164, after difficulties_and_friends."""
+    abilities.apply164(image, mod)
+    level_ups.apply(image, zig, tmp, mod, asks)
+    followers.apply(image, zig, tmp, mod)
+    opening_clouds.apply(image, mod)
+    spell_names.apply(image, mod)
+    page_texts.apply(image, zig, tmp, mod, asks)
 
 
 def run(args):
@@ -347,31 +337,30 @@ def run(args):
         written = vocation_quests.apply(image, zig, tmp, mod, written, args.language)
         adventure_log.apply(image, mod, args.language)
         print("161", args.language, check(image, None if args.custom else BUILD161[args.language]))
-        # 163 has changes of its own in what 162 changes. So 162 is only made to check it, and 163 starts from 161 too.
-        earlier = tmp / "161.nds"
-        shutil.copyfile(image, earlier)
+        # Build 164 changes some of Build 162's hooks for multiplayer, so check 162 & 163 first, then rebuild 164 from 161.
+        earlier_161 = tmp / "161.nds"
+        shutil.copyfile(image, earlier_161)
         difficulties_and_friends(162, image, clean, zig, tmp, args.language, written, pages)
         print("162", args.language, check(image, None if args.custom else BUILD162[args.language]))
-        shutil.copyfile(earlier, image)
+        slime_merge163.apply(image, clean, mod)
+        print("163", args.language, check(image, None if args.custom else BUILD163[args.language]))
+        shutil.copyfile(earlier_161, image)
         asks = difficulties_and_friends(163, image, clean, zig, tmp, args.language, written, pages)
-        finish(163, image, args)
-        for number, change in SINCE_163:
-            change(image, zig, tmp, asks)
-            finish(number, image, args)
-        # 170 has a longer Modifiers menu. All of this is connected to the menu, so it's done again from 161 on.
-        earlier.replace(image)
+        since_163(image, zig, tmp, asks)
+        multiplayer.version(image, mod, 164)
+        print("164", args.language, check(image, None if args.custom else BUILD164[args.language]))
+        # 165 has a longer Modifiers menu, modifiers170.c. All of this is connected to the menu, so it's done again from 161 on.
+        earlier_161.replace(image)
         asks = difficulties_and_friends(170, image, clean, zig, tmp, args.language, written, pages)
-        for _, change in SINCE_163:
-            change(image, zig, tmp, asks)
+        since_163(image, zig, tmp, asks)
         quest_bubbles.move(image, mod)
         quest_bubbles.hide(image, mod)
         quest_bubbles.scrolls(image, mod)
-        quest_looks.apply(image, mod)
-        finish(170, image, args)
+        multiplayer.version(image, mod, 165)
+        print("165", args.language, check(image, None if args.custom else BUILD165[args.language]))
         scene_guests.apply(image, mod)
-        finish(171, image, args)
-        if multiplayer.version(image, mod) != NEWEST:
-            raise ValueError(f"Build {NEWEST} has to end with finish({NEWEST}, image, args)")
+        multiplayer.version(image, mod, 166)
+        print("166", args.language, check(image, None if args.custom else BUILD166[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -400,12 +389,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD171), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD166), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

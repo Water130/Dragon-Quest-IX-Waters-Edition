@@ -1,4 +1,4 @@
-"""Build 171: Ivor and Aquila take part in scenes again.
+"""Build 166: Ivor and Aquila take part in scenes again.
 
 In the base game these two are party member 3, because they fight, and the other people from the story are object 206. Since the
 party can have six, the mod has them as 206 too. But the loops over the party in a scene only know 0 to 3, 233 and 234. So the
