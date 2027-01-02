@@ -9,6 +9,9 @@ The ones used here:
   3D to 43 the damage: 37 and 50 the targets' flinching, 5D the numbers and texts, 5F the bursts, 3F a pause"""
 import struct
 
+import left_hand
+
+SLICES = "slices/ms01.chr"                    # In data/chara, made by slices() for Multislice
 INT, FLOAT, STRING = 1, 2, 0
 
 
@@ -113,6 +116,44 @@ def multislice(raw):
                   + ENEMIES + [(0x45, [203, 203]), (0x46, [0]), (0x3D, []), (0x3F, [300]), (0x50, [0.3, 300]), (0x5F, [0]), (0x5D, [5]),
                      (0x3E, []), (0x43, []), (0x08, [300])] + _ending(raw))
     return script.save()
+
+
+def one_movement(raw):
+    """Build 184: Multislice with Falcon Slash's movement. multislice() loaded Blockenspiel's, and played it twice. Two cuts are
+    enough: with a second weapon the game makes them one with each hand, see left_hand.py and slices(). The white trails start with
+    the movement, like in Falcon Slash, so they fit. The cuts are at 400 and about 640. The camera is a bit further away and higher,
+    because the movement starts with a leap."""
+    script = Script(raw)
+    script.ops = ops = _swap(script.ops, "chara/ms_shield.chr", f"chara/{SLICES}")
+    ops[_find(ops, 0x31)], ops[_find(ops, 0x32)] = (0x31, [0.0, 1.1, 0.0]), (0x32, [1.85, -0.1, 6.3])
+    start = _find(ops, 0x03, 7, "skill")
+    end = ops.index((0x16, [4, 0]), start)
+    ops[start:end] = [(0x03, [7, "skill"]), (0x15, [100, 26, "0"]), (0x1A, [7, 40]), (0x46, [40]), (0x1A, [7, 400]), (0x46, [40]),
+                      (0x71, [0.1, 200]), (0x1A, [7, 640]), (0x71, [0.12, 250]), (0x1A, [7, 850])]
+    return script.save()
+
+
+def slices(rom, ndspy):
+    """Falcon Slash's file once more for Multislice: the game's movement for one weapon, and left_hand.py's for two at its place behind
+    that, so the game finds it the same way. In that one the hand that waits has its weapon across the body, where an axe can't be seen.
+    Here the left one stays in front until its cut, and the right one goes the short way back after its own."""
+    data = bytes(rom.getFileByName(left_hand.FILE))
+    length = struct.unpack_from("<I", data, 8)[0] + 3 & ~3
+    size, = struct.unpack_from("<I", data, length + 8)
+    files = ndspy.narc.NARC(data[length:length + size])
+    like = files.getFileByName(left_hand.MOVEMENT)
+    joints = left_hand.read(like)
+    # Each arm with the pictures it moves between, and the one it's on its way to
+    for arm, start, first, last, goal in ((4, 5), 0, 7, 13, 17), ((6, 7), 14, 14, 19, 19):
+        for joint in arm:
+            turns = joints[joint][1]
+            before = turns[start]
+            for frame in range(start, goal):
+                turns[frame] = left_hand._mix(before, turns[goal], left_hand._soft((frame - first) / (last - first)))
+    files.setFileByName(left_hand.MOVEMENT, left_hand.write(like, joints))
+    new = files.save()
+    assert len(new) <= size
+    return data[:length] + new + bytes(size - len(new))
 
 
 def thin_air(raw):

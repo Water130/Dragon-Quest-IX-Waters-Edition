@@ -21,9 +21,9 @@ static inline u32 divide(u32 a,u32 b){
 }
 
 extern u8 both[],second[],hand[],own[];     /* Of two_weapons156.c, and the Attack the off hand hits with, of off_hand.c */
-enum {ATTACK=0x70,DEADLY=163,COUNTER=0x27cc048,METAL=4096,AGAIN=1<<20};
+enum {ATTACK=0x70,DEADLY=163,COUNTER=0x27cc048,METAL=4096,AGAIN=1<<20,MULTISLICE=962};
 static const u16 moves[]={
-    65,79,175,112,113,962,          /* Miracle Slash, HP Hoover, Double-Edged Slash, Hatchet Man, Axes of Evil, Multislice */
+    65,79,175,112,113,MULTISLICE,   /* Miracle Slash, HP Hoover, Double-Edged Slash, Hatchet Man, Axes of Evil, Multislice */
     99,107,                         /* Flailing Nails, Fan Dango */
     86,87,89,90,91,94,              /* Lashings of Love, Hit the Hay, Schadenfreude, Twin Dragon Lash, Serpent's Bite, Party Pooper */
     121,122,123,125,126};           /* Crosscutter, Power, Ooze Bruiser, Firebird and Metalicker, the throws */
@@ -49,11 +49,14 @@ USED void share(u32 ctx,u32 f,u32 a,u32 hits,u32 index){
     W(f,0x54)=n+divide(n*more,(FN(0x2083b10,u32,u32)(p,DEADLY)?attack:2*attack)+!attack);
 }
 
-/* Before each hit, behind hand(). That one only lends the second weapon to moves with the bit for it. */
+/* Before each hit, behind hand(). That one only lends the second weapon to moves with the bit for it. It also keeps how many hits
+ * there are for Falcon Slash's movement, which Multislice has too: that's always two, one cut with each hand, for any number of enemies. */
 USED void turn(u32 index,u32 hits,u32 a,u32 id){
-    if(!(index&1)||!a||!(W(a,28)>>14&31)||!person(a,id))return;
-    u32 move[5];
-    move[1]=W(a,4),move[4]=W(a,16)|AGAIN;
-    FN(far(hand),u32,u32,u32,u32)(2*hits,hits,(u32)move,id);    /* So far on that it's the second weapon's */
+    if(!person(a,id))return;
+    u32 move[5],other=index&1&&W(a,28)>>14&31;
+    if((W(a,4)&4095)==MULTISLICE)hits=2;
+    else if(!other)return;
+    move[1]=W(a,4),move[4]=W(a,16)|(other?AGAIN:0);
+    FN(far(hand),u32,u32,u32,u32)(other?2*hits:0,hits,(u32)move,id);    /* So far on that it's the second weapon's */
 }
 __attribute__((used,section(".start"))) static const u32 api[]={(u32)share,(u32)turn};

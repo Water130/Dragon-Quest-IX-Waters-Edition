@@ -4,13 +4,18 @@ import os
 import struct
 import subprocess
 
+from ndspy import fnt
+
+import ability_looks
 import off_hand
 import two_weapons
+from abilities import SCRIPTS
 from battle_popup import _table
 from modifiers import _section
 from rebalance import expand
 
 CODE, END = 0x026F8DC0, off_hand.END        # Behind off_hand.py's part
+MULTISLICE = "sp962.bact"                   # Its script
 HAND = 0x021EBE88                           # Before each hit, overlay 24
 HANDS = "push {r3,lr}; mov r0,r7; mov r1,r11; mov r2,r4; mov r3,r8; "    # How that step starts
 
@@ -89,5 +94,11 @@ def apply(source, zig, work, mod):
     rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
     expand(arm9, CODE, code, 0)
     rom.arm9 = bytes(arm9)
+    scripts = mod.ndspy.narc.NARC(rom.getFileByName(SCRIPTS))
+    scripts.setFileByName(MULTISLICE, ability_looks.one_movement(scripts.getFileByName(MULTISLICE)))
+    rom.setFileByName(SCRIPTS, scripts.save())
+    folder, name = ability_looks.SLICES.split("/")
+    rom.filenames["data"]["chara"].folders.append((folder, fnt.Folder(files=[name], firstID=len(rom.files))))
+    rom.files.append(ability_looks.slices(rom, mod.ndspy))
     rom.saveToFile(str(source))
     return len(code), END - CODE
