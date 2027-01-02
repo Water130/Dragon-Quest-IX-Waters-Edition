@@ -1,4 +1,4 @@
-"""Build 178: the first five bosses of the story in Reimagined, for levels 8, 12, 15, 18 and 21. Each of them has a trick that
+"""Build 175: the first five bosses of the story in Reimagined, for levels 8, 12, 15, 18 and 21. Each of them has a trick that
 needs an answer, see native/first_bosses.c. The other three difficulties keep their numbers, moves and choices.
 
 Everything different is in Reimagined's own folder (water/b), in its half of a table in rebalance156.c, and in code that asks for

@@ -1,4 +1,4 @@
-"""Build 171: the blue line of Pressure Pointer and Assassin's Stab also says how often they take an enemy down at once. It's the same
+"""Build 168: the blue line of Pressure Pointer and Assassin's Stab also says how often they take an enemy down at once. It's the same
 chance as Needle Shot's, 12.5% times the enemy's resistance to it, so it has the same words."""
 import re
 

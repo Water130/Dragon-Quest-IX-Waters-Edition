@@ -1,4 +1,4 @@
-/* Build 179: the guests in the inn's rooms are 3D models like the party, and the party's members can't be seen there. See
+/* Build 176: the guests in the inn's rooms are 3D models like the party, and the party's members can't be seen there. See
  * ../inn_models.py. */
 typedef unsigned char u8;
 typedef unsigned short u16;
