@@ -147,7 +147,7 @@ BUILD176 = {'en': 'af5c23710e4acf9d6d8c8c1447d9980c8ab804ff41403f53ea7126736df37
 BUILD177 = {'en': '032c0a2fd399e7a9f13aa2046d0d32f4f77a2115ad179b61bf7982ea8bb5bfac', 'fr': '032c0a2fd399e7a9f13aa2046d0d32f4f77a2115ad179b61bf7982ea8bb5bfac', 'de': '4d5d0c0e5cd6de5dc0b59281ff94328b817303e1c652b1e81e9da73bb2e59c12', 'it': '4eee55931b147bba1bf458145673957ccf64e277307a9d786c33fb01e8960eb9', 'es': 'eca1387611cb1ce90d851f1e3a56582927549d8967ddad52b42a823be4c063a1'}
 BUILD178 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 BUILD179 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
-BUILD180 = {'en': 'b8591762dc6da3c5d5980ff20d056793711ff2a13c9f0d4a47f4ef26ed83c78b', 'fr': 'b8591762dc6da3c5d5980ff20d056793711ff2a13c9f0d4a47f4ef26ed83c78b', 'de': 'd1df2833a5cabf01252877d8fbe2a5529933fc8853a2886d9199d6bc33a354f3', 'it': '1a12c425ec80b02e8b23150f24356c1c75855056777b7951a4fa3f32c8783f12', 'es': 'c4815bc893e39442897a02a74be32622693d9e3a90b0caf8bbf06988a0e3eac9'}
+BUILD180 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 
 
 def check(path, expected=None):

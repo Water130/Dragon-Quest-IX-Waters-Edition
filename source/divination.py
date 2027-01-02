@@ -10,13 +10,14 @@ import ndspy.narc
 import abilities
 import ability_looks as looks
 import damage_colours
+import inn_models
 import scene_guests
 from boss_brain import HEAP
 from euro152 import repack
 from formats import archive, u32
 from modifiers import _section
 from rebalance import expand
-from two_weapons import BLOCKS, SOME
+from two_weapons import SOME
 
 CODE, END = 0x026F7800, scene_guests.CODE     # Before scene_guests.py, also in what abilities.py keeps free
 SECOND, SECOND_END = damage_colours.END, SOME    # Behind damage_colours.py
@@ -34,16 +35,16 @@ DESCRIPTIONS = dict(en="Reveals what a single enemy will do next turn.",
 # Last the sentences that are too long for the window's two lines with "Next turn" in front, for at least one of the monsters that
 # use them. They come on a page of their own behind it, like the target. The game doesn't show a third line.
 PAGE = "<AUTO=30>"
-WORDS = dict(en=("Next turn<,> ", "Then ", "", " on", " on", PAGE + "Target: ", ": ", (185, 551)),
+WORDS = dict(en=("Next turn<,> ", "Then ", "", " on", " on", PAGE + "Target: ", ": ", (185, 551, 907)),
              fr=("Au prochain tour<,> ", "Puis ", "", " sur", " sur", PAGE + "Cible<:> ", "<:> ",
-                 (154, 185, 239, 271, 300, 305, 309, 397, 398, 411, 414, 551, 584)),
+                 (154, 185, 239, 271, 300, 305, 309, 397, 398, 411, 414, 551, 584, 907)),
              de=("N<:a>chste Runde: ", "Danach: ", "", " gegen", " auf", PAGE + "Ziel: ", ": ",
                  (11, 17, 18, 46, 48, 154, 185, 190, 228, 239, 271, 280, 283, 300, 305, 307, 312, 313, 329, 358, 386, 388, 392,
-                  397, 398, 402, 410, 411, 551)),
+                  397, 398, 402, 410, 411, 551, 905, 907, 908)),
              it=("Nel prossimo turno ", "Poi ", "", " su", " su", PAGE + "Bersaglio: ", ": ",
-                 (48, 154, 190, 228, 264, 280, 300, 305, 308, 310, 312, 358, 397, 402, 551, 584)),
+                 (48, 154, 190, 228, 264, 280, 300, 305, 308, 310, 312, 358, 397, 402, 551, 584, 905, 906, 907)),
              es=("En el pr<'o>ximo turno<,> ", "Luego<,> ", " a", " contra", " contra", PAGE + "Objetivo: ", ": ",
-                 (11, 44, 46, 154, 185, 207, 228, 239, 300, 302, 303, 305, 306, 309, 313, 358, 398, 408, 551)))
+                 (11, 44, 46, 154, 185, 207, 228, 239, 300, 302, 303, 305, 306, 309, 313, 358, 398, 408, 551, 907, 908)))
 
 
 def _steps(numbers):
@@ -199,9 +200,9 @@ def apply(source, zig, work, mod, asks, language):
         ovs[number].data = bytes(data)
         rom.files[ovs[number].fileID] = ovs[number].save(compress=ovs[number].compressed)
     rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
-    # two_weapons.py ends the game's own part of the extra memory below this
+    # inn_models.py ends the game's own part of the extra memory below this
     size, = struct.unpack_from("<I", arm9, _section(arm9, 0x023D6000) + 0x023DFDFC - 0x023D6000)
-    assert size == BLOCKS - HEAP and BLOCKS <= CODE < END <= SECOND < SECOND_END == SOME, hex(size)
+    assert size == inn_models.CODE - HEAP and inn_models.END <= CODE < END <= SECOND < SECOND_END == SOME, hex(size)
     for address, code in zip((CODE, SECOND), parts):
         expand(arm9, address, code, 0)
     rom.arm9 = bytes(arm9)
