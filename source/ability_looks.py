@@ -134,7 +134,7 @@ def wind_first(raw):
 
 
 def for_two(raw, party):
-    """Build 173: a spell for one ally, the way the game shows `party`, which is for everybody: all its targets in the picture and
+    """Build 170: a spell for one ally, the way the game shows `party`, which is for everybody: all its targets in the picture and
     the effect on each. The effect, its sound and when it shows are this spell's."""
     one, script = Script(raw), Script(party)
     own = {op: args for op, args in one.ops if op in (0x12, 0x45, 0x75)}
@@ -145,7 +145,7 @@ def for_two(raw, party):
 
 
 def then_both(raw, party, effect):
-    """Build 173: an ability for its user, and then a short effect on both allies, like in `party`. The ability's own effect takes
+    """Build 170: an ability for its user, and then a short effect on both allies, like in `party`. The ability's own effect takes
     too long for a second time."""
     script, scene = Script(raw), Script(party).ops
     start = script.ops[:_find(script.ops, 0x3D)]
