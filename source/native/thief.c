@@ -183,7 +183,11 @@ USED u32 stays(u32 battle){
  * game's own, under the action's number plus this. */
 enum {LONGER=0x800};
 USED u32 says(u32 action,char *to){
-    if(action==ITEMISED_KILL&&rebalanced())action+=LONGER;
+    if((action==ITEMISED_KILL
+#ifdef ARMAMENTALIST
+        ||action==VOICE_OF_EXPERIENCE
+#endif
+        )&&rebalanced())action+=LONGER;
     return FN(0x20dd050,u32,char*)(action,to);
 }
 

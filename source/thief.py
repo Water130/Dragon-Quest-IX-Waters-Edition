@@ -29,6 +29,12 @@ DESCRIPTIONS = {509: {
     "de": "Sichert Beute<,> und Statuseffekte des Nutzers ignorieren drei Runden lang Immunit<:a>ten.",
     "it": "Assicura un oggetto<,> e le anomalie inflitte dall<1>utente ignorano le immunit<`a> per tre turni.",
     "es": "Asegura un objeto<,> y sus efectos de estado ignoran las inmunidades durante tres turnos."}}
+ARMAMENTALIST = {512: {
+    "en": "Earns a lot more experience<,> and the user<1>s Fources reach all allies for three turns.",
+    "fr": "Rapporte bien plus d<1>exp<'e>rience<,> et ses Forces touchent tous les alli<'e>s pendant 3 tours.",
+    "de": "Bringt viel mehr EP<,> und die Kr<:a>fte des Nutzers gelten drei Runden lang f<:u>r alle Verb<:u>ndeten.",
+    "it": "D<`a> molta pi<`u> esperienza<,> e le Forze dell<1>utente raggiungono tutti i compagni per tre turni.",
+    "es": "Da mucha m<'a>s experiencia<,> y las Fuerzas del usuario llegan a todos los aliados durante tres turnos."}}
 
 # The moves of Rebal.+ and Reimagined. A bit says if a move hits again with a second weapon or a Falcon blade: Victimiser and Persecutter
 MOVES, BOTH_HANDS, AGAIN = ("data/prm/actdt_b.gp2", "water/b/actdt_b.gp2"), (77, 80), 1 << 20
@@ -60,18 +66,18 @@ def _build(zig, work, source, names, armamentalist):
     return code, {name: address - 1 for name, address in zip(names, struct.unpack_from(f"<{len(names)}I", code))}     # Thumb
 
 
-def _descriptions(table, language):
+def _descriptions(table, language, added):
     """One language's table with these behind the last one. The game looks for a number by halves, so they stay in order."""
     count, size = u32(table) & 4095, u32(table) >> 12
     start = 4 + 8 * count
-    assert len(table) == start + size and u32(table, start - 8) < min(DESCRIPTIONS) + LONGER
+    assert len(table) == start + size and u32(table, start - 8) < min(added) + LONGER
     texts, new = bytearray(table[start:]), b""
-    for number, words in sorted(DESCRIPTIONS.items()):
+    for number, words in sorted(added.items()):
         assert len(lines(words[language])) <= LAST, (number, language)
         new += struct.pack("<2I", number + LONGER, len(texts))
         texts += words[language].encode("ascii") + b"\0"
     texts += bytes(-len(texts) % 4)
-    return struct.pack("<I", count + len(DESCRIPTIONS) | len(texts) << 12) + table[4:start] + new + bytes(texts)
+    return struct.pack("<I", count + len(added) | len(texts) << 12) + table[4:start] + new + bytes(texts)
 
 
 def _both_hands(data):
@@ -137,8 +143,8 @@ def apply(source, zig, work, mod, asks, armamentalist=False):
 
     # The description in the battle's list
     patch(battle, 0, 0x02179D78, "bl 0x020DD050", f"blx {to['says']}")
-    data = rom.getFileByName(TEXTS)
-    rom.setFileByName(TEXTS, repack(data, {name: _descriptions(bytes(table), name[7:9]) for name, table in archive(data)[1]}))
+    data, added = rom.getFileByName(TEXTS), DESCRIPTIONS | (ARMAMENTALIST if armamentalist else {})
+    rom.setFileByName(TEXTS, repack(data, {name: _descriptions(bytes(table), name[7:9], added) for name, table in archive(data)[1]}))
 
     for name in MOVES:
         rom.setFileByName(name, _both_hands(bytes(rom.getFileByName(name))))
