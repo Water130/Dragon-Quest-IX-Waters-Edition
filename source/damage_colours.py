@@ -14,7 +14,7 @@ import subprocess
 from modifiers import LOADER, _section
 from rebalance import expand
 
-CODE, END = 0x026F9000, 0x026F9600          # Free, between off_hand.py's part and two_weapons.py's
+CODE, END = 0x026F9000, 0x026F9500          # Free, between off_hand.py's part and divination.py's
 AFTER = 0x027C8294                          # Resident code: a hit has worked, r0-r2 who, whom and the action
 NUMBER = 0x021DA790                         # Overlay 25: the number of a hit, r5 its result
 LOADED = 0x02166D98                         # Overlay 0: loads the pictures for the numbers

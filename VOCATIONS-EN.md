@@ -199,6 +199,8 @@ Each vocation learns one more ability when it reaches a certain level. The Spell
 
 Absorb Magic gives 12 MP at most for each spell. Fource Break stops at 150% damage from an element and doesn’t touch immunity. With friends, these abilities are there when the host plays Reimagined.
 
+In Reimagined, Divination also works in battle, for 4 MP. It tells what an enemy will do next turn.
+
 ## Spells
 
 Everyone has the spells of their two vocations, up to their level in each. Equip another one again and its spells are back, or set Spells to Permanent on the Carry Over page in Modifiers to keep them all. Each vocation teaches spells at its own level. The primary and secondary slots use the same level requirements. On older saves, spells you missed come by themselves while the teaching vocation is one of the two. Accelerate and Decelerate aren’t taught any more. In Rebal.+ and Reimagined only someone who already knew them has them, with Spells on Permanent.

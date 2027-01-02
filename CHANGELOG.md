@@ -232,6 +232,9 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 | Build | Changes |
 | --- | --- |
 | 181 | In Rebal.+ and Reimagined, Corvus (in his second battle), Tyrannosaurus Wrecks, Greygnarl, Mortamor, Rhapthorne and Nokturnus no longer hit the wrong character, or even themselves, in a round where they go on to other moves. |
+| 180 | In Reimagined, the Priest can also use Divination in battle, for 4 MP. It tells what an enemy will do next turn. |
+| 179 | The guests at the inn in Stornway are 3D characters like your party, and your companions stay out of sight in their rooms. Men and women have fitting names and titles, with capitals in English. |
+| 178 | In Reimagined, each of the first five story bosses has [a trick that needs an answer](#the-first-five-story-bosses-in-reimagined), and new numbers to go with it. The Master of Nu’un changes between the stances of six vocations, with a message and a colour for each. Nothing changes in the other three difficulties. |
 | 177 | In 20 rooms of the inn in Stornway, Attributes, Equip and Transmog no longer freeze the game. |
 | 176 | In French, Spanish and Italian, Tactics no longer has white lines all over it with a larger party. |
 | 175 | The burst behind the damage glows when a hit does at least 50% more because of the enemy’s family or its weakness to an element, in all four difficulties. |
@@ -411,18 +414,45 @@ The extra turns are a chance, so these are averages. The first number is for a p
   | Boss | Base HP | Difficulty | HP with 1–3, 4, 5 and 6 | How hard they hit | Rounds of 12 with two turns |
   | --- | ---: | --- | --- | --- | --- |
   | Hexagoon | 230 | Rebal.+ | ×1 | 100% | 0 |
-  | | | Reimag. | ×1.15 | 108% | 0 |
+  | | 270 | Reimag. | ×1 | 100% | 0 |
   | Wight Knight | 400 | Rebal.+ | ×1, ×2.8, ×3.45, ×4.1 | 92%, then 94% | 0, 7, 10, 12 |
-  | | | Reimag. | ×1.2, ×3.6, ×4.6, ×5.6 | 94% | 2, 8, 11, 12 |
+  | | 400 | Reimag. | ×1.2, ×3.4, ×4.4, ×5.4 | 92%, then 100, 100 and 102% | 2, 6, 10, 12 |
   | Morag | 440 | Rebal.+ | ×1, ×3, ×4.1, ×5.2 | 100%, then 116% | 0, 10, 11, 12 |
-  | | | Reimag. | ×1.1, ×3.4, ×4.8, ×6.1 | 100%, then 116% | 0, 10, 11, 12 |
+  | | 456 | Reimag. | ×1.1, ×3.1, ×4.4, ×5.05 | 92%, then 100% | 0, 8, 10, 12 |
   | Ragin’ Contagion | 540 | Rebal.+ | ×1, ×3.6, ×4.75, ×5.9 | 100%, then 114% | 12 |
-  | | | Reimag. | ×1.2, ×5, ×6.5, ×7.8 | 112%, then 132% | 12 |
+  | | 668 | Reimag. | ×1, ×3, ×3.85, ×4.85 | 92%, then 100, 102 and 109% | 12 |
   | Master of Nu’un | 560 | Rebal.+ | ×1, ×3.4, ×4.1, ×4.9 | 100%, then 132% | 6, then 9.5 |
-  | | | Reimag. | ×1.2, ×4.7, ×5.9, ×7.2 | 112%, then 136% | 7, then 9.5 |
+  | | 796 | Reimag. | ×1.2, ×4.5, ×5.8, ×8.4 | 92%, then 132, 132 and 136% | 7, 10, 11, 12 |
 
-  “Then” is for four members and more, and the rounds are averages. The Hexagoon fights the Hero alone, so the party size doesn’t matter. Apart from him they have more Defence than in Rebal., and lowering it works twice as often. The Hexagoon has more Attack and the Master of Nu’un less. Morag’s evil eyes paralyse 15% of the time instead of 25%. So far all five have the same moves as in Rebal., also in Reimagined.
+  “Then” is for four members and more, and the rounds are averages. The Hexagoon fights the Hero alone, so the party size doesn’t matter. Apart from him they have more Defence than in Rebal., and lowering it works twice as often. The Hexagoon has more Attack and the Master of Nu’un less. Morag’s evil eyes paralyse 15% of the time instead of 25%. Their moves are the same as in Rebal. This paragraph is about Rebal.+, [Reimagined has its own numbers and moves](#the-first-five-story-bosses-in-reimagined).
 - Only in Reimagined, Garth Goyle, the Dreadmaster, Goreham-Hogg, King Godwyn in his second battle, Barbarus and Corvus in his second battle have other moves, and a second half. At half of their HP or less they go on to another list of moves. Five of them psyche up first, and Corvus only gets to Magic Burst there. All of these moves are already in the game.
+
+#### The first five story bosses in Reimagined
+
+Each of them has a trick that needs an answer. The first four do their six moves in the same order every time, so it helps to count them.
+
+| Boss | Attack | Defence | Six moves in order | Takes more from |
+| --- | ---: | ---: | --- | --- |
+| Hexagoon | 43 | 42 | Buff, attack, attack, rubble, Psyche Up, attack | ice, 150% |
+| Wight Knight | 88 | 84 | attack, attack, attack, Bolt Cutter, Multithrust, Multithrust | fire, 175%, and wind, 150% |
+| Morag | 104 | 110 | attack, Crack, evil eyes, Victimiser, HP Hoover, puff-puff | wind, 175%, and blast, 150% |
+| Ragin’ Contagion | 132 | 124 | Poison Breath, attack, attack on the ill, Kasap, attack on the ill, Sweet Breath | fire, 175% |
+| Master of Nu’un | 130 | 150 | depends on his stance | depends on his stance |
+
+- **Hexagoon:** its Buff raises its Defence by two stages. The rubble breaks its armour, and its Defence is back to normal. The rubble also does about 14 damage instead of 6, and its plain attacks are weaker than in Rebal.+.
+- **Wight Knight:** when a plain attack hurts someone, he only goes for them for his next three turns. He prefers someone whose Defence is lower than his Attack. Defend, Buff and Whipping Boy help.
+- **Morag:** her evil eyes paralyse 35% of the time, but never more than half of the party. Victimiser comes in the next round and does twice as much to someone who is still paralysed. If nobody is, she uses HP Hoover instead. Moonwort bulbs help.
+- **Ragin’ Contagion:** Poison Breath poisons 50% of the time instead of 25%. Then it goes for those who are still poisoned or have lowered Defence. The poisoned take two and a half times the damage, the others one and a half times. If nobody is, it just attacks. Antidotal herbs, Squelch and Buff help.
+- **Master of Nu’un:** he takes the stance of each of the six starting vocations for three rounds. The Warrior comes first, then the others in any order, and none comes back before all six had their turn. A message and a colour show which one it is:
+
+  | Stance | What he does | What helps |
+  | --- | --- | --- |
+  | Warrior, red | 50% more Attack. Weapons do half, spells twice as much. | Spells |
+  | Priest, blue | Moreheal. Spells and weapons do 75% more. | Everything you have |
+  | Mage, yellow | Bounce, Frizzle, Crackle and lightning. Spells do half, weapons twice as much. | Weapons |
+  | Martial Artist, orange | Builds up tension for two rounds. In the third he attacks with all of it. If he hits twice, both hits have the full tension and go to two different people. | War Cry in the third round. It always works in this stance, and he loses his tension. Or Defend. |
+  | Thief, green | Acts first and drains MP, six times as much from someone slower than him. | Deceleratle |
+  | Minstrel, pink | Buff and Swoosh. | Sap |
 
 #### Legacy bosses in Rebal.+ and Reimagined
 
@@ -723,6 +753,9 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 | Version | Changements |
 | --- | --- |
 | 181 | En Équil.+ et Reimagined, Corvus (à son second combat), Tyrannomort, Grizius, Mortamor, Rhapthorne et Nokturnus ne frappent plus le mauvais personnage, ni eux-mêmes, quand ils passent à d’autres techniques pendant un tour. |
+| 180 | Dans Reimagined, le Prêtre peut aussi utiliser Divination en combat, pour 4 PM. Elle révèle ce que fera un ennemi au prochain tour. |
+| 179 | Les clients de l’auberge d’Ablithia sont des personnages en 3D comme ton équipe, et tes compagnons ne sont pas visibles dans leurs chambres. Hommes et femmes ont des noms et des titres qui leur vont, avec des majuscules en anglais. |
+| 178 | Dans Reimagined, chacun des cinq premiers boss de l’histoire a [une tactique qui demande une réponse](#les-cinq-premiers-boss-de-lhistoire-dans-reimagined), et de nouveaux chiffres. Blaisephème passe entre les postures de six vocations, avec un message et une couleur pour chacune. Rien ne change dans les trois autres difficultés. |
 | 177 | Dans 20 pièces de l’auberge d’Ablithia, Caractéristiques, Équiper et Transmog ne bloquent plus le jeu. |
 | 176 | En français, en espagnol et en italien, la page Tactique n’est plus couverte de lignes blanches avec une grande équipe. |
 | 175 | L’éclat derrière les dégâts brille quand un coup fait au moins 50 % de dégâts en plus à cause de la famille de l’ennemi ou de sa faiblesse à un élément, dans les quatre difficultés. |
@@ -902,18 +935,45 @@ Ces tours sont une probabilité, donc une moyenne. Le premier chiffre vaut pour 
   | Boss | PV de base | Difficulté | PV à 1–3, 4, 5 et 6 | Force des coups | Tours sur 12 avec deux actions |
   | --- | ---: | --- | --- | --- | --- |
   | Hexacorne | 230 | Équil.+ | ×1 | 100 % | 0 |
-  | | | Reimag. | ×1,15 | 108 % | 0 |
+  | | 270 | Reimag. | ×1 | 100 % | 0 |
   | Chevalier Karbon | 400 | Équil.+ | ×1 ; ×2,8 ; ×3,45 ; ×4,1 | 92 %, puis 94 % | 0, 7, 10, 12 |
-  | | | Reimag. | ×1,2 ; ×3,6 ; ×4,6 ; ×5,6 | 94 % | 2, 8, 11, 12 |
+  | | 400 | Reimag. | ×1,2 ; ×3,4 ; ×4,4 ; ×5,4 | 92 %, puis 100, 100 et 102 % | 2, 6, 10, 12 |
   | Sylvane | 440 | Équil.+ | ×1 ; ×3 ; ×4,1 ; ×5,2 | 100 %, puis 116 % | 0, 10, 11, 12 |
-  | | | Reimag. | ×1,1 ; ×3,4 ; ×4,8 ; ×6,1 | 100 %, puis 116 % | 0, 10, 11, 12 |
+  | | 456 | Reimag. | ×1,1 ; ×3,1 ; ×4,4 ; ×5,05 | 92 %, puis 100 % | 0, 8, 10, 12 |
   | Épidémon | 540 | Équil.+ | ×1 ; ×3,6 ; ×4,75 ; ×5,9 | 100 %, puis 114 % | 12 |
-  | | | Reimag. | ×1,2 ; ×5 ; ×6,5 ; ×7,8 | 112 %, puis 132 % | 12 |
+  | | 668 | Reimag. | ×1 ; ×3 ; ×3,85 ; ×4,85 | 92 %, puis 100, 102 et 109 % | 12 |
   | Blaisephème | 560 | Équil.+ | ×1 ; ×3,4 ; ×4,1 ; ×4,9 | 100 %, puis 132 % | 6, puis 9,5 |
-  | | | Reimag. | ×1,2 ; ×4,7 ; ×5,9 ; ×7,2 | 112 %, puis 136 % | 7, puis 9,5 |
+  | | 796 | Reimag. | ×1,2 ; ×4,5 ; ×5,8 ; ×8,4 | 92 %, puis 132, 132 et 136 % | 7, 10, 11, 12 |
 
-  « Puis » vaut dès quatre héros, et les tours sont des moyennes. L’hexacorne affronte le héros seul, donc l’effectif ne compte pas. À part lui, ils ont plus de défense qu’avec Équil., et la réduire réussit deux fois plus souvent. L’hexacorne a plus d’attaque et Blaisephème moins. Le regard maléfique de Sylvane paralyse dans 15 % des cas au lieu de 25 %. Pour l’instant, les cinq ont les mêmes techniques qu’avec Équil., aussi dans Reimagined.
+  « Puis » vaut dès quatre héros, et les tours sont des moyennes. L’hexacorne affronte le héros seul, donc l’effectif ne compte pas. À part lui, ils ont plus de défense qu’avec Équil., et la réduire réussit deux fois plus souvent. L’hexacorne a plus d’attaque et Blaisephème moins. Le regard maléfique de Sylvane paralyse dans 15 % des cas au lieu de 25 %. Leurs techniques sont les mêmes qu’avec Équil. Ce paragraphe concerne Équil.+, [Reimagined a ses propres chiffres et techniques](#les-cinq-premiers-boss-de-lhistoire-dans-reimagined).
 - Seulement dans Reimagined, le garde Gouille, le Directueur, le général Mac Assin, le roi Govin à son second combat, Barbarus et Corvus à son second combat ont d’autres techniques et une seconde moitié de combat. À la moitié de leurs PV ou moins, ils passent à une autre liste de techniques. Cinq d’entre eux font d’abord grimper leur tension, et Corvus n’arrive à l’Explosion magique qu’à ce moment-là. Toutes ces techniques existent déjà dans le jeu.
+
+#### Les cinq premiers boss de l’histoire dans Reimagined
+
+Chacun a une tactique qui demande une réponse. Les quatre premiers utilisent toujours leurs six techniques dans le même ordre, donc ça aide de les compter.
+
+| Boss | Attaque | Défense | Six techniques dans l’ordre | Craint |
+| --- | ---: | ---: | --- | --- |
+| Hexacorne | 43 | 42 | Protection, attaque, attaque, décombres, Tension, attaque | glace, 150 % |
+| Chevalier Karbon | 88 | 84 | attaque, attaque, attaque, Coup de foudre, Multicoup, Multicoup | feu, 175 %, et vent, 150 % |
+| Sylvane | 104 | 110 | attaque, Glace, regard maléfique, Coupe franche, Aspi-PV, puff-puff | vent, 175 %, et explosion, 150 % |
+| Épidémon | 132 | 124 | Haleine empoisonnée, attaque, attaque sur les malades, Mégaltération, attaque sur les malades, Haleine fraîche | feu, 175 % |
+| Blaisephème | 130 | 150 | dépend de sa posture | dépend de sa posture |
+
+- **Hexacorne :** sa Protection monte sa défense de deux niveaux. Les décombres brisent son armure, et sa défense redevient normale. Ils font aussi environ 14 dégâts au lieu de 6, et ses attaques simples sont plus faibles qu’avec Équil.+.
+- **Chevalier Karbon :** quand une attaque simple blesse quelqu’un, il ne vise plus que cette personne pendant ses trois actions suivantes. Il préfère quelqu’un dont la défense est plus basse que son attaque. Défense, Protection et Bouclier humain aident.
+- **Sylvane :** son regard maléfique paralyse dans 35 % des cas, mais jamais plus de la moitié du groupe. Coupe franche arrive au tour suivant et fait deux fois plus de dégâts à quelqu’un qui est encore paralysé. Si personne ne l’est, elle utilise Aspi-PV à la place. Les botryches lunaires aident.
+- **Épidémon :** Haleine empoisonnée empoisonne dans 50 % des cas au lieu de 25 %. Ensuite, il vise ceux qui sont encore empoisonnés ou dont la défense est réduite. Les empoisonnés subissent deux fois et demie les dégâts, les autres une fois et demie. Si personne ne l’est, il attaque simplement. Les herbes curatives, Antipoison et Protection aident.
+- **Blaisephème :** il prend la posture de chacune des six vocations de départ pendant trois tours. Le guerrier vient en premier, puis les autres dans n’importe quel ordre, et aucune ne revient avant que les six soient passées. Un message et une couleur montrent laquelle c’est :
+
+  | Posture | Ce qu’il fait | Ce qui aide |
+  | --- | --- | --- |
+  | Guerrier, rouge | 50 % d’attaque en plus. Les armes font la moitié, les sorts le double. | Les sorts |
+  | Prêtre, bleu | Soins avancés. Les sorts et les armes font 75 % de plus. | Tout ce que tu as |
+  | Mage, jaune | Réflexion, Superflamme, Superglace et éclairs. Les sorts font la moitié, les armes le double. | Les armes |
+  | Artiste martial, orange | Fait monter sa tension pendant deux tours. Au troisième, il attaque avec toute sa tension. S’il frappe deux fois, les deux coups en profitent pleinement et visent deux héros différents. | Cri de guerre au troisième tour. Il réussit toujours dans cette posture, et Blaisephème perd sa tension. Ou Défense. |
+  | Voleur, vert | Agit en premier et draine des PM, six fois plus à quelqu’un de plus lent que lui. | Superdécéléro |
+  | Troubadour, rose | Protection et Supertornade. | Altération |
 
 #### Les boss des cartes aux trésors dans Équil.+ et Reimagined
 

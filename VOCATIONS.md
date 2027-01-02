@@ -199,6 +199,8 @@ Chaque vocation apprend une aptitude de plus à un certain niveau. La ligne Sort
 
 Absormagie donne 12 PM au plus par sort. Brise-force s’arrête à 150 % de dégâts d’un élément et ne change rien aux immunités. Avec des amis, ces aptitudes sont là quand l’hôte joue dans Reimagined.
 
+Dans Reimagined, Divination marche aussi en combat, pour 4 PM. Elle révèle ce que fera un ennemi au prochain tour.
+
 ## Sorts
 
 Chacun a les sorts de ses deux vocations, selon son niveau dans chacune. Ceux d’une autre reviennent quand tu la reprends, ou restent toujours avec Sorts sur Permanent, à la page Acquis des Modificateurs. Chaque vocation enseigne ses sorts à son propre niveau. La principale et la secondaire utilisent les mêmes seuils. Sur une ancienne partie, les sorts manquants s’apprennent tout seuls tant que la vocation est l’une des deux. Accéléro et Décéléro ne sont plus enseignés. Dans Équil.+ et Reimagined, seul celui qui les connaissait déjà les a, avec Sorts sur Permanent.
