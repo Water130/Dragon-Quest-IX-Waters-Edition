@@ -231,6 +231,8 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 187 | In *Rebal.+* and *Reimagined*, bare hands get 1 more Attack for each level of the current vocation. |
+| 187 | In the same two difficulties, each of Crushed Ice’s four hits does 50% of an Attack instead of 30%. |
 | 184 | In *Rebal.+* and *Reimagined*, moves that use Attack but only hit with the main weapon, like Multislice, Miracle Slash and Fan Dango, also get the second weapon’s share. That’s up to 50% more damage, or up to twice as much with Dually Deadly. In moves with several hits, every second one has the second weapon’s effects. Multislice also has Falcon Slash’s movement now. |
 | 183 | Voice of Experience, the Armamentalist’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, each Fource of the Armamentalist who used it is for the whole party for the next three turns. The extra EXP stays. A new line in the battle text announces the three turns. |
 | 182 | Itemised Kill, the Thief’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, the Thief who used it gets past all immunities for the next three turns, bosses included. An enemy that normally resists sleep, confusion, paralysis or stun more than half the time only gets each of them once, for one turn. The item stays certain, and instant death still doesn’t work on bosses. A new line in the battle text announces the three turns. |
@@ -758,6 +760,8 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 187 | En *Équil.+* et *Reimagined*, les mains nues ont 1 point d’attaque en plus par niveau de la vocation actuelle. |
+| 187 | Dans ces deux difficultés, chacun des quatre coups de Glace pilée fait 50 % des dégâts d’une attaque au lieu de 30 %. |
 | 184 | En *Équil.+* et *Reimagined*, les techniques qui utilisent l’attaque mais ne frappent qu’avec l’arme principale, comme Multicoupe, Coup miraculeux et Danse de l’éventail, profitent aussi de la deuxième arme. Elles font jusqu’à 50 % de dégâts en plus, ou jusqu’au double avec Ambidextrie. Quand une technique frappe plusieurs fois, un coup sur deux a les effets de la deuxième arme. Multicoupe a aussi le mouvement d’Attaque du faucon maintenant. |
 | 183 | Expervescence, le coup de grâce de l’Armagicien, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, chaque Force (comme Pyroforce) de l’Armagicien qui l’a utilisé va à tout le groupe pendant les trois tours suivants. Le bonus d’expérience reste. Un nouveau message en combat annonce ces trois tours. |
 | 182 | Pille-dépouille, le coup de grâce du Voleur, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, le Voleur qui l’a utilisé ignore toutes les immunités pendant les trois tours suivants, même celles des boss. Un ennemi qui évite normalement le sommeil, la confusion, la paralysie ou l’étourdissement plus d’une fois sur deux ne les subit qu’une fois chacun, pendant un tour. L’objet reste garanti, et la mort instantanée ne marche toujours pas sur les boss. Un nouveau message en combat annonce ces trois tours. |

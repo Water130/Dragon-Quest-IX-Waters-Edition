@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 184, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 184.
+This folder contains the mod’s own code. **To reproduce Build 187, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 187.
+
+Build 187 is about bare hands and Crushed Ice in *Rebal.+* and *Reimagined* ([fists_and_staves.py](fists_and_staves.py)). The game has one function for what someone learned for a kind of weapon, and bare hands are a kind of their own there. It now adds the level of the current vocation for them. Attack and the numbers on the Equip screen and in shops both come from it, so battles and menus follow, and another difficulty works everything out again. Two shields aren’t bare hands. Crushed Ice has the formula of Multifists now, half of an Attack for each hit, and its description is there twice, once with each number.
 
 Build 184 is about the moves that use Attack but only hit with the main weapon ([one_hit.py](one_hit.py), [one_hit.c](native/one_hit.c)). The last step behind a hit’s damage now adds the second weapon’s share to theirs, from the same numbers as its own hit. Miracle Slash and HP Hoover heal a quarter of what was done, so that grows too. In moves with several hits, the second weapon’s powers are put in the main one’s place for every second hit, with the code that Attack uses for it. Whip moves and boomerang throws already hit several enemies or several times, so they aren’t in the list.
 
@@ -125,7 +127,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the fifty-two expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183 and 184. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the fifty-three expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184 and 187. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
