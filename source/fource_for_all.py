@@ -1,4 +1,4 @@
-"""Build 188: a Fource for the whole party shows every ally again, one after another, each with the glow, its sound and their line.
+"""Build 185: a Fource for the whole party shows every ally again, one after another, each with the glow, its sound and their line.
 
 The game does that itself. Command 4e in the five scripts turns the camera to each target. But battle_buff_speed134.c shortens every
 buff for two or more, and takes that turn out, so only the first ally was in the picture. Here the Fources get it back, with less

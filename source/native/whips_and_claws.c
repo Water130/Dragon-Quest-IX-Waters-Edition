@@ -1,4 +1,4 @@
-/* Two whips, and two claws, Build 186.
+/* Two whips, and two claws, Build 183.
  *
  * Claws only go together with other claws, for everyone who can hold them. One of them already shows on both hands in the game, so
  * each hand's hit only does SHARE of a normal attack with its own claws. Like with other weapons, that's never with more Attack than the
