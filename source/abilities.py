@@ -75,7 +75,7 @@ ABILITIES = [
     Ability(960, 5, 13, "Rubblerouser", "Lays an earth trap that hurts a single enemy every time it acts.", "18-104 dmg (Lv)<,> 3 turns",
             189, 119, looks.rubblerouser, mp=5, reach=ONE, log=USES, says=USES, done=0),
     Ability(961, 6, 15, "Soothing Song", "A gentle song that heals the whole party.", "Heals 45-150 HP (M. Mend)", 108,
-            mp=8, amount=SONG[0], flags=0x0100A002, least=80, most=500, log=USES, says=USES, done=442),    # 442: "<TARGET> is healed by the soothing song.", never used
+            mp=8, amount=SONG[0], flags=0x0100A002, least=80, most=500, log=USES, says=USES, done=442),    # 442: "<TARGET> is healed by the soothing song.", from the base game
     Ability(962, 7, 16, "Multislice", "Strikes all enemies<,> the first one the hardest.", "Atk <x>1.0-0.5", 121,
             look=looks.multislice, mp=5, flags=0x01003A78),     # The flags without a boomerang's
     Ability(963, 8, 20, "Fource Break", "Lowers an enemy<1>s resistance to every element by up to 20<%>.", "Atk <x>1.0<,> 3 turns", 101,
@@ -162,8 +162,9 @@ ARTICLES = {956: LA, 957: NONE, 959: LA, 960: LA, 961: LA, 962: LA, 963: LE, 965
 AGAIN = {968: 930, 969: 931}
 # Poison's after a round, for Rubblerouser's trap
 TRAP = {970: 934}
-# Texts 524 and 521 aren't used by the game (287 and 240 are the same), and there's no room for more in French. The second one
-# is for the end of Reheal's HP Regen, the game's own is about Right as Rain. It's like the others that end (456, 457 and 585).
+# Nothing in the game shows texts 524 and 521, so these are in their places. But the file stores equal texts only once, so 287
+# and 240 change with them, and battle_texts.py gives those two their own text back. 521 is for the end of Reheal's HP Regen,
+# the game's own is about Right as Rain. It's like the others that end (456, 457 and 585).
 MESSAGES = "data/prm/actmsg.gp2"
 LOWERED = dict(en="<Cap><DEF_ART_TARGET><1>s resistance to the elements decreases.",
                fr="<Cap><DEF_ART_TARGET> voit sa r<'e>sistance aux <'e>l<'e>ments diminuer.",

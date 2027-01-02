@@ -1,4 +1,4 @@
-"""Build 168: two windows with six characters.
+"""Build 169: two windows with six characters.
 
 Tactics shows the vocation icon of characters 5 and 6, and everybody's icon is the one from the cards, in its colours. The
 icon's function left when the number was negative, which is how this window reads 233 and 234, so the last icon stayed. Its

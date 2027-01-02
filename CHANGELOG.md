@@ -231,6 +231,15 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 169 | Tactics shows the right vocation icon for the fifth and sixth member to join, wherever they stand in line, and the icons are in colour. In shops, the line under Attack and Defence no longer cuts off the first name with five or six characters. |
+| 168 | Recruiting a friend at Patty’s or a makeover no longer mixes up the party’s colours. Faces, helmets, shields and weapons could turn black or take on someone else’s colours. |
+| 167 | Right as Rain has its own line in battle again. Since v0.11.30 it showed the one for the end of Reheal. |
+| 167 | So does the attack where a mad moai, a mega moai or a darkonium slime squishes the party. It showed Fource Break’s line. |
+| 166 | Ivor and Aquila take part in scenes again. Ivor looked the wrong way in some of them, like in the mayor’s house, and could stay behind when a scene moved the party. |
+| 166 | Ivor and Aquila get their HP back again when the game heals the party. If they fell in battle, scenes can get them back on their feet again. |
+| 165 | The quest bubbles over people’s heads bob in time with the game’s own speech bubble. |
+| 165 | The scroll at a bookshelf with a new recipe is at the top of the shelf and bobs the same way. Recipe Markers on the Alchemy page in Modifiers turns it off. |
+| 165 | The game’s own speech bubble no longer shows behind a quest bubble. |
 | 164 | In Attributes, the Spells and Abilities pages say what each one does and how much MP it costs. Up and Down or a tap choose the line, so they don’t zoom there any more. Priests, Mages and Sages have a second page of spells. |
 | 164 | All ten added spells (including Zap, Zapple, Kazap, Sizz, Sizzle, Inferno, Meteor, Meteor Shower, Emerald Gale and Kaswooshle) plus German Blunt and Italian Thwack have their exact battle names and icons on the Spells page in Attributes across all five languages. |
 | 164 | The clouds aren’t white squares anymore when you fly over the Observatory in the opening, and blue chests aren’t white after it. |
@@ -704,6 +713,15 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 169 | La page Tactique montre la bonne icône de vocation pour le cinquième et le sixième membre à rejoindre l’équipe, quelle que soit leur place, et les icônes sont en couleur. Dans les boutiques, la ligne sous Attaque et Défense ne coupe plus le premier nom avec cinq ou six personnages. |
+| 168 | Recruter quelqu’un chez Bérangère ou faire un relooking ne mélange plus les couleurs du groupe. Des visages, casques, boucliers et armes pouvaient devenir noirs ou prendre les couleurs de quelqu’un d’autre. |
+| 167 | Pluie bénéfique a de nouveau sa propre phrase en combat. Depuis la v0.11.30, c’était celle de la fin de Soins réguliers. |
+| 167 | L’attaque où un moaï mutant, un moaïaïaï ou un gluant ténérium écrase l’équipe a aussi de nouveau la sienne. C’était celle de Brise-force. |
+| 166 | Les personnages de l’histoire qui se battent à tes côtés participent de nouveau aux scènes. Ils regardaient parfois du mauvais côté, comme dans la maison du maire, et pouvaient rester en arrière quand une scène déplaçait le groupe. |
+| 166 | Ils récupèrent de nouveau leurs PV quand le jeu soigne le groupe. S’ils sont tombés au combat, une scène peut de nouveau les relever. |
+| 165 | Les bulles de quêtes au-dessus des gens bougent au même rythme que la bulle du jeu. |
+| 165 | Le parchemin d’une bibliothèque avec une nouvelle recette est en haut du meuble et bouge de la même façon. Marqueurs, à la page Alchimie des Modificateurs, le désactive. |
+| 165 | La bulle du jeu ne se voit plus derrière une bulle de quête. |
 | 164 | Dans les Caractéristiques, les pages Sorts et Aptitudes disent ce que fait chaque ligne et combien de PM elle coûte. Tu choisis avec Haut et Bas ou en touchant une ligne, donc le zoom n’y marche plus. Le Prêtre, le Mage et le Sage ont une deuxième page de sorts. |
 | 164 | Les dix sorts ajoutés (Éclair, Superéclair, Mégaéclair, Crame, Supercrame, Fournaise, Météore, Pluie de météorites, Vent émeraude et Ultratornade) ainsi que Flau (DE) et Morte multipla (IT) affichent leurs noms et icônes exacts sur la page Sorts des Caractéristiques dans les cinq langues. |
 | 164 | Les nuages ne sont plus des carrés blancs quand tu survoles l’Observatoire dans l’introduction, et les coffres bleus ne sont plus blancs ensuite. |
