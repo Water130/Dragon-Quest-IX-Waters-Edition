@@ -455,7 +455,7 @@ if __name__ == "__main__":
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/180 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

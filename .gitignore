@@ -410,6 +410,7 @@
 !/source/second_ally.py
 !/source/more_enemies.py
 !/source/inn_rooms.py
+!/source/divination.py
 !/source/sell_list.py
 !/source/shop_members.py
 !/source/shop_texts.py
@@ -442,6 +443,7 @@
 !/source/native/boss_brain156.c
 !/source/native/boss_endgame.c
 !/source/native/abilities.c
+!/source/native/divination.c
 !/source/native/combat79.inc
 !/source/native/consoles.c
 !/source/native/damage_colours.c

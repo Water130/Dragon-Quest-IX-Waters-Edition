@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 177, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 177.
+This folder contains the mod’s own code. **To reproduce Build 180, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 180.
+
+Build 180 lets the Priest use Divination in battle in Reimagined ([divination.py](divination.py), [native/divination.c](native/divination.c)). An enemy normally picks its move when its turn comes. One that somebody looked at picks right after the round, for each of its turns, with the game’s own choice and the battle’s own dice, and keeps what it picked. If the target has fallen by then, the move stays and the game picks another target. If the move can’t be used any more, the game picks as always. Enemies that nobody looked at pick as before. The game looks for a move in the field’s table first, and Divination is there as 208, so the one for battles has a number of its own, 971.
 
 Build 177 makes room for the person on Attributes, Equip and Transmog in the inn ([inn_rooms.py](inn_rooms.py)). The game has six ways to divide the memory for a place, and the map list says which one each map uses. In 20 rooms of the inn in Stornway the part for the person is the smallest. On Equip the base game only has 52 bytes left there. [two_weapons.py](two_weapons.py) needs 3,760 more, so the pages froze the game. That part is now 12 KB larger, and at least 8 KB stay free.
 
@@ -107,7 +109,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the forty-five expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176 and 177. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the forty-six expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177 and 180. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

@@ -4,7 +4,7 @@
 
 # The twelve vocations · Water’s Edition
 
-**Build 177**
+**Build 180**
 
 These are the numbers of Rebal.+ and Reimagined. [Original and Rebal.](CHANGELOG.md#four-difficulties) have their own stats, spells and passives.
 
@@ -198,6 +198,8 @@ Each vocation learns one more ability when it reaches a certain level. The Spell
 | Ranger | 15 | 8 | Backdraft | Sends the next breath attack on a single ally straight back. It waits for 3 turns |
 
 Absorb Magic gives 12 MP at most for each spell. Fource Break stops at 150% damage from an element and doesn’t touch immunity. With friends, these abilities are there when the host plays Reimagined.
+
+In Reimagined, Divination also works in battle, for 4 MP. It tells what an enemy will do next turn.
 
 ## Spells
 
