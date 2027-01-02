@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 176, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 176.
+This folder contains the mod’s own code. **To reproduce Build 177, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 177.
+
+Build 177 makes room for the person on Attributes, Equip and Transmog in the inn ([inn_rooms.py](inn_rooms.py)). The game has six ways to divide the memory for a place, and the map list says which one each map uses. In 20 rooms of the inn in Stornway the part for the person is the smallest. On Equip the base game only has 52 bytes left there. [two_weapons.py](two_weapons.py) needs 3,760 more, so the pages froze the game. That part is now 12 KB larger, and at least 8 KB stay free.
 
 Build 176 makes room for Tactics in the menu ([menu_room.py](menu_room.py)). The open windows share 1,024 tiles. Misc. has two more rows than in the base game, so in French, Spanish and Italian the page ran over the end and into the tiles of the frames. If there isn’t enough room, the page now starts early, in the part of Misc. that it covers. The screen shows an empty tile there until the page is drawn.
 
@@ -105,7 +107,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the forty-four expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175 and 176. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the forty-five expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176 and 177. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
