@@ -1,4 +1,4 @@
-"""Build 170: with two weapons, the Attack the menus show also counts what the off hand adds, in Attributes, Tactics, Whole Party,
+"""Build 167: with two weapons, the Attack the menus show also counts what the off hand adds, in Attributes, Tactics, Whole Party,
 on the Equip screen, in shops and with the skill points. So a second weapon shows more Attack there, and a shield instead of it
 shows less. In battle, the off hand hits with what its own kind of weapon gets from skills,
 and no longer with the main hand's. With the same kind in both hands nothing changes there. See native/off_hand.c."""

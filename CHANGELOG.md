@@ -1,8 +1,15 @@
-# Water’s Edition · v0.11.32
+# Water’s Edition · v0.11.33
 
-[English](#english) · [Français](#français) · **Build 164** · Builds 70–164
+[English](#english) · [Français](#français) · **Build 165** · Builds 70–165
 
 ## English
+
+### v0.11.33 · Build 165 · Quest Bubbles & Recipe Markers, Ivor & Aquila Scenes, Battle Texts & Recruit Colour Fix (PR #69, #71–#73)
+
+- **Synced Quest Bubbles, Bookshelf Scrolls & Recipe Markers Toggle ([PR #69](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/69), `source/quest_bubbles.py`, `source/alchemy_page.py`, `source/native/modifiers170.c`)** — Quest bubbles over NPCs bob in exact sync with the base game’s speech bubble, and the game’s own bubble no longer peeks out behind a quest bubble (even for duplicate NPCs standing at the same coordinates, such as post-game Erinn at Stornway Inn). Bookshelf recipe scrolls are positioned at the top of the shelf, bob cleanly, hide when the game shows its own `!`, and can be turned off via the new **Recipe Markers** row on **Modifiers → Alchemy** (local per player in multiplayer; localized in all five languages).
+- **Ivor & Aquila Story Scene Fixes ([PR #71](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/71), `source/scene_guests.py`)** — Adds fighting story guests (object `206`, excluding non-fighting guests Dr. Phlegming, Sterling and Erinn) back into scene start/end, facing, regrouping, inn wake-up, party heal and post-scene revival loops (`0x026F8400–0x026F8600`, `ov017`, `ov001`, `ARM9 @ 0x02063B4C`).
+- **Restored Battle Messages for Right as Rain & Body Slam ([PR #72](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/72), `source/battle_texts.py`)** — Restores original `data/prm/actmsg.gp2` entries `240` (Right as Rain) and `287` (Mad Moai / Mega Moai / Darkonium Slime body slam) in unshared slots across all five languages while keeping Reheal (`521`) and Fource Break (`524`) intact.
+- **Party 3D Colours Preserved After Recruit a Friend & Makeover ([PR #73](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/73), `source/recruit_colours.py`)** — Resets the 3D palette cursor back into the map range (`0x027CB620–0x027CB640`, `ov003 @ 0x0217E88C`) before opening the Character Creator so recruiting or making over a character at Patty’s no longer overwrites the 6-party palette pool. Credit to [@simplysanatori](https://github.com/simplysanatori) for all four PRs! Multiplayer version ID bumped to `165`. Verified on DeSmuME and melonDS 1.1 (8 MiB, JIT off). [Setup guide](INSTALL.md#english)
 
 ### v0.11.32 · Build 164 · 6-Console Multiplayer, Attributes Spell/Ability Texts & Exact Names, Level-Up & Follower Fixes (PR #62–#68)
 
@@ -231,19 +238,19 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
-| 176 | In French, Spanish and Italian, Tactics no longer has white lines all over it with a larger party. |
-| 175 | The burst behind the damage glows when a hit does at least 50% more because of the enemy’s family or its weakness to an element, in all four difficulties. |
-| 174 | In Rebal.+ and Reimagined, six characters meet more enemies in normal battles: at least two more than four would, and seven at most. Bosses and chest monsters stay the same, and there are no extra metal slimes. |
-| 173 | In Rebal.+ and Reimagined, the second ally reached by a Minstrel’s buff or a Priest’s healing is now shown like the first. Using a buff again when it’s already at its highest level starts its turns over. Among allies with the same raised level, the Minstrel’s second buff goes to the one whose buff ends first. |
-| 172 | The effect icons no longer stay on the lower screen after a battle. They go away together with the battle cards. |
-| 171 | The descriptions of Pressure Pointer and Assassin’s Stab show their 13% chance of an instant kill, like Needle Shot’s does. |
-| 170 | With two weapons, the Attack shown in menus and shops also counts the off hand. A shield instead of it shows less Attack and more Defence. In battle, each weapon now uses its own kind’s skill bonus. |
-| 169 | Tactics shows the right vocation icon for the fifth and sixth member to join, wherever they stand in line, and the icons are in colour. In shops, the line under Attack and Defence no longer cuts off the first name with five or six characters. |
-| 168 | Recruiting a friend at Patty’s or a makeover no longer mixes up the party’s colours. Faces, helmets, shields and weapons could turn black or take on someone else’s colours. |
-| 167 | Right as Rain has its own line in battle again. Since v0.11.30 it showed the one for the end of Reheal. |
-| 167 | So does the attack where a mad moai, a mega moai or a darkonium slime squishes the party. It showed Fource Break’s line. |
-| 166 | Ivor and Aquila take part in scenes again. Ivor looked the wrong way in some of them, like in the mayor’s house, and could stay behind when a scene moved the party. |
-| 166 | Ivor and Aquila get their HP back again when the game heals the party. If they fell in battle, scenes can get them back on their feet again. |
+| 173 | In French, Spanish and Italian, Tactics no longer has white lines all over it with a larger party. |
+| 172 | The burst behind the damage glows when a hit does at least 50% more because of the enemy’s family or its weakness to an element, in all four difficulties. |
+| 171 | In Rebal.+ and Reimagined, six characters meet more enemies in normal battles: at least two more than four would, and seven at most. Bosses and chest monsters stay the same, and there are no extra metal slimes. |
+| 170 | In Rebal.+ and Reimagined, the second ally reached by a Minstrel’s buff or a Priest’s healing is now shown like the first. Using a buff again when it’s already at its highest level starts its turns over. Among allies with the same raised level, the Minstrel’s second buff goes to the one whose buff ends first. |
+| 169 | The effect icons no longer stay on the lower screen after a battle. They go away together with the battle cards. |
+| 168 | The descriptions of Pressure Pointer and Assassin’s Stab show their 13% chance of an instant kill, like Needle Shot’s does. |
+| 167 | With two weapons, the Attack shown in menus and shops also counts the off hand. A shield instead of it shows less Attack and more Defence. In battle, each weapon now uses its own kind’s skill bonus. |
+| 166 | Tactics shows the right vocation icon for the fifth and sixth member to join, wherever they stand in line, and the icons are in colour. In shops, the line under Attack and Defence no longer cuts off the first name with five or six characters. |
+| 165 | Recruiting a friend at Patty’s or a makeover no longer mixes up the party’s colours. Faces, helmets, shields and weapons could turn black or take on someone else’s colours. |
+| 165 | Right as Rain has its own line in battle again. Since v0.11.30 it showed the one for the end of Reheal. |
+| 165 | So does the attack where a mad moai, a mega moai or a darkonium slime squishes the party. It showed Fource Break’s line. |
+| 165 | Ivor and Aquila take part in scenes again. Ivor looked the wrong way in some of them, like in the mayor’s house, and could stay behind when a scene moved the party. |
+| 165 | Ivor and Aquila get their HP back again when the game heals the party. If they fell in battle, scenes can get them back on their feet again. |
 | 165 | The quest bubbles over people’s heads bob in time with the game’s own speech bubble. |
 | 165 | The scroll at a bookshelf with a new recipe is at the top of the shelf and bobs the same way. Recipe Markers on the Alchemy page in Modifiers turns it off. |
 | 165 | The game’s own speech bubble no longer shows behind a quest bubble. |
@@ -493,6 +500,13 @@ This archive describes earlier releases. See the current compatibility notes and
 
 ## Français
 
+### v0.11.33 · Version 165 · Bulles de quête et Marqueurs, scènes d’Ivor et Aquila, phrases de combat et couleurs chez Bérangère (PR #69, #71 à #73)
+
+- **Bulles de quête synchronisées, parchemin des bibliothèques et option Marqueurs ([PR #69](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/69), `source/quest_bubbles.py`, `source/alchemy_page.py`, `source/native/modifiers170.c`)** — Les bulles de quête au-dessus des PNJ bougent au même rythme que la bulle du jeu, qui ne s’affiche plus derrière (même lorsque le jeu place deux fois le même personnage au même endroit, comme Tulipe à l’auberge d’Ablithia après la fin). Le parchemin d’une bibliothèque avec une nouvelle recette est placé en haut du meuble, bouge de la même façon, disparaît quand le jeu affiche son propre `!` et se désactive via la nouvelle ligne **Marqueurs** de **Modificateurs → Alchimie** (réglage personnel en multijoueur, traduit dans les cinq langues).
+- **Ivor et Aquila dans les scènes de l’histoire ([PR #71](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/71), `source/scene_guests.py`)** — Réintègre les invités combattants du scénario (objet `206`, sans inclure les invités non combattants comme Dr Phlegme, Sterling ou Tulipe) dans les boucles de début/fin de scène, d’orientation, de regroupement, de réveil à l’auberge, de soin complet et de résurrection (`0x026F8400–0x026F8600`, `ov017`, `ov001`, `ARM9 @ 0x02063B4C`).
+- **Phrases de combat rétablies pour Pluie bénéfique et l’écrasement ([PR #72](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/72), `source/battle_texts.py`)** — Restaure les entrées d’origine `240` (Pluie bénéfique) et `287` (écrasement des Moaï mutant, Moaïaïaï et Gluant ténérium) dans `data/prm/actmsg.gp2` sur des emplacements séparés dans les cinq langues tout en conservant Soins réguliers (`521`) et Brise-force (`524`).
+- **Couleurs 3D du groupe préservées après Recruter un ami et Relooking ([PR #73](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/73), `source/recruit_colours.py`)** — Replace le curseur d’allocation des palettes 3D dans la plage de la carte (`0x027CB620–0x027CB640`, `ov003 @ 0x0217E88C`) avant l’ouverture du créateur de personnage pour éviter d’écraser la plage du groupe de 6. Merci à [@simplysanatori](https://github.com/simplysanatori) pour ces quatre PR ! Identifiant multijoueur passé à `165`. Vérifié sur DeSmuME et melonDS 1.1 (8 Mio, JIT désactivé). [Guide d’installation](INSTALL.md#français)
+
 ### v0.11.32 · Version 164 · Multijoueur 6 consoles, descriptions/PM et noms exacts dans Caractéristiques, montées de niveau et suivi (PR #62 à #68)
 
 - **Jouer avec des amis : jusqu’à 6 consoles, 6 personnages et tout le mod synchronisé ([PR #62](https://github.com/Water130/Dragon-Quest-IX-Waters-Edition/pull/62), `source/multiplayer.py`, `source/friends.py`, `source/together.py`, `source/consoles.py`, `source/native/{friends,together,consoles,modifiers163}.c`)** — Jusqu’à six consoles peuvent se connecter chez Paona avec six personnages au total (les équipiers de l’hôte passent en 5 et 6 pour laisser 1 à 3 aux amis ; les équipiers d’un visiteur attendent chez lui). Tout le monde joue avec la difficulté et les Modificateurs de l’hôte (Exp., Or, Objets, Rencontres, Combat/Marche, Alchimie, Acquis — verrouillés pendant la visite puis restitués), les secondes vocations, les deux armes, les 12 aptitudes *Reimagined* et l’IA des boss. Corrige les blocages aux portes, les combats figés et les désynchronisations, et fixe l’identifiant de version multijoueur `164` chez Paona (le démarchage reste compatible toutes versions).
@@ -720,19 +734,19 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
-| 176 | En français, en espagnol et en italien, la page Tactique n’est plus couverte de lignes blanches avec une grande équipe. |
-| 175 | L’éclat derrière les dégâts brille quand un coup fait au moins 50 % de dégâts en plus à cause de la famille de l’ennemi ou de sa faiblesse à un élément, dans les quatre difficultés. |
-| 174 | En Équil.+ et Reimagined, six personnages rencontrent plus d’ennemis dans les combats normaux : au moins deux de plus qu’à quatre, et sept au maximum. Les boss et les coffres-monstres ne changent pas, et il n’y a pas plus de gluants métalliques. |
-| 173 | En Équil.+ et Reimagined, le second allié touché par un bonus du Troubadour ou un soin du Prêtre est maintenant montré comme le premier. Un bonus sur un allié qui l’a déjà au niveau maximal fait repartir sa durée du début. Entre alliés au même niveau augmenté, le second bonus du Troubadour va à celui dont le bonus se termine en premier. |
-| 172 | Les icônes d’effet ne restent plus sur l’écran du bas après un combat. Elles disparaissent en même temps que les cadres. |
-| 171 | Les descriptions de Porte et pique et de Coup de l’assassin indiquent leurs 13 % de mort instantanée, comme celle de Flèche magique. |
-| 170 | Avec deux armes, l’attaque montrée dans les menus et les boutiques compte aussi la deuxième. Un bouclier à sa place montre moins d’attaque et plus de défense. En combat, chaque arme utilise maintenant le bonus d’aptitude de son propre type. |
-| 169 | La page Tactique montre la bonne icône de vocation pour le cinquième et le sixième membre à rejoindre l’équipe, quelle que soit leur place, et les icônes sont en couleur. Dans les boutiques, la ligne sous Attaque et Défense ne coupe plus le premier nom avec cinq ou six personnages. |
-| 168 | Recruter quelqu’un chez Bérangère ou faire un relooking ne mélange plus les couleurs du groupe. Des visages, casques, boucliers et armes pouvaient devenir noirs ou prendre les couleurs de quelqu’un d’autre. |
-| 167 | Pluie bénéfique a de nouveau sa propre phrase en combat. Depuis la v0.11.30, c’était celle de la fin de Soins réguliers. |
-| 167 | L’attaque où un moaï mutant, un moaïaïaï ou un gluant ténérium écrase l’équipe a aussi de nouveau la sienne. C’était celle de Brise-force. |
-| 166 | Les personnages de l’histoire qui se battent à tes côtés participent de nouveau aux scènes. Ils regardaient parfois du mauvais côté, comme dans la maison du maire, et pouvaient rester en arrière quand une scène déplaçait le groupe. |
-| 166 | Ils récupèrent de nouveau leurs PV quand le jeu soigne le groupe. S’ils sont tombés au combat, une scène peut de nouveau les relever. |
+| 173 | En français, en espagnol et en italien, la page Tactique n’est plus couverte de lignes blanches avec une grande équipe. |
+| 172 | L’éclat derrière les dégâts brille quand un coup fait au moins 50 % de dégâts en plus à cause de la famille de l’ennemi ou de sa faiblesse à un élément, dans les quatre difficultés. |
+| 171 | En Équil.+ et Reimagined, six personnages rencontrent plus d’ennemis dans les combats normaux : au moins deux de plus qu’à quatre, et sept au maximum. Les boss et les coffres-monstres ne changent pas, et il n’y a pas plus de gluants métalliques. |
+| 170 | En Équil.+ et Reimagined, le second allié touché par un bonus du Troubadour ou un soin du Prêtre est maintenant montré comme le premier. Un bonus sur un allié qui l’a déjà au niveau maximal fait repartir sa durée du début. Entre alliés au même niveau augmenté, le second bonus du Troubadour va à celui dont le bonus se termine en premier. |
+| 169 | Les icônes d’effet ne restent plus sur l’écran du bas après un combat. Elles disparaissent en même temps que les cadres. |
+| 168 | Les descriptions de Porte et pique et de Coup de l’assassin indiquent leurs 13 % de mort instantanée, comme celle de Flèche magique. |
+| 167 | Avec deux armes, l’attaque montrée dans les menus et les boutiques compte aussi la deuxième. Un bouclier à sa place montre moins d’attaque et plus de défense. En combat, chaque arme utilise maintenant le bonus d’aptitude de son propre type. |
+| 166 | La page Tactique montre la bonne icône de vocation pour le cinquième et le sixième membre à rejoindre l’équipe, quelle que soit leur place, et les icônes sont en couleur. Dans les boutiques, la ligne sous Attaque et Défense ne coupe plus le premier nom avec cinq ou six personnages. |
+| 165 | Recruter quelqu’un chez Bérangère ou faire un relooking ne mélange plus les couleurs du groupe. Des visages, casques, boucliers et armes pouvaient devenir noirs ou prendre les couleurs de quelqu’un d’autre. |
+| 165 | Pluie bénéfique a de nouveau sa propre phrase en combat. Depuis la v0.11.30, c’était celle de la fin de Soins réguliers. |
+| 165 | L’attaque où un moaï mutant, un moaïaïaï ou un gluant ténérium écrase l’équipe a aussi de nouveau la sienne. C’était celle de Brise-force. |
+| 165 | Les personnages de l’histoire qui se battent à tes côtés participent de nouveau aux scènes. Ils regardaient parfois du mauvais côté, comme dans la maison du maire, et pouvaient rester en arrière quand une scène déplaçait le groupe. |
+| 165 | Ils récupèrent de nouveau leurs PV quand le jeu soigne le groupe. S’ils sont tombés au combat, une scène peut de nouveau les relever. |
 | 165 | Les bulles de quêtes au-dessus des gens bougent au même rythme que la bulle du jeu. |
 | 165 | Le parchemin d’une bibliothèque avec une nouvelle recette est en haut du meuble et bouge de la même façon. Marqueurs, à la page Alchimie des Modificateurs, le désactive. |
 | 165 | La bulle du jeu ne se voit plus derrière une bulle de quête. |
