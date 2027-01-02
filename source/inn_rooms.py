@@ -1,4 +1,4 @@
-"""Build 177: Attributes, Equip and Transmog open again in the inn's rooms behind the lobby.
+"""Build 174: Attributes, Equip and Transmog open again in the inn's rooms behind the lobby.
 
 The game has six ways to divide the memory for a place, and the list of maps says which one each map uses. The person on those
 three screens is loaded into the first part. In these twenty rooms that part is the smallest. The base game only has 52 bytes

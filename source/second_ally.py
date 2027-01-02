@@ -1,4 +1,4 @@
-"""Build 173: the second ally of a Minstrel's buff (Rebal.+ and Reimagined) and of a Priest's healing is shown like the first.
+"""Build 170: the second ally of a Minstrel's buff (Rebal.+ and Reimagined) and of a Priest's healing is shown like the first.
 
 Both already got what they should, but the scripts of those moves only look at one target. The camera stayed on the first ally
 while the message and the number of the second one came. With two allies in the result the game now takes a script of its own

@@ -4,7 +4,7 @@
 
 # The twelve vocations · Water’s Edition
 
-**Build 181**
+**Build 178**
 
 These are the numbers of Rebal.+ and Reimagined. [Original and Rebal.](CHANGELOG.md#four-difficulties) have their own stats, spells and passives.
 
