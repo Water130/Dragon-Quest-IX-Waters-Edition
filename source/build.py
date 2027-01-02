@@ -78,6 +78,7 @@ import slime_merge163
 import sparkle_depth
 import spell_icons
 import spell_names
+import thief
 import together
 import traits_page
 import tree_icons
@@ -416,6 +417,9 @@ def run(args):
         inn_rooms.apply(image, mod)
         multiplayer.version(image, mod, 177)
         print("177", args.language, check(image, None if args.custom else BUILD177[args.language]))
+        thief.apply(image, zig, tmp, mod, asks)
+        multiplayer.version(image, mod, 181)
+        print("181", args.language, check(image))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")

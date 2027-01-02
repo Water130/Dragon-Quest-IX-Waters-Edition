@@ -418,6 +418,7 @@
 !/source/sparkle_depth.py
 !/source/spell_icons.py
 !/source/spell_names.py
+!/source/thief.py
 !/source/together.py
 !/source/traits_page.py
 !/source/tree_icons.py
@@ -474,6 +475,7 @@
 !/source/native/rebalance156.c
 !/source/native/second_ally.c
 !/source/native/more_enemies.c
+!/source/native/thief.c
 !/source/native/together.c
 !/source/native/transmog140.c
 !/source/native/two_weapons156.c
