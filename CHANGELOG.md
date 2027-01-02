@@ -233,6 +233,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 | --- | --- |
 | 181 | Itemised Kill, the Thief’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, the Thief who used it gets past all immunities for the next three turns, bosses included. An enemy that normally resists sleep, confusion, paralysis or stun more than half the time only gets each of them once, for one turn. The item stays certain, and instant death still doesn’t work on bosses. In these two difficulties its description in battle mentions the three turns. |
 | 181 | In *Rebal.+* and *Reimagined*, a Thief’s 15% better chance for ailments and lowered stats now counts for abilities too, like Toxic Dagger. It only worked for spells. |
+| 181 | With two weapons, Victimiser and Persecutter hit with both in *Rebal.+* and *Reimagined*, and extra hits from equipment count. |
 | 177 | In 20 rooms of the inn in Stornway, Attributes, Equip and Transmog no longer freeze the game. |
 | 176 | In French, Spanish and Italian, Tactics no longer has white lines all over it with a larger party. |
 | 175 | The burst behind the damage glows when a hit does at least 50% more because of the enemy’s family or its weakness to an element, in all four difficulties. |
@@ -725,6 +726,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 | --- | --- |
 | 181 | Pille-dépouille, le coup de grâce du Voleur, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, le Voleur qui l’a utilisé ignore toutes les immunités pendant les trois tours suivants, même celles des boss. Un ennemi qui évite normalement le sommeil, la confusion, la paralysie ou l’étourdissement plus d’une fois sur deux ne les subit qu’une fois chacun, pendant un tour. L’objet reste garanti, et la mort instantanée ne marche toujours pas sur les boss. Dans ces deux difficultés, sa description en combat parle des trois tours. |
 | 181 | En *Équil.+* et *Reimagined*, les 15 % de chances en plus du Voleur pour les altérations et les baisses de statistiques comptent aussi pour les aptitudes, comme Dague toxique. Elles ne comptaient que pour les sorts. |
+| 181 | Avec deux armes, Coupe franche et Persécutter frappent avec les deux en *Équil.+* et *Reimagined*, et les coups en plus de l’équipement comptent. |
 | 177 | Dans 20 pièces de l’auberge d’Ablithia, Caractéristiques, Équiper et Transmog ne bloquent plus le jeu. |
 | 176 | En français, en espagnol et en italien, la page Tactique n’est plus couverte de lignes blanches avec une grande équipe. |
 | 175 | L’éclat derrière les dégâts brille quand un coup fait au moins 50 % de dégâts en plus à cause de la famille de l’ennemi ou de sa faiblesse à un élément, dans les quatre difficultés. |

@@ -51,7 +51,7 @@ In *Rebal.+* and *Reimagined*, the Thief’s **Itemised Kill** also gets its use
 | --- | --- |
 | Warrior | +20% targeting weight. When an enemy’s physical attack goes for one ally below a quarter of their HP, a Warrior with more HP takes it instead 35% of the time. |
 | Paladin | While a Paladin lives, the party takes 15% less damage from area spells and breath attacks. Multiple Paladins do not stack this protection. |
-| Thief | −15% targeting weight. Half-Inch success chance ×1.25 for each item, capped at 100%. Ailments and lowered stats land 1.15 times as often, from spells and abilities. Persecutter also uses Deftness and Agility. |
+| Thief | −15% targeting weight. Half-Inch success chance ×1.25 for each item, capped at 100%. Ailments and lowered stats land 1.15 times as often, from spells and abilities. Persecutter also uses Deftness and Agility. With two weapons, Victimiser and Persecutter hit with both. |
 | Ranger | Bows and boomerangs bypass natural evasion. Blocks and immunities still apply. Only bows get the Ranger’s damage bonus. 20% more damage to enemies with an ailment or a lowered stat. |
 | Martial Artist | +5 percentage points to evasion. Dodging a single-target melee attack triggers a half-power counter up to once per round. |
 | Gladiator | Deals and takes 10% more damage. Metal enemies keep their special rules. |

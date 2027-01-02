@@ -51,7 +51,7 @@ En *Équil.+* et *Reimagined*, avec **Pille-dépouille**, le Voleur ignore aussi
 | --- | --- |
 | Guerrier | Poids de ciblage +20 %. Quand l’attaque physique d’un ennemi vise un seul allié sous le quart de ses PV, un Guerrier qui a plus de PV l’encaisse à sa place 35 % du temps. |
 | Paladin | Tant qu’un Paladin est en vie, les sorts et souffles de zone infligent 15 % de dégâts en moins à toute l’équipe. Plusieurs Paladins ne cumulent pas cet effet. |
-| Voleur | Poids de ciblage −15 %. Chances de Fauche ×1,25 par objet, plafonnées à 100 %. Les altérations et les baisses de statistiques réussissent 1,15 fois plus souvent, avec les sorts et les aptitudes. Persécutter utilise aussi l’adresse et l’agilité. |
+| Voleur | Poids de ciblage −15 %. Chances de Fauche ×1,25 par objet, plafonnées à 100 %. Les altérations et les baisses de statistiques réussissent 1,15 fois plus souvent, avec les sorts et les aptitudes. Persécutter utilise aussi l’adresse et l’agilité. Avec deux armes, Coupe franche et Persécutter frappent avec les deux. |
 | Ranger | L’arc et le boomerang ignorent l’esquive naturelle. Les parades et les immunités restent possibles. Seul l’arc reçoit le bonus de dégâts du Ranger. 20 % de dégâts en plus aux ennemis avec une altération ou une statistique réduite. |
 | Artiste martial | Esquive +5 points de pourcentage. Après avoir esquivé une attaque individuelle au contact, riposte à demi-puissance une fois par tour au maximum. |
 | Gladiateur | Inflige et subit 10 % de dégâts en plus. Les métaux gardent leurs règles spéciales. |

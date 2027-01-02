@@ -1,6 +1,9 @@
 """Rebal.+ and Reimagined, for the Thief. A Thief's 15% more for ailments and lowered stats counts for abilities too, like Toxic Dagger, not only for
 spells. And Itemised Kill, the Coup de Grace, lets the Thief who used it past all immunities for three rounds.
-See native/thief.c. Instant death stays as it is."""
+See native/thief.c. Instant death stays as it is.
+
+Victimiser and Persecutter hit with both of two weapons, and twice with a Falcon blade, like Attack. They were two of the
+moves that difficulties.py keeps at one hit."""
 import os
 import struct
 import subprocess
@@ -23,6 +26,9 @@ DESCRIPTIONS = {509: {
     "de": "Sichert Beute<,> und Statuseffekte des Nutzers ignorieren drei Runden lang Immunit<:a>ten.",
     "it": "Assicura un oggetto<,> e le anomalie inflitte dall<1>utente ignorano le immunit<`a> per tre turni.",
     "es": "Asegura un objeto<,> y sus efectos de estado ignoran las inmunidades durante tres turnos."}}
+
+# The moves of Rebal.+ and Reimagined. A bit says if a move hits again with a second weapon or a Falcon blade: Victimiser and Persecutter
+MOVES, BOTH_HANDS, AGAIN = ("data/prm/actdt_b.gp2", "water/b/actdt_b.gp2"), (77, 80), 1 << 20
 
 
 def _build(zig, work, source, names):
@@ -62,6 +68,20 @@ def _descriptions(table, language):
         texts += words[language].encode("ascii") + b"\0"
     texts += bytes(-len(texts) % 4)
     return struct.pack("<I", count + len(DESCRIPTIONS) | len(texts) << 12) + table[4:start] + new + bytes(texts)
+
+
+def _both_hands(data):
+    """An archive of moves, with these two hitting as often as Attack"""
+    new = bytearray(data)
+    for name, table in archive(data)[1]:
+        if "actdt" not in name:
+            continue
+        start = data.index(table) + 4
+        places = [at for at in range(start, start + 60 * (u32(table) & 4095), 60) if u32(data, at + 4) & 4095 in BOTH_HANDS]
+        assert len(places) == len(BOTH_HANDS) and not any(u32(data, at + 16) & AGAIN for at in places), name
+        for at in places:
+            struct.pack_into("<I", new, at + 16, u32(data, at + 16) | AGAIN)
+    return bytes(new)
 
 
 def apply(source, zig, work, mod, asks):
@@ -108,6 +128,9 @@ def apply(source, zig, work, mod, asks):
     patch(battle, 0, 0x02179D78, "bl 0x020DD050", f"blx {to['says']}")
     data = rom.getFileByName(TEXTS)
     rom.setFileByName(TEXTS, repack(data, {name: _descriptions(bytes(table), name[7:9]) for name, table in archive(data)[1]}))
+
+    for name in MOVES:
+        rom.setFileByName(name, _both_hands(bytes(rom.getFileByName(name))))
 
     for overlay, data in ((0, battle), (24, action)):
         ovs[overlay].data = bytes(data)
