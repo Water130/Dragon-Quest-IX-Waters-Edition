@@ -37,7 +37,7 @@ static u32 here,made,memory;    /* Guests in this room, how many have their memo
 static struct guest{u32 model,parts[PARTS];} guests[ROOM];
 static u32 heaps[ROOM][5],textures[ROOM][28];
 
-static u32 company(void){return CALL(0x0202c550,CALL(0x0202ae28));}     /* Connected with other players */
+static u32 company(void){return CALL(0x0202b7e8,CALL(0x0202ae28));}     /* Connected with other players, as a host or a visitor */
 
 /* The guests' pools have to leave the game's list of pools before their memory goes back, or the game hangs on a later map */
 static void forget(void){
