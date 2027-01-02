@@ -418,7 +418,6 @@ def run(args):
         inn_rooms.apply(image, mod)
         multiplayer.version(image, mod, 177)
         print("177", args.language, check(image, None if args.custom else BUILD177[args.language]))
-        # Its number is given when it's its turn
         divination.apply(image, zig, tmp, mod, asks, args.language)
         multiplayer.version(image, mod, 180)
         print("180", args.language, check(image, None if args.custom else BUILD180[args.language]))

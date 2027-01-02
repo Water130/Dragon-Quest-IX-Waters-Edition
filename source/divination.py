@@ -29,12 +29,13 @@ DESCRIPTIONS = dict(en="Reveals what a single enemy will do next turn.",
                     it="Rivela cosa far<`a> un nemico nel prossimo turno.",
                     es="Revela lo que har<'a> un enemigo en el pr<'o>ximo turno.")
 # What comes in front of the game's own sentence for the move: for the first turn and the ones after it. Then the word between an
-# attack, a move with a name or a spell and who it's for, and what comes behind the sentences where that doesn't fit.
-WORDS = dict(en=("Next turn<,> ", "Then ", "", " on", " on", " Target: "),
-             fr=("Au prochain tour<,> ", "Puis ", "", " sur", " sur", " Cible : "),
-             de=("N<:a>chste Runde: ", "Danach: ", "", " gegen", " auf", " Ziel: "),
-             it=("Nel prossimo turno ", "Poi ", "", " su", " su", " Bersaglio: "),
-             es=("En el pr<'o>ximo turno<,> ", "Luego<,> ", " a", " contra", " contra", " Objetivo: "))
+# attack, a move with a name or a spell and who it's for, and what comes behind the sentences where that doesn't fit. Last what
+# comes behind "Next turn" when a sentence doesn't begin with the monster's name.
+WORDS = dict(en=("Next turn<,> ", "Then ", "", " on", " on", " Target: ", ": "),
+             fr=("Au prochain tour<,> ", "Puis ", "", " sur", " sur", " Cible<:> ", "<:> "),
+             de=("N<:a>chste Runde: ", "Danach: ", "", " gegen", " auf", " Ziel: ", ": "),
+             it=("Nel prossimo turno ", "Poi ", "", " su", " su", " Bersaglio: ", ": "),
+             es=("En el pr<'o>ximo turno<,> ", "Luego<,> ", " a", " contra", " contra", " Objetivo: ", ": "))
 
 
 def _build(zig, work, source, asks, language):
@@ -49,7 +50,7 @@ def _build(zig, work, source, asks, language):
 
     rows = (WORDS[one] for one in ("en" if language == "fr" else language, "fr"))
     (folder / "divination.inc").write_text("".join(
-        '{{"{}","{}",{{"{}","{}","{}"}},"{}"}},\n'.format(*row) for row in rows), encoding="utf-8")
+        '{{"{}","{}",{{"{}","{}","{}"}},"{}","{}"}},\n'.format(*row) for row in rows), encoding="utf-8")
     run("cc", "-target", "thumb-freestanding-eabi", "-mcpu=arm946e_s", "-mthumb", "-Oz", "-fno-builtin",
         "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
         "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-I", folder, "-c", source, "-o", folder / "divination.o")
@@ -109,7 +110,13 @@ def connect(asm, parts, to, word):
     # Only the sentences of a step are loaded, by their numbers. What's above the 10 bits is which pick it's about.
     step("load", "ldr r12,[r0,#0x84]; cmp r1,#1024; lslge r1,r1,#22; lsrge r1,r1,#22; b 0x0216FDFC")
     patches.append((0, 0x0216FDF8, "ldr r12,[r0,#0x84]", f"b {steps['load']}"))
-    at = 0x021CBDC0          # friends.py's step when somebody joins
+    at = 0x021CBCB4          # friends.py's step on the console that lets somebody in. It sends the message that the others get
+    old = word(at, 17)
+    assert old >> 25 == 0x7D, hex(old)
+    let_in = at + 8 + ((old & 0xFFFFFF ^ 0x800000) - 0x800000) * 4 + (old >> 24 & 1) * 2
+    step("lets_in", f"push {{r0-r3,r12,lr}}; blx {to['joins']}; pop {{r0-r3,r12,lr}}; ldr r12,let_in; bx r12; let_in: .word {let_in + 1:#x}")
+    patches.append((17, at, old, f"bl {steps['lets_in']}"))
+    at = 0x021CBDC0          # And where that message arrives
     step("joins", f"push {{r0-r3,r12,lr}}; blx {to['joins']}; pop {{r0-r3,r12,lr}}; b {_to(word(at, 17), at, 0xEA)}")
     patches.append((17, at, word(at, 17), f"b {steps['joins']}"))
     assert len(parts[0]) <= END - CODE and len(code) <= SECOND_END - SECOND, (len(parts[0]), len(code))

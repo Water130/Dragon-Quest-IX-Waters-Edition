@@ -7,7 +7,7 @@
  *   level()   at an enemy's turn: does it still have to pick?
  *   pick()    before the game's own choice: hands out the move for this turn
  *   sentence() what the window says about it
- *   joins()   somebody joins: nothing is kept any more, their console doesn't have it
+ *   joins()   somebody joins: nothing is kept any more on any console, theirs doesn't have it
  * All of this happens while the round is worked out, which every console does for itself with the battle's own dice, so they
  * all see the same. An enemy that nobody looked at picks at its turn as always, and no dice are rolled for it. */
 typedef unsigned char u8;
@@ -185,7 +185,8 @@ SECOND static void tell(u32 battle){
         u8 texts[8];
         if(!a||goes_on(p->move)||(!(p->turn&LATE)&&last(p->who,p->turn|LATE)))continue;
         text=(i+1)<<PICK|(W(a,32)>>10&SENTENCE);
-        if(single(p,a)||(text&SENTENCE&~2)==PARTY)for(;many<p->targets&&many<8;many++)to[many]=p->to[many],texts[many]=!many;
+        /* A friend of its own is named as well, in "eggs X on" */
+        if(single(p,a)||(text&SENTENCE&~2)==PARTY||(p->targets==1&&(W(a,8)>>8&3)==2))for(;many<p->targets&&many<8;many++)to[many]=p->to[many],texts[many]=!many;
         if(!many)to[0]=p->who,texts[0]=many=1;
         FN(0x215cac8,u32,u16*,u32,u32,u16*,u8*)(battle,to,many,JUST_TEXT,&text,texts);
         if(W(battle,COUNT)==n)return;           /* The list is full */
@@ -195,7 +196,7 @@ SECOND static void tell(u32 battle){
         H(who,0x24)=H(W(actor(p->who),0x138),2);
     }
 }
-typedef struct {const char *first,*then,*on[3],*target;} words_t;
+typedef struct {const char *first,*then,*on[3],*target,*colon;} words_t;
 static const words_t words[2]={             /* This build's language and French */
 #include "divination.inc"
 };
@@ -206,7 +207,7 @@ SECOND static char *put(char *to,const char *from,u32 n){
 }
 /* The game's own sentence for the move, with when it happens and who it's for. `to` has 512 bytes on the game's stack. */
 USED SECOND const char *sentence(u32 texts,u32 number,u32 names,char *to){
-    u32 i=number>>PICK,a,at,n=0;
+    u32 i=number>>PICK,a,at,all,n=0;
     const char *own=(const char*)FN(0x216fcfc,u32,u32)(texts,number&=SENTENCE);
     if(!i||!own)return own;
     __typeof__(*s.picks) *p=s.picks+i-1;
@@ -216,15 +217,23 @@ USED SECOND const char *sentence(u32 texts,u32 number,u32 names,char *to){
     const words_t *w=words+(FN(0x200fb10,u32)(game())==2);
     const char *stop=".";
     char *end=to;
-    if(own[1]=='^')own+=4;                  /* A Spanish sentence can start with an exclamation mark */
-    while(own[n])n++;
-    /* These are only an announcement, so they end with a full stop: it's "!", and "<!>" in French */
-    if(own[n-1]=='!')n--;
-    else if(own[n-2]=='!')n-=3;
-    else if(own[n-1]=='.')n--;
-    else stop="";
+    for(at=0;own[n];n++)at|=own[n]=='A'&&own[n+1]=='U';
+    all=n;
+    /* These are only an announcement, so they end with a full stop: it's "!", "<!>" in French, and "<^!>" in front of it in
+     * Spanish. Sentences with a pause (<AUTO=30>) and another one behind it stay as they are. */
+    if(!at){
+        if(own[n-1]=='!'){
+            n--;
+            if(own[1]=='^')own+=4,n-=4,all-=4;
+        }else if(own[n-2]=='!')n-=3;
+        if(own[n-1]=='.')n--;               /* "...!" gets "..." */
+    }
+    if(n==all)stop="";
     end=put(end,p->turn&~(LATE|DONE)?w->then:w->first,99);
-    if(end[-2]!=':'&&own[1]=='C')own+=5,n-=5;   /* No capital letter in the middle, only behind a colon */
+    if(end[-2]!=':'){                       /* A capital letter only comes behind a colon */
+        if(own[1]=='C')own+=5,n-=5;
+        else end=put(end-(end[-2]=='>'?4:1),w->colon,99);
+    }
     at=number==1?0:number==11||number==13||number==231?1:number==46?2:3;
     if(single(p,a)){
         if(at==3){
