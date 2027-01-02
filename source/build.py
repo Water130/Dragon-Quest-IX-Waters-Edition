@@ -96,6 +96,7 @@ import vocation_rules
 import weapon_icons
 import customize
 import damage_colours
+import whips_and_claws
 
 CLEAN = "f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f"
 # The only parts that differ in the North American version (YDQE, revision 0):
@@ -157,6 +158,7 @@ BUILD182 = {'en': '1e063ae18c3458e126c768dc94b4ea4b5280bbd93e27d737f8983c39bf441
 BUILD183 = {'en': '060d2f9756f9aafffd8f26c5689f0335287109aead0f7345679088ca2c565610', 'fr': '060d2f9756f9aafffd8f26c5689f0335287109aead0f7345679088ca2c565610', 'de': '809dae6aac43f8d019678384dac888ea4b757d601b2900926b30ac25383b588b', 'it': '308c3e787e0565d0e58d476d2b33b63040b6905d9c16f25516d95ce83d8b69bd', 'es': 'ab2ba481168a7121d5924259037f728197164a87d907593c8b75d3f245ea0e09'}
 BUILD184 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 BUILD185 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
+BUILD186 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 
 
 def check(path, expected=None):
@@ -461,6 +463,9 @@ def run(args):
         boomerang_throws.apply(image, mod)
         multiplayer.version(image, mod, 185)
         print("185", args.language, check(image, None if args.custom else BUILD185[args.language]))
+        whips_and_claws.apply(image, zig, tmp, mod)
+        multiplayer.version(image, mod, 186)
+        print("186", args.language, check(image, None if args.custom else BUILD186[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -489,12 +494,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD185), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD186), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/178/179/180/181/182/183/184/185 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/178/179/180/181/182/183/184/185/186 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

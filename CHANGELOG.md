@@ -231,6 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 186 | In *Rebal.+* and *Reimagined*, Minstrels, Armamentalists and Luminaries can use two whips. Everyone who can use claws can use two of them, for 75% of the damage with each hand. Claws don’t go together with other weapons any more. If someone has both on, the second one goes back in the bag. |
 | 185 | With a boomerang in each hand, the second one flies off as soon as the left arm swings forward, and goes through the enemies from right to left. |
 | 184 | In *Rebal.+* and *Reimagined*, moves that use Attack but only hit with the main weapon, like Multislice, Miracle Slash and Fan Dango, also get the second weapon’s share. That’s up to 50% more damage, or up to twice as much with Dually Deadly. In moves with several hits, every second one has the second weapon’s effects. Multislice also has Falcon Slash’s movement now. |
 | 183 | Voice of Experience, the Armamentalist’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, each Fource of the Armamentalist who used it is for the whole party for the next three turns. The extra EXP stays. A new line in the battle text announces the three turns. |
@@ -466,7 +467,7 @@ Each of them has a trick that needs an answer. The first four do their six moves
 
 #### Dual wielding in Rebal.+ and Reimagined
 
-- The main hand holds a weapon the vocation has a skill tree for. The off hand can hold the same kind if it suits the vocation, or any other kind they have 100 points in. Someone with two vocations has the weapons of both. Spears, staves and bows can’t be dual wielded.
+- The main hand holds a weapon the vocation has a skill tree for. The off hand can hold the same kind if it suits the vocation, or any other kind they have 100 points in. Claws only go with other claws. Someone with two vocations has the weapons of both. Spears, staves and bows can’t be dual wielded.
 
   | Two of | Vocations |
   | --- | --- |
@@ -476,8 +477,11 @@ Each of them has a trick that needs an answer. The first four do their six moves
   | Wands | Priest, Sage |
   | Fans | Minstrel, Luminary |
   | Boomerangs | Ranger, Luminary |
+  | Whips | Minstrel, Armamentalist, Luminary |
+  | Claws | Everyone who can use them |
 
 - The off hand hits with its own Attack and its own weapon skill’s bonus for about half the damage, and never more than half of what the main hand does. With Dually Deadly, and Thief as the main or second vocation, it does full damage, but never more than the main hand.
+- With two claws, each hand does 75% of a normal hit, also with Dually Deadly. Their moves that use Attack do 150% in total too.
 - Each weapon’s effects only count for its own hits. A Falcon blade in each hand makes four hits.
 - Moves that use Attack but only hit with the main weapon, like Multislice or Miracle Slash, do that much more damage instead, with the same number of hits. Whip moves, boomerang throws, Assassin’s Stab and Whopper Chop don’t.
 - With two swords or knives, both hands cut in turns, with a cut for every hit.
@@ -759,6 +763,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 186 | En *Équil.+* et *Reimagined*, les Troubadours, Armagiciens et Sommités peuvent utiliser deux fouets. Tous ceux qui peuvent utiliser des griffes peuvent en utiliser deux, avec 75 % des dégâts par main. Les griffes ne vont plus avec d’autres armes. Si quelqu’un a les deux, la seconde arme retourne dans le sac. |
 | 185 | Avec un boomerang dans chaque main, le second part dès que le bras gauche se lance vers l’avant, et traverse les ennemis de droite à gauche. |
 | 184 | En *Équil.+* et *Reimagined*, les techniques qui utilisent l’attaque mais ne frappent qu’avec l’arme principale, comme Multicoupe, Coup miraculeux et Danse de l’éventail, profitent aussi de la deuxième arme. Elles font jusqu’à 50 % de dégâts en plus, ou jusqu’au double avec Ambidextrie. Quand une technique frappe plusieurs fois, un coup sur deux a les effets de la deuxième arme. Multicoupe a aussi le mouvement d’Attaque du faucon maintenant. |
 | 183 | Expervescence, le coup de grâce de l’Armagicien, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, chaque Force (comme Pyroforce) de l’Armagicien qui l’a utilisé va à tout le groupe pendant les trois tours suivants. Le bonus d’expérience reste. Un nouveau message en combat annonce ces trois tours. |
@@ -994,7 +999,7 @@ Chacun a une tactique qui demande une réponse. Les quatre premiers utilisent to
 
 #### Deux armes dans Équil.+ et Reimagined
 
-- La main principale tient une arme dont la vocation a l’arbre. L’autre peut tenir le même type si cela convient à la vocation, ou tout autre type avec 100 points. Un héros avec deux vocations a les armes des deux. Les lances, les bâtons et les arcs ne vont pas par deux.
+- La main principale tient une arme dont la vocation a l’arbre. L’autre peut tenir le même type si cela convient à la vocation, ou tout autre type avec 100 points. Les griffes ne vont qu’avec d’autres griffes. Un héros avec deux vocations a les armes des deux. Les lances, les bâtons et les arcs ne vont pas par deux.
 
   | Deux | Vocations |
   | --- | --- |
@@ -1004,8 +1009,11 @@ Chacun a une tactique qui demande une réponse. Les quatre premiers utilisent to
   | Baguettes | Prêtre, sage |
   | Éventails | Troubadour, sommité |
   | Boomerangs | Ranger, sommité |
+  | Fouets | Troubadour, armagicien, sommité |
+  | Griffes | Tous ceux qui peuvent en utiliser |
 
 - L’autre main frappe avec sa propre attaque et le bonus de sa propre aptitude d’arme pour environ la moitié des dégâts, et jamais plus de la moitié de ceux de la main principale. Avec Ambidextrie, et voleur comme vocation principale ou secondaire, elle fait tous ses dégâts, mais jamais plus que la main principale.
+- Avec deux griffes, chaque main fait 75 % d’un coup normal, même avec Ambidextrie. Leurs techniques qui utilisent l’attaque font aussi 150 % en tout.
 - Les effets d’une arme ne comptent que pour ses propres coups. Une lame du Faucon dans chaque main frappe quatre fois.
 - Les techniques qui utilisent l’attaque mais ne frappent qu’avec l’arme principale, comme Multicoupe ou Coup miraculeux, font ces dégâts en plus avec le même nombre de coups. Pas les techniques de fouet et de boomerang, Coup de l’assassin et Hacharnement.
 - Avec deux épées ou deux poignards, les deux mains frappent tour à tour, avec un coup visible pour chaque dégât.
