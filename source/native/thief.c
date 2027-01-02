@@ -136,15 +136,17 @@ USED void used(u32 f,u32 action){
 
 /* The round is a list of steps, and this one only shows a text, in the name of whoever did the last one. So it also comes when
  * there's nothing to loot. */
-enum {JUST_TEXT=936,TEXT=911-ITEMISED_KILL};
+enum {JUST_TEXT=936,TEXT=911};
 USED void tells(u32 battle,u32 last){
-    u32 move=H(last,0),text=TEXT+move,one=1;
-    if((move!=ITEMISED_KILL
 #ifdef ARMAMENTALIST
-        &&move!=VOICE_OF_EXPERIENCE
-#endif
-        )||!rebalanced())return;
+    u32 move=H(last,0),text=TEXT-ITEMISED_KILL+move,one=1;
+    if((move!=ITEMISED_KILL&&move!=VOICE_OF_EXPERIENCE)||!rebalanced())return;
     FN(0x215cac8,u32,u32,u32,u32,u32*,u32*)(battle,W(last,0x10)+0x20,1,JUST_TEXT,&text,&one);
+#else
+    u32 id=H(W(last,0x10),0x20),text=TEXT,one=1;
+    if(H(last,0)!=ITEMISED_KILL||!coup(id))return;
+    FN(0x215cac8,u32,u32*,u32,u32,u32*,u32*)(battle,&id,1,JUST_TEXT,&text,&one);
+#endif
 }
 
 /* It got one of the four after its last action of this round, so it's for the next one. The game counts these turns down from
