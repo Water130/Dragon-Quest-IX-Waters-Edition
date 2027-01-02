@@ -27,6 +27,7 @@ import item_icons
 import looks
 import mod
 import battle_squares
+import battle_texts
 import euro152
 import german_pictures
 import guest_save
@@ -370,6 +371,8 @@ def run(args):
         finish(170, image, args)
         scene_guests.apply(image, mod)
         finish(171, image, args)
+        battle_texts.apply(image, clean, mod)
+        finish(167, image, args)
         if multiplayer.version(image, mod) != NEWEST:
             raise ValueError(f"Build {NEWEST} has to end with finish({NEWEST}, image, args)")
         if args.custom:

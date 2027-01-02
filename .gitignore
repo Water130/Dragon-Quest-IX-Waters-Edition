@@ -71,6 +71,7 @@
 !/source/battle_icons.py
 !/source/battle_popup.py
 !/source/battle_squares.py
+!/source/battle_texts.py
 !/source/boss_brain.py
 !/source/boss_endgame.py
 !/source/abilities.py

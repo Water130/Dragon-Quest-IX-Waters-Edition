@@ -217,6 +217,8 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 167 | Right as Rain has its own line in battle again. Since v0.11.30 it showed the one for the end of Reheal. |
+| 167 | So does the attack where a mad moai, a mega moai or a darkonium slime squishes the party. It showed Fource Break’s line. |
 | 171 | Ivor and Aquila take part in scenes again. Ivor looked the wrong way in some of them, like in the mayor’s house, and could stay behind when a scene moved the party. |
 | 171 | Ivor and Aquila get their HP back again when the game heals the party. If they fell in battle, scenes can get them back on their feet again. |
 | 170 | The quest bubbles over people’s heads have a new look and bob in time with the game’s own speech bubble. |
@@ -683,6 +685,8 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 167 | Pluie bénéfique a de nouveau sa propre phrase en combat. Depuis la v0.11.30, c’était celle de la fin de Soins réguliers. |
+| 167 | L’attaque où un moaï mutant, un moaïaïaï ou un gluant ténérium écrase l’équipe a aussi de nouveau la sienne. C’était celle de Brise-force. |
 | 171 | Les personnages de l’histoire qui se battent à tes côtés participent de nouveau aux scènes. Ils regardaient parfois du mauvais côté, comme dans la maison du maire, et pouvaient rester en arrière quand une scène déplaçait le groupe. |
 | 171 | Ils récupèrent de nouveau leurs PV quand le jeu soigne le groupe. S’ils sont tombés au combat, une scène peut de nouveau les relever. |
 | 170 | Les bulles de quêtes au-dessus des gens ont un nouveau dessin et bougent au même rythme que la bulle du jeu. |
