@@ -231,6 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 185 | With a boomerang in each hand, the second one flies off as soon as the left arm swings forward, and goes through the enemies from right to left. |
 | 184 | In *Rebal.+* and *Reimagined*, moves that use Attack but only hit with the main weapon, like Multislice, Miracle Slash and Fan Dango, also get the second weapon’s share. That’s up to 50% more damage, or up to twice as much with Dually Deadly. In moves with several hits, every second one has the second weapon’s effects. |
 | 183 | Voice of Experience, the Armamentalist’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, each Fource of the Armamentalist who used it is for the whole party for the next three turns. The extra EXP stays. |
 | 182 | Itemised Kill, the Thief’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, the Thief who used it gets past all immunities for the next three turns, bosses included. An enemy that normally resists sleep, confusion, paralysis or stun more than half the time only gets each of them once, for one turn. The item stays certain, and instant death still doesn’t work on bosses. |
@@ -758,6 +759,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 185 | Avec un boomerang dans chaque main, le second part dès que le bras gauche se lance vers l’avant, et traverse les ennemis de droite à gauche. |
 | 184 | En *Équil.+* et *Reimagined*, les techniques qui utilisent l’attaque mais ne frappent qu’avec l’arme principale, comme Multicoupe, Coup miraculeux et Danse de l’éventail, profitent aussi de la deuxième arme. Elles font jusqu’à 50 % de dégâts en plus, ou jusqu’au double avec Ambidextrie. Quand une technique frappe plusieurs fois, un coup sur deux a les effets de la deuxième arme. |
 | 183 | Expervescence, le coup de grâce de l’Armagicien, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, chaque Force (comme Pyroforce) de l’Armagicien qui l’a utilisé va à tout le groupe pendant les trois tours suivants. Le bonus d’expérience reste. |
 | 182 | Pille-dépouille, le coup de grâce du Voleur, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, le Voleur qui l’a utilisé ignore toutes les immunités pendant les trois tours suivants, même celles des boss. Un ennemi qui évite normalement le sommeil, la confusion, la paralysie ou l’étourdissement plus d’une fois sur deux ne les subit qu’une fois chacun, pendant un tour. L’objet reste garanti, et la mort instantanée ne marche toujours pas sur les boss. |

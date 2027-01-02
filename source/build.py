@@ -34,6 +34,7 @@ import guest_save
 import instant_kill
 import wipe153
 import ailment154
+import boomerang_throws
 import boss_brain
 import boss_endgame
 import boss_targets
@@ -155,6 +156,7 @@ BUILD181 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 BUILD182 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 BUILD183 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 BUILD184 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
+BUILD185 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 
 
 def check(path, expected=None):
@@ -456,6 +458,9 @@ def run(args):
         one_hit.apply(image, zig, tmp, mod)
         multiplayer.version(image, mod, 184)
         print("184", args.language, check(image, None if args.custom else BUILD184[args.language]))
+        boomerang_throws.apply(image, mod)
+        multiplayer.version(image, mod, 185)
+        print("185", args.language, check(image, None if args.custom else BUILD185[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -484,12 +489,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD184), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD185), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/178/179/180/181/182/183/184 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172/173/174/175/176/177/178/179/180/181/182/183/184/185 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:

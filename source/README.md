@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 184, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 184.
+This folder contains the mod’s own code. **To reproduce Build 185, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 185.
+
+Build 185 fixes how the second of two boomerangs looks ([boomerang_throws.py](boomerang_throws.py)). Its flight starts with the hand drawing back, so it has to run along with the left arm. The script started it six pictures too late, and the boomerang stayed in the air behind the arm, went back around it, and only then flew off. At the enemies, the second one has the first one’s white streak in a mirror, and its hits are shown from right to left too. They’re worked out before that, so who gets hit and for how much stays the same.
 
 Build 184 is about the moves that use Attack but only hit with the main weapon ([one_hit.py](one_hit.py), [one_hit.c](native/one_hit.c)). The last step behind a hit’s damage now adds the second weapon’s share to theirs, from the same numbers as its own hit. Miracle Slash and HP Hoover heal a quarter of what was done, so that grows too. In moves with several hits, the second weapon’s powers are put in the main one’s place for every second hit, with the code that Attack uses for it.
 
@@ -125,7 +127,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the fifty-two expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183 and 184. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the fifty-three expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184 and 185. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds
