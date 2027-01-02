@@ -12,13 +12,15 @@ enum {GUESTS=0x020fbc30,END=GUESTS+30*232,SIZE=232,OURS=0x58d9,LENGTH=10,
 
 USED void guests(void);
 USED const char *pick(u32 woman,u32 count,u32 self);
-__attribute__((section(".start"),used)) static const void *const api[]={guests,pick};
+USED const char *word(const char *s,u32 title,u32 way);
+__attribute__((section(".start"),used)) static const void *const api[]={guests,pick,word};
 
 /* From the titles a player can choose, as far above 800, all with a word for men and one for women, 100 further on:
  * dreamer, musician, explorer, nurse, charmer, poet, angel, free agent, researcher, baddie, artist, faerie, sportsperson,
  * composer, demon, bodybuilder */
 static const u8 titles[16]={28,12,18,14,43,11,47,8,17,45,9,46,10,51,48,39};
 extern const char names[5][2][32][9];               /* English, French, German, Italian, Spanish, each for men and for women */
+extern char capitals[40];
 
 static u32 language(void){
     u32 n=((u32(*)(u32))0x0200fb10)(GAME)-1;
@@ -69,7 +71,27 @@ USED void guests(void){
         /* One has their vocation as a title, the next one something from the list */
         title=(count^mine)&1?700+(B(p,12)&15)+50*woman:800u+titles[((count>>1)+mine)&15]+100*woman;
         H(p,76)=title;
+        B(p,78)=(B(p,78)&~1)|woman;                 /* For "el" or "la" in Spanish above their records */
         W(p,112)=(W(p,112)&~(0x7ffu<<19))|title<<19;
         W(p,108)=(now&~(OLD|NEW|0x1fu<<21))|(((count+(count>>3)+(mine>>3))&7)*2+woman)<<21|woman<<25;
     }
+}
+/* The vocations in French for women, where the game has the men's word. The rest of a guest's titles has both. */
+static const char *const ladies[12]={"Guerri<`e>re","Pr<^e>tresse",0,"Artiste martiale","Voleuse",0,"Gladiatrice","Armagicienne","Paladine"};
+/* A title in a sentence, if it's a vocation or from the list a player can choose from: with capitals in English, "the Martial
+ * Artist", and with a small letter in French, unless this way of speaking has a full stop before it. An English word behind a tag,
+ * such as the apostrophe's <1>, has no capital. */
+USED const char *word(const char *s,u32 title,u32 way){
+    u32 i=0,start=1,french=language();
+    if(!s||title<700||french>1)return s;
+    if(french&&title-751<12&&ladies[title-751])s=ladies[title-751];
+    if(french&&0x27ba>>way&1)return s;
+    for(;i<sizeof(capitals)-1&&s[i];i++){
+        char c=s[i];
+        if(!french)c=start&&c>='a'&&c<='z'?c-32:c,start=c==' ';
+        else if(i==(*s=='<')*2u&&c>='A'&&c<='Z')c+=32;
+        capitals[i]=c;
+    }
+    capitals[i]=0;
+    return capitals;
 }

@@ -13,6 +13,9 @@ depend on it, everyone counted as a woman.
 Names: from the ones the game suggests for a new character, which are for men or for women and different in every language. Before,
 they were put together from two halves. In an older save, a guest whose name doesn't fit gets a new one, once. Nobody has the same.
 
+In a sentence: capitals in English, as on the card, and small letters in French. The words themselves are also used elsewhere, so
+only the guest's own copy changes.
+
 All of this is settled once per guest and stays in the save. See native/inn_guests.c."""
 import os
 import struct
@@ -23,9 +26,11 @@ from formats import archive, tagged
 from rebalance import expand
 
 CODE, END = 0x026ED600, 0x026EDB00          # In the part of the extra memory that two_weapons.py keeps free
+CAPITAL = END - 40                          # Where word() puts an English title with capitals
 FILE, BASE = "water/qmark.bin", 0x02780000  # Where the reputation's code is in memory
 ADDED = 0x02784F80                          # There it's done with new guests, whether there were any or not
 NAMED, MARKED = 0x02785A38, 0x02785DE0      # A new guest's name, and the mark for guests from an older build
+TALK, HEADING = 0x02189FB0, 0x0218799C      # Overlay 8: the title in what a guest says, and above their records
 NAMES, LENGTH = 0x027867A4, 9               # The list of 360 names that were put together from two halves
 NAME_FILE = "data/bin/menu/str_cm.gp2"      # The names the game suggests for a new character: from 20000 for men, 21000 for women
 MEN = {
@@ -124,6 +129,7 @@ def _build(zig, work, source):
         "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
         "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / "guests.o")
     (folder / "guests.ld").write_text(f"""names = {NAMES:#x};
+capitals = {CAPITAL:#x};
 SECTIONS {{
   . = {CODE:#x}; .text : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) . = ALIGN(4); }}
   /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}
@@ -132,15 +138,15 @@ SECTIONS {{
     run("ld.lld", "-T", folder / "guests.ld", folder / "guests.o", "-o", folder / "guests.elf")
     run("objcopy", "-O", "binary", "--only-section=.text", folder / "guests.elf", folder / "guests.bin")
     code = (folder / "guests.bin").read_bytes()
-    return code, [address - 1 for address in struct.unpack_from("<2I", code)]   # Thumb
+    return code, [address - 1 for address in struct.unpack_from("<3I", code)]   # Thumb
 
 
 def apply(source, zig, work, mod):
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
-    arm9 = bytearray(rom.arm9)
-    data = bytearray(rom.getFileByName(FILE))
+    arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
+    data, inn = bytearray(rom.getFileByName(FILE)), bytearray(ovs[8].data)
     _capitals(rom)
-    code, (guests, pick) = _build(zig, work, mod.NATIVE / "inn_guests.c")
+    code, (guests, pick, word) = _build(zig, work, mod.NATIVE / "inn_guests.c")
 
     def step(text):
         nonlocal code
@@ -164,8 +170,16 @@ def apply(source, zig, work, mod):
     data[at:at + 360 * LENGTH] = names.ljust(360 * LENGTH, b"\0")
     rom.setFileByName(FILE, bytes(data))
 
-    assert len(code) <= END - CODE, len(code)
-    expand(arm9, CODE, code, 0)
+    here = step(f"push {{r3,lr}}; ldr r1,[r10,#0xe20]; lsl r1,r1,#2; lsr r1,r1,#21; ldr r2,[r10,#0xe1c]; "
+                f"lsl r2,r2,#7; lsr r2,r2,#28; blx {word}; pop {{r3,lr}}; str r0,[sp,#0x10]; bx lr")
+    patch(inn, ovs[8].ramAddress, TALK, "str r0,[sp,#0x10]", f"bl {here}", "a guest's title")
+    here = step(f"push {{r0,lr}}; mov r0,r7; mov r1,r9; mov r2,#16; blx {word}; mov r2,r0; pop {{r0,pc}}")
+    patch(inn, ovs[8].ramAddress, HEADING, "mov r2,r7", f"bl {here}", "a guest's title above the records")
+    ovs[8].data = bytes(inn)
+    rom.files[ovs[8].fileID] = ovs[8].save(compress=ovs[8].compressed)
+    rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
+    assert len(code) <= CAPITAL - CODE, len(code)
+    expand(arm9, CODE, code, END - CODE - len(code))
     rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))
     return len(code), END - CODE
