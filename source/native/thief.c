@@ -13,7 +13,11 @@
  *   used()   somebody did a Coup de Grace
  *   count()  the end of a round
  *   stays()  a confused enemy on its own can't think of running away
- *   says()   the description in the battle's list of Coups de Grace */
+ *   says()   the description in the battle's list of Coups de Grace
+ *
+ * With ARMAMENTALIST, also Voice of Experience, that vocation's Coup de Grace: every Fource of whoever used it is for the whole
+ * party in the next three rounds. The game can already do that for who has the Armamentalist's Album in their pocket.
+ *   all()    the game's question whether someone's Fource is for the whole party */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -52,6 +56,17 @@ static u32 coup(u32 id){
     u32 *c=conditions(id);
     return c?*c>>COUP&1:0;
 }
+
+#ifdef ARMAMENTALIST
+/* The same for the other Coup de Grace. Someone with both vocations can have both, so it has its own byte and bit */
+enum {VOICE_OF_EXPERIENCE=512,VOICE_LEFT=5,VOICE=31};
+static u32 voice(u32 id){
+    u32 *c=conditions(id);
+    return c?*c>>VOICE:0;
+}
+/* p is what the game keeps about a character, with their number at +0x568 */
+USED u32 all(u32 p,u32 album){return FN(0x2083b10,u32,u32)(p,album)||(p&&voice(H(p,0x568)));}
+#endif
 
 /* The numbers: dazzle, sleep, instant death, MP loss, confusion, fizzle, stun, poison, paralysis, lowered Attack, Defence
  * and Agility, and lowered resistance to magic. Not the third and the fourth. */
@@ -104,9 +119,15 @@ USED void back(void){
     kept.state=0;
 }
 
-/* The round it's used in counts as one more, this Thief has had their turn */
+/* The round it's used in counts as one more, they have had their turn */
 USED void used(u32 f,u32 action){
     u32 id=H(f,0xd2),*c=conditions(id);
+#ifdef ARMAMENTALIST
+    if((W(action,4)&4095)==VOICE_OF_EXPERIENCE&&c&&rebalanced()){
+        *c|=1u<<VOICE;
+        part(id)[VOICE_LEFT]=ROUNDS+1;
+    }
+#endif
     if((W(action,4)&4095)!=ITEMISED_KILL||!c||!rebalanced())return;
     *c|=1<<COUP;
     part(id)[LEFT]=ROUNDS+1;
@@ -127,6 +148,11 @@ USED void count(u32 battle){
         if(!coup(id))*left=0;
         else if(!*left||!--*left)*conditions(id)&=~(1u<<COUP);
         any|=*left;
+#ifdef ARMAMENTALIST
+        left=part(id)+VOICE_LEFT;
+        if(!voice(id))*left=0;
+        else if(!*left||!--*left)*conditions(id)&=~(1u<<VOICE);
+#endif
     }
     for(u32 id=192;id<200;id++){
         u16 *only=&H(part(id),ONLY);
@@ -161,4 +187,8 @@ USED u32 says(u32 action,char *to){
     return FN(0x20dd050,u32,char*)(action,to);
 }
 
-USED __attribute__((section(".start"))) static const u32 header[]={(u32)lift,(u32)back,(u32)used,(u32)count,(u32)stays,(u32)says};
+USED __attribute__((section(".start"))) static const u32 header[]={(u32)lift,(u32)back,(u32)used,(u32)count,(u32)stays,(u32)says
+#ifdef ARMAMENTALIST
+    ,(u32)all
+#endif
+};

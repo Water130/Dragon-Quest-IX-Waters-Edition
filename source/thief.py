@@ -3,7 +3,10 @@ spells. And Itemised Kill, the Coup de Grace, lets the Thief who used it past al
 See native/thief.c. Instant death stays as it is.
 
 Victimiser and Persecutter hit with both of two weapons, and twice with a Falcon blade, like Attack. They were two of the
-moves that difficulties.py keeps at one hit."""
+moves that difficulties.py keeps at one hit.
+
+Voice of Experience, the Armamentalist's, is the next build and in the same code. Every Fource of whoever used it is for the whole
+party for three rounds."""
 import os
 import struct
 import subprocess
@@ -31,8 +34,8 @@ DESCRIPTIONS = {509: {
 MOVES, BOTH_HANDS, AGAIN = ("data/prm/actdt_b.gp2", "water/b/actdt_b.gp2"), (77, 80), 1 << 20
 
 
-def _build(zig, work, source, names):
-    folder = work / "thief"
+def _build(zig, work, source, names, armamentalist):
+    folder = work / ("armamentalist" if armamentalist else "thief")
     folder.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ)
     env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
@@ -43,7 +46,8 @@ def _build(zig, work, source, names):
 
     run("cc", "-target", "thumb-freestanding-eabi", "-mcpu=arm946e_s", "-mthumb", "-Oz", "-fno-builtin",
         "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
-        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / "thief.o")
+        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", *["-DARMAMENTALIST"] * armamentalist,
+        "-c", source, "-o", folder / "thief.o")
     (folder / "thief.ld").write_text("".join(f"{name} = {address:#x};\n" for name, address in names.items()) + f"""SECTIONS {{
   . = {CODE:#x}; .text : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) *(.data .data.*) *(.bss .bss.*) . = ALIGN(4); }}
   /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}
@@ -52,7 +56,7 @@ def _build(zig, work, source, names):
     run("ld.lld", "-T", folder / "thief.ld", folder / "thief.o", "-o", folder / "thief.elf")
     run("objcopy", "-O", "binary", "--only-section=.text", folder / "thief.elf", folder / "thief.bin")
     code = (folder / "thief.bin").read_bytes()
-    names = ("lift", "back", "used", "count", "stays", "says")
+    names = ("lift", "back", "used", "count", "stays", "says") + ("all",) * armamentalist
     return code, {name: address - 1 for name, address in zip(names, struct.unpack_from(f"<{len(names)}I", code))}     # Thumb
 
 
@@ -84,11 +88,11 @@ def _both_hands(data):
     return bytes(new)
 
 
-def apply(source, zig, work, mod, asks):
+def apply(source, zig, work, mod, asks, armamentalist=False):
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
     battle, action = bytearray(ovs[0].data), bytearray(ovs[24].data)
-    code, to = _build(zig, work, mod.NATIVE / "thief.c", dict(is_rebalanced=asks["is_rebalanced"], turns=abilities.TURNS))
+    code, to = _build(zig, work, mod.NATIVE / "thief.c", dict(is_rebalanced=asks["is_rebalanced"], turns=abilities.TURNS), armamentalist)
     code += bytes(-len(code) % 4)
 
     def step(text):
@@ -123,6 +127,13 @@ def apply(source, zig, work, mod, asks):
     # What a confused enemy does without others around: one more choice outside of the story, running away
     here = step(f"push {{r3,lr}}; blx {to['stays']}; pop {{r3,pc}}")
     patch(battle, 0, 0x0215F760, "bl 0x020A36A4", f"bl {here}")
+
+    # Whether a Fource is for the whole party: for its targets, and twice in the menu. Allies on tactics have a fourth one at
+    # 0x021FD9A0 for what it's worth to them, and that stays.
+    if armamentalist:
+        here = step(f"push {{r3,lr}}; blx {to['all']}; pop {{r3,pc}}")
+        for at in 0x021541B0, 0x021712F4, 0x02172110:
+            patch(battle, 0, at, "bl 0x02083B10", f"bl {here}")
 
     # The description in the battle's list
     patch(battle, 0, 0x02179D78, "bl 0x020DD050", f"blx {to['says']}")

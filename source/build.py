@@ -417,9 +417,16 @@ def run(args):
         inn_rooms.apply(image, mod)
         multiplayer.version(image, mod, 177)
         print("177", args.language, check(image, None if args.custom else BUILD177[args.language]))
+        earlier_177 = tmp / "177.nds"
+        shutil.copyfile(image, earlier_177)
         thief.apply(image, zig, tmp, mod, asks)
         multiplayer.version(image, mod, 181)
         print("181", args.language, check(image))
+        # The Armamentalist's is in the same code, so Build 182 puts both into the game from before 181
+        shutil.copyfile(earlier_177, image)
+        thief.apply(image, zig, tmp, mod, asks, armamentalist=True)
+        multiplayer.version(image, mod, 182)
+        print("182", args.language, check(image))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")

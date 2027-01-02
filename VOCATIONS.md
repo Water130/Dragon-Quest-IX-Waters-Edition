@@ -4,7 +4,7 @@
 
 # Les douze vocations · Water’s Edition
 
-**Build 181**
+**Build 182**
 
 Ce sont les chiffres d’Équil.+ et de Reimagined. [Origine et Équil.](CHANGELOG.md#quatre-difficultés) ont leurs propres statistiques, sorts et talents passifs.
 
@@ -46,6 +46,8 @@ Chaque duo peut maximiser ses arbres avec les **900 points** des deux vocations 
 Les deux passifs sont actifs. Si un coup de grâce devient disponible, choisis celui de l’une des deux vocations. Les deux partagent une seule charge. Annuler la sélection la conserve.
 
 En *Équil.+* et *Reimagined*, avec **Pille-dépouille**, le Voleur ignore aussi toutes les immunités pendant les trois tours suivants. Ses altérations et ses baisses de statistiques réussissent aussi souvent que sur n’importe quel ennemi, avec son bonus de 1,15. Ce que l’ennemi évite normalement plus d’une fois sur deux s’arrête après ces trois tours. Le sommeil, la confusion, la paralysie et l’étourdissement ne marchent qu’une fois chacun sur un tel ennemi, et lui coûtent un tour. La mort instantanée n’en fait pas partie.
+
+Dans ces deux difficultés, avec **Expervescence**, l’Armagicien donne chacune de ses Forces, comme Pyroforce, à tout le groupe pendant les trois tours suivants, pour les 4 PM habituels. Le bonus d’expérience reste. Avec l’ABC de l’Armagicien dans sa poche, il peut toujours le faire, donc le coup de grâce lui donne seulement le bonus d’expérience.
 
 | Vocation | Effet en combat |
 | --- | --- |
