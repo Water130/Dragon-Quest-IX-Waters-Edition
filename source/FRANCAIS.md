@@ -2,7 +2,9 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 164, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164.
+Ce dossier contient le code du mod. **Pour reconstruire la version 165, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.33 distribue la version 165.
+
+La v165 intègre les PR #69, #71, #72 et #73 (identifiant multijoueur `165`) : `move`, `hide` et `scrolls` dans [quest_bubbles.py](quest_bubbles.py) synchronisent les bulles de quête et le parchemin des bibliothèques avec la bulle du jeu, masquent la bulle du jeu même sur les PNJ en double, placent le parchemin en haut du meuble et ajoutent la ligne locale **Marqueurs** sur **Modificateurs → Alchimie** via [modifiers170.c](native/modifiers170.c) et [alchemy_page.py](alchemy_page.py) ; [scene_guests.py](scene_guests.py) réintègre l’invité combattant `206` (Ivor et Aquila) dans les boucles de scènes, regroupement, auberge, soin et résurrection dans un nouveau bloc autoload en `0x026F8400–0x026F8600` ; [battle_texts.py](battle_texts.py) rétablit les phrases d’origine `240` (Pluie bénéfique) et `287` (écrasement) dans `data/prm/actmsg.gp2` sur des emplacements dédiés dans les cinq langues sans toucher `521` (Soins réguliers) ni `524` (Brise-force) ; et [recruit_colours.py](recruit_colours.py) replace le curseur d’allocation des palettes 3D dans la plage de la carte (`0x027CB620–0x027CB640`, `ov003 @ 0x0217E88C`) avant d’ouvrir le créateur de personnage afin que Recruter un ami et Relooking préservent les couleurs du groupe à six.
 
 La v164 intègre les PR #62 à #68 tout en conservant le correctif [slime_merge163.py](slime_merge163.py) de la v163 : [multiplayer.py](multiplayer.py), [friends.py](friends.py)/[friends.c](native/friends.c), [together.py](together.py)/[together.c](native/together.c), [consoles.py](consoles.py)/[consoles.c](native/consoles.c) et [modifiers163.c](native/modifiers163.c) prennent en charge jusqu’à six consoles et six personnages avec difficulté, Modificateurs, secondes vocations, deux armes, aptitudes Reimagined et numéro de version `164` (`apply164` dans [abilities.py](abilities.py) décale les dégâts de Trou d’air de 300 ms) ; [level_ups.py](level_ups.py)/[level_ups.c](native/level_ups.c) annoncent les sorts et l’aptitude Reimagined appris par la seconde vocation ; [followers.py](followers.py)/[followers.c](native/followers.c) font avancer les suiveurs sur plusieurs pas avec recherche du sol au-dessus de 1x ; [opening_clouds.py](opening_clouds.py) remplace [sky126.py](history/sky126.py) pour couvrir les deux nuages de l’Observatoire et protéger la palette des coffres bleus ; [spell_names.py](spell_names.py) synchronise `str_sta.gp2` avec `actdt_a/b.gp2` dans les cinq langues (les 10 sorts ajoutés ainsi que DE Flau et IT Morte multipla) ; et [page_texts.py](page_texts.py)/[page_texts.c](native/page_texts.c) ajoutent descriptions, coûts en PM, sélection Haut/Bas/tactile et 2ᵉ page de sorts dans `ov004`.
 
@@ -53,8 +55,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Valeur attendue |
 | --- | --- |
 | Jeu d’origine | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Jeu en version 164 (EN / FR) | `fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d` |
-| Patch v0.11.32 publié | `3ca5b2b458c92c89c4cdcb8f65cd3ee11d3ea7d4a16c259b3fa4f278d7f85d74` |
+| Jeu en version 165 (EN / FR) | `615c76010f141a313eb9a0423196e6fb42ebae3b35ffc2370eedb5de259995b3` |
+| Patch v0.11.33 publié | `43b48271c3faa7bc7d60e07a7b937db5f8241729efe8bd6c647fd436199102db` |
 
 Le script vérifie les fichiers d’entrée, les versions intermédiaires et le résultat après réapplication du patch. Un autre encodeur xdelta peut produire un patch différent pour un jeu identique. Les images temporaires restent dans le dossier de sortie ou le dossier indiqué avec `--work`, puis sont supprimées. Aucune sauvegarde ni aucun émulateur ne sont nécessaires.
 
@@ -74,7 +76,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-deux empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 et 164. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-trois empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164 et 165. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

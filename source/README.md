@@ -2,7 +2,9 @@
 
 [Français](FRANCAIS.md) · [Code index](history/README.md) · [Player setup](../INSTALL.md#english)
 
-This folder contains the mod’s own code. **To reproduce Build 164, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32.
+This folder contains the mod’s own code. **To reproduce Build 165, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 165 as v0.11.33.
+
+Build 165 integrates PR #69, #71, #72 and #73 (with multiplayer version ID `165`): `move`, `hide` and `scrolls` in [quest_bubbles.py](quest_bubbles.py) sync NPC quest bubbles and bookshelf recipe scrolls with the base game’s speech bubble, hide the game’s own bubble even on duplicate NPCs, raise recipe scrolls to the top of the shelf, and add a local **Recipe Markers** row to **Modifiers → Alchemy** via [modifiers170.c](native/modifiers170.c) and [alchemy_page.py](alchemy_page.py); [scene_guests.py](scene_guests.py) adds fighting story guest slot `206` (Ivor and Aquila) back to scene start/end, regrouping, inn wake-up, party heal and revival loops in a new autoload block at `0x026F8400–0x026F8600`; [battle_texts.py](battle_texts.py) restores original `data/prm/actmsg.gp2` messages `240` (Right as Rain) and `287` (body slam) into unshared entries across all five languages without touching `521` (Reheal) or `524` (Fource Break); and [recruit_colours.py](recruit_colours.py) resets the 3D palette cursor into the map range (`0x027CB620–0x027CB640`, `ov003 @ 0x0217E88C`) before opening the Character Creator so Recruit a Friend and Makeover preserve the six-party palette pool.
 
 Build 164 integrates PR #62–#68 while keeping Build 163’s [slime_merge163.py](slime_merge163.py) fix intact: [multiplayer.py](multiplayer.py), [friends.py](friends.py)/[friends.c](native/friends.c), [together.py](together.py)/[together.c](native/together.c), [consoles.py](consoles.py)/[consoles.c](native/consoles.c), and [modifiers163.c](native/modifiers163.c) enable up to six consoles and six characters with host-synced difficulty, Modifiers, second vocations, dual wielding, Reimagined abilities, and per-build version ID `164` (`apply164` in [abilities.py](abilities.py) delays Thin Air’s damage by 300 ms); [level_ups.py](level_ups.py)/[level_ups.c](native/level_ups.c) announce spells & Reimagined abilities learned by the second vocation; [followers.py](followers.py)/[followers.c](native/followers.c) step followers multiple times with ground checks above 1x Walking Speed; [opening_clouds.py](opening_clouds.py) replaces [sky126.py](history/sky126.py) to cover both Observatory cloud textures and protect blue chest palettes; [spell_names.py](spell_names.py) syncs `str_sta.gp2` with `actdt_a/b.gp2` across all five languages (all 10 custom spells plus DE Blunt & IT Thwack); and [page_texts.py](page_texts.py)/[page_texts.c](native/page_texts.c) add descriptions, MP costs, Up/Down/touch selection, and a 2nd Spells page in `ov004`.
 
@@ -53,8 +55,8 @@ py -3.12 -m venv ../../work/venv
 | SHA-256 | Expected value |
 | --- | --- |
 | Clean game | `f305494b1059b2bea0b253777f660018b4cc5e74c43ac422732de6bbe7a63b1f` |
-| Build 164 game (EN / FR) | `fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d` |
-| Published v0.11.32 patch (EN / FR) | `3ca5b2b458c92c89c4cdcb8f65cd3ee11d3ea7d4a16c259b3fa4f278d7f85d74` |
+| Build 165 game (EN / FR) | `615c76010f141a313eb9a0423196e6fb42ebae3b35ffc2370eedb5de259995b3` |
+| Published v0.11.33 patch (EN / FR) | `43b48271c3faa7bc7d60e07a7b937db5f8241729efe8bd6c647fd436199102db` |
 
 The builder checks the clean input, the base patch, each standard build and the final patch round trip. A different xdelta encoder can produce a different patch file for the same game hash. Temporary images stay in the output directory or the directory given with `--work` and are removed after the build. No save or emulator is required.
 
@@ -74,7 +76,7 @@ Change **one setting** in [customize.py](customize.py) to start. For example, se
 
 For a C example, change the multiplier in [affinity81.inc](native/affinity81.inc) from `5u` to `7u` to grant seven percentage points per matching vocation, then rebuild with `--custom`. See [mod.py](mod.py) for the call sites, the entry points that must stay fixed and the later changes that supersede older routines. Keep the checks enabled. A moved function can break an unrelated menu.
 
-Custom builds still check the inputs and patch round trip. They skip the thirty-two expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163 and 164. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
+Custom builds still check the inputs and patch round trip. They skip the thirty-three expected output hashes for 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164 and 165. Apply the result **once to a clean copy** with xdelta3. Use a separate save to test your changes. The compiler does not update descriptions, migrate allocated skill points or test in-game behavior.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/my-mod.xdelta ../../work/playtest.nds

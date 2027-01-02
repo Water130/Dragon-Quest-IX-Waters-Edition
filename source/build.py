@@ -27,6 +27,7 @@ import item_icons
 import looks
 import mod
 import battle_squares
+import battle_texts
 import euro152
 import german_pictures
 import guest_save
@@ -54,11 +55,13 @@ import patty
 import quest_bubbles
 import quest_markers
 import rebalance
+import recruit_colours
 import reputation_badges
 import reputation_box
 import reputation_discount
 import reputation_score
 import reputation_shop
+import scene_guests
 import sell_list
 import shop_members
 import shop_texts
@@ -116,6 +119,7 @@ BUILD161 = {'en': '9a96a89a92a27456a71e28af9ce0b31c1c6057021644a3e4f295887a47b24
 BUILD162 = {'en': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'fr': '164ab405f13ab1128d235df4050fe5350b4e187925e9e0708f964889c784493b', 'de': '8eb9eb551eb3cb2ddc437c4ef0af40b4e29ee9f64783c608e7cbdcd73e4a9c5c', 'it': '88a195311a5b7200f45e9e35308be2ba6f1559a21abea9af2b030260863a8788', 'es': 'c13b72be31ddbda77ca9536dafd719429ae9e2f1c06ca02eaab89fba860873e3'}
 BUILD163 = {'en': '5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b', 'fr': '5baa9c3099fbb863abae93bd234f5d83aba27fd0d5b7f469c58f1a1a130a4d5b', 'de': '9e879670fadce515bfa040a0a15be164ad0f40081d2d0c00fb1ceea37b95e387', 'it': '8991459925973d8adafc3c7ba26f5253ac2addcf7cf2229e546038d190d6ca41', 'es': '5247acc78469b18cb6d6c36c86f4035b02b211897f4f9dae9957c0bad566fcc3'}
 BUILD164 = {'en': 'fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d', 'fr': 'fbfcc43fe807875873f7ef5104538f7d6250be24b37373d577c6b0724a78dc2d', 'de': 'da8a1bfd83a57556aa7289116c24dff8c04f87f1d8ae6f28b324ca160247d232', 'it': '22a9a4c3163c1d77f09e713219820fa6b7d13a14d17ead13484a9ec5f46da53c', 'es': '3b675e2aa0987f1640b631bcba2d61c4aebc32cb1fec31d630c4f7d1c6f63ae3'}
+BUILD165 = {'en': '615c76010f141a313eb9a0423196e6fb42ebae3b35ffc2370eedb5de259995b3', 'fr': '615c76010f141a313eb9a0423196e6fb42ebae3b35ffc2370eedb5de259995b3', 'de': '8766a362d0f65620f942bacd01470f313acae07c7fac50a1da35ed0fe794aff3', 'it': '2968b3510aaa4aa42159412e7896c0ff7f58dd1664ab51a22dcf6634c70be68b', 'es': '3cf051a79ff7f2ef6e571e6003c5e21d22bc96ce495737bb9cde25d8f9852354'}
 
 
 def check(path, expected=None):
@@ -185,7 +189,7 @@ def difficulties_and_friends(number, image, clean, zig, tmp, language, written, 
     """Build 162's changes to 161, plus Build 163's Issue #70 ov025 fix and (for 163+) playing with friends."""
     written = copy.deepcopy(written)
     everyone = multiplayer.apply(image, mod) if number > 162 else None
-    translate = alchemy_page.translator(difficulties.translation(written, language), language)
+    translate = alchemy_page.translator(difficulties.translation(written, language), language, number)
     earlier, written = written, modifiers.apply(image, zig, tmp, mod, number, written, translate)
     quest_markers.connect(image, mod, written, earlier)
     vocation_quests.ask(image, mod, written, earlier)
@@ -208,6 +212,16 @@ def difficulties_and_friends(number, image, clean, zig, tmp, language, written, 
         together.apply(image, zig, tmp, mod)
         consoles.apply(image, zig, tmp, mod)
     return written["asks"]
+
+
+def since_163(image, zig, tmp, asks):
+    """Build 164 changes on top of difficulties_and_friends()."""
+    abilities.apply164(image, mod)
+    level_ups.apply(image, zig, tmp, mod, asks)
+    followers.apply(image, zig, tmp, mod)
+    opening_clouds.apply(image, mod)
+    spell_names.apply(image, mod)
+    page_texts.apply(image, zig, tmp, mod, asks)
 
 
 def run(args):
@@ -331,16 +345,23 @@ def run(args):
         print("162", args.language, check(image, None if args.custom else BUILD162[args.language]))
         slime_merge163.apply(image, clean, mod)
         print("163", args.language, check(image, None if args.custom else BUILD163[args.language]))
-        earlier_161.replace(image)
+        shutil.copyfile(earlier_161, image)
         asks = difficulties_and_friends(163, image, clean, zig, tmp, args.language, written, pages)
-        abilities.apply164(image, mod)
-        level_ups.apply(image, zig, tmp, mod, asks)
-        followers.apply(image, zig, tmp, mod)
-        opening_clouds.apply(image, mod)
-        spell_names.apply(image, mod)
-        page_texts.apply(image, zig, tmp, mod, asks)
+        since_163(image, zig, tmp, asks)
         multiplayer.version(image, mod, 164)
         print("164", args.language, check(image, None if args.custom else BUILD164[args.language]))
+        # Build 165 adds Recipe Markers to Modifiers (modifiers170.c), so rebuild from 161 with the longer menu.
+        earlier_161.replace(image)
+        asks = difficulties_and_friends(170, image, clean, zig, tmp, args.language, written, pages)
+        since_163(image, zig, tmp, asks)
+        quest_bubbles.move(image, mod)
+        quest_bubbles.hide(image, mod)
+        quest_bubbles.scrolls(image, mod)
+        scene_guests.apply(image, mod)
+        battle_texts.apply(image, clean, mod)
+        recruit_colours.apply(image, mod)
+        multiplayer.version(image, mod, 165)
+        print("165", args.language, check(image, None if args.custom else BUILD165[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -369,12 +390,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD164), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD165), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:
