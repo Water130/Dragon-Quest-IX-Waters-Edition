@@ -18,7 +18,7 @@ typedef unsigned int u32;
 extern u8 is_reimagined[];
 static inline u32 far(const void *p){__asm__("":"+l"(p));return (u32)p;}
 enum {ROUND=0x8e20,OVER=0x8e14,MARKS=0x81bf,GROUPS=3,GROUP=0x18,ROWS=0x8e18};
-enum {SWITCH=34,PLAIN=2,LATE=128,DONE=64,PICKS=40,TURNS=4,MEMORY=64};
+enum {SWITCH=34,PLAIN=2,LATE=128,DONE=64,PICKS=32,TURNS=4,MEMORY=64};
 enum {BRAIN=0x26f3c00};                 /* boss_brain156.c's list: 2 is next(), 6 is what the bosses remember */
 
 static struct {
@@ -32,12 +32,19 @@ static struct {
     u32 memory[MEMORY/4];
 } s __attribute__((aligned(4)));
 
+static __attribute__((noinline)) void copy(u32 to,u32 from){for(u32 i=0;i<MEMORY;i+=4)W(to,i)=W(from,i);}
 static u32 game(void){return FN(0x200f398,void)();}
 static u32 actor(u32 id){return FN(0x200fe78,u32,u32)(game(),id);}
 static u32 action(u32 move){return FN(0x2079e3c,u32,u32)(FN(0x20797ec,u32)(game()),move);}
 static u32 kind(u32 a){return W(a,24)>>5&127;}
-static u8 *marks(u32 battle,u32 x){return &B(battle,MARKS+GROUP*B(x,0x17c));}
+/* If a move goes on to another list */
+static __attribute__((noinline)) u32 goes_on(u32 move){
+    u32 a=action(move);
+    return a&&kind(a)==SWITCH?a:0;
+}
+static __attribute__((noinline)) u8 *marks(u32 battle,u32 x){return &B(battle,MARKS+GROUP*B(x,0x17c));}
 static u32 record(u32 x){return H(W(x,0x148),0)&1023;}
+static u32 row(u32 battle,u32 n){return FN(0x2070fe0,u32,u32)(W(battle,ROWS)+0x684,n);}
 static u32 ai(u32 battle,u32 id){return FN(0x2159d94,u32,u32)(battle,id);}
 static void empty(u16 *list){for(u32 i=0;i<8;i++)list[i]=0xffff;}
 /* Which of its turns in this round `step` is */
@@ -50,11 +57,16 @@ static u32 turn_of(u32 battle,u32 id,u32 step){
 static u32 used_up(u32 id,u32 i){
     u32 bits=0;
     for(;i<s.count;i++)if(s.picks[i].who==id){
-        u32 a=action(s.picks[i].move);
-        if(a&&kind(a)==SWITCH)break;
+        if(goes_on(s.picks[i].move))break;
         bits|=s.picks[i].mark;
     }
     return bits;
+}
+/* It had to pick anew and went on to another list: what still waits there counts as used too, so it doesn't come twice. */
+static void waiting(u32 battle,u32 id,u32 x){
+    u32 r=W(x,0x148);
+    for(u32 i=0;i<s.count;i++)if(s.picks[i].who==id&&!(s.picks[i].turn&DONE)&&s.picks[i].mark&&s.picks[i].record!=record(x))
+        for(u32 k=0;k<6;k++)if(H(r,0x18+2*k)==s.picks[i].move)*marks(battle,x)|=W(r,0x10)>>20&1<<k;
 }
 static u32 planned(u32 battle){return s.round&&s.round==H(battle,ROUND);}
 
@@ -65,28 +77,34 @@ static __typeof__(*s.picks) *add(u32 x,u32 id,u32 turn,u32 move){
     p->who=id;p->turn=turn;p->mark=0;p->move=move;p->record=record(x);
     return p;
 }
+static __typeof__(*s.picks) *last(u32 id,u32 turn){
+    for(u32 i=s.count;i--;)if(s.picks[i].who==id&&s.picks[i].turn==turn)return s.picks+i;
+    return 0;
+}
+/* What the game picks at the turn goes behind the targets that it picked for it when the round began, so those come first. */
 static void targets(__typeof__(*s.picks) *p,u32 n,const u16 *list){
+    __typeof__(*s.picks) *old=p->turn&LATE?last(p->who,p->turn&~LATE):0;
+    u32 from=old?old->targets:0;
     p->targets=n;
-    for(u32 i=0;i<8;i++)p->to[i]=list[i];
+    for(u32 i=0;i<8;i++)p->to[i]=i<from?old->to[i]:list[i-from];
 }
 /* One enemy: all of its turns, or nothing at all. The same as the game does: with AI 0 and 1 it picks for all of them when the
  * round begins, with AI 2 at the turn itself. Another list can have another AI. An enemy that goes from 2 to a lower one in
  * the middle of a round hasn't picked for the turns behind it, and the game lets it attack there. */
 static void plan(u32 battle,u32 id,u32 x){
-    u32 from=s.count,before=W(x,0x148),more=FN(0x215f57c,u32,u32)(battle,id),had=0;
-    u16 row=H(W(x,0x138),0x36);
+    u32 from=s.count,before=W(x,0x148),more=FN(0x215f57c,u32,u32)(battle,id);
+    u16 first=H(W(x,0x138),0x36);
     for(u32 n=0;n<=2*more+1;n++){
         u32 late=n>more,turn=late?n-more-1:n,a;
         u16 list[8];
         if((ai(battle,id)==2)!=late){
-            if(!late||had>>turn&1)continue;
+            if(!late||last(id,turn))continue;
             if(s.count==PICKS)goto full;
             empty(list);
             __typeof__(*s.picks) *p=add(x,id,turn|LATE,PLAIN);
             targets(p,FN(0x2154a04,u32,u32,u32,u16*)(battle,id,PLAIN,list),list);
             continue;
         }
-        had|=1<<turn;
         do{
             u32 ctx=0,count=0;
             if(s.count==PICKS||turn==TURNS){full:s.count=from;goto done;}
@@ -96,17 +114,17 @@ static void plan(u32 battle,u32 id,u32 x){
             p->move=FN(0x208a92c,u32*,u32,u32,u32*,u16*)(&ctx,battle,id,&count,list);
             p->mark=*marks(battle,x)&~was;
             targets(p,count,list);
-            a=action(p->move);
-            if(!a||kind(a)!=SWITCH)break;
+            a=goes_on(p->move);
+            if(!a)break;
             /* The same as the game does then. It gets its old list back below, the change comes at its turn. */
-            u32 to=FN(0x2070fe0,u32,u32)(W(battle,ROWS)+0x684,H(a,0x30));
+            u32 to=row(battle,H(a,0x30));
             if(to)FN(0x204888c,u32,u32)(x,to);
         }while(1);
     }
     s.more[id&7]=more;
 done:
     W(x,0x148)=before;
-    H(W(x,0x138),0x36)=row;
+    H(W(x,0x138),0x36)=first;
 }
 USED void ended(u32 battle){
     u32 looked=s.looked;
@@ -119,7 +137,7 @@ USED void ended(u32 battle){
     s.looked=s.count=s.round=0;
     if(!looked||B(battle,OVER)||!FN(far(is_reimagined),void)())return;
     s.round=H(battle,ROUND);
-    for(u32 i=0;i<8;i++)s.more[i]=255;
+    W(s.more,0)=W(s.more,4)=~0u;
     /* The new round has to have begun for the choice. What comes after this pick is kept until it really does. */
     FN(W(BRAIN,8),u32)(battle);
     for(u32 i=0;i<GROUPS;i++)B(battle,MARKS+GROUP*i)=0;
@@ -127,7 +145,7 @@ USED void ended(u32 battle){
         u32 x=looked>>i&1?actor(192+i):0;
         if(x&&H(W(x,0x138),0)&&!(W(W(x,0x138),0x14)&1)&&!FN(0x2153c0c,u32)(x))plan(battle,192+i,x);
     }
-    for(u32 i=0;i<MEMORY/4;i++)s.memory[i]=W(W(BRAIN,24),4*i);
+    copy((u32)s.memory,W(BRAIN,24));
 }
 USED void begins(u32 battle){
     if(!W(battle,ROUND))s.looked=s.count=s.round=0;     /* A new battle */
@@ -136,7 +154,7 @@ USED void begins(u32 battle){
         u32 x=actor(192+i);
         if(x)*marks(battle,x)|=used_up(192+i,0);
     }
-    for(u32 i=0;i<MEMORY/4;i++)W(W(BRAIN,24),4*i)=s.memory[i];
+    copy(W(BRAIN,24),(u32)s.memory);
 }
 USED u32 turns(u32 battle,u32 id){
     if(planned(battle)&&id-192<8u&&s.more[id&7]!=255)return s.more[id&7];
@@ -150,16 +168,12 @@ static u32 possible(u32 battle,u32 id,u32 x,u32 a){
     if(kinds&1&&W(state,0x14)&0x100)return 0;
     return !cost||(mp&&(cost==255||mp>=cost));
 }
-static __typeof__(*s.picks) *late_one(u32 id,u32 turn){
-    for(u32 i=0;i<s.count;i++)if(s.picks[i].who==id&&s.picks[i].turn==(turn|LATE))return s.picks+i;
-    return 0;
-}
 /* The AI at an enemy's turn. 2 makes the game ask for a move, so it also gets the one where it would just attack. */
 USED u32 level(u32 battle,u32 id){
     u32 step;
     __asm__("mov %0,r9":"=l"(step));
     if(planned(battle)&&H(step,0)==PLAIN){
-        __typeof__(*s.picks) *p=late_one(id,turn_of(battle,id,step));
+        __typeof__(*s.picks) *p=last(id,turn_of(battle,id,step)|LATE);
         if(p&&p->move==PLAIN)return 2;
     }
     return ai(battle,id);
@@ -181,10 +195,11 @@ USED u32 pick(u32 *ctx,u32 battle,u32 id,u32 *count,u32 extra,u32 step,u16 *list
         u32 its=p->turn&~LATE;
         if(p->who!=id||p->turn&DONE||its>turn)continue;
         a=action(p->move);
-        u32 on=a&&kind(a)==SWITCH;
-        if(!on&&(its<turn||(late&&late_one(id,turn)&&!(p->turn&LATE))))continue;    /* That turn was lost, or it picked anew */
+        u32 on=goes_on(p->move);
+        if(!on&&(its<turn||(late&&last(id,turn|LATE)&&!(p->turn&LATE))))continue;    /* That turn was lost, or it picked anew */
         p->turn|=DONE;
-        if(p->record!=record(x))continue;       /* It has become another monster */
+        u32 was=row(battle,p->record);          /* All lists of a monster have its HP. If not, it has become another one */
+        if(!was||H(was,8)!=H(W(x,0x148),8))continue;
         if(on)*marks(battle,x)=used_up(id,i+1);
         if(a&&!on&&!possible(battle,id,x,a))continue;
         for(u32 k=0;k<8;k++)list[k]=p->to[k]==255?0xffff:p->to[k];
@@ -193,6 +208,7 @@ USED u32 pick(u32 *ctx,u32 battle,u32 id,u32 *count,u32 extra,u32 step,u16 *list
         if(W(W(x,0x138),0x18)&0x1000)*count=FN(0x2154a04,u32,u32,u32,u16*)(battle,id,p->move,list);
         return p->move;
     }
+    waiting(battle,id,x);
     return 0;
 }
 USED __attribute__((section(".start"))) static const u32 header[]={(u32)ended,(u32)begins,(u32)turns,(u32)pick,(u32)look,(u32)&s,(u32)level};
