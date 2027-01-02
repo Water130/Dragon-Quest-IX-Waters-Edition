@@ -4,7 +4,7 @@
 
 # The twelve vocations · Water’s Edition
 
-**Build 165**
+**Build 183**
 
 These are the numbers of Rebal.+ and Reimagined. [Original and Rebal.](CHANGELOG.md#four-difficulties) have their own stats, spells and passives.
 
@@ -45,11 +45,15 @@ Each pair can finish every tree with the **900 points** earned by two level 99 v
 
 Both passives apply. When a coup de grâce becomes available, choose either vocation’s move. They share one charge. Cancelling the selection keeps the charge.
 
+In *Rebal.+* and *Reimagined*, the Thief’s **Itemised Kill** also gets its user past all immunities for the next three turns. Their ailments and lowered stats land at the move’s normal rate on every enemy, with the Thief’s 1.15 on top. Whatever the enemy normally resists more than half the time ends after the three turns. Sleep, confusion, paralysis and stun only work once each on such an enemy, and cost it one turn. Instant death isn’t part of it.
+
+In the same two difficulties, the Armamentalist’s **Voice of Experience** gives every Fource of its user to the whole party for the next three turns, for the normal 4 MP. The extra EXP stays. Someone with the Armamentalist’s Album in their pocket can always do that, so the coup de grâce only gives them the extra EXP.
+
 | Vocation | Battle effect |
 | --- | --- |
 | Warrior | +20% targeting weight. When an enemy’s physical attack goes for one ally below a quarter of their HP, a Warrior with more HP takes it instead 35% of the time. |
 | Paladin | While a Paladin lives, the party takes 15% less damage from area spells and breath attacks. Multiple Paladins do not stack this protection. |
-| Thief | −15% targeting weight. Half-Inch success chance ×1.25 for each item, capped at 100%. Ailments and lowered stats land 1.15 times as often. Persecutter also uses Deftness and Agility. |
+| Thief | −15% targeting weight. Half-Inch success chance ×1.25 for each item, capped at 100%. Ailments and lowered stats land 1.15 times as often, from spells and abilities. Persecutter also uses Deftness and Agility. With two weapons, Victimiser and Persecutter hit with both. |
 | Ranger | Bows and boomerangs bypass natural evasion. Blocks and immunities still apply. Only bows get the Ranger’s damage bonus. 20% more damage to enemies with an ailment or a lowered stat. |
 | Martial Artist | +5 percentage points to evasion. Dodging a single-target melee attack triggers a half-power counter up to once per round. |
 | Gladiator | Deals and takes 10% more damage. Metal enemies keep their special rules. |
@@ -57,10 +61,12 @@ Both passives apply. When a coup de grâce becomes available, choose either voca
 | Armamentalist | Physical attacks add 20% of Magical Might, divided across the intended hits. A miss forfeits that hit’s share. |
 | Priest | Single-target healing spells also heal the other living ally with the lowest HP percentage for a third of the amount. Fullheal uses a third of the HP actually restored. |
 | Sage | Halves the risk of spell sealing and confusion. |
-| Minstrel | Stat buffs for one ally, or for themselves, also go to the ally with the lowest level of the same buff. |
+| Minstrel | Stat buffs for one ally, or for themselves, also go to the ally with the lowest level of the same buff. Among allies with the same raised level, it’s the one whose buff ends first. |
 | Luminary | Attraction starts at 10%. Above 100 Charm, it rises smoothly by 3 percentage points per 100 Charm to 25% at 600. Each extra point bypasses 0.1% of resistance. Immunities still apply. |
 
 Targeting weight applies when an enemy picks one target at random. A Warrior/Thief has a weight of 105 against a baseline of 100. Taunts and area attacks keep their usual rules.
+
+A buff also works on an ally who already has its highest level. The turns start over.
 
 ### Two weapons or shields
 
@@ -196,6 +202,8 @@ Each vocation learns one more ability when it reaches a certain level. The Spell
 | Ranger | 15 | 8 | Backdraft | Sends the next breath attack on a single ally straight back. It waits for 3 turns |
 
 Absorb Magic gives 12 MP at most for each spell. Fource Break stops at 150% damage from an element and doesn’t touch immunity. With friends, these abilities are there when the host plays Reimagined.
+
+In Reimagined, Divination also works in battle, for 4 MP. It tells what an enemy will do next turn.
 
 ## Spells
 
