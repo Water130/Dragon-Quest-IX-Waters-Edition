@@ -4,7 +4,7 @@
 
 This folder contains the mod’s own code. **To reproduce Build 170, start with the public Build 126 patch (v0.11.0) and your clean European game.** The current installer ships Build 164 as v0.11.32. The script checks that build on the way to 170.
 
-Build 170 counts the off hand in the Attack the menus show ([off_hand.py](off_hand.py), [off_hand.c](native/off_hand.c)). That’s Attributes, Tactics, Whole Party, the Equip page, shops and the skill points page. The character’s own Attack stays the same, because battles, Tactics and multiplayer messages use it.
+Build 170 counts the off hand in the Attack the menus show ([off_hand.py](off_hand.py), [off_hand.c](native/off_hand.c)). That’s Attributes, Tactics, Whole Party, the Equip page, shops and the skill points page. The character’s own Attack stays the same, because battles, Tactics and multiplayer messages use it. In battle, the off hand now hits with its own kind’s skill bonus instead of the main hand’s, so only pairs of different kinds change.
 
 Build 169 fixes two windows with six characters ([menu_windows.py](menu_windows.py)). Tactics’ vocation icon is the one from the battle cards, and characters 5 and 6 have their own. Their numbers, 233 and 234, are read as negative there, and the icon’s function stopped at any negative number. The icon borrows sprite colour set 13, which nothing else uses while the window is open. In the shops, the rows under Attack and Defence are 2 pixels further down with five or six characters.
 

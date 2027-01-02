@@ -231,7 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
-| 170 | With two weapons, the Attack shown in menus and shops also counts the off hand. A shield instead of it shows less Attack and more Defence. |
+| 170 | With two weapons, the Attack shown in menus and shops also counts the off hand. A shield instead of it shows less Attack and more Defence. In battle, each weapon now uses its own kind’s skill bonus. |
 | 169 | Tactics shows the right vocation icon for the fifth and sixth member to join, wherever they stand in line, and the icons are in colour. In shops, the line under Attack and Defence no longer cuts off the first name with five or six characters. |
 | 168 | Recruiting a friend at Patty’s or a makeover no longer mixes up the party’s colours. Faces, helmets, shields and weapons could turn black or take on someone else’s colours. |
 | 167 | Right as Rain has its own line in battle again. Since v0.11.30 it showed the one for the end of Reheal. |
@@ -433,7 +433,7 @@ The extra turns are a chance, so these are averages. The first number is for a p
   | Fans | Minstrel, Luminary |
   | Boomerangs | Ranger, Luminary |
 
-- The off hand hits with its own Attack for about half the damage, and never more than half of what the main hand does. With Dually Deadly, and Thief as the main or second vocation, it does full damage, but never more than the main hand.
+- The off hand hits with its own Attack and its own weapon skill’s bonus for about half the damage, and never more than half of what the main hand does. With Dually Deadly, and Thief as the main or second vocation, it does full damage, but never more than the main hand.
 - Each weapon’s effects only count for its own hits. A Falcon blade in each hand makes four hits.
 - With two swords or knives, both hands cut in turns, with a cut for every hit.
 - Behind a boomerang or a whip, most off-hand weapons only hit the first enemy.
@@ -714,7 +714,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
-| 170 | Avec deux armes, l’attaque montrée dans les menus et les boutiques compte aussi la deuxième. Un bouclier à sa place montre moins d’attaque et plus de défense. |
+| 170 | Avec deux armes, l’attaque montrée dans les menus et les boutiques compte aussi la deuxième. Un bouclier à sa place montre moins d’attaque et plus de défense. En combat, chaque arme utilise maintenant le bonus d’aptitude de son propre type. |
 | 169 | La page Tactique montre la bonne icône de vocation pour le cinquième et le sixième membre à rejoindre l’équipe, quelle que soit leur place, et les icônes sont en couleur. Dans les boutiques, la ligne sous Attaque et Défense ne coupe plus le premier nom avec cinq ou six personnages. |
 | 168 | Recruter quelqu’un chez Bérangère ou faire un relooking ne mélange plus les couleurs du groupe. Des visages, casques, boucliers et armes pouvaient devenir noirs ou prendre les couleurs de quelqu’un d’autre. |
 | 167 | Pluie bénéfique a de nouveau sa propre phrase en combat. Depuis la v0.11.30, c’était celle de la fin de Soins réguliers. |
@@ -916,7 +916,7 @@ Ces tours sont une probabilité, donc une moyenne. Le premier chiffre vaut pour 
   | Éventails | Troubadour, sommité |
   | Boomerangs | Ranger, sommité |
 
-- L’autre main frappe avec sa propre attaque pour environ la moitié des dégâts, et jamais plus de la moitié de ceux de la main principale. Avec Ambidextrie, et voleur comme vocation principale ou secondaire, elle fait tous ses dégâts, mais jamais plus que la main principale.
+- L’autre main frappe avec sa propre attaque et le bonus de sa propre aptitude d’arme pour environ la moitié des dégâts, et jamais plus de la moitié de ceux de la main principale. Avec Ambidextrie, et voleur comme vocation principale ou secondaire, elle fait tous ses dégâts, mais jamais plus que la main principale.
 - Les effets d’une arme ne comptent que pour ses propres coups. Une lame du Faucon dans chaque main frappe quatre fois.
 - Avec deux épées ou deux poignards, les deux mains frappent tour à tour, avec un coup visible pour chaque dégât.
 - Derrière un boomerang ou un fouet, la plupart des deuxièmes armes ne touchent que le premier ennemi.

@@ -4,7 +4,7 @@
 
 Ce dossier contient le code du mod. **Pour reconstruire la version 170, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 170.
 
-La v170 compte la deuxième arme dans l’attaque montrée par les menus ([off_hand.py](off_hand.py), [off_hand.c](native/off_hand.c)) : Caractéristiques, Tactique, Toute l’équipe, la page Équipement, les boutiques et la page des points de compétence. L’attaque du personnage elle-même ne change pas, car les combats, la tactique et les messages multijoueurs s’en servent.
+La v170 compte la deuxième arme dans l’attaque montrée par les menus ([off_hand.py](off_hand.py), [off_hand.c](native/off_hand.c)) : Caractéristiques, Tactique, Toute l’équipe, la page Équipement, les boutiques et la page des points de compétence. L’attaque du personnage elle-même ne change pas, car les combats, la tactique et les messages multijoueurs s’en servent. En combat, la deuxième arme frappe maintenant avec le bonus d’aptitude de son propre type au lieu de celui de la main principale. Seules les paires de types différents changent donc.
 
 La v169 corrige deux fenêtres avec six personnages ([menu_windows.py](menu_windows.py)). L’icône de vocation de la page Tactique est celle des cartes de combat, et les personnages 5 et 6 ont la leur. Leurs numéros, 233 et 234, y sont lus comme négatifs, et la fonction de l’icône s’arrêtait à tout nombre négatif. L’icône emprunte le jeu de couleurs 13 des sprites, que rien d’autre n’utilise tant que la fenêtre est ouverte. Dans les boutiques, les lignes sous Attaque et Défense sont 2 pixels plus bas avec cinq ou six personnages.
 

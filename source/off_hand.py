@@ -1,19 +1,24 @@
 """Build 170: with two weapons, the Attack the menus show also counts what the off hand adds, in Attributes, Tactics, Whole Party,
 on the Equip screen, in shops and with the skill points. So a second weapon shows more Attack there, and a shield instead of it
-shows less. The battles stay the same. See native/off_hand.c."""
+shows less. In battle, the off hand hits with what its own kind of weapon gets from skills,
+and no longer with the main hand's. With the same kind in both hands nothing changes there. See native/off_hand.c."""
 import os
 import struct
 import subprocess
 
 import two_weapons
+from abilities import _thumb
+from battle_popup import _table
 from modifiers import _section
 from rebalance import expand
 
 CODE, END = 0x026F8C00, 0x026F9000          # The extra memory behind abilities.py's part
-API = "now change".split()
+API = "now change hits".split()
 # two_weapons.py keeps a list of its functions in the Equip screen's own code, behind the pictures
 LIST = {"second": 1, "compared": 10, "both": 15}
 HIT = 0x027C8264                            # Each hit's damage goes through here, and then through several steps
+# In second(): r5 has the person and r6 their Attack, and r1 gets the off hand's
+OWN = bytes.fromhex("a520 8300 e958 8968 174a 1140 711a 2800 eb18 1b6a 9b68 1340 c918 b142 00d3 3100")
 # {overlay: ((place, instruction, which register gets the Attack, where the person's data is), ...)}
 PAGES = {
     2: ((0x0215E724, "ldrh r2,[r1,#0x34]", "r2", "mov r0,r6"),               # Whole Party
@@ -78,6 +83,27 @@ def apply(source, zig, work, mod):
             patch(data, ovs[number].ramAddress, at, old, f"bl {here}")
         ovs[number].data = bytes(data)
         rom.files[ovs[number].fileID] = ovs[number].save(compress=ovs[number].compressed)
+    # The last of the steps behind a hit's damage calls second()
+    def word(at):
+        part, = (base for base, length, _ in _table(arm9)[2] if base <= at < base + length)
+        return struct.unpack_from("<I", arm9, at - part + _section(arm9, part))[0]
+
+    def target(at):
+        return at + 8 + ((word(at) & 0xFFFFFF ^ 0x800000) - 0x800000) * 4
+
+    at = target(HIT)
+    while word(at + 4) >> 25 == 0x7D and word(at + 12) >> 24 == 0xEA:    # blx to one of ours, then on to the next step
+        at = target(at + 12)
+    second = target(at + 4) + (word(at + 4) >> 23 & 2)
+    assert word(at + 4) >> 25 == 0x7D and second == listed["second"] - 1, hex(second)
+    base = two_weapons.SOME - _section(arm9, two_weapons.SOME)
+    place = bytes(arm9).index(OWN, second - base) + base
+    assert place - second < 0x100
+    here = step(f"push {{r3,lr}}; blx {to['hits']}; pop {{r3,pc}}")
+    # movs r0,r5; movs r1,r6; blx here; movs r1,r0; movs r0,r5; b to the end of it
+    new = struct.pack("<HHIHHH", 0x0028, 0x0031, _thumb(place + 4, here), 0x0001, 0x0028, 0xE000 | (len(OWN) - 16) // 2)
+    mod._patch_buf142(arm9, base, place, OWN[:len(new)], new, "off hand hits")
+
     rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
     assert len(code) <= END - CODE, len(code)
     expand(arm9, CODE, code, 0)
