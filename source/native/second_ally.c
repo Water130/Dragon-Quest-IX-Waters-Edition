@@ -1,4 +1,4 @@
-/* Build 165: the second ally of a Minstrel's buff and a Priest's healing. See second_ally.py. */
+/* Build 165: the second ally of a Minstrel's buff and a Priest's healing, and buffs at their highest stage. See second_ally.py. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -17,7 +17,8 @@ enum {MINSTREL=6,TWO=1000};
 
 USED u32 targets(u32 count,u32 order,u16 *list);
 USED u32 look(u32 record,u32 move);
-__attribute__((section(".start"),used)) static const void *const api[]={targets,look};
+USED u32 renewed(u32 state);
+__attribute__((section(".start"),used)) static const void *const api[]={targets,look,renewed};
 
 /* Everyone on the party's side, the same on every console, see multiplayer.py */
 typedef struct {const u8 *id; u32 count;} List;
@@ -61,4 +62,15 @@ USED u32 look(u32 record,u32 move){
     if(other&&member(H(one,14))&&member(H(other,14))&&H(one,14)!=H(other,14))
         for(u32 i=0;i<sizeof moves;i++)if(moves[i]==move)return move+TWO;
     return move;
+}
+/* If a buff works on someone at its highest stage: for the party in Rebal.+ and Reimagined. Its turns start over then. */
+USED u32 renewed(u32 state){
+    if(rebalanced()){
+        List all=party();
+        for(u32 k=0;k<all.count;k++){
+            u32 who=actor(all.id[k]);
+            if(who&&W(who,0x138)==state)return 1;
+        }
+    }
+    return 0;
 }

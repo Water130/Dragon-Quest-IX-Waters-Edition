@@ -62,6 +62,8 @@ Les deux passifs sont actifs. Si un coup de grâce devient disponible, choisis c
 
 Le poids de ciblage intervient quand l’ennemi choisit au hasard une cible individuelle. Un Guerrier/Voleur a un poids de 105 pour une base de 100. Les provocations et les attaques de zone conservent leurs règles.
 
+Un bonus agit aussi sur un allié qui l’a déjà au niveau maximal. Sa durée repart du début.
+
 ### Deux armes ou deux boucliers
 
 Une deuxième arme peut prendre la place du bouclier et frappe pour environ la moitié des dégâts. Un Paladin peut tenir deux boucliers. [Qui peut tenir quoi](CHANGELOG.md#deux-armes-dans-équil-et-reimagined)

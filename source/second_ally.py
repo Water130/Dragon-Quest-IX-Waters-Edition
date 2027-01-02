@@ -6,7 +6,10 @@ for the move, see ability_looks.py: the scene the game has for the whole party, 
 this move. After an ability for its user only, both are shown as well. look() in native/second_ally.c decides.
 
 The Minstrel's second buff still goes to the lowest stage of the same buff. Among allies with the same raised stage, it now goes
-to the one whose buff ends first."""
+to the one whose buff ends first.
+
+In Rebal.+ and Reimagined a buff also works on an ally at its highest stage: its turns start over. The game's check says no
+there, but the function behind it already keeps the stage and sets the turns."""
 import os
 import struct
 import subprocess
@@ -22,6 +25,8 @@ BUFFS, HEALS = (41, 45, 49, 56, 60), (30, 31, 32, 33)
 # Abilities for their user only, with an effect for both: Oomph's, Spell Checker's, Insulate's or a light for the other stats
 ALONE = {151: "em1300", 156: "em1240", 158: "em1300", 163: "em1260", 173: "em1200", 192: "em1300"}
 KABUFF, MULTIHEAL = 42, 34
+CHECKS = (0x02087794, 0x02087888, 0x0208797C, 0x02087A70, 0x02087B64, 0x02087C58, 0x02087D4C, 0x02087E40)
+CHECK = "ldr r0,[r0,#0x58]; lsl r0,r0,#{}; asr r0,r0,#29; cmp r0,#2"
 
 
 def _build(zig, work, source, asks):
@@ -47,7 +52,7 @@ SECTIONS {{
     run("ld.lld", "-T", folder / "second.ld", folder / "second.o", "-o", folder / "second.elf")
     run("objcopy", "-O", "binary", "--only-section=.text", folder / "second.elf", folder / "second.bin")
     code = (folder / "second.bin").read_bytes()
-    return code, [address - 1 for address in struct.unpack_from("<2I", code)]   # Thumb
+    return code, [address - 1 for address in struct.unpack_from("<3I", code)]   # Thumb
 
 
 def _scripts(rom, mod):
@@ -74,11 +79,13 @@ def apply(source, zig, work, mod, asks):
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
     action, shown = bytearray(ovs[24].data), bytearray(ovs[25].data)
-    code, (targets, look) = _build(zig, work, mod.NATIVE / "second_ally.c", asks)
+    code, (targets, look, renewed) = _build(zig, work, mod.NATIVE / "second_ally.c", asks)
     steps = {}
     for name, text in {
         "targets": f"push {{r1-r3,r12,lr}}; mov r1,r6; add r2,sp,#0x128; blx {targets}; and fp,r0,#0xff; pop {{r1-r3,r12,pc}}",
         "look": f"push {{r0,r1,r3,r12,lr}}; mov r0,r7; lsr r1,r2,#20; blx {look}; mov r2,r0; pop {{r0,r1,r3,r12,pc}}",
+        # r1 is how far up the stage is. Only the highest one is for renewed(), everybody else can still be raised.
+        "renewed": f"ldr r2,[r0,#0x58]; lsr r2,r2,r1; and r2,r2,#7; cmp r2,#2; movne r0,#1; bxne lr; push {{r3,lr}}; blx {renewed}; pop {{r3,pc}}",
     }.items():
         steps[name] = CODE + len(code)
         code += asm(text, steps[name])
@@ -91,6 +98,9 @@ def apply(source, zig, work, mod, asks):
     mod._patch_buf142(action, ovs[24].ramAddress, at, struct.pack("<I", old), asm(f"bl {steps['targets']}", at), "second ally")
     at = 0x021DC720
     mod._patch_buf142(shown, ovs[25].ramAddress, at, asm("lsr r2,r2,#20", at), asm(f"bl {steps['look']}", at), "script for two")
+    for i, at in enumerate(CHECKS):
+        mod._patch_buf142(arm9, 0x02000000, at, asm(CHECK.format(29 - 3 * i), at),
+                          asm(f"mov r1,#{3 * i}; b {steps['renewed']}", at) + asm(CHECK.format(29 - 3 * i), at)[8:], "highest stage")
 
     _scripts(rom, mod)
     for number, data in ((24, action), (25, shown)):

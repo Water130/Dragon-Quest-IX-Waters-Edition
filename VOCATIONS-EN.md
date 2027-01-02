@@ -62,6 +62,8 @@ Both passives apply. When a coup de grâce becomes available, choose either voca
 
 Targeting weight applies when an enemy picks one target at random. A Warrior/Thief has a weight of 105 against a baseline of 100. Taunts and area attacks keep their usual rules.
 
+A buff also works on an ally who already has its highest level. The turns start over.
+
 ### Two weapons or shields
 
 A second weapon can go in the shield’s place and hits for about half the damage. Paladins can hold two shields. [Who can hold what](CHANGELOG.md#dual-wielding-in-rebal-and-reimagined)
