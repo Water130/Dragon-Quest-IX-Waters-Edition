@@ -133,6 +133,31 @@ def wind_first(raw):
     return script.save()
 
 
+def for_two(raw, party):
+    """Build 173: a spell for one ally, the way the game shows `party`, which is for everybody: all its targets in the picture and
+    the effect on each. The effect, its sound and when it shows are this spell's."""
+    one, script = Script(raw), Script(party)
+    own = {op: args for op, args in one.ops if op in (0x12, 0x45, 0x75)}
+    script.ops = [(op, own.get(op, args)) for op, args in script.ops]
+    at = _find(script.ops, 0x14)
+    script.ops[at] = (0x14, [script.ops[at][1][0], own[0x12][0]])
+    return script.save()
+
+
+def then_both(raw, party, effect):
+    """Build 173: an ability for its user, and then a short effect on both allies, like in `party`. The ability's own effect takes
+    too long for a second time."""
+    script, scene = Script(raw), Script(party).ops
+    start = script.ops[:_find(script.ops, 0x3D)]
+    if start[-1] != (0x1A, [7]):
+        start.append((0x1A, [7]))           # Waits until the user's movement is over
+    at = _find(start, 0x13)
+    start.insert(at, (0x12, [effect]))
+    start.insert(_find(start, 0x14) + 1, (0x14, [101, effect]))
+    script.ops = start + scene[_find(scene, 0x4F):]
+    return script.save()
+
+
 def reheal(raw):
     """Heal with a green ring"""
     script = Script(raw)

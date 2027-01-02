@@ -2,7 +2,19 @@
 
 [English](README.md) · [Index du code](history/README.md) · [Installation pour jouer](../INSTALL.md#français)
 
-Ce dossier contient le code du mod. **Pour reconstruire la version 169, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 169.
+Ce dossier contient le code du mod. **Pour reconstruire la version 175, utilise le patch public de la version 126 (v0.11.0) et ta copie européenne du jeu d’origine.** L’assistant actuel v0.11.32 distribue la version 164. Le script la vérifie avant de passer à la version 175.
+
+La v175 fait briller l’éclat derrière les dégâts quand un coup est très efficace ([damage_colours.py](damage_colours.py), [damage_colours.c](native/damage_colours.c)). Le jeu d’origine multiplie les dégâts par la résistance de l’ennemi, le bonus de l’arme contre sa famille et 1,5 pour les techniques comme Lame du dragon, mais ne garde pas ce résultat. Le code redemande les mêmes valeurs après chaque coup et marque le résultat à partir de 150 %. Lame de métal et Boométal ajoutent seulement 1 aux dégâts, donc ils comptent toujours sur les ennemis de métal. La marque va jusqu’au nombre à l’écran par le bit le plus haut de sa valeur, et l’éclat reçoit une deuxième palette, 32 octets de la mémoire des palettes 3D.
+
+La v174 augmente le nombre d’ennemis pour une équipe de six en Équil.+ et Reimagined ([more_enemies.py](more_enemies.py), [more_enemies.c](native/more_enemies.c)). L’étape de [party6_enemy_density.py](history/party6_enemy_density.py) passe toujours en premier. Quand le jeu a retiré ce que le lieu ne permet pas, un ennemi à la fois rejoint le plus petit groupe, jusqu’à ce qu’il y en ait au moins deux de plus qu’à quatre. Aucun dé n’est lancé pour cela.
+
+La v173 montre le second allié des bonus du Troubadour et des soins du Prêtre comme le premier, dans les scènes des sorts qui visent toute l’équipe ([second_ally.py](second_ally.py), [second_ally.c](native/second_ally.c)). En Équil.+ et Reimagined, un bonus sur un allié qui l’a déjà au niveau maximal fait repartir sa durée du début, et entre alliés au même niveau augmenté, le second bonus du Troubadour va à celui dont le bonus se termine en premier.
+
+La v172 vide le calque des icônes d’effet quand les cadres de combat disparaissent ([cards_away.py](cards_away.py)). Après une victoire, le jeu réaffiche un instant tous les calques quand la page d’expérience et chaque page de montée de niveau se ferment, et les icônes y étaient encore.
+
+La v171 ajoute les 13 % de mort instantanée à la ligne bleue de Porte et pique et de Coup de l’assassin ([instant_kill.py](instant_kill.py)). C’est la même chance que pour Flèche magique, qui l’indique déjà.
+
+La v170 compte la deuxième arme dans l’attaque montrée par les menus ([off_hand.py](off_hand.py), [off_hand.c](native/off_hand.c)) : Caractéristiques, Tactique, Toute l’équipe, la page Équipement, les boutiques et la page des points de compétence. L’attaque du personnage elle-même ne change pas, car les combats, la tactique et les messages multijoueurs s’en servent. En combat, la deuxième arme frappe maintenant avec le bonus d’aptitude de son propre type au lieu de celui de la main principale. Seules les paires de types différents changent donc.
 
 La v169 corrige deux fenêtres avec six personnages ([menu_windows.py](menu_windows.py)). L’icône de vocation de la page Tactique est celle des cartes de combat, et les personnages 5 et 6 ont la leur. Leurs numéros, 233 et 234, y sont lus comme négatifs, et la fonction de l’icône s’arrêtait à tout nombre négatif. L’icône emprunte le jeu de couleurs 13 des sprites, que rien d’autre n’utilise tant que la fenêtre est ouverte. Dans les boutiques, les lignes sous Attaque et Défense sont 2 pixels plus bas avec cinq ou six personnages.
 
@@ -91,7 +103,7 @@ Commence par **un réglage** dans [customize.py](customize.py). Par exemple, `SK
 
 Pour modifier le C, remplace le multiplicateur `5u` par `7u` dans [affinity81.inc](native/affinity81.inc) et recompile avec `--custom`. Chaque vocation compatible accorde alors sept points de pourcentage de bonus. Consulte [mod.py](mod.py) pour les appels, les adresses fixes et les routines remplacées au fil des versions. Garde les vérifications actives. Déplacer une fonction peut perturber un autre menu.
 
-Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les trente-sept empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168 et 169. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
+Le mode personnalisé conserve les vérifications des entrées et la réapplication du patch. Il ignore les quarante-trois empreintes attendues des versions 127, 128, 129, 130, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174 et 175. Applique le résultat **une seule fois sur une copie d’origine** avec xdelta3. Teste avec une sauvegarde séparée. Le script ne met pas à jour les descriptions, ne redistribue pas les points déjà investis et ne vérifie pas les effets en jeu.
 
 ```powershell
 xdelta3 -d -s ../../work/clean.nds ../../work/ma-version.xdelta ../../work/essai.nds

@@ -1,4 +1,4 @@
-"""Build 170: the burst behind a damage number glows when an enemy takes 150% or more because of what it is, in all four
+"""Build 175: the burst behind a damage number glows when an enemy takes 150% or more because of what it is, in all four
 difficulties.
 
 The base game works that out for every hit but never shows it. native/damage_colours.c asks for the same numbers again and

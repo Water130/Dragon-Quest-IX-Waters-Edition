@@ -3,8 +3,7 @@
  *   load()  a battle has loaded its numbers: room for one more palette
  * What counts is what the game itself multiplies the damage with: the enemy's resistance to the element of the move, the
  * weapon or the attacker's Fource, the weapon's bonus against its family, and a move for that family like Dragon Slash.
- * They're multiplied with each other here too, and from 150% up the hit counts. Most early enemies take 125% from nearly
- * everything and most weapons have 10 or 20% against a family, that would be nearly every hit. */
+ * They're multiplied with each other here too, and from 150% up the hit counts. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
