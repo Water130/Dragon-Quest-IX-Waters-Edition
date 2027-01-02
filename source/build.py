@@ -160,7 +160,7 @@ BUILD183 = {'en': '060d2f9756f9aafffd8f26c5689f0335287109aead0f7345679088ca2c565
 BUILD184 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 BUILD185 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
 BUILD186 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
-BUILD187 = dict.fromkeys(('en', 'fr', 'de', 'it', 'es'))
+BUILD187 = {'en': '1a87f4c055108553e83e8bee41403c6a4b2294efcf6a30cb29d656566fb0a8cd', 'fr': '1a87f4c055108553e83e8bee41403c6a4b2294efcf6a30cb29d656566fb0a8cd', 'de': '959fe9b93a49be748b696e53c7494b82a393b28510a6f511371c686375a1ebb6', 'it': '21e44c4cabb416a62614dd809876abbe5295f4597ecf8c87f427cb67f2043eeb', 'es': '517c8cde0cdd4bf5b6d71711ca965e3252959b44f870a12e36f2d4910c9dca0f'}
 
 
 def check(path, expected=None):
