@@ -29,8 +29,9 @@ USED void draw(u32 field,u32 person);
 USED void update(u32 person);
 USED u32 unseen(u32 member);
 USED void leave(u32 field);
+USED u32 unmarked(u32 member);
 extern u32 region;              /* The map's part of the texture memory. Its people's pictures go there too. */
-__attribute__((section(".start"),used)) static const void *const api[]={enter,block,place,keep,draw,update,unseen,leave};
+__attribute__((section(".start"),used)) static const void *const api[]={enter,block,place,keep,draw,update,unseen,leave,unmarked};
 
 static u32 alone;               /* The hero is in a guests' room and the companions can't be seen */
 static u32 here,made,memory;    /* Guests in this room, how many have their memory, and where that is */
@@ -112,5 +113,7 @@ u32 unseen(u32 member){
     B(member,0x1ce)|=4;
     return 1;
 }
+/* Their marks on the top map. Whoever leads is never hidden and keeps the mark. */
+u32 unmarked(u32 member){return alone&&(B(member,0x1ce)&4);}
 /* The field is taken down */
 void leave(u32 field){CALL(0x02190238,field);forget();}

@@ -7,7 +7,8 @@ which the game leaves out for them: breathing and turning to the hero, as fast a
 
 Six guests and the hero are about as heavy as the party of six. All of them together would be too much, so the companions aren't
 drawn. The game has a flag for that, set while everyone stands in the hero after a door, until they walk. It stays set in the
-guests' rooms. The companions are loaded all the time, so nothing has to come back when the hero leaves.
+guests' rooms, and the top map leaves out the marks of everyone who has it. The companions are loaded all the time, so nothing
+has to come back when the hero leaves.
 
 If somebody plays along, or the memory isn't there, guests are pictures and the companions are there, like in the base game."""
 import os
@@ -45,14 +46,14 @@ SECTIONS {{
     run("ld.lld", "-T", folder / "models.ld", folder / "models.o", "-o", folder / "models.elf")
     run("objcopy", "-O", "binary", "--only-section=.text", folder / "models.elf", folder / "models.bin")
     code = (folder / "models.bin").read_bytes()
-    return code, [address - 1 for address in struct.unpack_from("<8I", code)]
+    return code, [address - 1 for address in struct.unpack_from("<9I", code)]
 
 
 def apply(source, zig, work, mod):
     asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
     arm9, ovs = bytearray(rom.arm9), rom.loadArm9Overlays()
     field = bytearray(ovs[17].data)
-    code, (enter, block, place, keep, draw, update, unseen, leave) = _build(zig, work, mod.NATIVE / "inn_models.c")
+    code, (enter, block, place, keep, draw, update, unseen, leave, unmarked) = _build(zig, work, mod.NATIVE / "inn_models.c")
     size = _section(arm9, 0x023D6000) + SIZE_AT - 0x023D6000
     assert struct.unpack_from("<I", arm9, size)[0] == BLOCKS - HEAP and END == BLOCKS
     struct.pack_into("<I", arm9, size, CODE - HEAP)
@@ -86,6 +87,8 @@ def apply(source, zig, work, mod):
     patch(arm9, MAIN, 0x02037DB4, "ldrb r1,[r7,#0x1ce]", f"b {here}", "the party's members in the guests' rooms")
     here = step(f"push {{r3,lr}}; blx {leave}; pop {{r3,pc}}")
     patch(field, FIELD, 0x0218CA58, f"bl #{0x02190238}", f"bl {here}", "leaving the guests' room")
+    here = step(f"tst r0,#8; beq #{0x0202396C}; mov r0,r9; blx {unmarked}; cmp r0,#0; bne #{0x0202396C}; b #{0x02023770}")
+    patch(arm9, MAIN, 0x02023768, "tst r0,#8", f"b {here}", "the companions' marks on the top map")
     ovs[17].data = bytes(field)
     rom.files[ovs[17].fileID] = ovs[17].save(compress=ovs[17].compressed)
     rom.arm9OverlayTable = mod.ndspy.code.saveOverlayTable(ovs)
