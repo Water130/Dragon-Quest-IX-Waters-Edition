@@ -4,7 +4,7 @@
 
 # Les douze vocations · Water’s Edition
 
-**Build 165**
+**Build 181**
 
 Ce sont les chiffres d’Équil.+ et de Reimagined. [Origine et Équil.](CHANGELOG.md#quatre-difficultés) ont leurs propres statistiques, sorts et talents passifs.
 
@@ -45,11 +45,15 @@ Chaque duo peut maximiser ses arbres avec les **900 points** des deux vocations 
 
 Les deux passifs sont actifs. Si un coup de grâce devient disponible, choisis celui de l’une des deux vocations. Les deux partagent une seule charge. Annuler la sélection la conserve.
 
+En *Équil.+* et *Reimagined*, avec **Pille-dépouille**, le Voleur ignore aussi toutes les immunités pendant les trois tours suivants. Ses altérations et ses baisses de statistiques réussissent aussi souvent que sur n’importe quel ennemi, avec son bonus de 1,15. Ce que l’ennemi évite normalement plus d’une fois sur deux s’arrête après ces trois tours. Le sommeil, la confusion, la paralysie et l’étourdissement ne marchent qu’une fois chacun sur un tel ennemi, et lui coûtent un tour. La mort instantanée n’en fait pas partie.
+
+Dans ces deux difficultés, avec **Expervescence**, l’Armagicien donne chacune de ses Forces, comme Pyroforce, à tout le groupe pendant les trois tours suivants, pour les 4 PM habituels. Le bonus d’expérience reste. Avec l’ABC de l’Armagicien dans sa poche, il peut toujours le faire, donc le coup de grâce lui donne seulement le bonus d’expérience.
+
 | Vocation | Effet en combat |
 | --- | --- |
 | Guerrier | Poids de ciblage +20 %. Quand l’attaque physique d’un ennemi vise un seul allié sous le quart de ses PV, un Guerrier qui a plus de PV l’encaisse à sa place 35 % du temps. |
 | Paladin | Tant qu’un Paladin est en vie, les sorts et souffles de zone infligent 15 % de dégâts en moins à toute l’équipe. Plusieurs Paladins ne cumulent pas cet effet. |
-| Voleur | Poids de ciblage −15 %. Chances de Fauche ×1,25 par objet, plafonnées à 100 %. Les altérations et les baisses de statistiques réussissent 1,15 fois plus souvent. Persécutter utilise aussi l’adresse et l’agilité. |
+| Voleur | Poids de ciblage −15 %. Chances de Fauche ×1,25 par objet, plafonnées à 100 %. Les altérations et les baisses de statistiques réussissent 1,15 fois plus souvent, avec les sorts et les aptitudes. Persécutter utilise aussi l’adresse et l’agilité. Avec deux armes, Coupe franche et Persécutter frappent avec les deux. |
 | Ranger | L’arc et le boomerang ignorent l’esquive naturelle. Les parades et les immunités restent possibles. Seul l’arc reçoit le bonus de dégâts du Ranger. 20 % de dégâts en plus aux ennemis avec une altération ou une statistique réduite. |
 | Artiste martial | Esquive +5 points de pourcentage. Après avoir esquivé une attaque individuelle au contact, riposte à demi-puissance une fois par tour au maximum. |
 | Gladiateur | Inflige et subit 10 % de dégâts en plus. Les métaux gardent leurs règles spéciales. |
@@ -57,10 +61,12 @@ Les deux passifs sont actifs. Si un coup de grâce devient disponible, choisis c
 | Armagicien | Les attaques physiques ajoutent 20 % de la puissance magique, répartis entre les coups prévus. Un coup manqué perd sa part. |
 | Prêtre | Un soin individuel rend aussi un tiers du montant à l’autre allié vivant au plus faible pourcentage de PV. Pour Soins complets, le calcul se fait sur les PV réellement rendus. |
 | Sage | Risque de subir Antimagie ou Confusion divisé par deux. |
-| Troubadour | Un bonus de caractéristique pour un seul allié, ou pour lui-même, touche aussi l’allié chez qui ce bonus est au plus bas. |
+| Troubadour | Un bonus de caractéristique pour un seul allié, ou pour lui-même, touche aussi l’allié chez qui ce bonus est au plus bas. Entre alliés au même niveau augmenté, c’est celui dont le bonus se termine en premier. |
 | Sommité | Séduction de base de 10 %. Au-delà de 100 de charme, gain progressif de 3 points par tranche de 100, jusqu’à 25 % à 600. Chaque point au-delà ignore 0,1 % de résistance. Les immunités restent en vigueur. |
 
 Le poids de ciblage intervient quand l’ennemi choisit au hasard une cible individuelle. Un Guerrier/Voleur a un poids de 105 pour une base de 100. Les provocations et les attaques de zone conservent leurs règles.
+
+Un bonus agit aussi sur un allié qui l’a déjà au niveau maximal. Sa durée repart du début.
 
 ### Deux armes ou deux boucliers
 
@@ -196,6 +202,8 @@ Chaque vocation apprend une aptitude de plus à un certain niveau. La ligne Sort
 | Ranger | 15 | 8 | Riposte | Renvoie à l’expéditeur la prochaine attaque de souffle sur un seul allié. Elle attend 3 tours |
 
 Absormagie donne 12 PM au plus par sort. Brise-force s’arrête à 150 % de dégâts d’un élément et ne change rien aux immunités. Avec des amis, ces aptitudes sont là quand l’hôte joue dans Reimagined.
+
+Dans Reimagined, Divination marche aussi en combat, pour 4 PM. Elle révèle ce que fera un ennemi au prochain tour.
 
 ## Sorts
 
