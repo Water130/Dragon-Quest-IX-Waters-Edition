@@ -231,6 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 184 | In *Rebal.+* and *Reimagined*, moves that use Attack but only hit with the main weapon, like Multislice, Miracle Slash and Fan Dango, also get the second weapon’s share. That’s up to 50% more damage, or up to twice as much with Dually Deadly. In moves with several hits, every second one has the second weapon’s effects. |
 | 182 | Voice of Experience, the Armamentalist’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, each Fource of the Armamentalist who used it is for the whole party for the next three turns. The extra EXP stays. In these two difficulties its description in battle mentions the three turns. |
 | 181 | Itemised Kill, the Thief’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, the Thief who used it gets past all immunities for the next three turns, bosses included. An enemy that normally resists sleep, confusion, paralysis or stun more than half the time only gets each of them once, for one turn. The item stays certain, and instant death still doesn’t work on bosses. In these two difficulties its description in battle mentions the three turns. |
 | 181 | In *Rebal.+* and *Reimagined*, a Thief’s 15% better chance for ailments and lowered stats now counts for abilities too, like Toxic Dagger. It only worked for spells. |
@@ -446,6 +447,7 @@ The extra turns are a chance, so these are averages. The first number is for a p
 
 - The off hand hits with its own Attack and its own weapon skill’s bonus for about half the damage, and never more than half of what the main hand does. With Dually Deadly, and Thief as the main or second vocation, it does full damage, but never more than the main hand.
 - Each weapon’s effects only count for its own hits. A Falcon blade in each hand makes four hits.
+- Moves that use Attack but only hit with the main weapon, like Multislice or Miracle Slash, do that much more damage instead, with the same number of hits. Assassin’s Stab, Whopper Chop and Gigathrow don’t.
 - With two swords or knives, both hands cut in turns, with a cut for every hit.
 - Behind a boomerang or a whip, most off-hand weapons only hit the first enemy.
 - Only Paladins can hold two shields, with Paladin as the main or second vocation. Both count in full for Defence and Block Chance, and shield skills give twice as much Block Chance. Normal attacks only have Strength then, and hit once.
@@ -725,6 +727,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 184 | En *Équil.+* et *Reimagined*, les techniques qui utilisent l’attaque mais ne frappent qu’avec l’arme principale, comme Multicoupe, Coup miraculeux et Danse de l’éventail, profitent aussi de la deuxième arme. Elles font jusqu’à 50 % de dégâts en plus, ou jusqu’au double avec Ambidextrie. Quand une technique frappe plusieurs fois, un coup sur deux a les effets de la deuxième arme. |
 | 182 | Expervescence, le coup de grâce de l’Armagicien, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, chaque Force (comme Pyroforce) de l’Armagicien qui l’a utilisé va à tout le groupe pendant les trois tours suivants. Le bonus d’expérience reste. Dans ces deux difficultés, sa description en combat parle des trois tours. |
 | 181 | Pille-dépouille, le coup de grâce du Voleur, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, le Voleur qui l’a utilisé ignore toutes les immunités pendant les trois tours suivants, même celles des boss. Un ennemi qui évite normalement le sommeil, la confusion, la paralysie ou l’étourdissement plus d’une fois sur deux ne les subit qu’une fois chacun, pendant un tour. L’objet reste garanti, et la mort instantanée ne marche toujours pas sur les boss. Dans ces deux difficultés, sa description en combat parle des trois tours. |
 | 181 | En *Équil.+* et *Reimagined*, les 15 % de chances en plus du Voleur pour les altérations et les baisses de statistiques comptent aussi pour les aptitudes, comme Dague toxique. Elles ne comptaient que pour les sorts. |
@@ -940,6 +943,7 @@ Ces tours sont une probabilité, donc une moyenne. Le premier chiffre vaut pour 
 
 - L’autre main frappe avec sa propre attaque et le bonus de sa propre aptitude d’arme pour environ la moitié des dégâts, et jamais plus de la moitié de ceux de la main principale. Avec Ambidextrie, et voleur comme vocation principale ou secondaire, elle fait tous ses dégâts, mais jamais plus que la main principale.
 - Les effets d’une arme ne comptent que pour ses propres coups. Une lame du Faucon dans chaque main frappe quatre fois.
+- Les techniques qui utilisent l’attaque mais ne frappent qu’avec l’arme principale, comme Multicoupe ou Coup miraculeux, font ces dégâts en plus avec le même nombre de coups. Pas Coup de l’assassin, Hacharnement et Lancer ultime.
 - Avec deux épées ou deux poignards, les deux mains frappent tour à tour, avec un coup visible pour chaque dégât.
 - Derrière un boomerang ou un fouet, la plupart des deuxièmes armes ne touchent que le premier ennemi.
 - Seuls les paladins peuvent tenir deux boucliers, que ce soit leur vocation principale ou secondaire. Les deux comptent entièrement pour la défense et le taux de parade, et les aptitudes de bouclier donnent deux fois plus de taux de parade. Les attaques normales n’ont alors que la force et ne touchent qu’une fois.

@@ -54,6 +54,7 @@ import multiplayer
 import name_bar
 import new_game
 import off_hand
+import one_hit
 import opening_clouds
 import page_texts
 import party_checks
@@ -427,6 +428,9 @@ def run(args):
         thief.apply(image, zig, tmp, mod, asks, armamentalist=True)
         multiplayer.version(image, mod, 182)
         print("182", args.language, check(image))
+        one_hit.apply(image, zig, tmp, mod)
+        multiplayer.version(image, mod, 184)
+        print("184", args.language, check(image))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")

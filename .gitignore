@@ -382,6 +382,7 @@
 !/source/menu_windows.py
 !/source/menu_room.py
 !/source/off_hand.py
+!/source/one_hit.py
 !/source/instant_kill.py
 !/source/modifiers.py
 !/source/multiplayer.py
@@ -475,6 +476,7 @@
 !/source/native/rebalance156.c
 !/source/native/second_ally.c
 !/source/native/more_enemies.c
+!/source/native/one_hit.c
 !/source/native/thief.c
 !/source/native/together.c
 !/source/native/transmog140.c
