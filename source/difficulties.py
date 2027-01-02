@@ -58,7 +58,7 @@ PLUS = {
         190: {"mp": 24},                  # Caster Sugar, for the whole party like in the patch
         77: {"mp": 6, "limit": 1499, "once": True},     # Victimiser
         # These hit only once, also with two weapons or a Falcon knife earring: Assassin's Stab, Persecutter,
-        # Whopper Chop and Gigathrow. From Build 182 on, thief.py lets Victimiser and Persecutter hit more often again.
+        # Whopper Chop and Gigathrow. From Build 179 on, thief.py lets Victimiser and Persecutter hit more often again.
         **{move: {"once": True} for move in (78, 80, 114, 127)},
         108: {"mp": 8},                   # Hustle Dance
         215: {"mp": 0},                   # Jack's Knack, or nobody without MP could change vocation
