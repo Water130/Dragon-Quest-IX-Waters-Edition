@@ -32,6 +32,7 @@ import euro152
 import german_pictures
 import guest_save
 import inn_guests
+import inn_models
 import wipe153
 import ailment154
 import boss_brain
@@ -129,6 +130,7 @@ BUILD168 = {'en': '3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c9
 BUILD169 = {'en': 'fb9c7267019838400bf7c56dbf21e5c1ce1c6cb04aa55456c94477aa9fbb8c8e', 'fr': 'fb9c7267019838400bf7c56dbf21e5c1ce1c6cb04aa55456c94477aa9fbb8c8e', 'de': 'c6dc23a56a2a96125744088aaa4ce3c65ab85ebf6d3a8c286ad27f76e33a303f', 'it': '98da06eded9cfe69cd8e68768e9cea08b1982fc04ba7ceebde63e2f8d130b013', 'es': 'b7c93dd35c3f6595eddd29cabaf935661c044b6ea8b3688f2ebeef06ad8b21eb'}
 BUILD170 = {'en': 'fec4bcf2a9d24304a747cd14a87dc986f4504945369098cc405173ce4f7417f1', 'fr': 'fec4bcf2a9d24304a747cd14a87dc986f4504945369098cc405173ce4f7417f1', 'de': '9c0db9690b9ab370a599b9205b761891e694e7d965e85e564ca114676407acdc', 'it': '6af25406cc224010fce52c6085ad9141035de6be16bb53ff6ff1b4e3a2fe4da0', 'es': '8ad627f0e440a359266b71186a5e5f122ea4fb50069c5c44a8dfc8b0f86306fc'}
 BUILD171 = {'en': '9cb2ac7c9a446d84dd0f0c11b65fd7ea745853ca2a8bb6c90011fcfac90bde98', 'fr': '9cb2ac7c9a446d84dd0f0c11b65fd7ea745853ca2a8bb6c90011fcfac90bde98', 'de': 'e001a03410404c61d4075b0baab9fadd57b854e785c13b141a63ed379753a847', 'it': '56c1d3659a15082ffc1f7112c373468a22379e0536b31cd64f0094f957a95f87', 'es': '92b8bc1fb06cfac0a24697d40e6a5da5916b7872c62001bca58aa9a173e57448'}
+BUILD172 = {'en': 'cc4191d837c725cb0c936a3299aab3b2c4b9bb06429d3736ba24cd2db3cc5fdc', 'fr': 'cc4191d837c725cb0c936a3299aab3b2c4b9bb06429d3736ba24cd2db3cc5fdc', 'de': '4e61cd6fb8242d92fe3103033f566e5dc79ea0b53b4db26eb266cf58dd4ff667', 'it': '30f54b5527261236ef5df728c370da08407f3ae12eaf718d2f72d152b836c892', 'es': 'e149e262d412f5e9a0774287e9d53fde985e44f6f20f56de1c8b85cf7ac67d5b'}
 
 
 def check(path, expected=None):
@@ -386,6 +388,9 @@ def run(args):
         inn_guests.apply(image, zig, tmp, mod)
         multiplayer.version(image, mod, 171)
         print("171", args.language, check(image, None if args.custom else BUILD171[args.language]))
+        inn_models.apply(image, zig, tmp, mod)
+        multiplayer.version(image, mod, 172)
+        print("172", args.language, check(image, None if args.custom else BUILD172[args.language]))
         if args.custom:
             count = apply(image, customize.edits(image))
             print(f"Custom table edits: {count}")
@@ -414,12 +419,12 @@ if __name__ == "__main__":
     parser.add_argument("clean", type=Path, help="Local clean EU .nds file")
     parser.add_argument("base", type=Path, help="Public v0.11.0 (build 126) xdelta")
     parser.add_argument("output", type=Path, help="New .xdelta for the clean European (YDQP) or North American (YDQE) game")
-    parser.add_argument("--language", choices=tuple(BUILD171), default="en", help="Match the DS firmware language")
+    parser.add_argument("--language", choices=tuple(BUILD172), default="en", help="Match the DS firmware language")
     parser.add_argument("--zig", default="zig")
     parser.add_argument("--xdelta", default="xdelta3")
     parser.add_argument("--work", type=Path, help="Existing folder for temporary files")
     parser.add_argument("--custom", action="store_true",
-                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171 output hashes")
+                        help="Use customize.py and allow changed 127/128/129/130/137/138/139/140/141/142/143/144/145/146/147/148/149/150/151/152/153/154/155/156/157/158/159/160/161/162/163/164/165/166/167/168/169/170/171/172 output hashes")
     try:
         run(parser.parse_args())
     except (OSError, ValueError, subprocess.CalledProcessError) as err:
