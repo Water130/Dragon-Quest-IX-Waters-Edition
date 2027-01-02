@@ -1,4 +1,4 @@
-"""Example edit points on the completed Build 169 image. Enable with --custom."""
+"""Example edit points on the completed Build 166 image. Enable with --custom."""
 import struct
 
 from formats import LANGS, Reader, fetch, parts, rows, tagged, u32
