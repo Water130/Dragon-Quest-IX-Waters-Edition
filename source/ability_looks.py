@@ -9,6 +9,9 @@ The ones used here:
   3D to 43 the damage: 37 and 50 the targets' flinching, 5D the numbers and texts, 5F the bursts, 3F a pause"""
 import struct
 
+import left_hand
+
+SLICES = "slices/ms01.chr"                    # In data/chara, made by slices() for Multislice
 INT, FLOAT, STRING = 1, 2, 0
 
 
@@ -115,6 +118,44 @@ def multislice(raw):
     return script.save()
 
 
+def one_movement(raw):
+    """Build 181: Multislice with Falcon Slash's movement. multislice() loaded Blockenspiel's, and played it twice. Two cuts are
+    enough: with a second weapon the game makes them one with each hand, see left_hand.py and slices(). The white trails start with
+    the movement, like in Falcon Slash, so they fit. The cuts are at 400 and about 640. The camera is a bit further away and higher,
+    because the movement starts with a leap."""
+    script = Script(raw)
+    script.ops = ops = _swap(script.ops, "chara/ms_shield.chr", f"chara/{SLICES}")
+    ops[_find(ops, 0x31)], ops[_find(ops, 0x32)] = (0x31, [0.0, 1.1, 0.0]), (0x32, [1.85, -0.1, 6.3])
+    start = _find(ops, 0x03, 7, "skill")
+    end = ops.index((0x16, [4, 0]), start)
+    ops[start:end] = [(0x03, [7, "skill"]), (0x15, [100, 26, "0"]), (0x1A, [7, 40]), (0x46, [40]), (0x1A, [7, 400]), (0x46, [40]),
+                      (0x71, [0.1, 200]), (0x1A, [7, 640]), (0x71, [0.12, 250]), (0x1A, [7, 850])]
+    return script.save()
+
+
+def slices(rom, ndspy):
+    """Falcon Slash's file once more for Multislice: the game's movement for one weapon, and left_hand.py's for two at its place behind
+    that, so the game finds it the same way. In that one the hand that waits has its weapon across the body, where an axe can't be seen.
+    Here the left one stays in front until its cut, and the right one goes the short way back after its own."""
+    data = bytes(rom.getFileByName(left_hand.FILE))
+    length = struct.unpack_from("<I", data, 8)[0] + 3 & ~3
+    size, = struct.unpack_from("<I", data, length + 8)
+    files = ndspy.narc.NARC(data[length:length + size])
+    like = files.getFileByName(left_hand.MOVEMENT)
+    joints = left_hand.read(like)
+    # Each arm with the pictures it moves between, and the one it's on its way to
+    for arm, start, first, last, goal in ((4, 5), 0, 7, 13, 17), ((6, 7), 14, 14, 19, 19):
+        for joint in arm:
+            turns = joints[joint][1]
+            before = turns[start]
+            for frame in range(start, goal):
+                turns[frame] = left_hand._mix(before, turns[goal], left_hand._soft((frame - first) / (last - first)))
+    files.setFileByName(left_hand.MOVEMENT, left_hand.write(like, joints))
+    new = files.save()
+    assert len(new) <= size
+    return data[:length] + new + bytes(size - len(new))
+
+
 def thin_air(raw):
     """The enemies' Thin Air: a whirl over everyone while the ground is gone. The user moves like for Wizard Ward."""
     script = Script(raw)
@@ -130,6 +171,31 @@ def wind_first(raw):
     """Build 164: Thin Air's damage waits until the whirl is strong, 300 ms after it starts"""
     script = Script(raw)
     script.ops.insert(_find(script.ops, 0x3D), (0x08, [300]))
+    return script.save()
+
+
+def for_two(raw, party):
+    """Build 170: a spell for one ally, the way the game shows `party`, which is for everybody: all its targets in the picture and
+    the effect on each. The effect, its sound and when it shows are this spell's."""
+    one, script = Script(raw), Script(party)
+    own = {op: args for op, args in one.ops if op in (0x12, 0x45, 0x75)}
+    script.ops = [(op, own.get(op, args)) for op, args in script.ops]
+    at = _find(script.ops, 0x14)
+    script.ops[at] = (0x14, [script.ops[at][1][0], own[0x12][0]])
+    return script.save()
+
+
+def then_both(raw, party, effect):
+    """Build 170: an ability for its user, and then a short effect on both allies, like in `party`. The ability's own effect takes
+    too long for a second time."""
+    script, scene = Script(raw), Script(party).ops
+    start = script.ops[:_find(script.ops, 0x3D)]
+    if start[-1] != (0x1A, [7]):
+        start.append((0x1A, [7]))           # Waits until the user's movement is over
+    at = _find(start, 0x13)
+    start.insert(at, (0x12, [effect]))
+    start.insert(_find(start, 0x14) + 1, (0x14, [101, effect]))
+    script.ops = start + scene[_find(scene, 0x4F):]
     return script.save()
 
 
@@ -286,4 +352,17 @@ def salvation(raw):
     dance.insert(_find(dance, 0x14, 100) + 1, (0x14, [101, "effect/em1640.chr"]))
     script.ops = (dance + [(0x45, [175, 175]), (0x16, [4, 0]), (0x16, [24, 1]), (0x0C, [5]), (0x3D, []), (0x4E, [1]), (0x5D, [1]),
                            (0x6D, [101]), (0x41, [1500]), (0x3F, [2800]), (0x6E, [0]), (0x3E, []), (0x43, []), (0x08, [300]), (0x02, [])])
+    return script.save()
+
+
+def divination():
+    """Praying, and the light from above of Choir of Angels: on the user, then on the enemy"""
+    light = "effect/ex0210.chr"
+    script = Script(bytes(16))
+    script.ops = [
+        (0x01, []), (0x12, [light]), (0x12, ["chara/ms_inori.chr"]), (0x13, []), (0x14, [100, light]), (0x21, [7, "chara/ms_inori.chr"]),
+        (0x45, [293, 293]), (0x16, [4, 0]), (0x16, [7, 1]), (0x16, [34, 0]), (0x0C, [5]), (0x60, [0.5, 500]), (0x03, [7, "skill"]),
+        (0x08, [200]), (0x15, [100, 26, "0"]), (0x46, [0]), (0x1A, [7, 100]), (0x08, [1900]),
+        (0x16, [4, 0]), (0x16, [15, 1]), (0x0C, [6]), (0x15, [100, 27, "0"]), (0x29, [27, 255]), (0x2A, [27, 7, 15]), (0x2B, [27, 0]),
+        (0x08, [1100]), (0x3D, []), (0x5D, [5]), (0x3E, []), (0x43, []), (0x08, [300]), (0x02, [])]
     return script.save()
