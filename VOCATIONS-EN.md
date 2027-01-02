@@ -4,7 +4,7 @@
 
 # The twelve vocations · Water’s Edition
 
-**Build 170**
+**Build 177**
 
 These are the numbers of Rebal.+ and Reimagined. [Original and Rebal.](CHANGELOG.md#four-difficulties) have their own stats, spells and passives.
 
@@ -57,10 +57,12 @@ Both passives apply. When a coup de grâce becomes available, choose either voca
 | Armamentalist | Physical attacks add 20% of Magical Might, divided across the intended hits. A miss forfeits that hit’s share. |
 | Priest | Single-target healing spells also heal the other living ally with the lowest HP percentage for a third of the amount. Fullheal uses a third of the HP actually restored. |
 | Sage | Halves the risk of spell sealing and confusion. |
-| Minstrel | Stat buffs for one ally, or for themselves, also go to the ally with the lowest level of the same buff. |
+| Minstrel | Stat buffs for one ally, or for themselves, also go to the ally with the lowest level of the same buff. Among allies with the same raised level, it’s the one whose buff ends first. |
 | Luminary | Attraction starts at 10%. Above 100 Charm, it rises smoothly by 3 percentage points per 100 Charm to 25% at 600. Each extra point bypasses 0.1% of resistance. Immunities still apply. |
 
 Targeting weight applies when an enemy picks one target at random. A Warrior/Thief has a weight of 105 against a baseline of 100. Taunts and area attacks keep their usual rules.
+
+A buff also works on an ally who already has its highest level. The turns start over.
 
 ### Two weapons or shields
 

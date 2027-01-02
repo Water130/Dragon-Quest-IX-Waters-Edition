@@ -1,4 +1,4 @@
-"""Build 171: the guests on the inn's upper floors, those the reputation brings (history/reputation58.c) and the base game's own.
+"""Build 179: the guests on the inn's upper floors, those the reputation brings (history/reputation58.c) and the base game's own.
 
 Cards: vocations have capitals for women too. In the base game only the men's have them in English, Italian and Spanish, where the
 women's words are a list of their own. In French women shared the men's words, now they have their own. Only the card uses them.

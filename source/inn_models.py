@@ -1,4 +1,4 @@
-"""Build 172: the guests on the inn's upper floors are 3D characters like the party, and the companions can't be seen there.
+"""Build 179: the guests on the inn's upper floors are 3D characters like the party, and the companions can't be seen there.
 
 The game makes a guest exactly like a member of the party while the room loads, one after the other in the same memory, takes three
 pictures of the model and throws it away. A person on a map can also be a party model (+0x1c), and drawing, place, angle and talking

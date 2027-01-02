@@ -4,7 +4,7 @@
 
 # Les douze vocations · Water’s Edition
 
-**Build 170**
+**Build 177**
 
 Ce sont les chiffres d’Équil.+ et de Reimagined. [Origine et Équil.](CHANGELOG.md#quatre-difficultés) ont leurs propres statistiques, sorts et talents passifs.
 
@@ -57,10 +57,12 @@ Les deux passifs sont actifs. Si un coup de grâce devient disponible, choisis c
 | Armagicien | Les attaques physiques ajoutent 20 % de la puissance magique, répartis entre les coups prévus. Un coup manqué perd sa part. |
 | Prêtre | Un soin individuel rend aussi un tiers du montant à l’autre allié vivant au plus faible pourcentage de PV. Pour Soins complets, le calcul se fait sur les PV réellement rendus. |
 | Sage | Risque de subir Antimagie ou Confusion divisé par deux. |
-| Troubadour | Un bonus de caractéristique pour un seul allié, ou pour lui-même, touche aussi l’allié chez qui ce bonus est au plus bas. |
+| Troubadour | Un bonus de caractéristique pour un seul allié, ou pour lui-même, touche aussi l’allié chez qui ce bonus est au plus bas. Entre alliés au même niveau augmenté, c’est celui dont le bonus se termine en premier. |
 | Sommité | Séduction de base de 10 %. Au-delà de 100 de charme, gain progressif de 3 points par tranche de 100, jusqu’à 25 % à 600. Chaque point au-delà ignore 0,1 % de résistance. Les immunités restent en vigueur. |
 
 Le poids de ciblage intervient quand l’ennemi choisit au hasard une cible individuelle. Un Guerrier/Voleur a un poids de 105 pour une base de 100. Les provocations et les attaques de zone conservent leurs règles.
+
+Un bonus agit aussi sur un allié qui l’a déjà au niveau maximal. Sa durée repart du début.
 
 ### Deux armes ou deux boucliers
 
