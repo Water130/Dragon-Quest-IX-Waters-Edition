@@ -231,7 +231,7 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
-| 182 | Itemised Kill, the Thief’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, the Thief who used it gets past all immunities for the next three turns, bosses included. An enemy that normally resists sleep, confusion, paralysis or stun more than half the time only gets each of them once, for one turn. The item stays certain, and instant death still doesn’t work on bosses. |
+| 182 | Itemised Kill, the Thief’s coup de grâce, also works in the fight now. In *Rebal.+* and *Reimagined*, the Thief who used it gets past all immunities for the next three turns, bosses included. An enemy that normally resists sleep, confusion, paralysis or stun more than half the time only gets each of them once, for one turn. The item stays certain, and instant death still doesn’t work on bosses. A new line in the battle text announces the three turns. |
 | 182 | In *Rebal.+* and *Reimagined*, a Thief’s 15% better chance for ailments and lowered stats now counts for abilities too, like Toxic Dagger. It only worked for spells. |
 | 182 | With two weapons, Victimiser and Persecutter hit with both in *Rebal.+* and *Reimagined*, and extra hits from equipment count. |
 | 181 | In Rebal.+ and Reimagined, Corvus (in his second battle), Tyrannosaurus Wrecks, Greygnarl, Mortamor, Rhapthorne and Nokturnus no longer hit the wrong character, or even themselves, in a round where they go on to other moves. |
@@ -755,7 +755,7 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
-| 182 | Pille-dépouille, le coup de grâce du Voleur, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, le Voleur qui l’a utilisé ignore toutes les immunités pendant les trois tours suivants, même celles des boss. Un ennemi qui évite normalement le sommeil, la confusion, la paralysie ou l’étourdissement plus d’une fois sur deux ne les subit qu’une fois chacun, pendant un tour. L’objet reste garanti, et la mort instantanée ne marche toujours pas sur les boss. |
+| 182 | Pille-dépouille, le coup de grâce du Voleur, sert maintenant aussi pendant le combat. En *Équil.+* et *Reimagined*, le Voleur qui l’a utilisé ignore toutes les immunités pendant les trois tours suivants, même celles des boss. Un ennemi qui évite normalement le sommeil, la confusion, la paralysie ou l’étourdissement plus d’une fois sur deux ne les subit qu’une fois chacun, pendant un tour. L’objet reste garanti, et la mort instantanée ne marche toujours pas sur les boss. Un nouveau message en combat annonce ces trois tours. |
 | 182 | En *Équil.+* et *Reimagined*, les 15 % de chances en plus du Voleur pour les altérations et les baisses de statistiques comptent aussi pour les aptitudes, comme Dague toxique. Elles ne comptaient que pour les sorts. |
 | 182 | Avec deux armes, Coupe franche et Persécutter frappent avec les deux en *Équil.+* et *Reimagined*, et les coups en plus de l’équipement comptent. |
 | 181 | En Équil.+ et Reimagined, Corvus (à son second combat), Tyrannomort, Grizius, Mortamor, Rhapthorne et Nokturnus ne frappent plus le mauvais personnage, ni eux-mêmes, quand ils passent à d’autres techniques pendant un tour. |

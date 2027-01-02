@@ -9,6 +9,7 @@ import struct
 import subprocess
 
 import abilities
+import euro152
 import scene_guests
 from descriptions import LAST, lines, repack
 from formats import archive, u32
@@ -26,6 +27,20 @@ DESCRIPTIONS = {509: {
     "de": "Sichert Beute<,> und Statuseffekte des Nutzers ignorieren drei Runden lang Immunit<:a>ten.",
     "it": "Assicura un oggetto<,> e le anomalie inflitte dall<1>utente ignorano le immunit<`a> per tre turni.",
     "es": "Asegura un objeto<,> y sus efectos de estado ignoran las inmunidades durante tres turnos."}}
+
+# What comes in the battle right after the game's own line for it, in the same two difficulties. English is the owner's, the rest are
+# drafts. The window only shows two lines. <AUTO=75> keeps a page for 75 frames and clears it, and without one the last page goes too early.
+SAID = "data/prm/actmsg.gp2"
+MESSAGES = {911: {
+    "en": "<Cap><DEF_ART_ACTOR> calls on the secret arts of thieves!<AUTO=75>For three turns<,> no enemy is immune to "
+          "<IF_ACTOR_M>his<IF_ACTOR_F>her<IF_ACTOR_N>its<ENDIF_ACTOR_MFN> ailments.<AUTO=75>",
+    "fr": "<Cap><DEF_ART_ACTOR> fait appel aux arts secrets des voleurs<!><AUTO=75>Pendant trois tours<,> aucun ennemi n<1>est immunis<'e> "
+          "contre ses alt<'e>rations.<AUTO=75>",
+    "de": "<Cap><DEF_ART_ACTOR> greift auf die geheimen K<:u>nste der Diebe zur<:u>ck!<AUTO=75>Drei Runden lang ist kein Feind gegen "
+          "<IF_ACTOR_M>seine<IF_ACTOR_F>ihre<IF_ACTOR_N>seine<ENDIF_ACTOR_MFN> Statuseffekte immun.<AUTO=75>",
+    "it": "<Cap><DEF_ART_ACTOR> ricorre alle arti segrete dei ladri!<AUTO=75>Per tre turni nessun nemico <`e> immune alle sue anomalie.<AUTO=75>",
+    "es": "<^!><Cap><DEF_ART_ACTOR> recurre a las artes secretas de los ladrones!<AUTO=75>Durante tres turnos<,> ning<'u>n enemigo es inmune "
+          "a sus efectos de estado.<AUTO=75>"}}
 
 # The moves of Rebal.+ and Reimagined. A bit says if a move hits again with a second weapon or a Falcon blade: Victimiser and Persecutter
 MOVES, BOTH_HANDS, AGAIN = ("data/prm/actdt_b.gp2", "water/b/actdt_b.gp2"), (77, 80), 1 << 20
@@ -52,7 +67,7 @@ def _build(zig, work, source, names):
     run("ld.lld", "-T", folder / "thief.ld", folder / "thief.o", "-o", folder / "thief.elf")
     run("objcopy", "-O", "binary", "--only-section=.text", folder / "thief.elf", folder / "thief.bin")
     code = (folder / "thief.bin").read_bytes()
-    names = ("lift", "back", "used", "count", "stays", "says")
+    names = ("lift", "back", "used", "count", "stays", "says", "tells")
     return code, {name: address - 1 for name, address in zip(names, struct.unpack_from(f"<{len(names)}I", code))}     # Thumb
 
 
@@ -68,6 +83,13 @@ def _descriptions(table, language):
         texts += words[language].encode("ascii") + b"\0"
     texts += bytes(-len(texts) % 4)
     return struct.pack("<I", count + len(DESCRIPTIONS) | len(texts) << 12) + table[4:start] + new + bytes(texts)
+
+
+def _messages(table, language, added):
+    """One language's messages of the battle with these"""
+    texts = euro152.nat(table)
+    assert not texts.keys() & added.keys(), language
+    return euro152.pack(texts | {number: words[language] for number, words in added.items()})
 
 
 def _both_hands(data):
@@ -114,6 +136,10 @@ def apply(source, zig, work, mod, asks):
     here = step(f"push {{r0-r3,r12,lr}}; mov r0,r1; mov r1,r2; blx {to['used']}; pop {{r0-r3,r12,lr}}; b {before}")
     arm9[at:at + 4] = asm(f"bl {here}", 0x027C8264)
 
+    # A move that is in the round's list, before poison, the end of a spell and the like add theirs
+    here = step(f"push {{r1,lr}}; mov r0,r4; mov r1,r6; blx {to['tells']}; pop {{r1,lr}}; ldrsb r0,[r1,#0x14]; bx lr")
+    patch(battle, 0, 0x0215E214, "ldrsb r0,[r1,#0x14]", f"bl {here}")
+
     # The end of a round, after the poison, so it still hurts in the last one
     at = 0x0215E7DC
     before = abilities._branch(struct.unpack_from("<I", battle, at - ovs[0].ramAddress)[0], at, *EXTRA)
@@ -128,6 +154,9 @@ def apply(source, zig, work, mod, asks):
     patch(battle, 0, 0x02179D78, "bl 0x020DD050", f"blx {to['says']}")
     data = rom.getFileByName(TEXTS)
     rom.setFileByName(TEXTS, repack(data, {name: _descriptions(bytes(table), name[7:9]) for name, table in archive(data)[1]}))
+
+    data = rom.getFileByName(SAID)
+    rom.setFileByName(SAID, euro152.repack(data, {name: _messages(bytes(table), name[7:9], MESSAGES) for name, table in archive(data)[1]}))
 
     for name in MOVES:
         rom.setFileByName(name, _both_hands(bytes(rom.getFileByName(name))))
