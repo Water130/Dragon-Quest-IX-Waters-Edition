@@ -7,6 +7,9 @@ Titles: our guests only had five, and women had the men's. Now every second one 
 player who never chose one, and the others one of sixteen from the list a player can choose from. Women get the word for women, 50
 or 100 further on. The base game adds that when a guest arrives, at 0x021722a4. Who has a treasure map is decided before that.
 
+Talk: the game has sixteen ways of speaking, eight for men and eight for women. Our guests only used one of each, and in texts that
+depend on it, everyone counted as a woman.
+
 All of this is settled once per guest and stays in the save. See native/inn_guests.c."""
 import os
 import struct

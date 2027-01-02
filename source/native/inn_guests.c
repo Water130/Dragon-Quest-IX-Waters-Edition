@@ -35,6 +35,6 @@ USED void guests(void){
         title=(count^mine)&1?700+(B(p,12)&15)+50*woman:800u+titles[((count>>1)+mine)&15]+100*woman;
         H(p,76)=title;
         W(p,112)=(W(p,112)&~(0x7ffu<<19))|title<<19;
-        W(p,108)=now&~(OLD|NEW);
+        W(p,108)=(now&~(OLD|NEW|0x1fu<<21))|(((count+(count>>3)+(mine>>3))&7)*2+woman)<<21|woman<<25;
     }
 }
