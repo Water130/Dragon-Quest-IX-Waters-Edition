@@ -74,12 +74,14 @@
 !/source/battle_texts.py
 !/source/boss_brain.py
 !/source/boss_endgame.py
+!/source/cards_away.py
 !/source/abilities.py
 !/source/ability_looks.py
 !/source/boss_story.py
 !/source/build.py
 !/source/consoles.py
 !/source/customize.py
+!/source/damage_colours.py
 !/source/descriptions.py
 !/source/difficulties.py
 !/source/dual_others.py
@@ -377,6 +379,9 @@
 !/source/looks.py
 !/source/recruit_colours.py
 !/source/mod.py
+!/source/menu_windows.py
+!/source/off_hand.py
+!/source/instant_kill.py
 !/source/modifiers.py
 !/source/multiplayer.py
 !/source/name_bar.py
@@ -401,6 +406,8 @@
 !/source/reputation_discount.py
 !/source/native/reputation_discount160.c
 !/source/guest_save.py
+!/source/second_ally.py
+!/source/more_enemies.py
 !/source/sell_list.py
 !/source/shop_members.py
 !/source/shop_texts.py
@@ -435,6 +442,7 @@
 !/source/native/abilities.c
 !/source/native/combat79.inc
 !/source/native/consoles.c
+!/source/native/damage_colours.c
 !/source/native/difficulty156.c
 !/source/native/dual79.c
 !/source/native/effects146.c
@@ -457,10 +465,13 @@
 !/source/native/name_bar148.c
 !/source/native/new_game156.c
 !/source/native/new_game162.c
+!/source/native/off_hand.c
 !/source/native/overview141.c
 !/source/native/page_texts.c
 !/source/native/ratio127.c
 !/source/native/rebalance156.c
+!/source/native/second_ally.c
+!/source/native/more_enemies.c
 !/source/native/together.c
 !/source/native/transmog140.c
 !/source/native/two_weapons156.c

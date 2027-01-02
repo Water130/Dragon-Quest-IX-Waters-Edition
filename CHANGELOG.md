@@ -238,6 +238,13 @@ Update even if you already play in English or French. Build 152 fixes a black sc
 
 | Build | Changes |
 | --- | --- |
+| 172 | The burst behind the damage glows when a hit does at least 50% more because of the enemy’s family or its weakness to an element, in all four difficulties. |
+| 171 | In Rebal.+ and Reimagined, six characters meet more enemies in normal battles: at least two more than four would, and seven at most. Bosses and chest monsters stay the same, and there are no extra metal slimes. |
+| 170 | In Rebal.+ and Reimagined, the second ally reached by a Minstrel’s buff or a Priest’s healing is now shown like the first. Using a buff again when it’s already at its highest level starts its turns over. Among allies with the same raised level, the Minstrel’s second buff goes to the one whose buff ends first. |
+| 169 | The effect icons no longer stay on the lower screen after a battle. They go away together with the battle cards. |
+| 168 | The descriptions of Pressure Pointer and Assassin’s Stab show their 13% chance of an instant kill, like Needle Shot’s does. |
+| 167 | With two weapons, the Attack shown in menus and shops also counts the off hand. A shield instead of it shows less Attack and more Defence. In battle, each weapon now uses its own kind’s skill bonus. |
+| 166 | Tactics shows the right vocation icon for the fifth and sixth member to join, wherever they stand in line, and the icons are in colour. In shops, the line under Attack and Defence no longer cuts off the first name with five or six characters. |
 | 165 | Recruiting a friend at Patty’s or a makeover no longer mixes up the party’s colours. Faces, helmets, shields and weapons could turn black or take on someone else’s colours. |
 | 165 | Right as Rain has its own line in battle again. Since v0.11.30 it showed the one for the end of Reheal. |
 | 165 | So does the attack where a mad moai, a mega moai or a darkonium slime squishes the party. It showed Fource Break’s line. |
@@ -438,7 +445,7 @@ The extra turns are a chance, so these are averages. The first number is for a p
   | Fans | Minstrel, Luminary |
   | Boomerangs | Ranger, Luminary |
 
-- The off hand hits with its own Attack for about half the damage, and never more than half of what the main hand does. With Dually Deadly, and Thief as the main or second vocation, it does full damage, but never more than the main hand.
+- The off hand hits with its own Attack and its own weapon skill’s bonus for about half the damage, and never more than half of what the main hand does. With Dually Deadly, and Thief as the main or second vocation, it does full damage, but never more than the main hand.
 - Each weapon’s effects only count for its own hits. A Falcon blade in each hand makes four hits.
 - With two swords or knives, both hands cut in turns, with a cut for every hit.
 - Behind a boomerang or a whip, most off-hand weapons only hit the first enemy.
@@ -726,6 +733,13 @@ Mets le jeu à jour même si tu joues déjà en français ou en anglais. La v152
 
 | Version | Changements |
 | --- | --- |
+| 172 | L’éclat derrière les dégâts brille quand un coup fait au moins 50 % de dégâts en plus à cause de la famille de l’ennemi ou de sa faiblesse à un élément, dans les quatre difficultés. |
+| 171 | En Équil.+ et Reimagined, six personnages rencontrent plus d’ennemis dans les combats normaux : au moins deux de plus qu’à quatre, et sept au maximum. Les boss et les coffres-monstres ne changent pas, et il n’y a pas plus de gluants métalliques. |
+| 170 | En Équil.+ et Reimagined, le second allié touché par un bonus du Troubadour ou un soin du Prêtre est maintenant montré comme le premier. Un bonus sur un allié qui l’a déjà au niveau maximal fait repartir sa durée du début. Entre alliés au même niveau augmenté, le second bonus du Troubadour va à celui dont le bonus se termine en premier. |
+| 169 | Les icônes d’effet ne restent plus sur l’écran du bas après un combat. Elles disparaissent en même temps que les cadres. |
+| 168 | Les descriptions de Porte et pique et de Coup de l’assassin indiquent leurs 13 % de mort instantanée, comme celle de Flèche magique. |
+| 167 | Avec deux armes, l’attaque montrée dans les menus et les boutiques compte aussi la deuxième. Un bouclier à sa place montre moins d’attaque et plus de défense. En combat, chaque arme utilise maintenant le bonus d’aptitude de son propre type. |
+| 166 | La page Tactique montre la bonne icône de vocation pour le cinquième et le sixième membre à rejoindre l’équipe, quelle que soit leur place, et les icônes sont en couleur. Dans les boutiques, la ligne sous Attaque et Défense ne coupe plus le premier nom avec cinq ou six personnages. |
 | 165 | Recruter quelqu’un chez Bérangère ou faire un relooking ne mélange plus les couleurs du groupe. Des visages, casques, boucliers et armes pouvaient devenir noirs ou prendre les couleurs de quelqu’un d’autre. |
 | 165 | Pluie bénéfique a de nouveau sa propre phrase en combat. Depuis la v0.11.30, c’était celle de la fin de Soins réguliers. |
 | 165 | L’attaque où un moaï mutant, un moaïaïaï ou un gluant ténérium écrase l’équipe a aussi de nouveau la sienne. C’était celle de Brise-force. |
@@ -926,7 +940,7 @@ Ces tours sont une probabilité, donc une moyenne. Le premier chiffre vaut pour 
   | Éventails | Troubadour, sommité |
   | Boomerangs | Ranger, sommité |
 
-- L’autre main frappe avec sa propre attaque pour environ la moitié des dégâts, et jamais plus de la moitié de ceux de la main principale. Avec Ambidextrie, et voleur comme vocation principale ou secondaire, elle fait tous ses dégâts, mais jamais plus que la main principale.
+- L’autre main frappe avec sa propre attaque et le bonus de sa propre aptitude d’arme pour environ la moitié des dégâts, et jamais plus de la moitié de ceux de la main principale. Avec Ambidextrie, et voleur comme vocation principale ou secondaire, elle fait tous ses dégâts, mais jamais plus que la main principale.
 - Les effets d’une arme ne comptent que pour ses propres coups. Une lame du Faucon dans chaque main frappe quatre fois.
 - Avec deux épées ou deux poignards, les deux mains frappent tour à tour, avec un coup visible pour chaque dégât.
 - Derrière un boomerang ou un fouet, la plupart des deuxièmes armes ne touchent que le premier ennemi.
