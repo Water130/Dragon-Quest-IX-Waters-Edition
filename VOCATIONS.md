@@ -4,7 +4,7 @@
 
 # Les douze vocations · Water’s Edition
 
-**Build 181**
+**Build 182**
 
 Ce sont les chiffres d’Équil.+ et de Reimagined. [Origine et Équil.](CHANGELOG.md#quatre-difficultés) ont leurs propres statistiques, sorts et talents passifs.
 
@@ -200,6 +200,8 @@ Chaque vocation apprend une aptitude de plus à un certain niveau. La ligne Sort
 | Ranger | 15 | 8 | Riposte | Renvoie à l’expéditeur la prochaine attaque de souffle sur un seul allié. Elle attend 3 tours |
 
 Absormagie donne 12 PM au plus par sort. Brise-force s’arrête à 150 % de dégâts d’un élément et ne change rien aux immunités. Avec des amis, ces aptitudes sont là quand l’hôte joue dans Reimagined.
+
+Dans Reimagined, Divination marche aussi en combat, pour 4 PM. Elle révèle ce que fera un ennemi au prochain tour.
 
 ## Sorts
 
