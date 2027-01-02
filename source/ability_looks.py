@@ -133,6 +133,31 @@ def wind_first(raw):
     return script.save()
 
 
+def for_two(raw, party):
+    """Build 170: a spell for one ally, the way the game shows `party`, which is for everybody: all its targets in the picture and
+    the effect on each. The effect, its sound and when it shows are this spell's."""
+    one, script = Script(raw), Script(party)
+    own = {op: args for op, args in one.ops if op in (0x12, 0x45, 0x75)}
+    script.ops = [(op, own.get(op, args)) for op, args in script.ops]
+    at = _find(script.ops, 0x14)
+    script.ops[at] = (0x14, [script.ops[at][1][0], own[0x12][0]])
+    return script.save()
+
+
+def then_both(raw, party, effect):
+    """Build 170: an ability for its user, and then a short effect on both allies, like in `party`. The ability's own effect takes
+    too long for a second time."""
+    script, scene = Script(raw), Script(party).ops
+    start = script.ops[:_find(script.ops, 0x3D)]
+    if start[-1] != (0x1A, [7]):
+        start.append((0x1A, [7]))           # Waits until the user's movement is over
+    at = _find(start, 0x13)
+    start.insert(at, (0x12, [effect]))
+    start.insert(_find(start, 0x14) + 1, (0x14, [101, effect]))
+    script.ops = start + scene[_find(scene, 0x4F):]
+    return script.save()
+
+
 def reheal(raw):
     """Heal with a green ring"""
     script = Script(raw)
@@ -286,4 +311,17 @@ def salvation(raw):
     dance.insert(_find(dance, 0x14, 100) + 1, (0x14, [101, "effect/em1640.chr"]))
     script.ops = (dance + [(0x45, [175, 175]), (0x16, [4, 0]), (0x16, [24, 1]), (0x0C, [5]), (0x3D, []), (0x4E, [1]), (0x5D, [1]),
                            (0x6D, [101]), (0x41, [1500]), (0x3F, [2800]), (0x6E, [0]), (0x3E, []), (0x43, []), (0x08, [300]), (0x02, [])])
+    return script.save()
+
+
+def divination():
+    """Praying, and the light from above of Choir of Angels: on the user, then on the enemy"""
+    light = "effect/ex0210.chr"
+    script = Script(bytes(16))
+    script.ops = [
+        (0x01, []), (0x12, [light]), (0x12, ["chara/ms_inori.chr"]), (0x13, []), (0x14, [100, light]), (0x21, [7, "chara/ms_inori.chr"]),
+        (0x45, [293, 293]), (0x16, [4, 0]), (0x16, [7, 1]), (0x16, [34, 0]), (0x0C, [5]), (0x60, [0.5, 500]), (0x03, [7, "skill"]),
+        (0x08, [200]), (0x15, [100, 26, "0"]), (0x46, [0]), (0x1A, [7, 100]), (0x08, [1900]),
+        (0x16, [4, 0]), (0x16, [15, 1]), (0x0C, [6]), (0x15, [100, 27, "0"]), (0x29, [27, 255]), (0x2A, [27, 7, 15]), (0x2B, [27, 0]),
+        (0x08, [1100]), (0x3D, []), (0x5D, [5]), (0x3E, []), (0x43, []), (0x08, [300]), (0x02, [])]
     return script.save()
