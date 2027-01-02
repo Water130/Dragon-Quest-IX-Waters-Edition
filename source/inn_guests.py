@@ -1,12 +1,24 @@
 """Build 171: the guests on the inn's upper floors, those the reputation brings (history/reputation58.c) and the base game's own.
 
 Cards: vocations have capitals for women too. In the base game only the men's have them in English, Italian and Spanish, where the
-women's words are a list of their own. In French women shared the men's words, now they have their own. Only the card uses them."""
+women's words are a list of their own. In French women shared the men's words, now they have their own. Only the card uses them.
+
+Titles: our guests only had five, and women had the men's. Now every second one has their own vocation as their title, like a
+player who never chose one, and the others one of sixteen from the list a player can choose from. Women get the word for women, 50
+or 100 further on. The base game adds that when a guest arrives, at 0x021722a4. Who has a treasure map is decided before that.
+
+All of this is settled once per guest and stays in the save. See native/inn_guests.c."""
+import os
 import struct
+import subprocess
 
 from euro152 import repack
 from formats import archive, tagged
+from rebalance import expand
 
+CODE, END = 0x026ED600, 0x026EDB00          # In the part of the extra memory that two_weapons.py keeps free
+FILE, BASE = "water/qmark.bin", 0x02780000  # Where the reputation's code is in memory
+ADDED = 0x02784F80                          # There it's done with new guests, whether there were any or not
 WORDS = "data/bin/tlkpcstr.gp2"
 WOMEN = 71      # The first of the twelve. The men's are 1 to 12.
 CAPITALS = {
@@ -51,7 +63,52 @@ def _capitals(rom):
     rom.setFileByName(WORDS, repack(data, changed))
 
 
-def apply(source, mod):
-    rom = mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
+def _build(zig, work, source):
+    folder = work / "inn-guests"
+    folder.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ)
+    env.setdefault("ZIG_GLOBAL_CACHE_DIR", str(work / "zig-global"))
+    env.setdefault("ZIG_LOCAL_CACHE_DIR", str(work / "zig-local"))
+
+    def run(*args):
+        subprocess.run([str(zig), *map(str, args)], check=True, env=env)
+
+    run("cc", "-target", "thumb-freestanding-eabi", "-mcpu=arm946e_s", "-mthumb", "-Oz", "-fno-builtin",
+        "-ffreestanding", "-fno-stack-protector", "-fno-unwind-tables", "-fno-asynchronous-unwind-tables",
+        "-fno-jump-tables", "-Wall", "-Wextra", "-Werror", "-c", source, "-o", folder / "guests.o")
+    (folder / "guests.ld").write_text(f"""SECTIONS {{
+  . = {CODE:#x}; .text : {{ KEEP(*(.start)) *(.text .text.*) *(.rodata .rodata.*) . = ALIGN(4); }}
+  /DISCARD/ : {{ *(.ARM.*) *(.comment) *(.note*) *(.eh_frame*) }}
+}}
+""", encoding="utf-8")
+    run("ld.lld", "-T", folder / "guests.ld", folder / "guests.o", "-o", folder / "guests.elf")
+    run("objcopy", "-O", "binary", "--only-section=.text", folder / "guests.elf", folder / "guests.bin")
+    code = (folder / "guests.bin").read_bytes()
+    return code, [address - 1 for address in struct.unpack_from("<I", code)]   # Thumb
+
+
+def apply(source, zig, work, mod):
+    asm, rom = mod.asm, mod.ndspy.rom.NintendoDSRom.fromFile(str(source))
+    arm9 = bytearray(rom.arm9)
+    data = bytearray(rom.getFileByName(FILE))
     _capitals(rom)
+    code, (guests,) = _build(zig, work, mod.NATIVE / "inn_guests.c")
+
+    def step(text):
+        nonlocal code
+        place = CODE + len(code)
+        code += asm(text, place)
+        return place
+
+    def patch(buffer, base, at, old, new, what):
+        mod._patch_buf142(buffer, base, at, asm(old, at), asm(new, at), what)
+
+    here = step(f"push {{r0-r3,r12,lr}}; blx {guests}; pop {{r0-r3,r12,lr}}; mov r6,#0; b {ADDED + 4}")
+    patch(data, BASE, ADDED, "mov r6,#0", f"b {here}", "the inn's guests")
+    rom.setFileByName(FILE, bytes(data))
+
+    assert len(code) <= END - CODE, len(code)
+    expand(arm9, CODE, code, 0)
+    rom.arm9 = bytes(arm9)
     rom.saveToFile(str(source))
+    return len(code), END - CODE

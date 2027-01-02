@@ -128,7 +128,7 @@ BUILD167 = {'en': '9d00b156ba60f31b1ea62b0f6e5499c3cad2d931f77dcd2c27582798233e7
 BUILD168 = {'en': '3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0', 'fr': '3cd1d9dcb2bfe94e044f0c337e9943089a5489e85f9bae611bf51c19312c92c0', 'de': '058384c32aa9ed5884167941ca270bd897c300d6e8bb4f2f91ab1df02a8b4222', 'it': 'ae65e7802e4b9e1d057038bd5860a9b0e075821702ee7d6cbb3ee0798d84fa17', 'es': '427009fa27111f1db53c4a7543ab2a2e0c4d623c3467eb4ce2a7a41138b3e524'}
 BUILD169 = {'en': 'fb9c7267019838400bf7c56dbf21e5c1ce1c6cb04aa55456c94477aa9fbb8c8e', 'fr': 'fb9c7267019838400bf7c56dbf21e5c1ce1c6cb04aa55456c94477aa9fbb8c8e', 'de': 'c6dc23a56a2a96125744088aaa4ce3c65ab85ebf6d3a8c286ad27f76e33a303f', 'it': '98da06eded9cfe69cd8e68768e9cea08b1982fc04ba7ceebde63e2f8d130b013', 'es': 'b7c93dd35c3f6595eddd29cabaf935661c044b6ea8b3688f2ebeef06ad8b21eb'}
 BUILD170 = {'en': 'fec4bcf2a9d24304a747cd14a87dc986f4504945369098cc405173ce4f7417f1', 'fr': 'fec4bcf2a9d24304a747cd14a87dc986f4504945369098cc405173ce4f7417f1', 'de': '9c0db9690b9ab370a599b9205b761891e694e7d965e85e564ca114676407acdc', 'it': '6af25406cc224010fce52c6085ad9141035de6be16bb53ff6ff1b4e3a2fe4da0', 'es': '8ad627f0e440a359266b71186a5e5f122ea4fb50069c5c44a8dfc8b0f86306fc'}
-BUILD171 = {'en': 'c1fcba8eab1f19ab926de70cfd3fdf4b0c112d26c7e86368a683bddb2f948768', 'fr': 'c1fcba8eab1f19ab926de70cfd3fdf4b0c112d26c7e86368a683bddb2f948768', 'de': '64720c9a641e5bf945565b689f53e19f7a1a0b820fb3e4601be16644d2fa3275', 'it': 'c3178acfcf782126dbbf24b08cd9e0fd5fac57dd65ca8fba3f633a4432d27c9e', 'es': 'bccac0a7b135290e9b73ceeac8b576541a7536876c3773831fa7da3d99112ec4'}
+BUILD171 = {'en': '8023a98e8cbb1ed9a0d0bd7ee9164c94468fcc66ae25af8db2b133e52d403a43', 'fr': '8023a98e8cbb1ed9a0d0bd7ee9164c94468fcc66ae25af8db2b133e52d403a43', 'de': 'c75f29fe17b23731783d8ccb3fdd24b975f62107bc9bc49ea6ab2bea8c812a40', 'it': '468135371ebfb1324991c99e9c4e18aae8d272f259aae9747428c39c14636ad4', 'es': '300392f3061c8ea853ee6627b651bd22616ed146e91429cad8a6d6fbc1857fed'}
 
 
 def check(path, expected=None):
@@ -383,7 +383,7 @@ def run(args):
         off_hand.apply(image, zig, tmp, mod)
         multiplayer.version(image, mod, 170)
         print("170", args.language, check(image, None if args.custom else BUILD170[args.language]))
-        inn_guests.apply(image, mod)
+        inn_guests.apply(image, zig, tmp, mod)
         multiplayer.version(image, mod, 171)
         print("171", args.language, check(image, None if args.custom else BUILD171[args.language]))
         if args.custom:

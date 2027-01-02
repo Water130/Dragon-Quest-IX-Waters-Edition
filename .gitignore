@@ -461,6 +461,7 @@
 !/source/native/new_game162.c
 !/source/native/off_hand.c
 !/source/inn_guests.py
+!/source/native/inn_guests.c
 !/source/native/overview141.c
 !/source/native/page_texts.c
 !/source/native/ratio127.c
