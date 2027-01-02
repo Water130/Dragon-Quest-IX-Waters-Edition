@@ -80,6 +80,7 @@
 !/source/build.py
 !/source/consoles.py
 !/source/customize.py
+!/source/damage_colours.py
 !/source/descriptions.py
 !/source/difficulties.py
 !/source/dual_others.py
@@ -436,6 +437,7 @@
 !/source/native/abilities.c
 !/source/native/combat79.inc
 !/source/native/consoles.c
+!/source/native/damage_colours.c
 !/source/native/difficulty156.c
 !/source/native/dual79.c
 !/source/native/effects146.c
