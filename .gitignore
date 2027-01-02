@@ -398,6 +398,7 @@
 !/source/reputation_discount.py
 !/source/native/reputation_discount160.c
 !/source/guest_save.py
+!/source/second_ally.py
 !/source/sell_list.py
 !/source/shop_members.py
 !/source/shop_texts.py
@@ -457,6 +458,7 @@
 !/source/native/page_texts.c
 !/source/native/ratio127.c
 !/source/native/rebalance156.c
+!/source/native/second_ally.c
 !/source/native/together.c
 !/source/native/transmog140.c
 !/source/native/two_weapons156.c
