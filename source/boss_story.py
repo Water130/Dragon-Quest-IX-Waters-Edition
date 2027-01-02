@@ -10,7 +10,8 @@ import struct
 from formats import archive
 
 STATS = dict(hp=0x5C, attack=0x60, defence=0x62)
-CHANCES = dict(sap=0x7E)              # How often it works, in percent of the usual
+CHANCES = dict(sap=0x7E, fire=0x6C, ice=0x6D, wind=0x6E, blast=0x6F)    # How much gets through, in percent of the usual
+RAGE = 0x24                        # When an enemy flies into a rage: two pairs of a reason and a chance
 BITS = dict(ai=(3, 2), pattern=(5, 3), turns=(8, 3))
 FIXED = dict(pattern=3, ai=1)      # The six moves one after the other
 HALF = 0x00060006                  # A move's condition on the two higher AI levels: at half of the HP or less
@@ -80,6 +81,8 @@ def _changed(record, changes):
             struct.pack_into("<6H", record, 0x18, *value)
         elif name in STATS:
             struct.pack_into("<H", record, STATS[name], value)
+        elif name == "rage":
+            struct.pack_into("<I", record, RAGE, value)
         elif name in CHANCES:
             record[CHANCES[name]] = value
         else:
